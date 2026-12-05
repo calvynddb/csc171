@@ -1,22 +1,22 @@
 import type { Input } from './simulation.ts';
 import { commitChunk, createStrip, stepStrip, stripHash, STRIP_CHUNKS } from './strip.ts';
-import type { StripCommit, StripRun } from './strip.ts';
+import type { StripCommit, StripOptions, StripRun } from './strip.ts';
 import type { RecordedCommit, StripController } from './stripPlanning.ts';
 import { SETTINGS } from './difficulty.ts';
 
-export const STRIP_CONTENT = 'strip-1+'+SETTINGS.contentVersion;
-export interface StripReplay { version:1; mode:'strip'; contentVersion:string; seed:number; initial:StripCommit[];
+export const STRIP_CONTENT = 'strip-2+'+SETTINGS.contentVersion;
+export interface StripReplay { version:1; mode:'strip'; contentVersion:string; seed:number; initial:StripCommit[]; options:StripOptions;
   inputs:Input[]; commits:RecordedCommit[]; hash:string }
 
-export function recordStrip({run,seed,initial,inputs,commits}:StripController): StripReplay {
-  return {version:1,mode:'strip',contentVersion:STRIP_CONTENT,seed,initial,inputs:[...inputs],commits:[...commits],hash:stripHash(run)};
+export function recordStrip({run,seed,initial,inputs,commits,options}:StripController): StripReplay {
+  return {version:1,mode:'strip',contentVersion:STRIP_CONTENT,seed,initial,options:structuredClone(options),inputs:[...inputs],commits:[...commits],hash:stripHash(run)};
 }
 
 /** Playback from recorded plans: no worker and no planner. `onCommit` observes each applied commit. */
 export function replayStrip(record:StripReplay, onCommit?:(run:StripRun, commit:RecordedCommit, input:number)=>void): StripRun {
   if (record.version !== 1 || record.mode !== 'strip' || record.contentVersion !== STRIP_CONTENT) throw new Error('Incompatible strip replay');
   if (record.initial.length !== 3) throw new Error('A strip replay needs three initial commits');
-  const run = createStrip(record.seed,record.initial);
+  const run = createStrip(record.seed,record.initial,record.options);
   let next = 0;
   record.inputs.forEach((input,index) => {
     stepStrip(run,input);

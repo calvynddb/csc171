@@ -93,3 +93,13 @@ test('an edited input fails the final hash check', () => {
   data.inputs[data.inputs.length-1] = {...data.inputs.at(-1),aimX:0,aimY:0};
   assert.throws(() => replayStrip(data),/hash/);
 });
+
+test('options round-trip through the replay record and an edited option fails the hash', () => {
+  const controller = createStripController(171,undefined,undefined,{tide:true,living:false,memory:null});
+  for (let i=0; i<30; i++) controller.step({moveY:-1});
+  const json = JSON.stringify(recordStrip(controller)), data = JSON.parse(json) as StripReplay;
+  assert.deepEqual(data.options,{tide:true,living:false,memory:null});
+  assert.equal(stripHash(replayStrip(data)),data.hash);
+  data.options.tide = false;
+  assert.throws(() => replayStrip(data),/hash/);
+});

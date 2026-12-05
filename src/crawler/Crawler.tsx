@@ -84,7 +84,7 @@ function Gallery() {
   return <main className="crawler"><canvas ref={ref} width={800} height={784} className="gallery" aria-label="Sprite gallery"/></main>;
 }
 
-export default function Crawler() { return gallery ? <Gallery/> : query.get('mode')==='strip' ? <StripPlay seed={seed}/> : <Play/>; }
+export default function Crawler() { return gallery ? <Gallery/> : query.get('mode')==='strip' ? <StripPlay seed={seed} tide={query.get('tide')!=='0'} memory={query.get('memory')!=='0'}/> : <Play/>; }
 function Play() {
   const planCache=useRef<{key:string;plan:StretchPlan}|null>(null), pending=useRef('');
   const settings=useRef<RenderSettings>({flash:true,motion:!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});

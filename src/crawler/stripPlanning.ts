@@ -1,9 +1,9 @@
 import { planStretch, requestKey } from './planner.ts';
 import type { Planner, PlanRequest, StretchPlan } from './planner.ts';
 import type { Input } from './simulation.ts';
-import { commitChunk, createStrip, stepStrip, STRIP_CHUNKS } from './strip.ts';
+import { commitChunk, createStrip, stepStrip, LEGACY_OPTIONS, STRIP_CHUNKS } from './strip.ts';
 import { EMPTY_PROFILE } from './profile.ts';
-import type { StripCommit, StripRun } from './strip.ts';
+import type { StripCommit, StripOptions, StripRun } from './strip.ts';
 
 export interface PlanWorker {
   onmessage:((event:{data:{key:string;plan:StretchPlan}})=>void)|null;
@@ -13,21 +13,21 @@ export interface PlanWorker {
 }
 export interface RecordedCommit extends StripCommit { afterInput:number }
 export interface StripController {
-  run:StripRun; seed:number; initial:StripCommit[]; inputs:Input[]; commits:RecordedCommit[];
+  run:StripRun; seed:number; initial:StripCommit[]; inputs:Input[]; commits:RecordedCommit[]; options:StripOptions;
   step(input:Input):void; dispose():void;
 }
 
 /** Owns lookahead and the recording. Worker replies only fill a cache; commits happen between steps. */
-export function createStripController(seed:number, makeWorker:()=>PlanWorker|null=()=>null, planner:Planner=planStretch): StripController {
+export function createStripController(seed:number, makeWorker:()=>PlanWorker|null=()=>null, planner:Planner=planStretch, options:StripOptions=LEGACY_OPTIONS): StripController {
   const request = (index:number, run?:StripRun):PlanRequest => ({
     seed,runId:1,revision:index,depth:1,
     build:run ? structuredClone(run.game.player.build!) : {weapon:'echo',perks:{},item:null,maxHp:100},
-    profile:structuredClone(run?.game.profile ?? EMPTY_PROFILE),
+    profile:structuredClone(run?.game.profile ?? options.memory?.profile ?? EMPTY_PROFILE),
     frozen:[null,null,null],adaptiveBudget:true,budgetBias:run?.game.roomState.budgetBias ?? 0,
   });
   const first = planner(request(0));
   const initial = first.rooms.map((plan,index) => ({index,key:first.key,plan}));
-  const run = createStrip(seed,initial);
+  const run = createStrip(seed,initial,options);
   const inputs:Input[] = [], commits:RecordedCommit[] = [];
   let pending:{index:number;key:string;req:PlanRequest;plan?:StretchPlan}|null = null;
   let worker:PlanWorker|null = null, disposed = false;
@@ -52,7 +52,7 @@ export function createStripController(seed:number, makeWorker:()=>PlanWorker|nul
   prefetch(3);
 
   return {
-    run,seed,initial,inputs,commits,
+    run,seed,initial,inputs,commits,options,
     step(input) {
       if (disposed || run.finished || run.game.status === 'dead') return;
       const closed = run.windowsClosed;

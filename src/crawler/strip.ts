@@ -7,10 +7,16 @@ import { ENEMIES } from './content.ts';
 import { createLiveStats } from './profile.ts';
 import { collides, distance } from './geometry.ts';
 import type { ArenaGeometry } from './geometry.ts';
+import type { StripMemory } from './stripMemory.ts';
 
 export const STRIP_CHUNKS = 24;
 const WALL = 24, GAP = { left:352, right:448 };
 const ENCOUNTER_CAP = 9, ENTRY_SAFE = 142, PAD_SAFE = 180, FINISH_REACH = 24;
+export const TIDE_LEAD = 192;
+
+export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory|null }
+export const LEGACY_OPTIONS:StripOptions = {tide:false,living:false,memory:null};
+export interface Dormant { id:number; role:'patrol'|'sleeper'|'ambush'; dir:1|-1 }
 
 export interface StripChunk { index:number; plan:RoomPlan; entered:boolean; encounterTicks:number; cursors:number[]; activated:boolean[] }
 export interface StripRun {
@@ -20,6 +26,11 @@ export interface StripRun {
   furthestChunk:number;
   windowsClosed:number;
   finished:boolean;
+  options:StripOptions;
+  tideY:number;
+  furthestY:number;
+  sideTicks:{west:number;east:number};
+  dormant:Dormant[];
 }
 export interface StripCommit { index:number; key:string; plan:RoomPlan }
 
@@ -54,13 +65,15 @@ export function commitChunk(run:StripRun, commit:StripCommit): void {
   run.game.walls = run.game.arena.solids;
 }
 
-export function createStrip(seed:number, initial:readonly StripCommit[]): StripRun {
+export function createStrip(seed:number, initial:readonly StripCommit[], options:StripOptions=LEGACY_OPTIONS): StripRun {
   if (!initial.length) throw new Error('A strip needs chunk 0');
   const game = createGame(seed), parked:Enemy[] = [];
+  if (options.memory?.profile) game.profile = structuredClone(options.memory.profile);
   game.player.build = {weapon:'echo',perks:{},item:null,maxHp:100};
   Object.assign(game,{room:'combat',boss:null,plan:null,doorOpen:false,parked,message:'Head north. You may pass enemies by.'});
   Object.assign(game.player,ENTRY,{invulnerable:0.8});
-  const run:StripRun = {game,chunks:[],parked,furthestChunk:0,windowsClosed:0,finished:false};
+  const run:StripRun = {game,chunks:[],parked,furthestChunk:0,windowsClosed:0,finished:false,
+    options,tideY:ENTRY.y+TIDE_LEAD,furthestY:ENTRY.y,sideTicks:{west:0,east:0},dormant:[]};
   for (const commit of initial) commitChunk(run,commit);
   advanceEncounter(run);
   return run;
@@ -152,6 +165,6 @@ export function stepStrip(run:StripRun, input:Input): void {
 }
 
 export function stripHash(run:StripRun): string {
-  const {game,chunks,parked,furthestChunk,windowsClosed,finished} = run;
-  return hashValue({combat:stateHash(game),chunks,parked,furthestChunk,windowsClosed,finished});
+  const {game,...rest} = run;
+  return hashValue({combat:stateHash(game),...rest});
 }

@@ -7,6 +7,7 @@ import type { GameEvent } from './combat.ts';
 import { createStripController } from './stripPlanning.ts';
 import type { PlanWorker, StripController } from './stripPlanning.ts';
 import { recordStrip } from './stripReplay.ts';
+import { freshMemory } from './stripMemory.ts';
 import { STRIP_CHUNKS, chunkIndexAt } from './strip.ts';
 import { backingPoint, makeStripRenderer, screenToWorld, stripCamera } from './render.ts';
 
@@ -15,7 +16,7 @@ function download(controller:StripController) {
   link.href=url; link.download='below-the-bell-strip-replay.json'; link.click(); URL.revokeObjectURL(url);
 }
 
-export default function StripPlay({seed}:{seed:number}) {
+export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;memory:boolean}) {
   const canvas=useRef<HTMLCanvasElement>(null);
   const current=useRef<StripController|null>(null), togglePause=useRef(()=>{});
   const [attempt,setAttempt]=useState(0);
@@ -23,7 +24,8 @@ export default function StripPlay({seed}:{seed:number}) {
 
   useEffect(()=>{
     const surface=canvas.current!;
-    const controller=createStripController(seed,()=>new Worker(new URL('./planning.worker.ts',import.meta.url),{type:'module'}) as unknown as PlanWorker);
+    const options={tide,living:true,memory:memory ? freshMemory() : null};
+    const controller=createStripController(seed,()=>new Worker(new URL('./planning.worker.ts',import.meta.url),{type:'module'}) as unknown as PlanWorker,undefined,options);
     const run=controller.run, game=run.game;
     const draw=makeStripRenderer(surface,{flash:true,motion:false});
     const keys=new Set<string>(), tapped=new Set<string>();
@@ -94,7 +96,7 @@ export default function StripPlay({seed}:{seed:number}) {
       window.removeEventListener('blur',autoPause); document.removeEventListener('visibilitychange',visibility);
       controller.dispose(); current.current=null;
     };
-  },[seed,attempt]);
+  },[seed,tide,memory,attempt]);
 
   const controller=current.current, run=controller?.run, game=run?.game, p=game?.player;
   const over=!!run && (run.finished || run.game.status==='dead');
