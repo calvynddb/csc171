@@ -188,6 +188,10 @@ export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSetti
       c.drawImage(layer,0,top);
     }
     actors(c,game,settings,game.player,fx,dt);
+    if(run.options.tide && run.tideY<camera.y+HEIGHT) {
+      c.fillStyle='#2b6f8f59'; c.fillRect(0,run.tideY,WIDTH,camera.y+HEIGHT-run.tideY);
+      c.fillStyle='#bfe6f0'; c.fillRect(0,run.tideY-1,WIDTH,2);
+    }
     c.restore();
   };
 }

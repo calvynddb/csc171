@@ -12,7 +12,9 @@ import type { StripMemory } from './stripMemory.ts';
 export const STRIP_CHUNKS = 24;
 const WALL = 24, GAP = { left:352, right:448 };
 const ENCOUNTER_CAP = 9, ENTRY_SAFE = 142, PAD_SAFE = 180, FINISH_REACH = 24;
-export const TIDE_LEAD = 192;
+export const TIDE_DELAY = 4, TIDE_SPEED = 40, TIDE_LEAD = 192, TIDE_DPS = 12;
+/** South face of the bell chamber's jamb: water never enters the chamber. */
+export const TIDE_FLOOR = HEIGHT*(2-STRIP_CHUNKS)+WALL;
 
 export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory|null }
 export const LEGACY_OPTIONS:StripOptions = {tide:false,living:false,memory:null};
@@ -91,8 +93,9 @@ function reconcile(run:StripRun): void {
   run.parked.splice(0,run.parked.length,...run.parked.filter(enemy => !near(enemy)),...sleeping);
 }
 
-function placement(game:Game, spawn:Spawn, pad:Point, range:number): boolean {
-  const radius = ENEMIES[spawn.kind].radius;
+function placement(run:StripRun, spawn:Spawn, pad:Point, range:number): boolean {
+  if (run.options.tide && pad.y > run.tideY) return false;
+  const game = run.game, radius = ENEMIES[spawn.kind].radius;
   return distance(pad,game.player) >= range && !collides(pad,radius,game.walls,game.arena) &&
     [...game.enemies,...game.parked ?? []].every(enemy => enemy.hp <= 0 || distance(enemy,pad) >= ENEMIES[enemy.kind].radius+radius+2);
 }
@@ -114,8 +117,8 @@ function advanceEncounter(run:StripRun): void {
     let spawned = 0, next = cursor;
     while (next < wave.spawns.length && living().length < ENCOUNTER_CAP) {
       const spawn = wave.spawns[next], authored = toWorld(home,spawn);
-      const position = wave.trigger === 'entry' && placement(game,spawn,authored,ENTRY_SAFE) ? authored :
-        wave.altPads.map(pad => toWorld(home,pad)).find(pad => placement(game,spawn,pad,PAD_SAFE));
+      const position = wave.trigger === 'entry' && placement(run,spawn,authored,ENTRY_SAFE) ? authored :
+        wave.altPads.map(pad => toWorld(home,pad)).find(pad => placement(run,spawn,pad,PAD_SAFE));
       if (!position) break;
       spawnEnemy(game,spawn,position,home);
       next++; spawned++;
@@ -124,6 +127,16 @@ function advanceEncounter(run:StripRun): void {
     if (spawned || wave.spawns.length === 0) chunk.activated[index] = true;
     if (spawned) emit(game,{type:'wave',...toWorld(home,ENTRY),tag:String(index)});
   }
+}
+
+/** Monotonic waterline. Drains gross health only, never below 1: adaptation measures enemy pressure. */
+function advanceTide(run:StripRun): void {
+  const game = run.game, player = game.player;
+  run.furthestY = Math.min(run.furthestY,player.y);
+  if (game.time >= TIDE_DELAY) run.tideY = Math.max(run.furthestY+TIDE_LEAD,run.tideY-TIDE_SPEED*DT,TIDE_FLOOR);
+  if (player.y <= run.tideY || player.dodgeTime > 0 || game.cheats.invulnerable) return;
+  const drain = Math.min(TIDE_DPS*DT,player.hp-1);
+  if (drain > 0) { player.hp -= drain; game.grossDamage += drain; }
 }
 
 /** One forward window per 448 px north of the start; each pays out once. */
@@ -156,6 +169,7 @@ export function stepStrip(run:StripRun, input:Input): void {
     return;
   }
   reconcile(run);
+  if (run.options.tide) advanceTide(run);
   closeWindows(run);
   advanceEncounter(run);
   if (run.chunks.length === STRIP_CHUNKS && distance(game.player,toWorld(STRIP_CHUNKS-1,EXIT)) <= FINISH_REACH) {

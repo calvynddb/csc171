@@ -131,6 +131,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
           <div className="meter dodge"><i style={{width:`${100*(1-p.dodgeCooldown/DODGE_COOLDOWN)}%`}}/></div>
           <div className="stat"><span>Progress</span><b>{chunkIndexAt(p.y)+1}<small> / {STRIP_CHUNKS}</small></b></div>
           <progress aria-label="Progress north" max={STRIP_CHUNKS} value={chunkIndexAt(p.y)+1}/>
+          {tide && <div className="stat"><span>Water behind</span><b>{Math.max(0,Math.round(run!.tideY-p.y))}<small> px</small></b></div>}
         </div>}
         <div className="item"><div className="category">Weapon</div><p>Echo Bell</p></div>
       </aside>
