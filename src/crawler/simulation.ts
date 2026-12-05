@@ -13,6 +13,7 @@ import type { Profile, LiveStats } from './profile.ts';
 import type { Carry } from './meta.ts';
 import { createLiveStats, EMPTY_PROFILE, foldRoom, recordTick } from './profile.ts';
 import { collides, distance, move, unit } from './geometry.ts';
+import type { ArenaGeometry } from './geometry.ts';
 import { bossFor, MIN_REVEAL, scaleFor } from './difficulty.ts';
 export { collides } from './geometry.ts';
 export { advanceProjectiles } from './combat.ts';
@@ -31,7 +32,7 @@ export type RoomId = 'landing'|'combat'|'shrine'|'boss';
 export interface Input { moveX?:number; moveY?:number; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean }
 export interface Enemy extends Point { id:number; kind:Kind; affix:Affix|null; hp:number; maxHp:number;
   phase:'reveal'|'idle'|'telegraph'|'active'|'recover'|'submerged'; timer:number; angle:number; aimX:number; aimY:number;
-  hit:boolean; vx:number; vy:number; hitFlash:number; stun:number; slow:number; marked:number; scratch:number; born:number }
+  hit:boolean; vx:number; vy:number; hitFlash:number; stun:number; slow:number; marked:number; scratch:number; born:number; homeChunk?:number }
 export interface Player extends Point { hp:number; maxHp:number; build:Build|null; shotCooldown:number; charge:number; itemCooldown:number;
   dodgeCooldown:number; dodgeTime:number; invulnerable:number; dodgeX:number; dodgeY:number; angle:number; vx:number; vy:number; still:number; shots:number; hitFlash:number }
 export interface Effect extends Point { kind:'bell'|'wake'|'hit'|'block'|'death'; life:number; maxLife:number; radius:number }
@@ -41,6 +42,8 @@ export interface Game { seed:number; runId:number; revision:number; depth:number
   stretch:StretchPlan|null; plan:RoomPlan|null; waveIndex:number; shrineUsed:boolean; doorOpen:boolean; message:string;
   profile:Profile; live:LiveStats; entryHp:number; grossDamage:number; healing:number; kills:number; bellHits:number;
   counterNote:string; rooms:RoomLog[]; combatRng:()=>number; decorationRng:()=>number; planner:Planner;
+  /** Strip only; absent in room games. `parked` is the strip's dormant list, for encounter caps. */
+  arena?:ArenaGeometry; parked?:Enemy[];
   cheats:{invulnerable?:boolean}; carry?:Carry; inputLatch:Record<'interact'|'pause'|'dodge'|'item'|'fire',boolean>; nextId:number; roomState:RoomState;
   /** Champion experiment hooks. */
   bossPolicy?:'script'; onBossDecision?:(snapshot:BossSnapshot,decision:Decision)=>void }
@@ -107,13 +110,14 @@ export function equipWeapon(game:Game, weapon:Weapon): void {
 }
 
 /** P2 may use this same constructor for boss summons. */
-export function spawnEnemy(game:Game, spawn:Spawn, position:Point=spawn):Enemy {
+export function spawnEnemy(game:Game, spawn:Spawn, position:Point=spawn, homeChunk?:number):Enemy {
   const hp = ENEMIES[spawn.kind].hp*scaleFor(game.depth).hp*(spawn.affix === 'swift' ? 0.8 : 1);
   const enemy:Enemy = {
     x:position.x,y:position.y,kind:spawn.kind,affix:spawn.affix,id:game.nextId++,hp,maxHp:hp,
     phase:'reveal',timer:MIN_REVEAL,angle:Math.PI/2,aimX:game.player.x,aimY:game.player.y,hit:false,
     vx:0,vy:0,hitFlash:0,stun:0,slow:0,marked:0,scratch:0,born:game.time,
   };
+  if (homeChunk !== undefined) enemy.homeChunk = homeChunk;
   game.enemies.push(enemy);
   return enemy;
 }
@@ -230,6 +234,15 @@ function finishCombat(game:Game): void {
   game.doorOpen = true;
   const observed = game.live.damageTaken/Math.max(1,game.entryHp);
   game.rooms.push({depth:game.depth,slot:game.slot,target:plan.target,predicted:plan.predictedLoss,observed,cleared:true,time:game.roomTime,fallback:plan.fallback,counters:[...plan.counters],weapon:game.player.build!.weapon,features:[...(plan.features ?? [])]});
+  foldOutcome(game,plan,observed);
+  game.revision++;
+  replan(game);
+  game.message = game.slot === 1 ? 'The tide shrine waits beyond the arch.' : game.slot === 2 ? 'The bell waits beyond the arch.' : 'The next passage is open.';
+  emit(game,{type:'clear',x:game.player.x,y:game.player.y});
+}
+
+/** Profile, heal, skill and budget update shared by cleared rooms and strip distance windows. */
+export function foldOutcome(game:Game, plan:RoomPlan, observed:number): void {
   game.profile = foldRoom(game.profile,game.live,game.entryHp);
   heal(game,6+4*(game.carry?.upgrades.mending ?? 0));
   // skill < 1: the player loses less than predicted, so rooms grow. It settles where observed matches predicted.
@@ -240,10 +253,6 @@ function finishCombat(game:Game): void {
   const state = game.roomState, pressure = Math.min(plan.target*2,observed);
   const step = (observed < plan.target*0.5 ? 1+Math.floor(game.depth/3) : pressure > plan.target*1.5 ? -2 : 0)*(first ? 2 : 1);
   state.budgetBias = Math.max(-3,Math.min(12,state.budgetBias+step));
-  game.revision++;
-  replan(game);
-  game.message = game.slot === 1 ? 'The tide shrine waits beyond the arch.' : game.slot === 2 ? 'The bell waits beyond the arch.' : 'The next passage is open.';
-  emit(game,{type:'clear',x:game.player.x,y:game.player.y});
 }
 
 function useExit(game:Game): void {
@@ -263,15 +272,15 @@ function useExit(game:Game): void {
   }
 }
 
-/** Exactly one fixed simulation step. Browser time and rendering never enter this module. */
-export function step(game:Game, input:Input={}): void {
+/** Input latching through dead-enemy filtering, shared with the strip. False when no tick advanced. */
+export function stepActors(game:Game, input:Input={}): boolean {
   game.events = [];
   const pressed = (key:keyof Game['inputLatch']) => !!input[key] && !game.inputLatch[key];
   const pause = pressed('pause'), interact = pressed('interact'), dodge = pressed('dodge'), item = pressed('item');
   const released = !input.fire && game.inputLatch.fire;
   game.inputLatch = {interact:!!input.interact,pause:!!input.pause,dodge:!!input.dodge,item:!!input.item,fire:!!input.fire};
   if (pause && game.status !== 'dead') game.paused = !game.paused;
-  if (game.paused || game.status === 'dead') return;
+  if (game.paused || game.status === 'dead') return false;
   game.time += DT; game.tick++; game.roomTime += DT;
   const player = game.player;
   player.shotCooldown = Math.max(0,player.shotCooldown-DT);
@@ -293,10 +302,10 @@ export function step(game:Game, input:Input={}): void {
   }
   if (player.dodgeTime > 0) {
     const dodgeScale = game.roomState.nettedDodge ? 0.5 : 1;
-    move(player,player.dodgeX*510*DT*dodgeScale,player.dodgeY*510*DT*dodgeScale,PLAYER_RADIUS,game.walls);
+    move(player,player.dodgeX*510*DT*dodgeScale,player.dodgeY*510*DT*dodgeScale,PLAYER_RADIUS,game.walls,game.arena);
     player.dodgeTime = Math.max(0,player.dodgeTime-DT);
     if (player.dodgeTime === 0) onDodgeEnd(game);
-  } else move(player,movement.x*166*DT*(1-slow),movement.y*166*DT*(1-slow),PLAYER_RADIUS,game.walls);
+  } else move(player,movement.x*166*DT*(1-slow),movement.y*166*DT*(1-slow),PLAYER_RADIUS,game.walls,game.arena);
   player.vx = (player.x-before.x)/DT; player.vy = (player.y-before.y)/DT;
   player.still = distance(player,before) < 0.01 ? player.still+DT : 0;
   if (interact) interaction(game);
@@ -317,6 +326,13 @@ export function step(game:Game, input:Input={}): void {
   recordTick(game,input);
   game.effects = game.effects.filter(effect => { effect.life -= DT; return effect.life > 0; });
   game.enemies = game.enemies.filter(enemy => enemy.hp > 0);
+  return true;
+}
+
+/** Exactly one fixed simulation step. Browser time and rendering never enter this module. */
+export function step(game:Game, input:Input={}): void {
+  if (!stepActors(game,input)) return;
+  const player = game.player;
   if (player.hp <= 0) {
     game.status = 'dead';
     if (game.room === 'combat' || game.room === 'boss') logDeath(game);
@@ -349,7 +365,11 @@ function logDeath(game:Game): void {
 
 export function stateHash(game:Game):string {
   const {combatRng,decorationRng,planner,carry,...state} = game;
-  const rounded = JSON.stringify({state},(_key,value) => {
+  return hashValue({state});
+}
+
+export function hashValue(input:unknown):string {
+  const rounded = JSON.stringify(input,(_key,value) => {
     if (typeof value === 'number') return Math.round(value*10000)/10000;
     if (value instanceof Set) return [...value].sort((a,b) => a-b);
     return value;

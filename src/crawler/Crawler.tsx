@@ -16,6 +16,7 @@ import { glyph, drawGallery } from './art.ts';
 import type { Glyph } from './art.ts';
 import { makeRenderer, nearbyRack, rewardName } from './render.ts';
 import type { RenderSettings } from './render.ts';
+import StripPlay from './StripPlay.tsx';
 import './crawler.css';
 
 const combatTitles = ['Flooded Passage','Lower Gallery','Belfry Approach'];
@@ -83,7 +84,7 @@ function Gallery() {
   return <main className="crawler"><canvas ref={ref} width={800} height={784} className="gallery" aria-label="Sprite gallery"/></main>;
 }
 
-export default function Crawler() { return gallery ? <Gallery/> : <Play/>; }
+export default function Crawler() { return gallery ? <Gallery/> : query.get('mode')==='strip' ? <StripPlay seed={seed}/> : <Play/>; }
 function Play() {
   const planCache=useRef<{key:string;plan:StretchPlan}|null>(null), pending=useRef('');
   const settings=useRef<RenderSettings>({flash:true,motion:!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});

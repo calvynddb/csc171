@@ -183,7 +183,7 @@ export function advanceProjectiles(game:Game): void {
     for (let contact=0; contact<32 && remaining>1e-7 && shot.life>0; contact++) {
       const dx = shot.vx*remaining, dy = shot.vy*remaining;
       let wall:WallHit|null = null;
-      for (const candidate of [...BOUNDARY,...game.walls]) {
+      for (const candidate of game.arena?.solids ?? [...BOUNDARY,...game.walls]) {
         const hit = wallHit(shot,dx,dy,candidate,3);
         if (hit && (!wall || hit.t < wall.t-1e-7)) wall = hit;
         else if (hit && wall && Math.abs(hit.t-wall.t) < 1e-7) { wall.nx ||= hit.nx; wall.ny ||= hit.ny; }

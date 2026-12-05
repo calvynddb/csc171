@@ -15,9 +15,9 @@ export function hasAcolyteAura(game:Game, enemy:Enemy): boolean {
 }
 
 function walk(game:Game, enemy:Enemy, x:number, y:number, multiplier=1): void {
-  const definition = ENEMIES[enemy.kind], next = waypoint(enemy,{x,y},definition.radius,game.walls), direction = unit(next.x-enemy.x,next.y-enemy.y);
+  const definition = ENEMIES[enemy.kind], next = waypoint(enemy,{x,y},definition.radius,game.walls,game.arena), direction = unit(next.x-enemy.x,next.y-enemy.y);
   const speed = definition.speed*scaleFor(game.depth).speed*(enemy.affix === 'swift' ? 1.35 : 1)*(1-enemy.slow)*multiplier;
-  move(enemy,direction.x*speed*DT,direction.y*speed*DT,definition.radius,game.walls);
+  move(enemy,direction.x*speed*DT,direction.y*speed*DT,definition.radius,game.walls,game.arena);
 }
 
 function shoot(game:Game, enemy:Enemy, angle:number, damage=ENEMIES[enemy.kind].damage*scaleFor(game.depth).damage, speed=360): void {
@@ -58,16 +58,18 @@ function submerge(game:Game, enemy:Enemy): void {
 
 /** Children get their own full reveal and cannot recursively create another pack. */
 function spawnSwarmling(game:Game, parent:Enemy): boolean {
-  if (game.enemies.filter(enemy => enemy.hp > 0).length >= 9) return false;
+  // Rooms have no homeChunk or parked list, so this counts every living enemy there.
+  if ([...game.enemies,...game.parked ?? []].filter(enemy => enemy.hp > 0 && enemy.homeChunk === parent.homeChunk).length >= 9) return false;
   for (let pad=0; pad<12; pad++) {
     const angle = parent.angle+pad*Math.PI/6;
     const position = {x:parent.x+Math.cos(angle)*24,y:parent.y+Math.sin(angle)*24};
-    if (collides(position,ENEMIES.swarmling.radius,game.walls) || game.enemies.some(enemy => enemy.hp > 0 && distance(enemy,position) < ENEMIES[enemy.kind].radius+ENEMIES.swarmling.radius+2)) continue;
+    if (collides(position,ENEMIES.swarmling.radius,game.walls,game.arena) || game.enemies.some(enemy => enemy.hp > 0 && distance(enemy,position) < ENEMIES[enemy.kind].radius+ENEMIES.swarmling.radius+2)) continue;
     const hp = ENEMIES.swarmling.hp*scaleFor(game.depth).hp;
     game.enemies.push({
       // A child appended during AI update is also visited on its birth tick.
       ...position,id:game.nextId++,kind:'swarmling',affix:null,hp,maxHp:hp,phase:'reveal',timer:MIN_REVEAL+DT,
       angle,aimX:game.player.x,aimY:game.player.y,hit:false,vx:0,vy:0,hitFlash:0,stun:0,slow:0,marked:0,scratch:-1,born:game.time,
+      ...(parent.homeChunk === undefined ? {} : {homeChunk:parent.homeChunk}),
     });
     emit(game,{type:'telegraph',...position,tag:'swarmling:reveal'});
     return true;
@@ -166,15 +168,15 @@ function active(game:Game, enemy:Enemy): void {
   let reach = 0;
   switch (enemy.kind) {
     case 'mudskipper':
-      move(enemy,Math.cos(enemy.angle)*430*DT,Math.sin(enemy.angle)*430*DT,ENEMIES[enemy.kind].radius,game.walls);
+      move(enemy,Math.cos(enemy.angle)*430*DT,Math.sin(enemy.angle)*430*DT,ENEMIES[enemy.kind].radius,game.walls,game.arena);
       reach = 29;
       break;
     case 'lamprey':
-      move(enemy,Math.cos(enemy.angle)*300*DT,Math.sin(enemy.angle)*300*DT,ENEMIES[enemy.kind].radius,game.walls);
+      move(enemy,Math.cos(enemy.angle)*300*DT,Math.sin(enemy.angle)*300*DT,ENEMIES[enemy.kind].radius,game.walls,game.arena);
       reach = 24;
       break;
     case 'swarmling':
-      move(enemy,Math.cos(enemy.angle)*220*DT,Math.sin(enemy.angle)*220*DT,ENEMIES[enemy.kind].radius,game.walls);
+      move(enemy,Math.cos(enemy.angle)*220*DT,Math.sin(enemy.angle)*220*DT,ENEMIES[enemy.kind].radius,game.walls,game.arena);
       reach = 20;
       break;
     case 'warden':

@@ -5,7 +5,9 @@ import type { Reward, Weapon } from './content.ts';
 import { RACKS, SHRINE_POINTS, PRACTICE_BELL } from './simulation.ts';
 import type { Game, Enemy } from './simulation.ts';
 import type { GameEvent } from './combat.ts';
-import { scenery, arch, glyph, rack, greatBell, label, sprite, affixMark } from './art.ts';
+import { STRIP_CHUNKS } from './strip.ts';
+import type { StripRun } from './strip.ts';
+import { scenery, stripScenery, arch, glyph, rack, greatBell, label, sprite, affixMark } from './art.ts';
 import type { SpriteId, SpriteState } from './art.ts';
 
 type Ink = CanvasRenderingContext2D;
@@ -24,7 +26,8 @@ function lane(c:Ink,game:Game,p:Point,angle:number,max:number,width:number,color
   let length=0;
   while(length<max) {
     const x=p.x+length*dx,y=p.y+length*dy;
-    if(x<24||x>WIDTH-24||y<24||y>HEIGHT-24||game.walls.some(w=>x>w.x&&x<w.x+w.w&&y>w.y&&y<w.y+w.h)) break;
+    // Strip walls already include the perimeter, in world space.
+    if((!game.arena&&(x<24||x>WIDTH-24||y<24||y>HEIGHT-24))||game.walls.some(w=>x>w.x&&x<w.x+w.w&&y>w.y&&y<w.y+w.h)) break;
     length+=4;
   }
   c.save(); c.translate(p.x,p.y); c.rotate(angle);
@@ -91,52 +94,16 @@ export function rewardName(reward:Reward) {
   return 'Max health';
 }
 
-export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings) {
-  const c=canvas.getContext('2d')!;
-  let layer:HTMLCanvasElement, previousWalls:Game['walls']|undefined;
-  let previousRoom='', previousSeed=-1, shake=0;
-  const fx:Fx[]=[];
-  // events are collected per fixed step by the caller, so several steps per frame are not lost.
-  return (game:Game, last:Point, alpha:number, events:GameEvent[], dt:number) => {
-    if(previousWalls!==game.walls || previousRoom!==game.room || previousSeed!==game.seed) {
-      layer=scenery(game.seed,game.room,game.walls);
-      previousWalls=game.walls; previousRoom=game.room; previousSeed=game.seed;
-    }
-    for(const ev of events) {
-      if(ev.type==='death') fx.push({kind:'dissolve',sprite:ev.tag as SpriteId,x:ev.x,y:ev.y,life:0.4,maxLife:0.4,color:''});
-      if(ev.type==='reflect') fx.push({kind:'reflect',x:ev.x,y:ev.y,life:0.3,maxLife:0.3,color:mint});
-      if(ev.type==='shot' && ev.tag==='player' && game.player.build) fx.push({kind:'muzzle',x:ev.x,y:ev.y,life:0.08,maxLife:0.08,color:MUZZLE[game.player.build.weapon]});
-      if(ev.type==='playerHit') shake=0.15;
-    }
-    shake=Math.max(0,shake-dt);
-    const offset=settings.motion && shake>0 ? Math.sin(game.time*90)*4 : 0;
-    c.save(); c.translate(offset,0);
-    c.imageSmoothingEnabled=false; c.drawImage(layer,0,0);
-    const weapon=game.player.build?.weapon??null;
-    const door=game.doorOpen && (game.room!=='landing'||weapon!==null) && (game.room!=='shrine'||game.shrineUsed);
-    arch(c,door,game.room==='boss');
-    if(game.room==='landing') {
-      label(c,400,65,'Descent arch',door);
-      greatBell(c,PRACTICE_BELL.x,PRACTICE_BELL.y,game.effects.some(e=>e.kind==='bell'));
-      label(c,400,175,'Practice bell');
-      const focus=nearbyRack(game);
-      for(const r of RACKS) {
-        rack(c,r,r.weapon,r.weapon===weapon);
-        label(c,r.x,r.y+18,WEAPONS[r.weapon].name,r===focus);
-        if(r===focus) pattern(c,r,r.weapon,game.time);
-      }
-    }
-    if(game.room==='shrine') {
-      SHRINE_POINTS.forEach((point,i)=>{
-        const offer=game.stretch?.offers[i];
-        if(!offer) return;
-        c.save(); c.globalAlpha=game.shrineUsed?0.45:1;
-        ring(c,point,30,'#b2bba6',2); ring(c,point,26,'#35494a',4);
-        glyph(c,offer.type==='perk'?offer.perk:offer.type==='item'?offer.item:'heart',point.x,point.y,1.25);
-        label(c,point.x,point.y+45,rewardName(offer));
-        c.restore();
-      });
-    }
+function pushFx(fx:Fx[],game:Game,events:GameEvent[]) {
+  for(const ev of events) {
+    if(ev.type==='death') fx.push({kind:'dissolve',sprite:ev.tag as SpriteId,x:ev.x,y:ev.y,life:0.4,maxLife:0.4,color:''});
+    if(ev.type==='reflect') fx.push({kind:'reflect',x:ev.x,y:ev.y,life:0.3,maxLife:0.3,color:mint});
+    if(ev.type==='shot' && ev.tag==='player' && game.player.build) fx.push({kind:'muzzle',x:ev.x,y:ev.y,life:0.08,maxLife:0.08,color:MUZZLE[game.player.build.weapon]});
+  }
+}
+/** World-space entities, shared by rooms and the strip. `at` is where the player is drawn. */
+function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:number) {
+  const weapon=game.player.build?.weapon??null, {x:px,y:py}=at;
     for(const zone of game.zones) {
       if(zone.owner==='player') ring(c,zone,zone.r,zone.armIn>0?amber:cobalt,1);
     }
@@ -167,8 +134,7 @@ export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings)
         c.fillStyle=amber; c.fillRect(e.x-13,e.y-23,26*e.hp/e.maxHp,2);
       }
     }
-    const p=game.player, stable=Math.hypot(last.x-p.x,last.y-p.y)<30;
-    const px=stable?last.x+(p.x-last.x)*alpha:p.x, py=stable?last.y+(p.y-last.y)*alpha:p.y;
+    const p=game.player;
     if(game.status!=='dead') {
       const state:SpriteState = p.dodgeTime>0 ? 'active' : Math.hypot(p.vx,p.vy)>8 ? 'walk' : 'idle';
       const frame = state==='walk' ? Math.floor(game.time*10)%4 : state==='idle' ? Math.floor(game.time*2)%2 : 0;
@@ -197,6 +163,80 @@ export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings)
       else if(f.kind==='muzzle') ring(c,f,4+t*8,f.color,3);
       else ring(c,f,6+t*16,f.color,2);
     }
+}
+export function stripCamera(playerY:number): Point {
+  return {x:0,y:Math.max(-(STRIP_CHUNKS-1)*HEIGHT,Math.min(0,playerY-HEIGHT/2))};
+}
+export function screenToWorld(screen:Point,camera:Point): Point { return {x:screen.x+camera.x,y:screen.y+camera.y}; }
+/** CSS client coordinates to canvas backing pixels. */
+export function backingPoint(clientX:number,clientY:number,bounds:{left:number;top:number;width:number;height:number}): Point {
+  return {x:(clientX-bounds.left)*WIDTH/bounds.width,y:(clientY-bounds.top)*HEIGHT/bounds.height};
+}
+/** No interpolation or shake, so drawing and aiming share one invertible transform. */
+export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSettings) {
+  const c=canvas.getContext('2d')!;
+  const layers=new Map<number,HTMLCanvasElement>(), fx:Fx[]=[];
+  return (run:StripRun, events:GameEvent[], dt:number) => {
+    const game=run.game, camera=stripCamera(game.player.y);
+    pushFx(fx,game,events);
+    c.save(); c.imageSmoothingEnabled=false; c.translate(-camera.x,-camera.y);
+    for(const chunk of run.chunks) {
+      const top=-HEIGHT*chunk.index;
+      if(top>=camera.y+HEIGHT || top+HEIGHT<=camera.y) { layers.delete(chunk.index); continue; }
+      let layer=layers.get(chunk.index);
+      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,STRIP_CHUNKS-1,chunk.plan.walls));
+      c.drawImage(layer,0,top);
+    }
+    actors(c,game,settings,game.player,fx,dt);
+    c.restore();
+  };
+}
+
+export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings) {
+  const c=canvas.getContext('2d')!;
+  let layer:HTMLCanvasElement, previousWalls:Game['walls']|undefined;
+  let previousRoom='', previousSeed=-1, shake=0;
+  const fx:Fx[]=[];
+  // events are collected per fixed step by the caller, so several steps per frame are not lost.
+  return (game:Game, last:Point, alpha:number, events:GameEvent[], dt:number) => {
+    if(previousWalls!==game.walls || previousRoom!==game.room || previousSeed!==game.seed) {
+      layer=scenery(game.seed,game.room,game.walls);
+      previousWalls=game.walls; previousRoom=game.room; previousSeed=game.seed;
+    }
+    pushFx(fx,game,events);
+    if(events.some(ev=>ev.type==='playerHit')) shake=0.15;
+    shake=Math.max(0,shake-dt);
+    const offset=settings.motion && shake>0 ? Math.sin(game.time*90)*4 : 0;
+    c.save(); c.translate(offset,0);
+    c.imageSmoothingEnabled=false; c.drawImage(layer,0,0);
+    const weapon=game.player.build?.weapon??null;
+    const door=game.doorOpen && (game.room!=='landing'||weapon!==null) && (game.room!=='shrine'||game.shrineUsed);
+    arch(c,door,game.room==='boss');
+    if(game.room==='landing') {
+      label(c,400,65,'Descent arch',door);
+      greatBell(c,PRACTICE_BELL.x,PRACTICE_BELL.y,game.effects.some(e=>e.kind==='bell'));
+      label(c,400,175,'Practice bell');
+      const focus=nearbyRack(game);
+      for(const r of RACKS) {
+        rack(c,r,r.weapon,r.weapon===weapon);
+        label(c,r.x,r.y+18,WEAPONS[r.weapon].name,r===focus);
+        if(r===focus) pattern(c,r,r.weapon,game.time);
+      }
+    }
+    if(game.room==='shrine') {
+      SHRINE_POINTS.forEach((point,i)=>{
+        const offer=game.stretch?.offers[i];
+        if(!offer) return;
+        c.save(); c.globalAlpha=game.shrineUsed?0.45:1;
+        ring(c,point,30,'#b2bba6',2); ring(c,point,26,'#35494a',4);
+        glyph(c,offer.type==='perk'?offer.perk:offer.type==='item'?offer.item:'heart',point.x,point.y,1.25);
+        label(c,point.x,point.y+45,rewardName(offer));
+        c.restore();
+      });
+    }
+    const p=game.player, stable=Math.hypot(last.x-p.x,last.y-p.y)<30;
+    const px=stable?last.x+(p.x-last.x)*alpha:p.x, py=stable?last.y+(p.y-last.y)*alpha:p.y;
+    actors(c,game,settings,{x:px,y:py},fx,dt);
     c.restore();
     if(game.room==='boss'&&door) label(c,400,60,'Descent stair',true);
   };

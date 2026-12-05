@@ -1,0 +1,157 @@
+import { ENTRY, EXIT, HEIGHT, WIDTH } from './planner.ts';
+import type { Point, Rect, RoomPlan, Spawn } from './planner.ts';
+import { createGame, foldOutcome, hashValue, spawnEnemy, stateHash, stepActors, DT } from './simulation.ts';
+import type { Enemy, Game, Input } from './simulation.ts';
+import { emit } from './combat.ts';
+import { ENEMIES } from './content.ts';
+import { createLiveStats } from './profile.ts';
+import { collides, distance } from './geometry.ts';
+import type { ArenaGeometry } from './geometry.ts';
+
+export const STRIP_CHUNKS = 24;
+const WALL = 24, GAP = { left:352, right:448 };
+const ENCOUNTER_CAP = 9, ENTRY_SAFE = 142, PAD_SAFE = 180, FINISH_REACH = 24;
+
+export interface StripChunk { index:number; plan:RoomPlan; entered:boolean; encounterTicks:number; cursors:number[]; activated:boolean[] }
+export interface StripRun {
+  game:Game;
+  chunks:StripChunk[];        // contiguous committed prefix
+  parked:Enemy[];             // same array as game.parked: mutate in place
+  furthestChunk:number;
+  windowsClosed:number;
+  finished:boolean;
+}
+export interface StripCommit { index:number; key:string; plan:RoomPlan }
+
+/** Chunk 0 is southmost. A seam's exact y belongs to the chunk north of it. */
+export function chunkIndexAt(worldY:number): number {
+  return Math.max(0,Math.min(STRIP_CHUNKS-1,Math.floor((HEIGHT-worldY)/HEIGHT)));
+}
+
+export function toWorld(index:number, point:Point): Point { return {x:point.x,y:point.y-HEIGHT*index}; }
+
+/** Chunks must be the contiguous prefix 0..n-1. Plans are read, never offset in place. */
+export function buildStripArena(chunks:readonly StripChunk[]): ArenaGeometry {
+  const top = -HEIGHT*(chunks.length-1), height = HEIGHT*chunks.length, complete = chunks.length === STRIP_CHUNKS;
+  const perimeter:Rect[] = [
+    {x:-40,y:top-40,w:40+WALL,h:height+80},{x:WIDTH-WALL,y:top-40,w:40+WALL,h:height+80},
+    {x:-40,y:HEIGHT-WALL,w:WIDTH+80,h:WALL+40},
+    // End wall, or a temporary cap just outside the committed prefix.
+    complete ? {x:-40,y:top-40,w:WIDTH+80,h:WALL+40} : {x:-40,y:top-64,w:WIDTH+80,h:64},
+  ];
+  for (let index=0; index<Math.min(chunks.length,STRIP_CHUNKS-1); index++) {
+    const y = -HEIGHT*index-WALL;
+    perimeter.push({x:0,y,w:GAP.left,h:WALL*2},{x:GAP.right,y,w:WIDTH-GAP.right,h:WALL*2});
+  }
+  const cover = chunks.flatMap(chunk => chunk.plan.walls.map(wall => ({...wall,...toWorld(chunk.index,wall)})));
+  return {perimeter,solids:[...perimeter,...cover],bounds:{x:0,y:top,w:WIDTH,h:height}};
+}
+
+export function commitChunk(run:StripRun, commit:StripCommit): void {
+  if (commit.index !== run.chunks.length || commit.index >= STRIP_CHUNKS) throw new Error('Chunk '+commit.index+' is not the next uncommitted chunk');
+  run.chunks.push({index:commit.index,plan:structuredClone(commit.plan),entered:false,encounterTicks:0,cursors:[],activated:[]});
+  run.game.arena = buildStripArena(run.chunks);
+  run.game.walls = run.game.arena.solids;
+}
+
+export function createStrip(seed:number, initial:readonly StripCommit[]): StripRun {
+  if (!initial.length) throw new Error('A strip needs chunk 0');
+  const game = createGame(seed), parked:Enemy[] = [];
+  game.player.build = {weapon:'echo',perks:{},item:null,maxHp:100};
+  Object.assign(game,{room:'combat',boss:null,plan:null,doorOpen:false,parked,message:'Head north. You may pass enemies by.'});
+  Object.assign(game.player,ENTRY,{invulnerable:0.8});
+  const run:StripRun = {game,chunks:[],parked,furthestChunk:0,windowsClosed:0,finished:false};
+  for (const commit of initial) commitChunk(run,commit);
+  advanceEncounter(run);
+  return run;
+}
+
+/** Enemies two or more chunks from the player sleep, by actual position. */
+function reconcile(run:StripRun): void {
+  const game = run.game, here = chunkIndexAt(game.player.y);
+  const near = (enemy:Enemy) => Math.abs(chunkIndexAt(enemy.y)-here) <= 1;
+  const waking = run.parked.filter(near), sleeping = game.enemies.filter(enemy => !near(enemy));
+  if (!waking.length && !sleeping.length) return;
+  // updateAura recreates a waking acolyte's zone.
+  game.zones = game.zones.filter(zone => zone.kind !== 'aura' || !sleeping.some(enemy => enemy.kind === 'acolyte' && enemy.scratch === zone.id));
+  game.enemies = [...game.enemies.filter(near),...waking].sort((a,b) => a.id-b.id);
+  run.parked.splice(0,run.parked.length,...run.parked.filter(enemy => !near(enemy)),...sleeping);
+}
+
+function placement(game:Game, spawn:Spawn, pad:Point, range:number): boolean {
+  const radius = ENEMIES[spawn.kind].radius;
+  return distance(pad,game.player) >= range && !collides(pad,radius,game.walls,game.arena) &&
+    [...game.enemies,...game.parked ?? []].every(enemy => enemy.hp <= 0 || distance(enemy,pad) >= ENEMIES[enemy.kind].radius+radius+2);
+}
+
+/** Only the player's chunk runs its wave clock and admits spawns. */
+function advanceEncounter(run:StripRun): void {
+  const game = run.game, chunk = run.chunks[chunkIndexAt(game.player.y)];
+  if (!chunk) return;
+  if (chunk.entered) chunk.encounterTicks++; else chunk.entered = true;
+  run.furthestChunk = Math.max(run.furthestChunk,chunk.index);
+  const {plan,index:home} = chunk, time = chunk.encounterTicks*DT;
+  const living = () => [...game.enemies,...run.parked].filter(enemy => enemy.hp > 0 && enemy.homeChunk === home);
+  for (let index=0; index<plan.waves.length; index++) {
+    const wave = plan.waves[index], cursor = chunk.cursors[index] ?? 0;
+    const previousDone = index === 0 || (chunk.cursors[index-1] ?? 0) >= plan.waves[index-1].spawns.length;
+    const livingCost = living().reduce((sum,enemy) => sum+ENEMIES[enemy.kind].cost+(enemy.affix ? 1 : 0),0);
+    const trigger = wave.trigger === 'entry' || (previousDone && (livingCost <= 0.4*plan.budget || (wave.trigger === 'time' && time >= wave.at)));
+    if (!chunk.activated[index] && !trigger) continue;
+    let spawned = 0, next = cursor;
+    while (next < wave.spawns.length && living().length < ENCOUNTER_CAP) {
+      const spawn = wave.spawns[next], authored = toWorld(home,spawn);
+      const position = wave.trigger === 'entry' && placement(game,spawn,authored,ENTRY_SAFE) ? authored :
+        wave.altPads.map(pad => toWorld(home,pad)).find(pad => placement(game,spawn,pad,PAD_SAFE));
+      if (!position) break;
+      spawnEnemy(game,spawn,position,home);
+      next++; spawned++;
+    }
+    chunk.cursors[index] = next;
+    if (spawned || wave.spawns.length === 0) chunk.activated[index] = true;
+    if (spawned) emit(game,{type:'wave',...toWorld(home,ENTRY),tag:String(index)});
+  }
+}
+
+/** One forward window per 448 px north of the start; each pays out once. */
+function closeWindows(run:StripRun): void {
+  const game = run.game;
+  while (game.player.y <= ENTRY.y-HEIGHT*(run.windowsClosed+1) && run.chunks[run.windowsClosed]) {
+    foldOutcome(game,run.chunks[run.windowsClosed].plan,game.live.damageTaken/Math.max(1,game.entryHp));
+    const {previousDodge} = game.live;
+    game.live = {...createLiveStats(),previousDodge};
+    game.entryHp = game.player.hp;
+    run.windowsClosed++;
+  }
+}
+
+/** One fixed step of the strip. Commits are the controller's job, between steps. */
+export function stepStrip(run:StripRun, input:Input): void {
+  const game = run.game;
+  if (run.finished) { game.events = []; return; }
+  // Pause is a one-shot command here: neither pausing nor resuming advances combat before controls are sampled.
+  if (input.pause) {
+    game.events = [];
+    if (game.status !== 'dead') game.paused = !game.paused;
+    return;
+  }
+  if (game.status === 'playing') reconcile(run);
+  if (!stepActors(game,input)) return;
+  if (game.player.hp <= 0) {
+    game.status = 'dead';
+    game.message = 'The tide takes you. '+game.kills+' kills.';
+    return;
+  }
+  reconcile(run);
+  closeWindows(run);
+  advanceEncounter(run);
+  if (run.chunks.length === STRIP_CHUNKS && distance(game.player,toWorld(STRIP_CHUNKS-1,EXIT)) <= FINISH_REACH) {
+    run.finished = true;
+    game.message = 'You reached the north marker.';
+  }
+}
+
+export function stripHash(run:StripRun): string {
+  const {game,chunks,parked,furthestChunk,windowsClosed,finished} = run;
+  return hashValue({combat:stateHash(game),chunks,parked,furthestChunk,windowsClosed,finished});
+}

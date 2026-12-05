@@ -14,19 +14,22 @@ export const unit = (x: number, y: number) => {
   return { x: x / length, y: y / length };
 };
 
-export function collides(position: Point, radius: number, walls: Rect[]): boolean {
-  return [...BOUNDARY, ...walls].some(wall => {
+/** World-space terrain. `solids` already contains the perimeter, so BOUNDARY is not added to it. */
+export interface ArenaGeometry { perimeter: Rect[]; solids: Rect[]; bounds: Rect }
+
+export function collides(position: Point, radius: number, walls: Rect[], arena?: ArenaGeometry): boolean {
+  return (arena ? arena.solids : [...BOUNDARY, ...walls]).some(wall => {
     const x = Math.max(wall.x, Math.min(position.x, wall.x + wall.w));
     const y = Math.max(wall.y, Math.min(position.y, wall.y + wall.h));
     return Math.hypot(position.x - x, position.y - y) < radius;
   });
 }
 
-export function move(position: Point, dx: number, dy: number, radius: number, walls: Rect[]): void {
+export function move(position: Point, dx: number, dy: number, radius: number, walls: Rect[], arena?: ArenaGeometry): void {
   const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 5));
   for (let i = 0; i < steps; i++) {
-    if (!collides({ x: position.x + dx / steps, y: position.y }, radius, walls)) position.x += dx / steps;
-    if (!collides({ x: position.x, y: position.y + dy / steps }, radius, walls)) position.y += dy / steps;
+    if (!collides({ x: position.x + dx / steps, y: position.y }, radius, walls, arena)) position.x += dx / steps;
+    if (!collides({ x: position.x, y: position.y + dy / steps }, radius, walls, arena)) position.y += dy / steps;
   }
 }
 
@@ -71,13 +74,37 @@ export function turnToward(enemy: Point & { angle:number }, angle: number, rate:
   enemy.angle += Math.max(-rate * (1/60), Math.min(rate * (1/60), difference));
 }
 
+/** Does a disk moving along (dx,dy) touch the rectangle: two widened boxes plus four corner circles. */
+function diskHit(start: Point, dx: number, dy: number, wall: Rect, radius: number): boolean {
+  const { x, y, w, h } = wall;
+  return wallHit(start, dx, dy, { x: x - radius, y, w: w + 2 * radius, h }, 0) !== null ||
+    wallHit(start, dx, dy, { x, y: y - radius, w, h: h + 2 * radius }, 0) !== null ||
+    [{ x, y }, { x: x + w, y }, { x, y: y + h }, { x: x + w, y: y + h }].some(corner => circleHit(start, dx, dy, corner, radius) !== null);
+}
+
 /** Next point to steer at: the goal when a body of this radius fits straight there, else a grid detour. */
-export function waypoint(start: Point, goal: Point, radius: number, walls: Rect[]): Point {
-  const fits = (to: Point) => !walls.some(wall => wallHit(start, to.x - start.x, to.y - start.y, wall, radius));
+export function waypoint(start: Point, goal: Point, radius: number, walls: Rect[], arena?: ArenaGeometry): Point {
+  const pitch = 16, cols = WIDTH / pitch;
+  let rows = HEIGHT / pitch, top = 0;
+  if (arena) {
+    walls = arena.solids;
+    // Search only this chunk and the next one toward the goal. Chunk i spans y in (-448i, 448-448i].
+    const last = Math.round(-arena.bounds.y / HEIGHT);
+    const chunk = (y: number) => Math.max(0, Math.min(last, Math.floor((HEIGHT - y) / HEIGHT)));
+    const from = chunk(start.y), to = chunk(goal.y), step = Math.sign(to - from);
+    if (Math.abs(to - from) > 1) goal = { x: WIDTH / 2, y: step > 0 ? -HEIGHT * from - 32 : HEIGHT - HEIGHT * from + 32 };
+    top = -HEIGHT * Math.max(from, from + step);
+    rows *= step ? 2 : 1;
+  }
+  // Rooms keep the box sweep. It reads a start inside a box corner as clear, which stalls bodies on seam jambs.
+  const hits = (wall: Rect, dx: number, dy: number) => arena ? diskHit(start, dx, dy, wall, radius) : wallHit(start, dx, dy, wall, radius) !== null;
+  const fits = (to: Point) => !walls.some(wall => hits(wall, to.x - start.x, to.y - start.y));
   if (fits(goal)) return goal;
-  const pitch = 16, cols = WIDTH / pitch, rows = HEIGHT / pitch;
-  const center = (i: number) => ({ x: (i % cols + 0.5) * pitch, y: (Math.floor(i / cols) + 0.5) * pitch });
-  const from = Math.floor(start.y / pitch) * cols + Math.floor(start.x / pitch);
+  const center = (i: number) => ({ x: (i % cols + 0.5) * pitch, y: top + (Math.floor(i / cols) + 0.5) * pitch });
+  let column = Math.floor(start.x / pitch), row = Math.floor((start.y - top) / pitch);
+  // A body exactly on a chunk's south edge indexes one row past the window.
+  if (arena) { column = Math.max(0, Math.min(cols - 1, column)); row = Math.max(0, Math.min(rows - 1, row)); }
+  const from = row * cols + column;
   const parent = new Int32Array(cols * rows).fill(-1), queue = [from];
   parent[from] = from;
   let nearest = from;
@@ -86,7 +113,7 @@ export function waypoint(start: Point, goal: Point, radius: number, walls: Rect[
     if (distance(center(i), goal) < distance(center(nearest), goal)) nearest = i;
     if (distance(center(i), goal) <= pitch) break;
     for (const j of [i - 1, i + 1, i - cols, i + cols]) {
-      if (j < 0 || j >= parent.length || parent[j] >= 0 || Math.abs(i % cols - j % cols) > 1 || collides(center(j), radius + 1, walls)) continue;
+      if (j < 0 || j >= parent.length || parent[j] >= 0 || Math.abs(i % cols - j % cols) > 1 || collides(center(j), radius + 1, walls, arena)) continue;
       parent[j] = i; queue.push(j);
     }
   }

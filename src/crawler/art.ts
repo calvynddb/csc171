@@ -174,11 +174,7 @@ export function drawGallery(c:Ink) {
   });
 }
 
-export function scenery(seed:number, room:string, walls:Rect[]) {
-  const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
-  const c=layer.getContext('2d')!, rand=makeRng(seed,'masonry-'+room);
-  const tile=room==='shrine' ? ['#585e5c','#626965','#69716a','#616964'] :
-    room==='boss' ? ['#514b53','#5a5158','#62595e','#564e56'] : ['#606364','#616766','#686c68','#5d6363'];
+function pavement(c:Ink,tile:string[],rand:()=>number) {
   box(c,'#4b5151',0,0,WIDTH,HEIGHT);
   for(let row=0;row<HEIGHT/18;row++) for(let col=-1;col<WIDTH/38;col++) {
     const x=col*38+(row%2)*19,y=row*18;
@@ -189,6 +185,14 @@ export function scenery(seed:number, room:string, walls:Rect[]) {
       box(c,'#303b3a38',sx,sy,4,1); box(c,'#303b3a38',sx+3,sy+1,3,1);
     }
   }
+}
+
+export function scenery(seed:number, room:string, walls:Rect[]) {
+  const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
+  const c=layer.getContext('2d')!, rand=makeRng(seed,'masonry-'+room);
+  const tile=room==='shrine' ? ['#585e5c','#626965','#69716a','#616964'] :
+    room==='boss' ? ['#514b53','#5a5158','#62595e','#564e56'] : ['#606364','#616766','#686c68','#5d6363'];
+  pavement(c,tile,rand);
   // A double border and inset river-stone pavement frame the dry court.
   const inset=room==='landing'||room==='shrine'?103:22;
   c.strokeStyle='#454d4c'; c.lineWidth=5; c.strokeRect(inset,24,WIDTH-2*inset,HEIGHT-47);
@@ -304,4 +308,23 @@ export function greatBell(c:Ink,x:number,y:number,hit:boolean) {
     ['#513f34',x-2,y-40,4,11],[gold,x-1,y-40,1,10]]);
   c.save(); c.translate(x,y-17); if(hit) c.rotate(0.10); glyph(c,'bell',0,0,1.35); c.restore();
   if(hit) glow(c,x,y-14,30,'#fff0ad4d');
+}
+
+/** One strip chunk in local space. Side walls and jamb halves only, so joins stay visually open. */
+export function stripScenery(seed:number, index:number, last:number, cover:Rect[]) {
+  const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
+  const c=layer.getContext('2d')!, rand=makeRng(seed,'strip-masonry-'+index);
+  pavement(c,['#606364','#616766','#686c68','#5d6363'],rand);
+  block(c,{x:0,y:0,w:24,h:HEIGHT}); block(c,{x:WIDTH-24,y:0,w:24,h:HEIGHT});
+  for(const [y,end] of [[0,index===last],[HEIGHT-24,index===0]] as const) {
+    if(end) block(c,{x:0,y,w:WIDTH,h:24});
+    else { block(c,{x:0,y,w:352,h:24}); block(c,{x:448,y,w:WIDTH-448,h:24}); }
+  }
+  for(const wall of cover) { box(c,'#242b2e55',wall.x+4,wall.y+6,wall.w,wall.h); block(c,wall); }
+  for(const x of [52,WIDTH-52]) for(const y of [63,366]) lantern(c,x,y);
+  if(index===last) {
+    glow(c,400,42,60,'#f4bd6355'); diamond(c,400,42,18,gold); diamond(c,400,42,11,dark); diamond(c,400,42,5,tide);
+    label(c,400,70,'North marker',true);
+  }
+  return layer;
 }

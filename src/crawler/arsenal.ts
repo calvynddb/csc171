@@ -32,7 +32,7 @@ function fire(game:Game, weapon:Weapon, held:boolean, released:boolean): void {
     // The simulation supplies an angle. Stop the fixed-range lob at the arena edge.
     const dx = Math.cos(player.angle)*MORTAR_RANGE, dy = Math.sin(player.angle)*MORTAR_RANGE;
     let fraction = 1;
-    for (const wall of BOUNDARY) {
+    for (const wall of game.arena?.perimeter ?? BOUNDARY) {
       const hit = wallHit(player,dx,dy,wall,3);
       if (hit) fraction = Math.min(fraction,hit.t);
     }
@@ -84,12 +84,12 @@ export const ITEM_USE: Record<Item,(game:Game)=>boolean> = {
     const before = {x:game.player.x,y:game.player.y};
     const dx = Math.cos(game.player.angle)*140, dy = Math.sin(game.player.angle)*140;
     let fraction = 1;
-    for (const wall of [...BOUNDARY,...game.walls]) {
+    for (const wall of game.arena?.solids ?? [...BOUNDARY,...game.walls]) {
       const hit = wallHit(before,dx,dy,wall,PLAYER_RADIUS);
       if (hit) fraction = Math.min(fraction,hit.t);
     }
     const safeFraction = fraction < 1 ? Math.max(0,fraction-1e-11) : fraction;
-    move(game.player,dx*safeFraction,dy*safeFraction,PLAYER_RADIUS,game.walls);
+    move(game.player,dx*safeFraction,dy*safeFraction,PLAYER_RADIUS,game.walls,game.arena);
     return distance(before,game.player) > 1e-8;
   },
 };

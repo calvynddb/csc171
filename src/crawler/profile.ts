@@ -37,8 +37,11 @@ export function createLiveStats(): LiveStats {
   };
 }
 
+/** Strip solids list the perimeter first; side walls and jambs are not cover. */
+const coverWalls = (game:Game) => game.arena ? game.arena.solids.slice(game.arena.perimeter.length) : game.walls;
+
 function wallDistance(point:Point, game:Game): number {
-  return Math.min(...game.walls.map(wall => distance(point, {
+  return Math.min(...coverWalls(game).map(wall => distance(point, {
     x:Math.max(wall.x,Math.min(point.x,wall.x + wall.w)),
     y:Math.max(wall.y,Math.min(point.y,wall.y + wall.h)),
   })));
@@ -71,7 +74,7 @@ export function recordTick(game:Game, input:Input): void {
   if (target && playerShots.length) {
     const near = wallDistance(player,game);
     if (near <= 80) live.coverOpportunities += playerShots.length;
-    if (near <= 60 && !lineOfSight(player,target,game.walls)) live.coverShots += playerShots.length;
+    if (near <= 60 && !lineOfSight(player,target,coverWalls(game))) live.coverShots += playerShots.length;
   }
   const startedDodge = player.dodgeTime > 0 && live.previousDodge <= 0;
   if (startedDodge) {

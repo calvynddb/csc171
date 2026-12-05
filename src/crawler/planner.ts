@@ -103,7 +103,7 @@ function layoutFor(walls:Rect[]):Layout {
   if (layouts.size<15) layouts.set(key,result);
   return result;
 }
-function layout(shell:Shell,cover:number):Layout { return layoutFor(architecture(shell,cover)); }
+export function layout(shell:Shell,cover:number):Layout { return layoutFor(architecture(shell,cover)); }
 function blocked(a:Point,b:Point,walls:Rect[]):boolean {
   return walls.some(wall => {
     let lo=0,hi=1;
@@ -223,11 +223,11 @@ export function anneal<T>(initial:T,evaluate:(candidate:T)=>number|null,propose:
   return {best,energy:bestEnergy,proposals:steps,legalProposals,meanUphill:uphillCount ? uphill/uphillCount : 0};
 }
 
-function relevantTactics(req:PlanRequest):Tactic[] {
+export function relevantTactics(req:PlanRequest):Tactic[] {
   const weights=weightsFor(req.profile,req.build);
   return [...TACTICS].sort((a,b) => weights[b]-weights[a]).slice(0,2).filter(tactic => weights[tactic]>0.05);
 }
-function budgetFor(req:PlanRequest,slot:0|1|2):number {
+export function budgetFor(req:PlanRequest,slot:0|1|2):number {
   const bias=req.adaptiveBudget ? Math.max(-3,Math.min(12,Math.trunc(req.budgetBias))) : 0;
   // skillAware gives a rules director the correction that predictLoss gives annealing.
   const base=req.skillAware ? Math.round(roomBudget(req.depth,slot)/req.profile.skill) : roomBudget(req.depth,slot);
