@@ -239,21 +239,25 @@ export function requestKey(req:PlanRequest):string {
   for (const char of JSON.stringify(canonical(req))) hash=Math.imul(hash^char.charCodeAt(0),16777619);
   return (hash>>>0).toString(16).padStart(8,'0');
 }
-export function anneal<T>(initial:T,evaluate:(candidate:T)=>number|null,propose:(current:T,rng:()=>number,iteration:number)=>T,seed:number,steps:number=SETTINGS.proposals,tStart:number=0.08,tEnd:number=0.001) {
+export function anneal<T>(initial:T,evaluate:(candidate:T)=>number|null,propose:(current:T,rng:()=>number,iteration:number)=>T,seed:number,steps:number=SETTINGS.proposals,tStart:number=0.08,tEnd:number=0.001,ms:number=Infinity) {
   const proposal=makeRng(seed,'proposals'),accept=makeRng(seed,'acceptance');
   let current=initial,energy=evaluate(initial);
   if (energy===null) throw new Error('Annealing requires a legal fallback');
   let best=initial,bestEnergy=energy,legalProposals=0,uphill=0,uphillCount=0;
-  for (let index=0;index<steps;index++) {
+  const timed=Number.isFinite(ms),from=timed ? performance.now() : 0;
+  let index=0;
+  for (;index<steps;index++) {
+    const elapsed=timed ? performance.now()-from : 0;
+    if (timed && elapsed>=ms) break;
     const trial=propose(current,proposal,index),score=evaluate(trial);
     if (score===null || !Number.isFinite(score)) continue;
     legalProposals++;
-    const delta=score-energy,temperature=tStart*(tEnd/tStart)**(index/Math.max(1,steps-1));
+    const delta=score-energy,temperature=tStart*(tEnd/tStart)**(steps===Infinity ? elapsed/ms : index/Math.max(1,steps-1));
     if (delta>0) { uphill+=delta; uphillCount++; }
     if (delta<=0 || accept()<Math.exp(-delta/temperature)) { current=trial; energy=score; }
     if (score<bestEnergy) { best=trial; bestEnergy=score; }
   }
-  return {best,energy:bestEnergy,proposals:steps,legalProposals,meanUphill:uphillCount ? uphill/uphillCount : 0};
+  return {best,energy:bestEnergy,proposals:index,legalProposals,meanUphill:uphillCount ? uphill/uphillCount : 0};
 }
 
 export function relevantTactics(req:PlanRequest):Tactic[] {
@@ -355,7 +359,7 @@ function seedOffers(room:RoomPlan,req:PlanRequest):[Reward,Reward,Reward] {
   }
   return result as [Reward,Reward,Reward];
 }
-interface Stretch { rooms:[RoomPlan,RoomPlan,RoomPlan]; offers:[Reward,Reward,Reward] }
+export interface Stretch { rooms:[RoomPlan,RoomPlan,RoomPlan]; offers:[Reward,Reward,Reward] }
 function stamp(room:RoomPlan,req:PlanRequest):RoomPlan {
   const features=predictorFeatures(room,req),predictedLoss=predictLoss(room,req,features),opening=hasOpening(room,req.build.weapon);
   return {...room,features,predictedLoss,score:1.5*Math.abs(predictedLoss-room.target)+0.15*(opening ? 0 : 1),
@@ -370,7 +374,7 @@ function isLegal(room:RoomPlan,build:Build):boolean {
 export function counterShare(room:RoomPlan):number {
   return allSpawns(room).reduce((cost,spawn) => cost+(countered(spawn,room.counters) ? spawnCost(spawn) : 0),0)/room.budget;
 }
-function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[]):number|null {
+export function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[]):number|null {
   for (let index=0;index<3;index++) {
     const room=stretch.rooms[index];
     if (req.frozen[index]) continue;
@@ -409,7 +413,7 @@ function seedStretch(req:PlanRequest,make:(slot:0|1|2,low:boolean)=>RoomPlan,cou
   }
   return {initial,fallback};
 }
-function finish(req:PlanRequest,key:string,stretch:Stretch,counters:Tactic[],fallback:boolean):StretchPlan {
+export function finish(req:PlanRequest,key:string,stretch:Stretch,counters:Tactic[],fallback:boolean):StretchPlan {
   return {key,depth:req.depth,revision:req.revision,...stretch,energy:stretchEnergy(stretch,req,counters) ?? 0,proposals:0,legalProposals:0,fallback};
 }
 export const planRules:Planner = req => {
@@ -418,13 +422,14 @@ export const planRules:Planner = req => {
   const {initial,fallback}=seedStretch(req,(slot,low) => seedRoom(req,slot,counters,low),counters);
   return finish(req,key,initial,counters,fallback);
 };
-export function planStretch(req:PlanRequest):StretchPlan {
+export interface StretchProblem { key:string; counters:Tactic[]; initial:Stretch; fallback:boolean; mutable:number[];
+  evaluate:(s:Stretch)=>number|null; propose:(s:Stretch,rng:()=>number,i:number)=>Stretch }
+export function stretchProblem(req:PlanRequest):StretchProblem {
   const key=requestKey(req),counters=relevantTactics(req),mutable=[0,1,2].filter(index => !req.frozen[index]);
   const {initial,fallback}=seedStretch(req,(slot,low) => seedRoom(req,slot,counters,low),counters);
-  if (!mutable.length) return finish(req,key,initial,counters,fallback);
   const pool=rewardPool(req.build);
   const propose=(current:Stretch,rng:()=>number):Stretch => {
-    const pick=(count:number) => Math.floor(rng()*count),move=pick(9),slot=mutable[pick(mutable.length)];
+    const pick=(count:number) => Math.floor(rng()*count),move=pick(req.difficulty===2 ? 11 : 9),slot=mutable[pick(mutable.length)];
     const trial:Stretch={rooms:[...current.rooms],offers:[...current.offers]};
     if (move===8) { trial.offers[pick(3)]=pool[pick(pool.length)]; return trial; }
     let room=cloneRoom(current.rooms[slot]); trial.rooms[slot]=room;
@@ -457,15 +462,32 @@ export function planStretch(req:PlanRequest):StretchPlan {
     } else if (move===7) {
       const reinforcement=room.waves[1+pick(room.waves.length-1)]; reinforcement.at=6+pick(17)*0.5;
       reinforcement.trigger=rng()<0.8 ? 'time' : 'cleared';
+    } else if (move===9) {
+      const kind=KINDS[pick(KINDS.length)],target=room.waves[1+pick(room.waves.length-1)];
+      const ground=layout(room.shell,room.cover),pad=ground.pads[pick(ground.pads.length)];
+      if (target.spawns.length<9) { target.spawns.push({...pad,kind,affix:null}); room.budget+=ENEMIES[kind].cost; }
+    } else if (move===10 && wave.spawns.length>1) {
+      wave.spawns.splice(spawnIndex,1); room.budget-=spawnCost(spawn);
     }
     room=stamp(room,req); trial.rooms[slot]=room;
     return trial;
   };
-  const mode=req.experiment ? SETTINGS.experiment : SETTINGS.live;
   // Hard cap instead of the live counter-share penalty; B's own seed share is always allowed.
   const caps=initial.rooms.map(room => Math.max(SETTINGS.experiment.counterCap,counterShare(room))+1e-9);
-  const evaluate=(candidate:Stretch) => req.experiment && candidate.rooms.some((room,i) => !req.frozen[i] && counterShare(room)>caps[i])
+  // v2 spends flexibly, within bounds around the slot's budget.
+  const overspent=(room:RoomPlan,i:number) => {
+    const budget=budgetFor(req,i as 0|1|2),spend=STRIP_SETTINGS.spend;
+    return room.budget<Math.ceil(spend.low*budget) || room.budget>Math.min(40,Math.floor(spend.high*budget));
+  };
+  const evaluate=(candidate:Stretch) => candidate.rooms.some((room,i) => !req.frozen[i] &&
+    ((req.experiment && counterShare(room)>caps[i]) || (req.difficulty===2 && overspent(room,i))))
     ? null : stretchEnergy(candidate,req,counters);
+  return {key,counters,initial,fallback,mutable,evaluate,propose};
+}
+export function planStretch(req:PlanRequest):StretchPlan {
+  const {key,counters,initial,fallback,mutable,evaluate,propose}=stretchProblem(req);
+  if (!mutable.length) return finish(req,key,initial,counters,fallback);
+  const mode=req.experiment ? SETTINGS.experiment : SETTINGS.live;
   const result=anneal(initial,evaluate,propose,parseInt(key,16),SETTINGS.proposals,mode.tStart,mode.tEnd);
   const best=result.best;
   return {key,depth:req.depth,revision:req.revision,rooms:best.rooms,offers:best.offers,energy:result.energy,
