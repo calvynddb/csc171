@@ -12,10 +12,11 @@ import { CHAMBER_WALLS, createGame, step } from '../src/crawler/simulation.ts';
 import { mobile } from '../src/crawler/bots.ts';
 import { EMPTY_PROFILE } from '../src/crawler/profile.ts';
 import { makeRng } from '../src/crawler/planner.ts';
+import { SETTINGS } from '../src/crawler/difficulty.ts';
 
 const ALGORITHMS:Algorithm[] = ['rules','random','hill','sa','genetic','elites'];
 const BUDGET = {evaluations:900,ms:Infinity};
-const request:PlanRequest = {seed:1001,runId:1,revision:0,depth:3,build:{weapon:'echo',perks:{},item:null,maxHp:100},
+const request:PlanRequest = {seed:SETTINGS.seeds.dev[0],runId:1,revision:0,depth:3,build:{weapon:'echo',perks:{},item:null,maxHp:100},
   profile:structuredClone(EMPTY_PROFILE),frozen:[null,null,null],adaptiveBudget:false,budgetBias:0,experiment:true,difficulty:2};
 const seedOf = (problem:StretchProblem) => parseInt(problem.key,16);
 const run = (algorithm:Algorithm, problem=stretchProblem(request)) => search(algorithm,problem,seedOf(problem),BUDGET);

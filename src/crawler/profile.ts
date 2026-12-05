@@ -15,6 +15,7 @@ export interface Profile { rooms:number; range:{close:number;mid:number;far:numb
 export interface LiveStats {
   ticks:number; firing:number; range:{close:number;mid:number;far:number}; rangeTotal:number; rangeSamples:number;
   coverShots:number; coverOpportunities:number; shots:number; hitShots:Set<number>; damage:number; bouncedDamage:number;
+  expiredHitShots?:number;
   dodges:number; dodgeDir:{toward:number;lateral:number;away:number}; reactive:number; orbit:number; orbitSamples:number;
   still:number; damageTakenBy:Partial<Record<DamageSource,number>>; damageTaken:number; kills:number; rangedFirst:number;
   itemUses:Partial<Record<Item,number>>; previousDodge:number; bossReplies:Partial<Record<Reply,number>>; bossDecisions:number;
@@ -27,10 +28,12 @@ export const EMPTY_PROFILE: Profile = {
   damageTakenBy:{}, killOrder:0, itemUses:{}, clearTime:0, lossFraction:0, fireShare:0.5, skill:1, bossReplies:{}, bossDecisions:0,
 };
 
-export function createLiveStats(): LiveStats {
+/** Endless rooms accumulate hit counts while retaining IDs only for shots still in flight. */
+export function createLiveStats(boundedShots=false): LiveStats {
   return {
     ticks:0, firing:0, range:{close:0,mid:0,far:0}, rangeTotal:0, rangeSamples:0,
     coverShots:0, coverOpportunities:0, shots:0, hitShots:new Set(), damage:0, bouncedDamage:0,
+    ...(boundedShots ? {expiredHitShots:0} : {}),
     dodges:0, dodgeDir:{toward:0,lateral:0,away:0}, reactive:0, orbit:0, orbitSamples:0, still:0,
     damageTakenBy:{}, damageTaken:0, kills:0, rangedFirst:0, itemUses:{}, previousDodge:0,
     bossReplies:{}, bossDecisions:0, pendingReplies:[],
@@ -71,6 +74,14 @@ export function recordTick(game:Game, input:Input): void {
   }
   const playerShots = game.events.filter(event => event.type === 'shot' && event.tag === 'player');
   live.shots += playerShots.length;
+  if (live.expiredHitShots !== undefined && live.hitShots.size) {
+    const activeShots = new Set(game.projectiles.map(shot => shot.id));
+    for (const id of live.hitShots) {
+      if (activeShots.has(id)) continue;
+      live.hitShots.delete(id);
+      live.expiredHitShots++;
+    }
+  }
   if (target && playerShots.length) {
     const near = wallDistance(player,game);
     if (near <= 80) live.coverOpportunities += playerShots.length;
@@ -123,7 +134,7 @@ export function foldRoom(profile:Profile, live:LiveStats, entryHp:number): Profi
     meanRange:blend(profile.meanRange,live.rangeTotal/(live.rangeSamples || 1)),
     coverShare:optional(profile.coverShare,live.coverOpportunities ? live.coverShots/live.coverOpportunities : null),
     bankShare:optional(profile.bankShare,live.damage ? live.bouncedDamage/live.damage : null),
-    accuracy:optional(profile.accuracy,live.shots ? Math.min(1,live.hitShots.size/live.shots) : null),
+    accuracy:optional(profile.accuracy,live.shots ? Math.min(1,(live.hitShots.size+(live.expiredHitShots ?? 0))/live.shots) : null),
     dodgesPerMin:blend(profile.dodgesPerMin,seconds ? live.dodges*60/seconds : 0),
     dodgeDir:{toward:blend(profile.dodgeDir.toward,live.dodgeDir.toward/(live.dodges || 1)),lateral:blend(profile.dodgeDir.lateral,live.dodgeDir.lateral/(live.dodges || 1)),away:blend(profile.dodgeDir.away,live.dodgeDir.away/(live.dodges || 1))},
     reactiveDodge:optional(profile.reactiveDodge,live.dodges ? live.reactive/live.dodges : null),

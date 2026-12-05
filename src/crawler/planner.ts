@@ -11,7 +11,9 @@ export interface RoomPlan { shell:Shell; cover:number; walls:Rect[]; waves:Wave[
 export interface PlanRequest { seed:number; runId:number; revision:number; depth:number; build:Build; profile:Profile;
   frozen:(RoomPlan|null)[]; adaptiveBudget:boolean; budgetBias:number;
   /** Set only when true: requestKey hashes the request, so a false value would reseed live plans. */
-  experiment?:boolean; skillAware?:boolean; difficulty?:2 }
+  experiment?:boolean; skillAware?:boolean; difficulty?:2;
+  /** Gated shrine requests include offer utility in the search objective. */
+  searchOffers?:true }
 export interface StretchPlan { key:string; depth:number; revision:number; rooms:[RoomPlan,RoomPlan,RoomPlan];
   offers:[Reward,Reward,Reward]; energy:number; proposals:number; legalProposals:number; fallback:boolean; uphill?:number }
 export type Planner = (req:PlanRequest) => StretchPlan;
@@ -359,6 +361,17 @@ function seedOffers(room:RoomPlan,req:PlanRequest):[Reward,Reward,Reward] {
   }
   return result as [Reward,Reward,Reward];
 }
+/** Mean offered utility, measured by enemy cost susceptible to each tool and observed recovery need. */
+function offerUtility(stretch:Stretch,req:PlanRequest):number {
+  const spawns=stretch.rooms.flatMap(allSpawns),cost=spawns.reduce((sum,spawn) => sum+spawnCost(spawn),0);
+  return stretch.offers.reduce((sum,offer) => {
+    if (offer.type==='heart') return sum+clamp(req.profile.lossFraction/lossTarget(req.depth,1));
+    const tool=offer.type==='perk' ? offer.perk : offer.item;
+    const vulnerable=spawns.reduce((total,spawn) => total+
+      (ENEMIES[spawn.kind].weakTo.includes(tool) || (spawn.affix && AFFIXES[spawn.affix].weakTo.includes(tool)) ? spawnCost(spawn) : 0),0);
+    return sum+vulnerable/Math.max(1,cost);
+  },0)/stretch.offers.length;
+}
 export interface Stretch { rooms:[RoomPlan,RoomPlan,RoomPlan]; offers:[Reward,Reward,Reward] }
 function stamp(room:RoomPlan,req:PlanRequest):RoomPlan {
   const features=predictorFeatures(room,req),predictedLoss=predictLoss(room,req,features),opening=hasOpening(room,req.build.weapon);
@@ -398,7 +411,8 @@ export function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[])
   const habitCoverage=top ? stretch.rooms.reduce((sum,room) => sum+Math.min(1,allSpawns(room).reduce((cost,spawn) =>
     cost+spawnCost(spawn)*Math.max(0,...tags(spawn).filter(tactic => counters.includes(tactic)).map(tactic => weights[tactic])),0)/(0.5*room.budget*top)),0)/3 : 1;
   const share=stretch.rooms.reduce((sum,room) => sum+counterShare(room),0)/3;
-  return documented+w.counterShare*Math.max(0,share-0.6)/0.4+w.habit*(1-habitCoverage);
+  const offers=req.searchOffers ? STRIP_SETTINGS.offers.weight*(1-offerUtility(stretch,req)) : 0;
+  return documented+w.counterShare*Math.max(0,share-0.6)/0.4+w.habit*(1-habitCoverage)+offers;
 }
 function cloneRoom(room:RoomPlan):RoomPlan {
   return {...room,waves:room.waves.map(wave => ({...wave,spawns:wave.spawns.map(spawn => ({...spawn}))}))};

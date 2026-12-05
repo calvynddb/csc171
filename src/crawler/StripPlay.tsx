@@ -9,7 +9,7 @@ import { createStripController } from './stripPlanning.ts';
 import type { PlanWorker, StripController } from './stripPlanning.ts';
 import { recordStrip } from './stripReplay.ts';
 import { favouredSide, freshMemory, parseStripMemory, rememberRun, MEMORY_KEY } from './stripMemory.ts';
-import { STRIP_CHUNKS, SHRINE_REACH, chunkIndexAt, toWorld } from './strip.ts';
+import { SHRINE_REACH, chunkAt, chunkIndexAt, toWorld } from './strip.ts';
 import type { StripRun, WindowLog } from './strip.ts';
 import { STRIP_CONTENT } from './stripReplay.ts';
 import { STRIP_SETTINGS } from './difficulty.ts';
@@ -64,7 +64,7 @@ export default function StripPlay({seed,tide,memory,settings,reduced,onTitle}:{s
     const surface=canvas.current!;
     let stored:string|null=null;
     try { stored=localStorage.getItem(MEMORY_KEY); } catch { /* Storage is optional. */ }
-    const options={tide,living:true,memory:memory ? parseStripMemory(stored) ?? freshMemory() : null};
+    const options={tide,living:true,gated:true,memory:memory ? parseStripMemory(stored) ?? freshMemory() : null};
     let saved=false;
     const controller=createStripController(seed,()=>new Worker(new URL('./planning.worker.ts',import.meta.url),{type:'module'}) as unknown as PlanWorker,undefined,options);
     const run=controller.run, game=run.game;
@@ -103,21 +103,21 @@ export default function StripPlay({seed,tide,memory,settings,reduced,onTitle}:{s
       const events:GameEvent[]=[];
       while(debt>=DT) {
         // Resolved against this step's camera, so a still mouse keeps its screen position.
-        const world=pointer && screenToWorld(pointer,stripCamera(game.player.y));
-        const recorded=controller.inputs.length;
+        const world=pointer && screenToWorld(pointer,stripCamera(game.player.y,true));
+        const recorded=controller.inputCount;
         controller.step({
           moveX:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),moveY:Number(keys.has('KeyS'))-Number(keys.has('KeyW')),
           aimX:world?.x,aimY:world?.y,fire:mouseDown,dodge:tapped.has('Space'),interact:tapped.has('KeyE')||keys.has('KeyE'),item:tapped.has('KeyQ'),
         });
         tapped.clear(); debt-=DT;
         // A finished or dead run records nothing, so its last events are not replayed here.
-        if(controller.inputs.length>recorded) events.push(...game.events);
+        if(controller.inputCount>recorded) events.push(...game.events);
       }
       draw(run,events,game.paused?0:elapsed);
       if(!saved && (run.finished||game.status==='dead')) {
         saved=true;
         if(options.memory) try { localStorage.setItem(MEMORY_KEY,JSON.stringify(rememberRun(options.memory,run))); } catch { /* Storage is optional. */ }
-        try { localStorage.setItem(WINDOW_KEY,JSON.stringify([...storedWindows(),...run.windows])); logged.add(run); } catch { /* Storage is optional. */ }
+        try { localStorage.setItem(WINDOW_KEY,JSON.stringify([...storedWindows(),...run.windows].slice(-STRIP_SETTINGS.stream.windowLogs))); logged.add(run); } catch { /* Storage is optional. */ }
       }
       if(now-lastHud>80) {
         lastHud=now; repaint();
@@ -147,17 +147,17 @@ export default function StripPlay({seed,tide,memory,settings,reduced,onTitle}:{s
   const controller=current.current, run=controller?.run, game=run?.game, p=game?.player;
   const over=!!run && (run.finished || run.game.status==='dead');
   const side=favouredSide(controller?.options.memory ?? null);
-  const here=run && p ? run.chunks[chunkIndexAt(p.y)] : undefined;
+  const here=run && p ? chunkAt(run,chunkIndexAt(p.y,true)) : undefined;
   const near=here?.landmark==='shrine' && !here.used ? SHRINE_POINTS.findIndex(point=>{ const at=toWorld(here.index,point); return Math.hypot(at.x-p!.x,at.y-p!.y)<SHRINE_REACH; }) : -1;
   const build=p?.build;
   return <main className="crawler"><div className="viewport">
     <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} tabIndex={0} aria-label="Northbound descent. Move with WASD, aim with the mouse, hold to fire, Space to dodge, E to take an offering, Q to use item, Escape to pause."/>
     {!run && <div className="veil"><p role="status">Charting the passage…</p></div>}
     {run&&!game?.paused&&!over && <button className="pause-button" onClick={()=>togglePause.current()}><span aria-hidden="true">Ⅱ</span> Pause <kbd>Esc</kbd></button>}
-    <p className="sr-only" role="status">Health {Math.ceil(p?.hp??0)} of {p?.maxHp??100}. Passage {p?chunkIndexAt(p.y)+1:1} of {STRIP_CHUNKS}. {near>=0?`E to take ${rewardName(here!.offers![near])} and heal`:'Reach the bell chamber.'}</p>
+    <p className="sr-only" role="status">Health {Math.ceil(p?.hp??0)} of {p?.maxHp??100}. Passage {p?chunkIndexAt(p.y,true)+1:1}. {here?.gateOpen===false?'Clear every wave to open the north gate.':here?.gateOpen===true?'North gate open.':''} {near>=0?`E to take ${rewardName(here!.offers![near])} and heal`:`A Bell Keeper every ${STRIP_SETTINGS.rooms.bossEvery} rooms.`}</p>
     {game&&(game.paused||over) && <GameMenu label={over?'Run ended':'Paused'}>
       <h2>{run!.finished?'The bell is silent':game.status==='dead'?'The bell falls silent':'Paused'}</h2>
-      <p>{over?`${game.message} Passage ${run!.furthestChunk+1} of ${STRIP_CHUNKS} · ${game.kills} defeated`:'The tide waits.'}</p>
+      <p>{over?`${game.message} Passage ${run!.furthestChunk+1} · ${game.kills} defeated`:'The tide waits.'}</p>
       <button className="primary" onClick={over?()=>setAttempt(n=>n+1):()=>togglePause.current()}>{over?'Descend again':'Resume descent'}</button>
       {!over && <div className="settings" aria-label="Game settings">
         <button onClick={()=>{ settings.flash=!settings.flash; refresh(n=>n+1); }} aria-pressed={settings.flash}>Flashing {settings.flash?'on':'off'}</button>
@@ -173,7 +173,7 @@ export default function StripPlay({seed,tide,memory,settings,reduced,onTitle}:{s
         {side && <p>The dungeon remembers the {side} lane.</p>}
       </details>}
       {over && <details className="run-report"><summary>Run record</summary>
-        <button onClick={()=>download(controller!)}>Download replay</button>
+        {controller!.replayAvailable ? <button onClick={()=>download(controller!)}>Download replay</button> : <p>Replay recording limit reached.</p>}
         <button onClick={()=>downloadWindows(run!)}>Download window log</button>
       </details>}
       <button className="text-button" onClick={onTitle}>Return to title</button>

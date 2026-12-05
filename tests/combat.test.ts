@@ -11,6 +11,7 @@ import { ENEMY_AI } from '../src/crawler/enemies.ts';
 import type { RoomPlan } from '../src/crawler/planner.ts';
 import { MIN_REVEAL, MIN_TELEGRAPH, scaleFor } from '../src/crawler/difficulty.ts';
 import { distance, lineOfSight } from '../src/crawler/geometry.ts';
+import { createLiveStats, EMPTY_PROFILE, foldRoom, recordTick } from '../src/crawler/profile.ts';
 
 function sandbox(weapon:Weapon='reed', depth=1):Game {
   const game = createGame();
@@ -40,6 +41,29 @@ function fly(game:Game, ticks:number) {
 function closeTo(actual:number, expected:number) {
   assert.ok(Math.abs(actual-expected) < 1e-8,`Expected ${expected}, got ${actual}`);
 }
+
+test('endless room accuracy retires spent shots and counts multi-hit shots once', () => {
+  const game = sandbox('lance');
+  game.live = createLiveStats(true);
+  const dummies = [410,330].map(x => target(game,'siltMortar',x));
+  for (let i=0; i<512; i++) {
+    game.events = [];
+    const shot = projectile(game,{motion:'pierce'});
+    for (const dummy of dummies) {
+      damageEnemy(game,dummy,1,shot);
+      dummy.hp = dummy.maxHp;
+    }
+    projectile(game); // A miss also contributes to the denominator.
+    recordTick(game,{});
+    assert.equal(game.live.hitShots.size,1);
+    game.events = [];
+    game.projectiles = [];
+    recordTick(game,{});
+    assert.equal(game.live.hitShots.size,0);
+  }
+  assert.equal(game.live.expiredHitShots,512);
+  assert.equal(foldRoom(EMPTY_PROFILE,game.live,100).accuracy,0.5);
+});
 
 const positions:Record<Kind,number> = {
   mudskipper:275,warden:425,caster:195,lamprey:360,acolyte:390,

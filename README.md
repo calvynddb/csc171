@@ -1,8 +1,8 @@
 # Below the Bell
 
-Run `npm run dev` and open the local URL shown by Vite. Move with WASD, aim with the mouse, hold the left mouse button to fire, press Space to dodge, E to interact, and Esc to pause. Q uses the held item. The descent is endless: each depth is three rooms, a shrine and a boss, and it gets harder.
+Run `npm run dev` and open the local URL shown by Vite. Move with WASD, aim with the mouse, hold the left mouse button to fire, press Space to dodge, E to interact, and Esc to pause. Q uses the held item. In the seamless descent, clear every wave to open the north gate. A shrine follows every two regular fights, and a stronger Bell Keeper guards every tenth room. The descent continues until you die.
 
-Walk up to a rack to preview its firing pattern. Equip a weapon, try it on the practice bell, then cross the north arch. The opening uses seed `171` so you can compare starters on the same descent. To try a different layout, add `?seed=172` to the URL.
+In Room descent, walk up to a rack to preview its firing pattern. Equip a weapon, try it on the practice bell, then cross the north arch. The opening uses seed `171`. To try a different layout, add `?seed=172` to the URL.
 
 Run `npm test` with Node 24 to check the headless simulation and planners. Run `npm run build` for a production build.
 

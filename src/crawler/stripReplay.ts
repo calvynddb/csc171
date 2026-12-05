@@ -1,29 +1,35 @@
 import type { Input } from './simulation.ts';
-import { commitChunk, createStrip, stepStrip, stripHash, STRIP_CHUNKS } from './strip.ts';
+import { commitChunk, createStrip, stepStrip, stripHash, nextChunkIndex, stripLookahead } from './strip.ts';
 import type { StripCommit, StripOptions, StripRun } from './strip.ts';
 import type { RecordedCommit, StripController } from './stripPlanning.ts';
 import { SETTINGS } from './difficulty.ts';
 
-export const STRIP_CONTENT = 'strip-2+'+SETTINGS.contentVersion;
+export const STRIP_CONTENT = 'strip-5+'+SETTINGS.contentVersion;
 export interface StripReplay { version:1; mode:'strip'; contentVersion:string; seed:number; initial:StripCommit[]; options:StripOptions;
-  inputs:Input[]; commits:RecordedCommit[]; hash:string }
+  inputs:Input[]; commits:RecordedCommit[]; hash:string; deferred?:true }
 
-export function recordStrip({run,seed,initial,inputs,commits,options}:StripController): StripReplay {
-  return {version:1,mode:'strip',contentVersion:STRIP_CONTENT,seed,initial,options:structuredClone(options),inputs:[...inputs],commits:[...commits],hash:stripHash(run)};
+export function recordStrip({run,seed,initial,inputs,commits,options,deferred,replayAvailable}:StripController): StripReplay {
+  if (!replayAvailable) throw new Error('Replay unavailable after the recording limit');
+  return {version:1,mode:'strip',contentVersion:STRIP_CONTENT,seed,initial,options:structuredClone(options),inputs:[...inputs],commits:[...commits],hash:stripHash(run),
+    ...(deferred ? {deferred:true as const} : {})};
 }
 
 /** Playback from recorded plans: no worker and no planner. `onCommit` observes each applied commit. */
 export function replayStrip(record:StripReplay, onCommit?:(run:StripRun, commit:RecordedCommit, input:number)=>void): StripRun {
-  if (record.version !== 1 || record.mode !== 'strip' || record.contentVersion !== STRIP_CONTENT) throw new Error('Incompatible strip replay');
+  const contentCompatible = record.contentVersion === STRIP_CONTENT || (!record.options.gated &&
+    ['strip-2+','strip-3+','strip-4+'].some(version => record.contentVersion === version+SETTINGS.contentVersion));
+  if (record.version !== 1 || record.mode !== 'strip' || !contentCompatible) throw new Error('Incompatible strip replay');
   if (record.initial.length !== 3) throw new Error('A strip replay needs three initial commits');
   const run = createStrip(record.seed,record.initial,record.options);
   let next = 0;
   record.inputs.forEach((input,index) => {
     stepStrip(run,input);
-    // The controller's rule: a commit happens exactly when the run first needs that chunk.
-    while (run.chunks.length <= Math.min(STRIP_CHUNKS-1,run.furthestChunk+2)) {
+    // Worker misses are recorded explicitly. Synchronous recordings retain exact demand timing.
+    const needed = () => nextChunkIndex(run) <= stripLookahead(run);
+    while (record.deferred ? record.commits[next]?.afterInput === index : needed()) {
       const commit = record.commits[next++];
       if (commit?.afterInput !== index) throw new Error('Missing commit after input '+index);
+      if (!needed()) throw new Error('Unneeded commit after input '+index);
       commitChunk(run,commit);
       onCommit?.(run,commit,index);
     }

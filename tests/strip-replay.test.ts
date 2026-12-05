@@ -8,6 +8,7 @@ import { stripHash } from '../src/crawler/strip.ts';
 import type { StripRun } from '../src/crawler/strip.ts';
 import type { Input } from '../src/crawler/simulation.ts';
 import { waypoint } from '../src/crawler/geometry.ts';
+import { SETTINGS } from '../src/crawler/difficulty.ts';
 
 /** Inputs only, so playback can reproduce them: steer north (or south) and shoot ahead. */
 function drive(controller:StripController, direction:1|-1): Input {
@@ -50,6 +51,16 @@ test('JSON replay reproduces per-commit and final hashes without a planner', () 
   assert.deepEqual(seen,hashes);
   assert.equal(stripHash(run),data.hash);
   assert.deepEqual(state(run),state(controller.run));
+});
+
+test('finite strip recordings retain compatibility with earlier content envelopes', () => {
+  for (const version of ['strip-2+','strip-3+','strip-4+']) {
+    const data = JSON.parse(recording().json) as StripReplay;
+    data.contentVersion = version+SETTINGS.contentVersion;
+    assert.equal(stripHash(replayStrip(data)),data.hash);
+    data.options.gated = true;
+    assert.throws(() => replayStrip(data),/Incompatible strip replay/);
+  }
 });
 
 test('pause retreat and multiple steps in one frame preserve commit ordering', () => {

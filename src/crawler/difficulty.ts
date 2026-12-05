@@ -29,6 +29,9 @@ export const SETTINGS = deepFreeze({
   predictor:[0.23587,0.18163,0.12346,0,0.08568,0.62837,0.46038],
 });
 export const STRIP_SETTINGS = deepFreeze({
+  rooms:{fightsPerShrine:2,bossEvery:10},
+  stream:{keepBehind:2,windowLogs:64,replayInputs:36000,replayCommits:256},
+  offers:{weight:0.15},
   version:'p2-2', biasCap:0.05, spend:{low:0.5,high:1.5}, engage:320,
   // 6, not 9: the --probe gate (over 4 s per run).
   run:{chunks:6, maxSeconds:180},

@@ -360,8 +360,8 @@ export function greatBell(c:Ink,x:number,y:number,hit:boolean) {
   if(hit) glow(c,x,y-14,30,'#fff0ad4d');
 }
 
-/** One strip chunk in local space. Side walls and jamb halves only, so joins stay visually open. */
-export function stripScenery(seed:number, index:number, last:number, cover:Rect[], landmark?:'shrine'|'bell') {
+/** One strip chunk in local space, with open seams between retained rooms. */
+export function stripScenery(seed:number, index:number, first:number, last:number, cover:Rect[], landmark?:'shrine'|'bell') {
   const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
   const c=layer.getContext('2d')!, rand=makeRng(seed,'strip-masonry-'+index);
   const floor = landmark==='bell' ? ['#3a343e','#3c3947','#403846','#3c414c'] :
@@ -390,7 +390,7 @@ export function stripScenery(seed:number, index:number, last:number, cover:Rect[
     c.restore();
   }
   block(c,{x:0,y:0,w:24,h:HEIGHT}); block(c,{x:WIDTH-24,y:0,w:24,h:HEIGHT});
-  for(const [y,end] of [[0,index===last],[HEIGHT-24,index===0]] as const) {
+  for(const [y,end] of [[0,index===last],[HEIGHT-24,index===first]] as const) {
     if(end) block(c,{x:0,y,w:WIDTH,h:24});
     else {
       block(c,{x:0,y,w:352,h:24}); block(c,{x:448,y,w:WIDTH-448,h:24});

@@ -6,8 +6,8 @@ import { DODGE_COOLDOWN, RACKS, SHRINE_POINTS, PRACTICE_BELL, prompt } from './s
 import type { Game, Enemy } from './simulation.ts';
 import type { GameEvent, Projectile } from './combat.ts';
 import { bossTiming, CHARGE_RADIUS, PULSE_BAND, PULSE_GAP, TOLL_DELAYS, TOLL_TRAVEL, VOLLEY_SPREAD } from './champion.ts';
-import { MIN_RECOVER, MIN_TELEGRAPH, scaleFor } from './difficulty.ts';
-import { SHRINE_REACH, STRIP_CHUNKS, chunkIndexAt, toWorld } from './strip.ts';
+import { MIN_RECOVER, MIN_TELEGRAPH, STRIP_SETTINGS, scaleFor } from './difficulty.ts';
+import { SHRINE_REACH, STRIP_CHUNKS, chunkAt, chunkIndexAt, toWorld, stripGate } from './strip.ts';
 import type { StripRun } from './strip.ts';
 import { scenery, stripScenery, arch, glyph, rack, greatBell, label, sprite, affixMark,
   animationFrame, artVersion, titleScenery, waterSurface } from './art.ts';
@@ -271,8 +271,8 @@ function pedestals(c:Ink,origin:Point,offers:Reward[]|undefined,used:boolean,pla
     c.restore();
   });
 }
-export function stripCamera(playerY:number): Point {
-  return {x:0,y:Math.max(-(STRIP_CHUNKS-1)*HEIGHT,Math.min(0,playerY-HEIGHT/2))};
+export function stripCamera(playerY:number,endless=false): Point {
+  return {x:0,y:Math.max(endless ? -Infinity : -(STRIP_CHUNKS-1)*HEIGHT,Math.min(0,playerY-HEIGHT/2))};
 }
 export function screenToWorld(screen:Point,camera:Point): Point { return {x:screen.x+camera.x,y:screen.y+camera.y}; }
 /** CSS client coordinates to canvas backing pixels. */
@@ -320,8 +320,9 @@ function hud(c:Ink,game:Game,run?:StripRun) {
     game.room==='landing'?'Lantern Landing':`Passage ${game.slot+1} / 3`;
   if(run) {
     hudText(c,'NORTHBOUND',635,26,mint,10);
-    hudText(c,`${chunkIndexAt(p.y)+1}/${STRIP_CHUNKS}`,777,26,'#fff0d6',12,'right');
-    meter(c,635,36,142,6,(chunkIndexAt(p.y)+1)/STRIP_CHUNKS,'#91c7b8',STRIP_CHUNKS);
+    const room=chunkIndexAt(p.y,!!run.options.gated)+1, interval=run.options.gated ? STRIP_SETTINGS.rooms.bossEvery : STRIP_CHUNKS;
+    hudText(c,run.options.gated ? `${room}` : `${room}/${STRIP_CHUNKS}`,777,26,'#fff0d6',12,'right');
+    meter(c,635,36,142,6,run.options.gated ? ((room-1)%interval+1)/interval : room/interval,'#91c7b8',interval);
     const tideText=lead>0?`Tide ${lead} behind`:'In the tide';
     hudText(c,run.options.tide?tideText:'Tide off',635,60,lead===0&&run.options.tide?danger:'#aacecc',11);
   } else {
@@ -336,10 +337,12 @@ function hud(c:Ink,game:Game,run?:StripRun) {
     meter(c,272,38,256,8,boss.hp/boss.maxHp,'#d88075',12);
   }
   if(game.status==='dead' || run?.finished) return;
-  let objective=run?'Head north to the Bell Chamber':prompt(game);
+  let objective=run?'Continue north':prompt(game);
   if(run) {
-    const here=run.chunks[chunkIndexAt(p.y)];
-    if(here?.landmark==='bell') objective='Defeat the Bell Keeper';
+    if(!run.options.gated) objective='Head north to the Bell Chamber';
+    const here=chunkAt(run,chunkIndexAt(p.y,!!run.options.gated));
+    if(here?.gateOpen===false) objective='Clear every wave to open the north gate';
+    if(here?.landmark==='bell') objective=here.gateOpen===true?'Continue north':'Defeat the Bell Keeper';
     if(here?.landmark==='shrine' && !here.used) {
       const index=SHRINE_POINTS.findIndex(point=>{ const offer=toWorld(here.index,point); return Math.hypot(p.x-offer.x,p.y-offer.y)<SHRINE_REACH; });
       const reward=here.offers?.[index];
@@ -369,18 +372,24 @@ export function makeTitleRenderer(canvas:HTMLCanvasElement,settings:RenderSettin
 export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSettings) {
   const c=canvas.getContext('2d')!;
   const layers=new Map<number,HTMLCanvasElement>(), fx:Fx[]=[];
-  let version=-1;
+  let version=-1, first=-1;
   return (run:StripRun, events:GameEvent[], dt:number) => {
-    const game=run.game, camera=stripCamera(game.player.y);
+    const game=run.game, camera=stripCamera(game.player.y,!!run.options.gated);
     const time=settings.motion?game.time:0;
     if(version!==artVersion()) { layers.clear(); version=artVersion(); }
+    if(first!==run.chunks[0].index) {
+      first=run.chunks[0].index;
+      layers.delete(first);
+    }
+    for(const index of layers.keys()) if(!chunkAt(run,index)) layers.delete(index);
     pushFx(fx,game,events);
+    c.clearRect(0,0,WIDTH,HEIGHT);
     c.save(); c.imageSmoothingEnabled=false; c.translate(-camera.x,-camera.y);
     for(const chunk of run.chunks) {
       const top=-HEIGHT*chunk.index;
       if(top>=camera.y+HEIGHT || top+HEIGHT<=camera.y) { layers.delete(chunk.index); continue; }
       let layer=layers.get(chunk.index);
-      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,STRIP_CHUNKS-1,chunk.plan.walls,chunk.landmark));
+      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,first,run.options.gated ? -1 : STRIP_CHUNKS-1,chunk.plan.walls,chunk.landmark));
       c.drawImage(layer,0,top);
     }
     if(run.options.tide && run.tideY<camera.y+HEIGHT) {
@@ -388,6 +397,13 @@ export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSetti
     }
     for(const chunk of run.chunks) {
       const top=-HEIGHT*chunk.index;
+      if(chunk.gateOpen===false) {
+        const gate=stripGate(chunk.index);
+        c.fillStyle='#171e22'; c.fillRect(gate.x,gate.y,gate.w,gate.h);
+        c.fillStyle='#99896b';
+        for(let x=gate.x+4;x<gate.x+gate.w;x+=8) c.fillRect(x,gate.y,2,gate.h);
+        c.fillStyle='#a78358'; c.fillRect(gate.x,gate.y+gate.h/2,gate.w,3);
+      }
       if(chunk.landmark==='shrine' && top<camera.y+HEIGHT && top+HEIGHT>camera.y)
         pedestals(c,{x:0,y:top},chunk.offers,!!chunk.used,game.player,time);
     }

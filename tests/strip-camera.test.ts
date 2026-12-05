@@ -8,6 +8,10 @@ test('camera clamps at both finite ends', () => {
   assert.deepEqual(stripCamera(-1e6),{x:0,y:-23*448});
 });
 
+test('endless camera keeps following below the former north cap', () => {
+  assert.deepEqual(stripCamera(-1e6,true),{x:0,y:-1000224});
+});
+
 test('world to screen to world round trips across a seam', () => {
   const camera = stripCamera(10);
   for (const point of [{x:400,y:30},{x:400,y:0},{x:12,y:-180}]) {

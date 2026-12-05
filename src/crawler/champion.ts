@@ -14,6 +14,7 @@ export interface Decision { action:BossAction; aimOffset:number; replies:Reply[]
 const ACTION_ORDER = ['pulse','shield','charge','toll','sweep','volley','flood','summon','hold'] as const;
 const REPLY_ORDER = ['stand','strafeL','strafeR','dodgeL','dodgeR','dodgeThrough','retreat','cover','close'] as const;
 const DT = 1/30;
+const MAX_HORIZON = 1.6;
 const WALK_SPEED = 166;
 const DODGE_TIME = 0.18;
 const DODGE_SPEED = 510;
@@ -32,6 +33,7 @@ export const ACTIONS:Record<BossAction,ActionSpec> = {
   flood:  {telegraph:0.75,active:0.80,recover:0.62,cooldown:4.40,damage:8,speed:0,range:0},
   summon: {telegraph:1.00,active:0.35,recover:0.50,cooldown:6.50,damage:0,speed:0,range:0},
 };
+const MOVING_ACTIONS:readonly BossAction[] = ['hold','shield','charge'];
 
 export const VOLLEY_SPREAD = [-0.48,-0.24,0,0.24,0.48];
 export const TOLL_DELAYS = [0,0.20,0.40];
@@ -189,7 +191,7 @@ function prepare(s:BossSnapshot, action:BossAction, walls:Rect[], lead:number) {
   const timing = bossTiming(action,s.depth);
   const angle = aimAngle(s.boss,s.player)+(action === 'charge' ? lead : 0);
   const dir = {x:Math.cos(angle),y:Math.sin(angle)};
-  const moving = action === 'hold' || action === 'shield' || action === 'charge';
+  const moving = MOVING_ACTIONS.includes(action);
   const stride = moving ? clippedDistance(s.boss,dir,timing.speed*timing.active,25,walls) : 0;
   const origins = s.bodies.length ? s.bodies : [s.boss];
   const rings = action === 'pulse' || action === 'toll' ? origins.map(origin => {
@@ -210,7 +212,34 @@ export const ROLLOUTS = {count:0};
 /** Mutable on purpose: champion-check sets it to the measured minimax mean. */
 export const MCTS = {rollouts:81};
 
-function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, cover:Point|null, walls:Rect[]) {
+interface RolloutWalls { movement:Rect[]; sight:Rect[] }
+
+function withinWallReach(point:Point, wall:Rect, reach:number):boolean {
+  return point.x >= wall.x-reach && point.x <= wall.x+wall.w+reach &&
+    point.y >= wall.y-reach && point.y <= wall.y+wall.h+reach;
+}
+
+/** Both actors stay within bounded displacement of their initial positions in one rollout. */
+function localRolloutWalls(s:BossSnapshot, walls:Rect[]):RolloutWalls {
+  const playerReach = WALK_SPEED*MAX_HORIZON+DODGE_SPEED*DODGE_TIME;
+  const movement = walls.filter(wall => withinWallReach(s.player,wall,playerReach+PLAYER_RADIUS+1));
+  const bossSpeed = scaleFor(s.depth).speed;
+  const bossReach = Math.max(...MOVING_ACTIONS.map(action => ACTIONS[action].speed*bossSpeed*ACTIONS[action].active));
+  // Any moving sight line stays within this padding of the initial segment.
+  const reach = Math.max(playerReach,bossReach)+2;
+  const left = Math.min(s.boss.x,s.player.x)-reach, right = Math.max(s.boss.x,s.player.x)+reach;
+  const top = Math.min(s.boss.y,s.player.y)-reach, bottom = Math.max(s.boss.y,s.player.y)+reach;
+  const dx = s.player.x-s.boss.x, dy = s.player.y-s.boss.y;
+  const sight = s.walls.filter(wall => {
+    if (wall.x > right || wall.x+wall.w < left || wall.y > bottom || wall.y+wall.h < top) return false;
+    // A segment starting inside a padded wall can yield no entry hit. Check both endpoints.
+    return withinWallReach(s.boss,wall,reach) || withinWallReach(s.player,wall,reach) ||
+      wallHit(s.boss,dx,dy,wall,reach) !== null;
+  });
+  return {movement,sight};
+}
+
+function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, cover:Point|null, walls:RolloutWalls) {
   ROLLOUTS.count++;
   const {action,timing,angle,dir,stride,rings,rays,lanes,repeats} = model;
   const player = {...s.player}, boss = {x:s.boss.x,y:s.boss.y};
@@ -218,7 +247,7 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
   const dodges = reply.startsWith('dodge');
   const dodgeAt = Math.max(0,timing.telegraph-0.10);
   const dodgeUntil = dodgeAt+DODGE_TIME;
-  const horizon = Math.min(1.6,timing.telegraph+timing.active);
+  const horizon = Math.min(MAX_HORIZON,timing.telegraph+timing.active);
   const onFlood = (point:Point) => lanes.some(lane => point.x >= lane.x && point.x <= lane.x+lane.w && point.y >= lane.y && point.y <= lane.y+lane.h);
   let dealt = 0, exposed = 0, lastHit = -Infinity, ringHits = 0, sample = 0;
   for (let time=0; time < horizon;) {
@@ -231,8 +260,8 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
     const stopAt = reply === 'cover' ? cover : reply === 'close' ? boss : null;
     const step = stopAt ? Math.min(travel,Math.max(0,distance(player,stopAt)-(reply === 'close' ? 34 : 0))) : travel;
     if (step && (moving.x || moving.y)) {
-      if (dodging) advanceReply(player,moving.x*step,moving.y*step,walls);
-      else walkAxis(player,moving.x*step,moving.y*step,walls);
+      if (dodging) advanceReply(player,moving.x*step,moving.y*step,walls.movement);
+      else walkAxis(player,moving.x*step,moving.y*step,walls.movement);
     }
     const active = time-timing.telegraph;
     if (active >= 0) {
@@ -275,10 +304,10 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
       }
     }
     // Average the firing window at 10 Hz. Motion and damage still advance at 30 Hz.
-    if (++sample%3 === 0 && lineOfSight(player,boss,s.walls)) exposed += 3*dt;
+    if (++sample%3 === 0 && lineOfSight(player,boss,walls.sight)) exposed += 3*dt;
   }
   const guarded = action === 'shield' && Math.abs(angleDelta(aimAngle(boss,player),angle)) < Math.acos(0.52);
-  const recoverExposure = lineOfSight(player,boss,s.walls) ? timing.recover : 0;
+  const recoverExposure = lineOfSight(player,boss,walls.sight) ? timing.recover : 0;
   const taken = (exposed*(guarded ? 0.42 : 1)+recoverExposure)*0.075 + Math.min(6,s.incoming)*(guarded ? 0.002 : 0.012);
   const desiredRange = s.id === 'matron' ? 175 : 95;
   const position = 1-Math.min(2,Math.abs(distance(boss,player)-desiredRange)/120)+(action === 'summon' ? 0.6 : 0);
@@ -302,14 +331,15 @@ function followState(s:BossSnapshot, model:ReturnType<typeof prepare>, result:Re
     hpFraction:Math.max(0,s.hpFraction-result.taken),lastActions:[...s.lastActions.slice(-1),model.action]};
 }
 
-function nextValue(s:BossSnapshot, profile:Profile, walls:Rect[], lead:number, cutoff:number):number {
+function nextValue(s:BossSnapshot, profile:Profile, walls:Rect[], lead:number, cutoff:number, cull:boolean):number {
   const {replies,cover} = repliesFor(s,profile,walls);
+  const rolloutWalls = cull ? localRolloutWalls(s,walls) : {movement:walls,sight:s.walls};
   let best = -Infinity;
   for (const action of choices(s)) {
     const model = prepare(s,action,walls,lead);
     let worst = Infinity;
     for (const reply of replies) {
-      worst = Math.min(worst,rollout(s,model,reply,cover,walls).value);
+      worst = Math.min(worst,rollout(s,model,reply,cover,rolloutWalls).value);
       if (worst <= best) break;
     }
     best = Math.max(best,worst);
@@ -326,8 +356,10 @@ export function scriptedBossAction(s:BossSnapshot):Decision {
   return {action,aimOffset:0,replies:[],table:{},plies:1};
 }
 
-export function chooseBossAction(s:BossSnapshot, profile:Profile):Decision {
+/** Deterministic minimax. Disable wall culling to compare against the full-geometry search. */
+export function chooseBossAction(s:BossSnapshot, profile:Profile, cull=true):Decision {
   const walls = [...BOUNDARY,...s.walls];
+  const rolloutWalls = cull ? localRolloutWalls(s,walls) : {movement:walls,sight:s.walls};
   const lead = Math.abs(profile.strafeCW) > 0.4 ? 0.25*Math.sign(profile.strafeCW) : 0;
   const {replies,cover} = repliesFor(s,profile,walls);
   const plies = s.phase2 || s.depth >= 4 ? 2 : 1;
@@ -337,7 +369,7 @@ export function chooseBossAction(s:BossSnapshot, profile:Profile):Decision {
   let bestIndex = 0;
   const branches = order.map((candidate,index) => {
     const model = prepare(s,candidate,walls,lead);
-    const outcomes = replies.map(reply => ({reply,result:rollout(s,model,reply,cover,walls)}));
+    const outcomes = replies.map(reply => ({reply,result:rollout(s,model,reply,cover,rolloutWalls)}));
     if (plies === 2) outcomes.sort((a,b) => a.result.value-b.result.value);
     return {candidate,index,model,outcomes};
   });
@@ -348,7 +380,7 @@ export function chooseBossAction(s:BossSnapshot, profile:Profile):Decision {
     for (const {reply,result} of outcomes) {
       let follow = 0;
       if (plies === 2 && result.player.hp > 0) {
-        follow = nextValue(followState(s,model,result),profile,walls,lead,2*(worst-result.value));
+        follow = nextValue(followState(s,model,result),profile,walls,lead,2*(worst-result.value),cull);
       }
       row[reply] = result.value+0.5*follow;
       worst = Math.min(worst,row[reply]);
@@ -369,6 +401,7 @@ interface ReplyNode extends Visits { reply:Reply; result?:ReturnType<typeof roll
 /** UCT over alternating boss (max) and reply (min) layers, to the same depth as the minimax. No RNG: ties go to list order. */
 export function mctsBossAction(s:BossSnapshot, profile:Profile, budget=MCTS.rollouts):Decision {
   const walls = [...BOUNDARY,...s.walls];
+  const rolloutWalls = {movement:walls,sight:s.walls};
   const lead = Math.abs(profile.strafeCW) > 0.4 ? 0.25*Math.sign(profile.strafeCW) : 0;
   const plies = s.phase2 || s.depth >= 4 ? 2 : 1;
   const expand = (state:BossSnapshot):MaxNode => {
@@ -382,7 +415,7 @@ export function mctsBossAction(s:BossSnapshot, profile:Profile, budget=MCTS.roll
     const score = (child:T) => child.n ? sign*child.sum/child.n+c*Math.sqrt(Math.log(total)/child.n) : Infinity;
     return children.reduce((best,child) => score(child) > score(best) ? child : best);
   };
-  const simulate = (node:MaxNode, action:ActionNode, reply:ReplyNode) => { used++; return rollout(node.s,action.model,reply.reply,node.cover,walls); };
+  const simulate = (node:MaxNode, action:ActionNode, reply:ReplyNode) => { used++; return rollout(node.s,action.model,reply.reply,node.cover,rolloutWalls); };
   const root = expand(s);
   // A line that ends the player costs no new rollout on revisits, so iterations are bounded too.
   for (let iteration=0; root.actions.length && used < budget && iteration < 4*budget; iteration++) {

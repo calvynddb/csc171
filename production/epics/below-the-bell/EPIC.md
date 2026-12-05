@@ -5,6 +5,8 @@
 
 **Scope**: the unbuilt Features in the brief. **Order**: its Build order.
 
+Redesign of 2026-12-06: tasks R1-R7 in `REDESIGN_TASKS.md`.
+
 ## Stories
 
 | # | Story | Type | Status | ADR |

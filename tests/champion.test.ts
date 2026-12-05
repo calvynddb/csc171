@@ -59,6 +59,18 @@ test('the boss models only observed habits and picks a different attack for each
   assert.deepEqual(habit('stand'),habit('stand'));
 });
 
+test('culling keeps identical decisions around both endpoints and across distant strip rooms', () => {
+  const walls = Array.from({length:32},(_,i) => ({x:24+i%3*240,y:-448*i-125,w:62,h:92}));
+  const boss = {x:300,y:-2510};
+  const endpoints = [{x:330,y:-2600},{x:600,y:-3730},{x:301,y:-1100}];
+  for (const depth of [1,4,40]) for (const position of endpoints) {
+    const scene:BossSnapshot = {...snapshot,boss,depth,phase2:depth>=4,player:{...snapshot.player,...position},
+      walls:[...walls,{x:280,y:boss.y+18,w:70,h:25},{x:position.x+20,y:position.y-30,w:42,h:72}],
+      legal:['hold','pulse','shield','charge',...(depth>=4 ? ['toll','sweep'] as const : [])]};
+    assert.deepEqual(chooseBossAction(scene,EMPTY_PROFILE),chooseBossAction(scene,EMPTY_PROFILE,false));
+  }
+});
+
 test('charge lead commits once and the profile records at one second', () => {
   const game = chamber('keeper',1);
   const boss = game.boss!;

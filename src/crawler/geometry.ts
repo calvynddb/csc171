@@ -95,6 +95,12 @@ export function waypoint(start: Point, goal: Point, radius: number, walls: Rect[
     if (Math.abs(to - from) > 1) goal = { x: WIDTH / 2, y: step > 0 ? -HEIGHT * from - 32 : HEIGHT - HEIGHT * from + 32 };
     top = -HEIGHT * Math.max(from, from + step);
     rows *= step ? 2 : 1;
+    // Only solids near the grid, start or goal can affect the result; the whole dungeon is far too slow to test per cell.
+    const reach = radius + 1;
+    const x0 = Math.min(0, start.x, goal.x) - reach, x1 = Math.max(WIDTH, start.x, goal.x) + reach;
+    const y0 = Math.min(top, start.y, goal.y) - reach, y1 = Math.max(top + rows * pitch, start.y, goal.y) + reach;
+    walls = walls.filter(w => w.x <= x1 && w.x + w.w >= x0 && w.y <= y1 && w.y + w.h >= y0);
+    arena = { ...arena, solids: walls };
   }
   // Rooms keep the box sweep. It reads a start inside a box corner as clear, which stalls bodies on seam jambs.
   const hits = (wall: Rect, dx: number, dy: number) => arena ? diskHit(start, dx, dy, wall, radius) : wallHit(start, dx, dy, wall, radius) !== null;

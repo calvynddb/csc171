@@ -66,7 +66,12 @@ test('early late failed and absent workers commit the same local plan', () => {
   assert.equal(calls,1,'every later chunk came from the cache');
   const late = fakeWorker();
   let seen = 0;
-  const latePlans = walk(start(() => late.worker),() => { while (seen < late.sent.length-1) late.reply(late.sent[seen++]); });
+  const delayed = start(() => late.worker);
+  walk(delayed,() => { while (seen < late.sent.length-1) late.reply(late.sent[seen++]); });
+  // A late live worker now defers the commit until its reply arrives.
+  late.reply(late.sent.at(-1)!);
+  delayed.step({});
+  const latePlans = plans(delayed);
   const broken = fakeWorker();
   const failed = start(() => broken.worker);
   broken.worker.onerror!(null);
@@ -119,9 +124,9 @@ test('only future requests receive a closed-window profile', () => {
 });
 
 test('retreat and final lookahead neither rewrite terrain nor request chunk 24', () => {
-  const {worker,sent} = fakeWorker();
+  const {worker,sent,reply} = fakeWorker();
   const controller = start(() => worker);
-  for (let index=0; index<24; index++) visit(controller,index);
+  for (let index=0; index<24; index++) { reply(sent.at(-1)!); visit(controller,index); }
   const before = plans(controller), count = sent.length;
   for (let index=23; index>=0; index--) visit(controller,index);
   for (let index=0; index<24; index++) visit(controller,index);
