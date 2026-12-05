@@ -1,7 +1,7 @@
 import { ENEMIES, AFFIXES, PERKS, ITEMS, WEAPONS } from './content.ts';
 import type { Weapon, Perk, Kind, Affix, Build, Reward, Tactic, Tool } from './content.ts';
 import type { Profile } from './profile.ts';
-import { roomBudget, lossTarget, scaleFor, SETTINGS } from './difficulty.ts';
+import { roomBudget, lossTarget, scaleFor, SETTINGS, STRIP_SETTINGS } from './difficulty.ts';
 export type { Weapon, Perk, Kind } from './content.ts';
 
 export interface Spawn extends Point { kind:Kind; affix:Affix|null }
@@ -11,7 +11,7 @@ export interface RoomPlan { shell:Shell; cover:number; walls:Rect[]; waves:Wave[
 export interface PlanRequest { seed:number; runId:number; revision:number; depth:number; build:Build; profile:Profile;
   frozen:(RoomPlan|null)[]; adaptiveBudget:boolean; budgetBias:number;
   /** Set only when true: requestKey hashes the request, so a false value would reseed live plans. */
-  experiment?:boolean; skillAware?:boolean }
+  experiment?:boolean; skillAware?:boolean; difficulty?:2 }
 export interface StretchPlan { key:string; depth:number; revision:number; rooms:[RoomPlan,RoomPlan,RoomPlan];
   offers:[Reward,Reward,Reward]; energy:number; proposals:number; legalProposals:number; fallback:boolean; uphill?:number }
 export type Planner = (req:PlanRequest) => StretchPlan;
@@ -181,14 +181,47 @@ const WEAPON_IDS=Object.keys(WEAPONS) as Weapon[];
 export const PREDICTOR_FEATURES=['threat',...WEAPON_IDS.map(weapon => 'base:'+weapon)];
 // Fitted by scripts/calibrate-predictor.ts against scripted bots, not human players.
 export const PREDICTOR_COEFFICIENTS:readonly number[] = SETTINGS.predictor;
-export function predictorFeatures(room:RoomPlan,req:PlanRequest):number[] {
+export const PREDICTOR2_FEATURES=['bias',...WEAPON_IDS.map(weapon => 'threat:'+weapon),'exposure','early','open','chokes','noOpening'];
+const ROUTE=[100,180,260,340].flatMap(y => [200,400,600].map(x => ({x,y})));
+const LANE_XS=[80,240,400,560,720];
+export function lanes(walls:Rect[]):number {
+  const {reaches}=layoutFor(walls);
+  return LANE_XS.filter(x => reaches({x,y:HEIGHT/2})).length;
+}
+/** Cost-weighted mean over spawns of the visible fraction of reachable route points. */
+export function exposureShare(room:RoomPlan):number {
+  const route=ROUTE.filter(layoutFor(room.walls).reaches);
+  let sum=0,cost=0;
+  for (const spawn of allSpawns(room)) {
+    sum+=spawnCost(spawn)*route.filter(p => !blocked(spawn,p,room.walls)).length/Math.max(1,route.length);
+    cost+=spawnCost(spawn);
+  }
+  return cost ? sum/cost : 0;
+}
+function pressureFor(req:PlanRequest):(spawn:Spawn)=>number {
   const weights=weightsFor(req.profile,req.build), scale=scaleFor(req.depth);
-  const pressure=(spawn:Spawn) => spawnCost(spawn)*scale.damage*(1+0.6*Math.max(0,...tags(spawn).map(t => weights[t])));
+  return spawn => spawnCost(spawn)*scale.damage*(1+0.6*Math.max(0,...tags(spawn).map(t => weights[t])));
+}
+/** Every non-bias feature is a product with threat, so an empty room predicts the bias only. */
+function predictorFeatures2(room:RoomPlan,req:PlanRequest):number[] {
+  const pressure=pressureFor(req),spawns=allSpawns(room),route=ROUTE.filter(layoutFor(room.walls).reaches),n=Math.max(1,route.length);
+  const threat=spawns.reduce((sum,spawn) => sum+pressure(spawn),0)/10;
+  const exposure=spawns.reduce((sum,s) => sum+pressure(s)*route.filter(p => distance(s,p)<=320 && !blocked(s,p,room.walls)).length/n,0)/10;
+  const early=room.waves.slice(1).filter(wave => wave.trigger==='time').reduce((sum,wave) =>
+    sum+wave.spawns.reduce((total,s) => total+pressure(s),0)*clamp((14-wave.at)/8),0)/10;
+  const covered=route.filter(p => room.walls.some(w => distance(p,{x:clamp(p.x,w.x,w.x+w.w),y:clamp(p.y,w.y,w.y+w.h)})<=64)).length;
+  return [1,...WEAPON_IDS.map(weapon => weapon===req.build.weapon ? threat : 0),exposure,early,threat*(1-covered/n),
+    threat*(5-lanes(room.walls))/5,threat*(hasOpening(room,req.build.weapon) ? 0 : 1)];
+}
+export function predictorFeatures(room:RoomPlan,req:PlanRequest):number[] {
+  if (req.difficulty===2) return predictorFeatures2(room,req);
+  const pressure=pressureFor(req);
   const threat=allSpawns(room).reduce((sum,spawn) => sum+pressure(spawn),0)/10;
   return [threat,...WEAPON_IDS.map(weapon => weapon===req.build.weapon ? 1 : 0)];
 }
 export function predictLoss(room:RoomPlan,req:PlanRequest,features=predictorFeatures(room,req)):number {
-  const base=features.reduce((sum,value,index) => sum+value*PREDICTOR_COEFFICIENTS[index],0);
+  const coefficients:readonly number[]=req.difficulty===2 ? STRIP_SETTINGS.predictor : PREDICTOR_COEFFICIENTS;
+  const base=features.reduce((sum,value,index) => sum+value*coefficients[index],0);
   return clamp(base*req.profile.skill);
 }
 
