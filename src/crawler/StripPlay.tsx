@@ -9,11 +9,26 @@ import type { PlanWorker, StripController } from './stripPlanning.ts';
 import { recordStrip } from './stripReplay.ts';
 import { favouredSide, freshMemory, parseStripMemory, rememberRun, MEMORY_KEY } from './stripMemory.ts';
 import { STRIP_CHUNKS, SHRINE_REACH, chunkIndexAt, toWorld } from './strip.ts';
+import type { StripRun, WindowLog } from './strip.ts';
+import { STRIP_CONTENT } from './stripReplay.ts';
+import { STRIP_SETTINGS } from './difficulty.ts';
+import { PREDICTOR2_FEATURES } from './planner.ts';
 import { backingPoint, makeStripRenderer, rewardName, screenToWorld, stripCamera } from './render.ts';
 
 function download(controller:StripController) {
   const link=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(recordStrip(controller))],{type:'application/json'}));
   link.href=url; link.download='below-the-bell-strip-replay.json'; link.click(); URL.revokeObjectURL(url);
+}
+
+// Window rows from finished runs, kept so human play can be scored against the predictor.
+const WINDOW_KEY='btb-strip-windows';
+const logged=new WeakSet<StripRun>();
+function storedWindows():WindowLog[] { try { const rows=JSON.parse(localStorage.getItem(WINDOW_KEY)??'[]'); return Array.isArray(rows)?rows:[]; } catch { return []; } }
+function downloadWindows(run:StripRun) {
+  const data={version:1,strip:STRIP_CONTENT,predictor:STRIP_SETTINGS.version,featureNames:PREDICTOR2_FEATURES,
+    coefficients:STRIP_SETTINGS.predictor,windows:[...storedWindows(),...(logged.has(run)?[]:run.windows)]};
+  const link=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  link.href=url; link.download='below-the-bell-windows.json'; link.click(); URL.revokeObjectURL(url);
 }
 
 export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;memory:boolean}) {
@@ -76,9 +91,10 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
         if(controller.inputs.length>recorded) events.push(...game.events);
       }
       draw(run,events,game.paused?0:elapsed);
-      if(options.memory && !saved && (run.finished||game.status==='dead')) {
+      if(!saved && (run.finished||game.status==='dead')) {
         saved=true;
-        try { localStorage.setItem(MEMORY_KEY,JSON.stringify(rememberRun(options.memory,run))); } catch { /* Storage is optional. */ }
+        if(options.memory) try { localStorage.setItem(MEMORY_KEY,JSON.stringify(rememberRun(options.memory,run))); } catch { /* Storage is optional. */ }
+        try { localStorage.setItem(WINDOW_KEY,JSON.stringify([...storedWindows(),...run.windows])); logged.add(run); } catch { /* Storage is optional. */ }
       }
       if(now-lastHud>80) {
         lastHud=now; repaint();
@@ -127,6 +143,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
             <h2>{run!.finished?(game.boss?'The bell falls':'North marker reached'):game.status==='dead'?'The bell falls silent':'Paused'}</h2>
             <p>{over?`${game.message} Chunk ${run!.furthestChunk+1} of ${STRIP_CHUNKS} · ${game.kills} defeated`:'The tide waits.'}</p>
             {over && <button type="button" onClick={()=>download(controller!)}>Download replay (JSON)</button>}
+            {over && <button type="button" onClick={()=>downloadWindows(run!)}>Download window log (JSON)</button>}
             <button className="primary" autoFocus onClick={over?()=>setAttempt(n=>n+1):()=>togglePause.current()}>{over?'Restart':'Resume'}</button>
           </div></div>}
         </div>

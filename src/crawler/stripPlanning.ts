@@ -26,7 +26,7 @@ export function createStripController(seed:number, makeWorker:()=>PlanWorker|nul
     seed,runId:1,revision:index,depth:1,
     build:run ? structuredClone(run.game.player.build!) : {weapon:options.weapon ?? 'echo',perks:{},item:null,maxHp:100},
     profile:structuredClone(run?.game.profile ?? options.memory?.profile ?? EMPTY_PROFILE),
-    frozen:[null,null,null],adaptiveBudget:true,budgetBias:run?.game.roomState.budgetBias ?? 0,
+    frozen:[null,null,null],adaptiveBudget:true,budgetBias:run?.game.roomState.budgetBias ?? 0,difficulty:2,
   });
   const side = favouredSide(options.memory);
   function shape(index:number, result:StretchPlan, build:Build):StripCommit {
