@@ -4,7 +4,7 @@ import { AFFIXES, ENEMIES, PERKS, WEAPONS } from '../src/crawler/content.ts';
 import type { Tool, Weapon } from '../src/crawler/content.ts';
 import { roomBudget, scaleFor } from '../src/crawler/difficulty.ts';
 import { collides, distance } from '../src/crawler/geometry.ts';
-import { anneal, ENTRY, hasOpening, legalRoom, planStretch, requestKey } from '../src/crawler/planner.ts';
+import { anneal, ENTRY, hasOpening, legalRoom, planStretch, requestKey, stretchProblem } from '../src/crawler/planner.ts';
 import type { PlanRequest, RoomPlan, Spawn } from '../src/crawler/planner.ts';
 import { EMPTY_PROFILE } from '../src/crawler/profile.ts';
 
@@ -132,6 +132,46 @@ test('late depths and adaptive bounds retain legal waves', () => {
     const plan = planStretch(req);
     assert.deepEqual(plan.rooms.map(room => room.budget), [...budgets]);
     assert.ok(plan.rooms.every(room => legalRoom(room, req.build)));
+  }
+});
+
+test('minimum adaptive budget keeps counters and raises only infeasible rooms minimally', () => {
+  for (const difficulty of [undefined, 2] as const) for (const weapon of weapons) {
+    const base = request(171, weapon);
+    for (const profile of [base.profile, { ...base.profile, rooms: 18, range: { close: 0, mid: 0, far: 1 }, strafeCW: 1 }]) {
+      const req: PlanRequest = {
+        ...base, profile, adaptiveBudget: true, budgetBias: -3, ...(difficulty ? { difficulty } : {}),
+      };
+      const plan = planStretch(req);
+      const problem = stretchProblem(req);
+      const label = `${weapon}, difficulty ${difficulty ?? 1}, observed rooms ${profile.rooms}`;
+      const raised = weapon === 'chakram' || (weapon === 'lance' && profile.rooms > 0);
+      const repaired = raised || weapon === 'reed';
+      assert.deepEqual(problem.initial.rooms.map(room => room.budget), [raised ? 4 : 3, 4, 5], label);
+      assert.notEqual(problem.evaluate(problem.initial), null, label);
+      for (const room of [...problem.initial.rooms, ...plan.rooms]) {
+        assert.deepEqual(room.counters, problem.counters, label);
+      }
+      if (repaired) {
+        assert.equal(plan.rooms[0].budget, raised ? 4 : 3, label);
+        assert.ok(counterSpawns(problem.initial.rooms[0]).length > 0, label);
+        assert.ok(counterSpawns(plan.rooms[0]).length > 0, label);
+      }
+      if (raised) {
+        // At cost three, the counter cap permits only one cost-one mudskipper.
+        // Every remaining enemy costs at least two, forcing separate waves and
+        // preventing the same-wave opening that lance and chakram require.
+        const lower = structuredClone(problem.initial.rooms[0]);
+        lower.budget--;
+        lower.waves[0].spawns.pop();
+        assert.equal(cost(lower.waves[0].spawns[0]), 1, label);
+        assert.ok(counterSpawns(lower).length > 0, label);
+        assert.equal(hasOpening(lower, weapon), false, label);
+        assert.equal(legalRoom(lower, req.build), false, label);
+      }
+      assert.ok(plan.rooms.every(room => legalRoom(room, req.build)));
+      assert.ok(Number.isFinite(plan.energy));
+    }
   }
 });
 

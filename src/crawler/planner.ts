@@ -403,15 +403,34 @@ export function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[])
 function cloneRoom(room:RoomPlan):RoomPlan {
   return {...room,waves:room.waves.map(wave => ({...wave,spawns:wave.spawns.map(spawn => ({...spawn}))}))};
 }
-function seedStretch(req:PlanRequest,make:(slot:0|1|2,low:boolean)=>RoomPlan,counters:Tactic[]):{initial:Stretch,fallback:boolean} {
+function seedStretch(req:PlanRequest,make:(slot:0|1|2,low:boolean,budget?:number)=>RoomPlan,counters:Tactic[]):{initial:Stretch,fallback:boolean,repaired:number[]} {
   let rooms=([0,1,2] as const).map(slot => req.frozen[slot] ?? stamp(make(slot,false),req)) as Stretch['rooms'];
   let initial:Stretch={rooms,offers:seedOffers(rooms[2],req)};
   let fallback=false;
+  const repaired:number[]=[];
   if (stretchEnergy(initial,req,counters)===null) {
     rooms=([0,1,2] as const).map(slot => req.frozen[slot] ?? stamp(make(slot,true),req)) as Stretch['rooms'];
     initial={rooms,offers:seedOffers(rooms[2],req)}; fallback=true;
+    if (stretchEnergy(initial,req,counters)===null) {
+      rooms=rooms.map((room,index) => {
+        if (req.frozen[index] || isLegal(room,req.build)) return room;
+        repaired.push(index);
+        for (let budget=room.budget;budget<=40;budget++) {
+          const candidate=budget===room.budget ? room : stamp(make(index as 0|1|2,true,budget),req);
+          if (isLegal(candidate,req.build) && (!counters.length || counterShare(candidate)>0)) return candidate;
+          // Cross-wave openings can work at the original cost with a different socket.
+          for (const pad of layoutFor(candidate.walls).pads) {
+            const moved=cloneRoom(candidate);
+            Object.assign(moved.waves[1].spawns[0],pad);
+            if (isLegal(moved,req.build) && (!counters.length || counterShare(moved)>0)) return stamp(moved,req);
+          }
+        }
+        return room;
+      }) as Stretch['rooms'];
+      initial={rooms,offers:seedOffers(rooms[2],req)};
+    }
   }
-  return {initial,fallback};
+  return {initial,fallback,repaired};
 }
 export function finish(req:PlanRequest,key:string,stretch:Stretch,counters:Tactic[],fallback:boolean):StretchPlan {
   return {key,depth:req.depth,revision:req.revision,...stretch,energy:stretchEnergy(stretch,req,counters) ?? 0,proposals:0,legalProposals:0,fallback};
@@ -419,14 +438,14 @@ export function finish(req:PlanRequest,key:string,stretch:Stretch,counters:Tacti
 export const planRules:Planner = req => {
   // Heuristic baseline from the same lookup tables as planStretch: roomBudget/budgetFor, PREFERRED, COUNTER_KINDS, squad.
   const key=requestKey(req),counters=relevantTactics(req);
-  const {initial,fallback}=seedStretch(req,(slot,low) => seedRoom(req,slot,counters,low),counters);
+  const {initial,fallback}=seedStretch(req,(slot,low,budget) => seedRoom(req,slot,counters,low,undefined,budget),counters);
   return finish(req,key,initial,counters,fallback);
 };
 export interface StretchProblem { key:string; counters:Tactic[]; initial:Stretch; fallback:boolean; mutable:number[];
   evaluate:(s:Stretch)=>number|null; propose:(s:Stretch,rng:()=>number,i:number)=>Stretch }
 export function stretchProblem(req:PlanRequest):StretchProblem {
   const key=requestKey(req),counters=relevantTactics(req),mutable=[0,1,2].filter(index => !req.frozen[index]);
-  const {initial,fallback}=seedStretch(req,(slot,low) => seedRoom(req,slot,counters,low),counters);
+  const {initial,fallback,repaired}=seedStretch(req,(slot,low,budget) => seedRoom(req,slot,counters,low,undefined,budget),counters);
   const pool=rewardPool(req.build);
   const propose=(current:Stretch,rng:()=>number):Stretch => {
     const pick=(count:number) => Math.floor(rng()*count),move=pick(req.difficulty===2 ? 11 : 9),slot=mutable[pick(mutable.length)];
@@ -480,7 +499,8 @@ export function stretchProblem(req:PlanRequest):StretchProblem {
     return room.budget<Math.ceil(spend.low*budget) || room.budget>Math.min(40,Math.floor(spend.high*budget));
   };
   const evaluate=(candidate:Stretch) => candidate.rooms.some((room,i) => !req.frozen[i] &&
-    ((req.experiment && counterShare(room)>caps[i]) || (req.difficulty===2 && overspent(room,i))))
+    ((repaired.includes(i) && (room.budget!==initial.rooms[i].budget || (counters.length>0 && counterShare(room)===0))) ||
+      (req.experiment && counterShare(room)>caps[i]) || (req.difficulty===2 && !repaired.includes(i) && overspent(room,i))))
     ? null : stretchEnergy(candidate,req,counters);
   return {key,counters,initial,fallback,mutable,evaluate,propose};
 }
@@ -498,9 +518,9 @@ export const planPerformance:Planner = req => {
   const key=requestKey(req),{profile}=req,target=lossTarget(req.depth,1);
   const band=profile.rooms===0 ? 'medium' : profile.lossFraction>SETTINGS.performance.lossHigh*target || profile.clearTime>SETTINGS.performance.slowClear ? 'easy' :
     profile.lossFraction<SETTINGS.performance.lossLow*target && profile.clearTime<SETTINGS.performance.fastClear ? 'hard' : 'medium';
-  const make=(slot:0|1|2,low:boolean):RoomPlan => {
+  const make=(slot:0|1|2,low:boolean,budget=budgetFor(req,slot)):RoomPlan => {
     const rng=makeRng(req.seed,`catalog-${req.depth}-${slot}`),start=Math.floor(rng()*SHELLS.length);
-    const pressure=low || band==='easy' || (band==='medium' && rng()<0.5), budget=budgetFor(req,slot);
+    const pressure=low || band==='easy' || (band==='medium' && rng()<0.5);
     // Default pad order: weapon compatibility comes only from legalRoom.
     const neutral:PlanRequest={...req,build:{...req.build,weapon:'echo'}};
     for (let step=0;step<SHELLS.length;step++) {
