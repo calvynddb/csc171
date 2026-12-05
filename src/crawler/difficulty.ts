@@ -29,12 +29,12 @@ export const SETTINGS = deepFreeze({
   predictor:[0.23587,0.18163,0.12346,0,0.08568,0.62837,0.46038],
 });
 export const STRIP_SETTINGS = deepFreeze({
-  version:'p2-0', biasCap:0.05, spend:{low:0.5,high:1.5}, engage:320,
+  version:'p2-2', biasCap:0.05, spend:{low:0.5,high:1.5}, engage:320,
   // 6, not 9: the --probe gate (over 4 s per run).
   run:{chunks:6, maxSeconds:180},
   seeds:{fit:span(1,18), dev:span(1001,1024), heldOut:span(3001,3024)},
-  // order = PREDICTOR2_FEATURES; round-0 provisional values, replaced in 2.6
-  predictor:[0.02,0.236,0.236,0.236,0.236,0.236,0.236,0,0,0,0,0],
+  // order = PREDICTOR2_FEATURES; fitted by scripts/strip-calibrate.ts (round 2) against scripted bots
+  predictor:[0.05,0.09959,0.06278,0.04922,0.2986,1.3474,0.75675,0,0.03652,0.06977,0,0],
 });
 export function roomBudget(depth:number, slot:0|1|2): number { const b=SETTINGS.budget; return Math.min(b.cap,b.base + Math.floor(b.perDepth*(depth - 1)) + slot); }
 export function lossTarget(depth:number, slot:0|1|2): number { const t=SETTINGS.target; return Math.min(t.cap,t.base + t.perDepth*(depth - 1))*t.slot[slot]; }
