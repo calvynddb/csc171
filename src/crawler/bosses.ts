@@ -1,6 +1,6 @@
 import type { BossId, Kind } from './content.ts';
 import type { BossAction } from './champion.ts';
-import { aimAngle, angleDelta, bossTiming, chooseBossAction, scriptedBossAction, CHARGE_RADIUS, PULSE_BAND, PULSE_GAP, TOLL_DELAYS, TOLL_TRAVEL, VOLLEY_SPREAD } from './champion.ts';
+import { aimAngle, angleDelta, bossTiming, chooseBossAction, mctsBossAction, scriptedBossAction, CHARGE_RADIUS, PULSE_BAND, PULSE_GAP, TOLL_DELAYS, TOLL_TRAVEL, VOLLEY_SPREAD } from './champion.ts';
 import type { Point, Rect } from './planner.ts';
 import { HEIGHT, WIDTH } from './planner.ts';
 import type { Game } from './simulation.ts';
@@ -131,7 +131,8 @@ function commitAction(game:Game, boss:Boss, state:BossState):void {
     player:game.player,walls:game.walls,incoming:game.projectiles.filter(shot => shot.owner === 'player' && distance(shot,boss) < 250).length,
     cooldowns:boss.cooldowns,lastActions:boss.lastActions,legal,
   };
-  const decision = game.bossPolicy === 'script' ? scriptedBossAction(snapshot) : chooseBossAction(snapshot,game.profile);
+  const decision = game.bossPolicy === 'script' ? scriptedBossAction(snapshot) :
+    game.bossPolicy === 'mcts' ? mctsBossAction(snapshot,game.profile) : chooseBossAction(snapshot,game.profile);
   game.onBossDecision?.(snapshot,decision);
   boss.action = decision.action;
   boss.lastActions = [...boss.lastActions.slice(-1),boss.action];

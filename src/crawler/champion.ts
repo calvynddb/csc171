@@ -206,7 +206,12 @@ function prepare(s:BossSnapshot, action:BossAction, walls:Rect[], lead:number) {
   return {action,timing,angle,dir,stride,rings,rays,lanes,repeats};
 }
 
+export const ROLLOUTS = {count:0};
+/** Mutable on purpose: champion-check sets it to the measured minimax mean. */
+export const MCTS = {rollouts:81};
+
 function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, cover:Point|null, walls:Rect[]) {
+  ROLLOUTS.count++;
   const {action,timing,angle,dir,stride,rings,rays,lanes,repeats} = model;
   const player = {...s.player}, boss = {x:s.boss.x,y:s.boss.y};
   const moving = replyVector(reply,player,boss,cover);
@@ -288,6 +293,15 @@ function choices(s:BossSnapshot):BossAction[] {
   return ACTION_ORDER.filter(action => s.legal.includes(action) && (s.cooldowns[action] ?? 0) <= 1e-8);
 }
 
+/** The state one exchange later, as both searches see it. */
+function followState(s:BossSnapshot, model:ReturnType<typeof prepare>, result:ReturnType<typeof rollout>):BossSnapshot {
+  const cooldowns = {...s.cooldowns,[model.action]:model.timing.cooldown};
+  for (const key of ACTION_ORDER) cooldowns[key] = Math.max(0,(cooldowns[key] ?? 0)-result.elapsed);
+  const bodies = s.bodies.map(body => body.x === s.boss.x && body.y === s.boss.y ? result.boss : body);
+  return {...s,boss:result.boss,bodies,player:result.player,cooldowns,incoming:0,
+    hpFraction:Math.max(0,s.hpFraction-result.taken),lastActions:[...s.lastActions.slice(-1),model.action]};
+}
+
 function nextValue(s:BossSnapshot, profile:Profile, walls:Rect[], lead:number, cutoff:number):number {
   const {replies,cover} = repliesFor(s,profile,walls);
   let best = -Infinity;
@@ -334,12 +348,7 @@ export function chooseBossAction(s:BossSnapshot, profile:Profile):Decision {
     for (const {reply,result} of outcomes) {
       let follow = 0;
       if (plies === 2 && result.player.hp > 0) {
-        const cooldowns = {...s.cooldowns,[candidate]:model.timing.cooldown};
-        for (const key of ACTION_ORDER) cooldowns[key] = Math.max(0,(cooldowns[key] ?? 0)-result.elapsed);
-        const bodies = s.bodies.map(body => body.x === s.boss.x && body.y === s.boss.y ? result.boss : body);
-        follow = nextValue({...s,boss:result.boss,bodies,player:result.player,cooldowns,incoming:0,
-          hpFraction:Math.max(0,s.hpFraction-result.taken),lastActions:[...s.lastActions.slice(-1),candidate]},profile,walls,lead,
-          2*(worst-result.value));
+        follow = nextValue(followState(s,model,result),profile,walls,lead,2*(worst-result.value));
       }
       row[reply] = result.value+0.5*follow;
       worst = Math.min(worst,row[reply]);
@@ -350,4 +359,53 @@ export function chooseBossAction(s:BossSnapshot, profile:Profile):Decision {
     if (worst > best || (worst === best && index < bestIndex)) { action = candidate; best = worst; bestIndex = index; }
   }
   return {action,aimOffset:action === 'charge' ? lead : 0,replies,table,plies};
+}
+
+interface Visits { n:number; sum:number }
+interface MaxNode { s:BossSnapshot; replies:Reply[]; cover:Point|null; actions:ActionNode[] }
+interface ActionNode extends Visits { model:ReturnType<typeof prepare>; replies:ReplyNode[] }
+interface ReplyNode extends Visits { reply:Reply; result?:ReturnType<typeof rollout>; next?:MaxNode }
+
+/** UCT over alternating boss (max) and reply (min) layers, to the same depth as the minimax. No RNG: ties go to list order. */
+export function mctsBossAction(s:BossSnapshot, profile:Profile, budget=MCTS.rollouts):Decision {
+  const walls = [...BOUNDARY,...s.walls];
+  const lead = Math.abs(profile.strafeCW) > 0.4 ? 0.25*Math.sign(profile.strafeCW) : 0;
+  const plies = s.phase2 || s.depth >= 4 ? 2 : 1;
+  const expand = (state:BossSnapshot):MaxNode => {
+    const {replies,cover} = repliesFor(state,profile,walls);
+    return {s:state,replies,cover,actions:choices(state).map(action => ({n:0,sum:0,model:prepare(state,action,walls,lead),
+      replies:replies.map(reply => ({n:0,sum:0,reply}))}))};
+  };
+  let used = 0, low = Infinity, high = -Infinity;
+  const select = <T extends Visits>(children:T[], sign:1|-1):T => {
+    const total = children.reduce((sum,child) => sum+child.n,0), c = 1.4*(high > low ? high-low : 1);
+    const score = (child:T) => child.n ? sign*child.sum/child.n+c*Math.sqrt(Math.log(total)/child.n) : Infinity;
+    return children.reduce((best,child) => score(child) > score(best) ? child : best);
+  };
+  const simulate = (node:MaxNode, action:ActionNode, reply:ReplyNode) => { used++; return rollout(node.s,action.model,reply.reply,node.cover,walls); };
+  const root = expand(s);
+  // A line that ends the player costs no new rollout on revisits, so iterations are bounded too.
+  for (let iteration=0; root.actions.length && used < budget && iteration < 4*budget; iteration++) {
+    const action = select(root.actions,1), reply = select(action.replies,-1);
+    const result = reply.result ?? simulate(root,action,reply);
+    if (plies === 2) reply.result = result;
+    let value = result.value;
+    const path:Visits[] = [action,reply];
+    if (plies === 2 && result.player.hp > 0 && used < budget) {
+      const next = reply.next ??= expand(followState(s,action.model,result));
+      if (next.actions.length) {
+        const second = select(next.actions,1), answer = select(second.replies,-1), follow = simulate(next,second,answer).value;
+        value += 0.5*follow;
+        path.push(second,answer);
+      }
+    }
+    low = Math.min(low,value); high = Math.max(high,value);
+    for (const node of path) { node.n++; node.sum += value; }
+  }
+  let chosen:ActionNode|undefined;
+  for (const action of root.actions) if (!chosen || action.n > chosen.n) chosen = action;
+  const action = chosen?.model.action ?? 'hold';
+  const table = Object.fromEntries(root.actions.map(a => [a.model.action,
+    Object.fromEntries(a.replies.filter(r => r.n).map(r => [r.reply,r.sum/r.n]))]));
+  return {action,aimOffset:action === 'charge' ? lead : 0,replies:root.replies,table,plies};
 }

@@ -46,7 +46,7 @@ export interface Game { seed:number; runId:number; revision:number; depth:number
   arena?:ArenaGeometry; parked?:Enemy[];
   cheats:{invulnerable?:boolean}; carry?:Carry; inputLatch:Record<'interact'|'pause'|'dodge'|'item'|'fire',boolean>; nextId:number; roomState:RoomState;
   /** Champion experiment hooks. */
-  bossPolicy?:'script'; onBossDecision?:(snapshot:BossSnapshot,decision:Decision)=>void }
+  bossPolicy?:'script'|'mcts'; onBossDecision?:(snapshot:BossSnapshot,decision:Decision)=>void }
 export interface DeathDetail { seed:number; runId:number; room:'combat'|'boss'; weapon:Weapon; perks:Partial<Record<Perk,number>>; item:Item|null; maxHp:number;
   killedBy:string; attack:string|null; enemies:string[]; damageTaken:number; damageTakenBy:Partial<Record<DamageSource,number>>; kills:number }
 export interface RoomLog { depth:number; slot:number; target:number; predicted:number; observed:number; cleared:boolean; time:number; fallback:boolean; counters:Tactic[]; death?:DeathDetail; weapon:Weapon; features:number[] }
