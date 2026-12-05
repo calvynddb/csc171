@@ -1,8 +1,9 @@
 /// <reference types="vite/client" />
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { WIDTH, HEIGHT } from './planner.ts';
 import type { Point } from './planner.ts';
-import { DT, DODGE_COOLDOWN, SHRINE_POINTS } from './simulation.ts';
+import { DT, SHRINE_POINTS } from './simulation.ts';
 import type { GameEvent } from './combat.ts';
 import { createStripController } from './stripPlanning.ts';
 import type { PlanWorker, StripController } from './stripPlanning.ts';
@@ -14,6 +15,28 @@ import { STRIP_CONTENT } from './stripReplay.ts';
 import { STRIP_SETTINGS } from './difficulty.ts';
 import { PREDICTOR2_FEATURES } from './planner.ts';
 import { backingPoint, makeStripRenderer, rewardName, screenToWorld, stripCamera } from './render.ts';
+import type { RenderSettings } from './render.ts';
+import { WEAPONS, PERKS, ITEMS } from './content.ts';
+import type { Perk } from './content.ts';
+
+export function GameMenu({label,children}:{label:string;children:ReactNode}) {
+  const panel=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const before=document.activeElement as HTMLElement|null;
+    const menu=panel.current!;
+    const controls=()=>Array.from(menu.querySelectorAll<HTMLElement>('button:not(:disabled), summary, [tabindex="0"]')).filter(el=>el.getClientRects().length>0);
+    controls()[0]?.focus({preventScroll:true});
+    const trap=(event:KeyboardEvent)=>{
+      if(event.key!=='Tab') return;
+      const available=controls(), first=available[0], last=available[available.length-1];
+      if(event.shiftKey&&document.activeElement===first) { event.preventDefault(); last?.focus(); }
+      else if(!event.shiftKey&&document.activeElement===last) { event.preventDefault(); first?.focus(); }
+    };
+    menu.addEventListener('keydown',trap);
+    return ()=>{ menu.removeEventListener('keydown',trap); if(before?.isConnected) before.focus({preventScroll:true}); };
+  },[]);
+  return <div className="veil"><div ref={panel} role="dialog" aria-modal="true" aria-label={label} className="dialog">{children}</div></div>;
+}
 
 function download(controller:StripController) {
   const link=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(recordStrip(controller))],{type:'application/json'}));
@@ -31,7 +54,7 @@ function downloadWindows(run:StripRun) {
   link.href=url; link.download='below-the-bell-windows.json'; link.click(); URL.revokeObjectURL(url);
 }
 
-export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;memory:boolean}) {
+export default function StripPlay({seed,tide,memory,settings,reduced,onTitle}:{seed:number;tide:boolean;memory:boolean;settings:RenderSettings;reduced:boolean;onTitle:()=>void}) {
   const canvas=useRef<HTMLCanvasElement>(null);
   const current=useRef<StripController|null>(null), togglePause=useRef(()=>{});
   const [attempt,setAttempt]=useState(0);
@@ -45,7 +68,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
     let saved=false;
     const controller=createStripController(seed,()=>new Worker(new URL('./planning.worker.ts',import.meta.url),{type:'module'}) as unknown as PlanWorker,undefined,options);
     const run=controller.run, game=run.game;
-    const draw=makeStripRenderer(surface,{flash:true,motion:false});
+    const draw=makeStripRenderer(surface,settings);
     const keys=new Set<string>(), tapped=new Set<string>();
     let mouseDown=false, pointer:Point|undefined, last=performance.now(), debt=0, frame=0, lastHud=0;
     current.current=controller;
@@ -61,7 +84,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
     function down(e:KeyboardEvent) {
       if(e.ctrlKey||e.metaKey||e.altKey) return;
       if(e.code==='Escape'||e.code==='KeyP') { e.preventDefault(); if(!e.repeat) togglePause.current(); return; }
-      if(!['KeyW','KeyA','KeyS','KeyD','KeyE','Space'].includes(e.code)) return;
+      if(!['KeyW','KeyA','KeyS','KeyD','KeyE','KeyQ','Space'].includes(e.code)) return;
       if(game.paused||game.status==='dead'||run.finished) return;
       e.preventDefault();
       if(!keys.has(e.code) && !e.repeat) tapped.add(e.code);
@@ -84,7 +107,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
         const recorded=controller.inputs.length;
         controller.step({
           moveX:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),moveY:Number(keys.has('KeyS'))-Number(keys.has('KeyW')),
-          aimX:world?.x,aimY:world?.y,fire:mouseDown,dodge:tapped.has('Space'),interact:tapped.has('KeyE')||keys.has('KeyE'),
+          aimX:world?.x,aimY:world?.y,fire:mouseDown,dodge:tapped.has('Space'),interact:tapped.has('KeyE')||keys.has('KeyE'),item:tapped.has('KeyQ'),
         });
         tapped.clear(); debt-=DT;
         // A finished or dead run records nothing, so its last events are not replayed here.
@@ -126,43 +149,34 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
   const side=favouredSide(controller?.options.memory ?? null);
   const here=run && p ? run.chunks[chunkIndexAt(p.y)] : undefined;
   const near=here?.landmark==='shrine' && !here.used ? SHRINE_POINTS.findIndex(point=>{ const at=toWorld(here.index,point); return Math.hypot(at.x-p!.x,at.y-p!.y)<SHRINE_REACH; }) : -1;
-  return <main className="crawler">
-    <header className="mast">
-      <div className="identity"><h1>Below the Bell</h1><span className="edition">Northbound strip</span></div>
-      <div className="actions">
-        <button onClick={()=>togglePause.current()} disabled={!run||over}>{game?.paused?'Resume':'Pause'}</button>
-        <button onClick={()=>setAttempt(n=>n+1)}>Restart</button>
-      </div>
-    </header>
-    <div className="play-layout">
-      <section className="play-area" aria-label="Dungeon">
-        <div className="viewport">
-          <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} tabIndex={0} aria-label="Strip game area. Move with WASD, aim with the mouse, hold to fire, Space to dodge, Escape to pause."/>
-          {!run && <div className="veil"><p role="status">Charting the passage…</p></div>}
-          {game && (game.paused||over) && <div className="veil"><div role="dialog" aria-modal="true" aria-label={over?'Run ended':'Paused'} className="dialog">
-            <h2>{run!.finished?(game.boss?'The bell falls':'North marker reached'):game.status==='dead'?'The bell falls silent':'Paused'}</h2>
-            <p>{over?`${game.message} Chunk ${run!.furthestChunk+1} of ${STRIP_CHUNKS} · ${game.kills} defeated`:'The tide waits.'}</p>
-            {over && <button type="button" onClick={()=>download(controller!)}>Download replay (JSON)</button>}
-            {over && <button type="button" onClick={()=>downloadWindows(run!)}>Download window log (JSON)</button>}
-            <button className="primary" autoFocus onClick={over?()=>setAttempt(n=>n+1):()=>togglePause.current()}>{over?'Restart':'Resume'}</button>
-          </div></div>}
-        </div>
-        <div className="instruction"><div><strong>{near>=0 ? `E · Take ${rewardName(here!.offers![near])} + heal` : 'Reach the north marker'}</strong><p>You can continue north while enemies are alive, or turn back.</p>{side && <p>The dungeon remembers: the {side} lane is fortified.</p>}</div></div>
-      </section>
-      <aside className="kit" aria-label="Player status">
-        <h2>Field kit</h2>
-        {p && <div className="vitals">
-          <div className="stat"><span>Health</span><b>{Math.ceil(p.hp)}<small> / {p.maxHp}</small></b></div>
-          <div className="meter health" role="meter" aria-label="Health" aria-valuenow={p.hp} aria-valuemin={0} aria-valuemax={p.maxHp}><i style={{width:`${p.hp/p.maxHp*100}%`}}/></div>
-          <div className="stat"><span>Dodge</span><b className="ready">{p.dodgeCooldown>0?`${p.dodgeCooldown.toFixed(1)}s`:'Ready'}</b></div>
-          <div className="meter dodge"><i style={{width:`${100*(1-p.dodgeCooldown/DODGE_COOLDOWN)}%`}}/></div>
-          <div className="stat"><span>Progress</span><b>{chunkIndexAt(p.y)+1}<small> / {STRIP_CHUNKS}</small></b></div>
-          <progress aria-label="Progress north" max={STRIP_CHUNKS} value={chunkIndexAt(p.y)+1}/>
-          {tide && <div className="stat"><span>Water behind</span><b>{Math.max(0,Math.round(run!.tideY-p.y))}<small> px</small></b></div>}
-        </div>}
-        <div className="item"><div className="category">Weapon</div><p>Echo Bell</p></div>
-      </aside>
-    </div>
-    <footer className="controls" aria-label="Controls"><span><kbd>W A S D</kbd>Move</span><span><kbd>Mouse</kbd>Aim</span><span><kbd>Hold LMB</kbd>Fire</span><span><kbd>Space</kbd>Dodge</span><span><kbd>E</kbd>Take offering</span><span><kbd>Esc</kbd>Pause</span></footer>
-  </main>;
+  const build=p?.build;
+  return <main className="crawler"><div className="viewport">
+    <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} tabIndex={0} aria-label="Northbound descent. Move with WASD, aim with the mouse, hold to fire, Space to dodge, E to take an offering, Q to use item, Escape to pause."/>
+    {!run && <div className="veil"><p role="status">Charting the passage…</p></div>}
+    {run&&!game?.paused&&!over && <button className="pause-button" onClick={()=>togglePause.current()}><span aria-hidden="true">Ⅱ</span> Pause <kbd>Esc</kbd></button>}
+    <p className="sr-only" role="status">Health {Math.ceil(p?.hp??0)} of {p?.maxHp??100}. Passage {p?chunkIndexAt(p.y)+1:1} of {STRIP_CHUNKS}. {near>=0?`E to take ${rewardName(here!.offers![near])} and heal`:'Reach the bell chamber.'}</p>
+    {game&&(game.paused||over) && <GameMenu label={over?'Run ended':'Paused'}>
+      <h2>{run!.finished?'The bell is silent':game.status==='dead'?'The bell falls silent':'Paused'}</h2>
+      <p>{over?`${game.message} Passage ${run!.furthestChunk+1} of ${STRIP_CHUNKS} · ${game.kills} defeated`:'The tide waits.'}</p>
+      <button className="primary" onClick={over?()=>setAttempt(n=>n+1):()=>togglePause.current()}>{over?'Descend again':'Resume descent'}</button>
+      {!over && <div className="settings" aria-label="Game settings">
+        <button onClick={()=>{ settings.flash=!settings.flash; refresh(n=>n+1); }} aria-pressed={settings.flash}>Flashing {settings.flash?'on':'off'}</button>
+        <button disabled={reduced} onClick={()=>{ settings.motion=!settings.motion; refresh(n=>n+1); }} aria-pressed={settings.motion}>Motion {settings.motion?'on':'off'}</button>
+      </div>}
+      {reduced&&!over && <p className="menu-note">Reduced motion follows your device setting.</p>}
+      {!over && <details className="field-kit"><summary>Field kit & controls</summary>
+        <p>{build?WEAPONS[build.weapon].name:'Unarmed'} · {build?WEAPONS[build.weapon].description:''}</p>
+        {(Object.entries(build?.perks??{}) as [Perk,number][]).map(([perk,stacks])=><p key={perk}>{PERKS[perk].name}{stacks>1?` ×${stacks}`:''} · {PERKS[perk].description}</p>)}
+        {build?.item && <p>{ITEMS[build.item].name} · {p!.itemCooldown>0?`${p!.itemCooldown.toFixed(1)}s`:'Q ready'}</p>}
+        {here?.landmark==='shrine'&&!here.used && here.offers?.map((offer,i)=><p key={i}>{rewardName(offer)} · {offer.type==='perk'?PERKS[offer.perk].description:offer.type==='item'?ITEMS[offer.item].description:'Restore health'}</p>)}
+        <p>WASD move · Mouse aim & fire · Space dodge · E interact · Q item · Esc pause</p>
+        {side && <p>The dungeon remembers the {side} lane.</p>}
+      </details>}
+      {over && <details className="run-report"><summary>Run record</summary>
+        <button onClick={()=>download(controller!)}>Download replay</button>
+        <button onClick={()=>downloadWindows(run!)}>Download window log</button>
+      </details>}
+      <button className="text-button" onClick={onTitle}>Return to title</button>
+    </GameMenu>}
+  </div></main>;
 }

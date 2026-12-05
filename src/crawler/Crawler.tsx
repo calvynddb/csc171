@@ -2,28 +2,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { WIDTH, HEIGHT, planStretch, requestKey, PREDICTOR_COEFFICIENTS, PREDICTOR_FEATURES } from './planner.ts';
 import { SETTINGS } from './difficulty.ts';
-import type { Planner, Shell, StretchPlan } from './planner.ts';
-import { createGame, step, restart, equipWeapon, DT, DODGE_COOLDOWN, prompt, planRequest, stateHash } from './simulation.ts';
+import type { Planner, StretchPlan } from './planner.ts';
+import { createGame, step, restart, equipWeapon, DT, prompt, planRequest, stateHash } from './simulation.ts';
 import type { RoomLog } from './simulation.ts';
 import { UPGRADES, bank, buy, earnings, parseMeta } from './meta.ts';
 import type { Meta, Upgrade } from './meta.ts';
 import { WEAPONS, PERKS, ITEMS } from './content.ts';
 import type { Perk } from './content.ts';
 import type { GameEvent } from './combat.ts';
-import type { BossAction } from './champion.ts';
 import { tacticWeights } from './profile.ts';
 import { glyph, drawGallery } from './art.ts';
 import type { Glyph } from './art.ts';
-import { makeRenderer, nearbyRack, rewardName } from './render.ts';
+import { makeRenderer, makeTitleRenderer, nearbyRack, rewardName } from './render.ts';
 import type { RenderSettings } from './render.ts';
-import StripPlay from './StripPlay.tsx';
+import StripPlay, { GameMenu } from './StripPlay.tsx';
 import './crawler.css';
 
 const combatTitles = ['Flooded Passage','Lower Gallery','Belfry Approach'];
-const shortTitles = ['Landing','Passage','Gallery','Shrine','Approach','Chamber'];
-const shellNames: Partial<Record<Shell,string>> = { elbow:'Crooked gallery', court:'Pillar court', market:'Market aisles' };
-const actionNames: Partial<Record<BossAction,string>> = { pulse:'Radial pulse', shield:'Shielded approach', charge:'Charge', hold:'Reposition' };
-const bossNames = { keeper:'Bell Keeper', matron:'Matron', choir:'Choir' };
 const query=new URLSearchParams(location.search);
 const seedText=query.get('seed') ?? '';
 const seed=/^\d{1,10}$/.test(seedText) ? Number(seedText)>>>0 : 171;
@@ -77,17 +72,54 @@ function Icon({id,size=28}:{id:Glyph;size?:number}) {
   },[id]);
   return <canvas ref={ref} width={32} height={32} style={{width:size,height:size}} className="glyph" aria-hidden="true"/>;
 }
-function Key({children}:{children:string}) { return <kbd>{children}</kbd>; }
 function Gallery() {
   const ref=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{ const c=ref.current?.getContext('2d'); if(c) drawGallery(c); },[]);
   return <main className="crawler"><canvas ref={ref} width={800} height={784} className="gallery" aria-label="Sprite gallery"/></main>;
 }
 
-export default function Crawler() { return gallery ? <Gallery/> : query.get('mode')==='strip' ? <StripPlay seed={seed} tide={query.get('tide')!=='0'} memory={query.get('memory')!=='0'}/> : <Play/>; }
-function Play() {
+type Mode = 'strip'|'rooms';
+export default function Crawler() {
+  const [mode,setMode]=useState<Mode|null>(null);
+  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const settings=useRef<RenderSettings>({flash:!reduced,motion:!reduced});
+  useEffect(()=>{
+    const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const change=()=>{ setReduced(media.matches); settings.current.motion=!media.matches; if(media.matches) settings.current.flash=false; };
+    media.addEventListener('change',change);
+    return ()=>media.removeEventListener('change',change);
+  },[]);
+  const home=()=>setMode(null);
+  if(gallery) return <Gallery/>;
+  if(mode==='strip') return <StripPlay seed={seed} tide={query.get('tide')!=='0'} memory={query.get('memory')!=='0'} settings={settings.current} reduced={reduced} onTitle={home}/>;
+  if(mode==='rooms') return <Play settings={settings.current} reduced={reduced} onTitle={home}/>;
+  return <Title settings={settings.current} onStart={setMode}/>;
+}
+function Title({settings,onStart}:{settings:RenderSettings;onStart:(mode:Mode)=>void}) {
+  const canvas=useRef<HTMLCanvasElement>(null);
+  const preferred:Mode=query.get('mode')==='rooms'?'rooms':'strip';
+  useEffect(()=>{
+    const draw=makeTitleRenderer(canvas.current!,settings);
+    let frame=0, last=performance.now();
+    const loop=(now:number)=>{ draw(Math.min(0.1,(now-last)/1000)); last=now; frame=requestAnimationFrame(loop); };
+    frame=requestAnimationFrame(loop);
+    return ()=>cancelAnimationFrame(frame);
+  },[settings]);
+  return <main className="crawler title-screen"><div className="viewport">
+    <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} aria-hidden="true"/>
+    <section className="title-menu" aria-labelledby="game-title">
+      <h1 id="game-title">Below<br/>the Bell</h1>
+      <p>The river rises.<br/>The dungeon remembers.</p>
+      <div className="title-actions">
+        <button className="primary" autoFocus onClick={()=>onStart(preferred)}>{preferred==='strip'?'Begin descent':'Begin room descent'}<span aria-hidden="true">↵</span></button>
+        <button onClick={()=>onStart(preferred==='strip'?'rooms':'strip')}>{preferred==='strip'?'Room descent':'Seamless descent'}</button>
+      </div>
+    </section>
+    <p className="title-controls">WASD move · Mouse aim & fire · Space dodge · E interact · Q item · Esc pause</p>
+  </div></main>;
+}
+function Play({settings,reduced,onTitle}:{settings:RenderSettings;reduced:boolean;onTitle:()=>void}) {
   const planCache=useRef<{key:string;plan:StretchPlan}|null>(null), pending=useRef('');
-  const settings=useRef<RenderSettings>({flash:true,motion:!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
   // Uses the worker's plan when its key matches the request; otherwise plans synchronously.
   const planner:Planner=req=>{ const key=requestKey(req); return planCache.current?.key===key ? planCache.current.plan : planStretch(req); };
   const [meta]=useState(loadMeta);
@@ -117,7 +149,7 @@ function Play() {
   }
 
   useEffect(()=>{
-    const surface=canvas.current!, draw=makeRenderer(surface,settings.current);
+    const surface=canvas.current!, draw=makeRenderer(surface,settings);
     const keys=new Set<string>(), tapped=new Set<string>();
     let mouseDown=false, aimX:number|undefined, aimY:number|undefined;
     let previous={x:game.player.x,y:game.player.y}, last=performance.now(), debt=0, frame=0, lastHud=0;
@@ -225,6 +257,7 @@ function Play() {
     surface.addEventListener('pointermove',aim); surface.addEventListener('pointerdown',press);
     surface.addEventListener('lostpointercapture',release); window.addEventListener('pointerup',release);
     window.addEventListener('blur',autoPause); document.addEventListener('visibilitychange',visibility);
+    surface.focus({preventScroll:true});
     frame=requestAnimationFrame(loop);
     return ()=>{
       cancelAnimationFrame(frame); clear(); clearInput.current=()=>{};
@@ -237,12 +270,9 @@ function Play() {
     };
   },[game]);
 
-  const p=game.player, room=game.room, focus=nearbyRack(game), boss=game.boss;
+  const p=game.player, room=game.room, focus=nearbyRack(game);
   const weapon=p.build?.weapon, item=p.build?.item, perks=Object.entries(p.build?.perks??{}) as [Perk,number][];
-  const combat=room==='combat'||room==='boss';
-  const count=game.enemies.length, current=room==='combat'?[1,2,4][game.slot]:room==='landing'?0:room==='shrine'?3:5;
   const title=room==='combat'?combatTitles[game.slot]:room==='landing'?'Lantern Landing':room==='shrine'?'Tide Shrine':'Bell Chamber';
-  const mode=boss && boss.hp>0?'Champion':combat?(game.doorOpen?'Passage clear':`${count} ${count===1?'enemy':'enemies'}`):'Sanctuary';
   const objective=prompt(game);
   const note=room==='landing'?(focus?WEAPONS[focus.weapon].description:weapon?'Aim at the bell to try your weapon.':'Choose a starter. The arch seals your choice.') :
     room==='shrine'?'Take one offering and restore 25% of your max health.':game.plan&&!game.doorOpen?game.plan.opportunity:game.message;
@@ -251,59 +281,44 @@ function Play() {
     : '';
   const counters=game.status==='dead'?[...new Set(game.rooms.flatMap(r=>r.counters).concat(game.plan?.counters??[]))]:[];
   function startAgain() { try { localStorage.setItem(LOG_KEY,JSON.stringify([...storedRooms(),...game.rooms])); } catch { /* Storage is optional. */ } clearInput.current(); restart(game,metaRef.current); repaint(); canvas.current?.focus(); }
+  function returnToTitle() { try { localStorage.setItem(LOG_KEY,JSON.stringify([...storedRooms(),...game.rooms])); } catch { /* Storage is optional. */ } clearInput.current(); onTitle(); }
   function purchase(id:Upgrade) {
     const next=buy(metaRef.current,id); if(!next) return;
     metaRef.current=next; game.carry=next; saveMeta(next);
     if(game.room==='landing' && game.player.build) equipWeapon(game,game.player.build.weapon);
     repaint();
   }
-  return <main className="crawler">
-    <header className="mast">
-      <div className="identity"><span className="seal"><Icon id="bell" size={33}/></span><h1>Below the Bell</h1><span className="edition">Depth {game.depth}</span></div>
-      <div className="actions">
-        <button onClick={toggleAudio} aria-pressed={!quiet.current} aria-label={quiet.current?'Turn sound on':'Mute sound'} title={quiet.current?'Turn sound on':'Mute sound'}><span aria-hidden="true">{quiet.current?'♩':'♫'}</span><span>Sound {quiet.current?'off':'on'}</span></button>
-        <button onClick={()=>{ settings.current.flash=!settings.current.flash; repaint(); }} aria-pressed={settings.current.flash}>Flashing {settings.current.flash?'on':'off'}</button>
-        <button onClick={togglePause} disabled={game.status==='dead'}><span aria-hidden="true">{game.paused?'▷':'Ⅱ'}</span>{game.paused?'Resume':'Pause'}</button>
-      </div>
-    </header>
-    <div className="play-layout">
-      <section className="play-area" aria-label="Dungeon">
-        <div className="room-heading"><div><Icon id="lantern" size={28}/><h2>{title}</h2></div><span className="pips" aria-label={`Room ${game.slot+1} of 3`}>{[0,1,2].map(i=><i key={i} className={combat&&i<=game.slot?'on':''}/>)}</span><span className={'room-mode'+(combat&&!game.doorOpen?' hostile':'')}><i/>{mode}</span></div>
-        <div className="viewport">
-          <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} tabIndex={0} aria-label={`${title} game area. Move with WASD, aim with the mouse, hold to fire, Space to dodge, E to interact, Q to use item, Escape to pause.`}/>
-          {boss && boss.hp>0 && <div className="boss-bar"><strong>{bossNames[boss.id]}</strong><span>{boss.phase==='recover'?'Recovering':actionNames[boss.action]??boss.action}</span><meter min={0} max={boss.maxHp} value={boss.hp} aria-label={`${bossNames[boss.id]} health`}/>{boss.bodies.length>0 && <span className="bodies" aria-label="Bodies">{boss.bodies.map((b,i)=><i key={i} className={b.hp>0?'live':''} title={`Body ${i+1}: ${Math.ceil(b.hp)} HP`}/>)}</span>}</div>}
-          {(game.paused||game.status==='dead') && <div className="veil"><div role="dialog" aria-modal="true" aria-label={game.paused?'Paused':'Descent ended'} className="dialog">
-            <Icon id="bell" size={44}/><h2>{game.paused?'Paused':'The bell falls silent'}</h2>
-            <p>{game.paused?title:`Depth ${game.depth} · ${game.kills} defeated`}</p>
-            {game.status==='dead' && <p>Learned tactics {learned||'—'} · Counters {counters.join(', ')||'—'} · Best depth {Math.max(bestDepth(),game.depth)}</p>}
-            {game.status==='dead' && game.rooms.length>0 && <table className="rooms"><thead><tr><th>Depth</th><th>Room</th><th>Target</th><th>Predicted</th><th>Observed</th><th>Result</th><th>Time</th></tr></thead>
-              <tbody>{game.rooms.map((r,i)=><tr key={i}><td>{r.depth}</td><td>{r.death?.room==='boss'?'Bell':r.slot+1}</td><td>{r.target.toFixed(2)}</td><td>{r.predicted.toFixed(2)}</td><td>{r.observed.toFixed(2)}</td><td>{r.cleared?'Cleared':'Fell'}</td><td>{r.time.toFixed(1)}s</td></tr>)}</tbody></table>}
-            {game.status==='dead' && metaRef.current.death && <div className="fall"><p><b>This fall</b> · +{earnings(game)} shards</p><p>{deathText(metaRef.current.death)}</p></div>}
-            {game.status==='dead' && <Shop meta={metaRef.current} onBuy={purchase}/>}
-            {game.status==='dead' && <button type="button" onClick={()=>downloadRooms(game.rooms)}>Download room log (JSON)</button>}
-            <button className="primary" autoFocus onClick={game.paused?togglePause:startAgain}>{game.paused?'Resume descent':'Restart at landing'}</button>
-          </div></div>}
-        </div>
-        <div className="instruction"><span className="marker" aria-hidden="true">◇</span><div><strong>{objective}</strong><p>{note}</p></div></div>
-        <nav className="route" aria-label="Descent progress">{shortTitles.map((name,i)=><span key={name} className={i===current?'here':i<current?'passed':''} aria-current={i===current?'step':undefined}><i/>{name}</span>)}</nav>
-      </section>
-      <aside className="kit" aria-label="Player status">
-        <h2>Field kit</h2>
-        <div className="vitals">
-          <div className="stat"><Icon id="heart" size={19}/><span>Health</span><b>{Math.ceil(p.hp)}<small> / {p.maxHp}</small></b></div>
-          <div className="meter health" role="meter" aria-label="Health" aria-valuenow={p.hp} aria-valuemin={0} aria-valuemax={p.maxHp}><i style={{width:`${p.hp/p.maxHp*100}%`}}/></div>
-          <div className="stat"><Icon id="dodge" size={19}/><span>Dodge</span><b className="ready">{p.dodgeCooldown>0?`${p.dodgeCooldown.toFixed(1)}s`:'Ready'}</b></div>
-          <div className="meter dodge"><i style={{width:`${100*(1-p.dodgeCooldown/(DODGE_COOLDOWN*(p.build?.perks.undertow?0.65:1)*(1-0.08*(game.carry?.upgrades.stride??0))))}%`}}/></div>
-        </div>
-        <div className="item"><div className="category">Weapon</div><div className="item-title"><span className="socket"><Icon id={weapon??'empty'} size={31}/></span><strong>{weapon?WEAPONS[weapon].name:'Unarmed'}</strong></div><p>{weapon?WEAPONS[weapon].description:'Visit a rack to equip a weapon.'}</p></div>
-        <div className="item"><div className="category">Perks</div>{perks.length?perks.map(([perk,stacks])=><div key={perk} className="item-title"><span className="socket"><Icon id={perk} size={29}/></span><strong>{PERKS[perk].name}{stacks>1?` ×${stacks}`:''}</strong></div>):<p>Choose an offering at the Tide Shrine.</p>}</div>
-        {item && <div className="item"><div className="category">Active item</div><p>{ITEMS[item].name} · {p.itemCooldown>0?`${p.itemCooldown.toFixed(1)}s`:'Q ready'}</p></div>}
-        {room==='shrine'&&!game.shrineUsed && <div className="offers">{game.stretch?.offers.map((offer,i)=><p key={i}><b>{rewardName(offer)}</b> {offer.type==='perk'?PERKS[offer.perk].description:offer.type==='item'?ITEMS[offer.item].description:''}</p>)}</div>}
-        {game.plan && <div className="formation"><span className="category">Room</span><strong>{shellNames[game.plan.shell]??game.plan.shell}</strong></div>}
-        {room==='landing' && <div className="item"><div className="category">Upgrades</div><Shop meta={metaRef.current} onBuy={purchase}/>{metaRef.current.death && <p>Last fall: {deathText(metaRef.current.death)}</p>}</div>}
-        {learned && <p className="learned">The deep has learned: {[game.counterNote,learned].filter(Boolean).join(' · ')}</p>}
-      </aside>
-    </div>
-    <footer className="controls" aria-label="Controls"><span><Key>W A S D</Key>Move</span><span><Key>Mouse</Key>Aim</span><span><Key>Hold LMB</Key>Fire</span><span><Key>Space</Key>Dodge</span><span><Key>E</Key>Interact</span><span><Key>Q</Key>Item</span><span><Key>Esc</Key>Pause</span></footer>
-  </main>;
+  return <main className="crawler"><div className="viewport">
+    <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} tabIndex={0} aria-label={`${title}. ${objective}. Move with WASD, aim with the mouse, hold to fire, Space to dodge, E to interact, Q to use item, Escape to pause.`}/>
+    {!game.paused&&game.status!=='dead' && <button className="pause-button" onClick={togglePause}><span aria-hidden="true">Ⅱ</span> Pause <kbd>Esc</kbd></button>}
+    <p className="sr-only" role="status">{title}. Health {Math.ceil(p.hp)} of {p.maxHp}. {objective}. {note}</p>
+    {(game.paused||game.status==='dead') && <GameMenu label={game.status==='dead'?'Descent ended':'Paused'}>
+      <Icon id="bell" size={40}/>
+      <h2>{game.status==='dead'?'The bell falls silent':'Paused'}</h2>
+      <p>{game.status==='dead'?`Depth ${game.depth} · ${game.kills} defeated`:title}</p>
+      <button className="primary" onClick={game.status==='dead'?startAgain:togglePause}>{game.status==='dead'?'Restart at landing':'Resume descent'}</button>
+      {game.status!=='dead' && <div className="settings" aria-label="Game settings">
+        <button onClick={toggleAudio} aria-pressed={!quiet.current}>Sound {quiet.current?'off':'on'}</button>
+        <button onClick={()=>{ settings.flash=!settings.flash; repaint(); }} aria-pressed={settings.flash}>Flashing {settings.flash?'on':'off'}</button>
+        <button disabled={reduced} onClick={()=>{ settings.motion=!settings.motion; repaint(); }} aria-pressed={settings.motion}>Motion {settings.motion?'on':'off'}</button>
+      </div>}
+      {reduced&&game.status!=='dead' && <p className="menu-note">Reduced motion follows your device setting.</p>}
+      {game.status==='dead' && metaRef.current.death && <p>+{earnings(game)} shards · Best depth {Math.max(bestDepth(),game.depth)}</p>}
+      <details className="field-kit"><summary>Field kit{room==='landing'?' & upgrades':''}</summary>
+        <p>{weapon?WEAPONS[weapon].name:'Unarmed'} · {weapon?WEAPONS[weapon].description:'Visit a rack to equip a weapon.'}</p>
+        {perks.map(([perk,stacks])=><p key={perk}>{PERKS[perk].name}{stacks>1?` ×${stacks}`:''} · {PERKS[perk].description}</p>)}
+        {item && <p>{ITEMS[item].name} · {p.itemCooldown>0?`${p.itemCooldown.toFixed(1)}s`:'Q ready'}</p>}
+        {room==='shrine'&&!game.shrineUsed && game.stretch?.offers.map((offer,i)=><p key={i}>{rewardName(offer)} · {offer.type==='perk'?PERKS[offer.perk].description:offer.type==='item'?ITEMS[offer.item].description:''}</p>)}
+        {(room==='landing'||game.status==='dead') && <Shop meta={metaRef.current} onBuy={purchase}/>}
+      </details>
+      {game.status==='dead' && <details className="run-report"><summary>Run report</summary>
+        <p>Learned tactics {learned||'none'} · Counters {counters.join(', ')||'none'}</p>
+        {metaRef.current.death && <p>{deathText(metaRef.current.death)}</p>}
+        {game.rooms.length>0 && <table className="rooms"><thead><tr><th>Depth</th><th>Room</th><th>Target</th><th>Predicted</th><th>Observed</th><th>Result</th><th>Time</th></tr></thead>
+          <tbody>{game.rooms.map((r,i)=><tr key={i}><td>{r.depth}</td><td>{r.death?.room==='boss'?'Bell':r.slot+1}</td><td>{r.target.toFixed(2)}</td><td>{r.predicted.toFixed(2)}</td><td>{r.observed.toFixed(2)}</td><td>{r.cleared?'Cleared':'Fell'}</td><td>{r.time.toFixed(1)}s</td></tr>)}</tbody></table>}
+        <button onClick={()=>downloadRooms(game.rooms)}>Download room log</button>
+      </details>}
+      <button className="text-button" onClick={returnToTitle}>Return to title</button>
+    </GameMenu>}
+  </div></main>;
 }

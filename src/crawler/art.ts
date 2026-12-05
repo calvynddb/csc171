@@ -4,6 +4,23 @@ import type { Affix, BossId, Item, Kind, Weapon, Perk } from './content.ts';
 
 type Ink = CanvasRenderingContext2D;
 const dark = '#20242b', shadow = '#444849', brass = '#c89051', gold = '#f2c77a', tide = '#7ad1bf';
+const tiles = new Map<string, HTMLImageElement>();
+let loadedTiles = 0;
+export function artVersion() { return loadedTiles; }
+
+function tile(c: Ink, name: string, x: number, y: number, size: number, opacity=1) {
+  let img = tiles.get(name);
+  if (!img) {
+    img = new Image();
+    tiles.set(name,img);
+    img.onload = () => { loadedTiles++; };
+    img.src = import.meta.env.BASE_URL + 'assets/' + name + '.png';
+  }
+  if (!img.complete || !img.naturalWidth) return;
+  c.save(); c.globalAlpha *= opacity; c.imageSmoothingEnabled = false;
+  c.drawImage(img,Math.round(x),Math.round(y),size,size);
+  c.restore();
+}
 function box(c: Ink, color: string, x: number, y: number, w: number, h: number) {
   c.fillStyle = color;
   c.fillRect(Math.round(x), Math.round(y), w, h);
@@ -91,8 +108,8 @@ const ICON: Partial<Record<Glyph,(c:Ink)=>void>> = {
 const PAL: Record<string,string> = { T:'#5fb3a8', K:dark, k:dark, s:'#6d7479', S:'#b9c0c2', b:brass, g:gold, t:'#3f8f85', m:'#a4ebce', r:'#ff967a',
   R:'#b5523f', w:'#fff1cd', o:'#7a5a3c', j:'#58715f', c:'#6f8fd6', v:'#8d6fb0', y:'#d9d2b0', p:'#c58c8c', e:'#151a1c', n:'#2b3a4a', a:'#f3cb86' };
 export type SpriteId = Kind|BossId|'player';
-export type SpriteState = 'idle'|'walk'|'telegraph'|'active'|'recover'|'death';
-const FRAMES: Record<SpriteState,number> = { idle:2, walk:4, telegraph:2, active:1, recover:1, death:4 };
+export type SpriteState = 'idle'|'walk'|'dodge'|'fire'|'telegraph'|'active'|'recover'|'death';
+const FRAMES: Record<SpriteState,number> = { idle:3, walk:4, dodge:4, fire:3, telegraph:3, active:4, recover:3, death:4 };
 const GRIDS: Record<SpriteId,string[]> = {
   mudskipper: ['................','................','................','................','.....kkkkk......','...kkbbbbbkk....','..kbwkbbbwkbk...',
     '.kbbbbbbbbbbbk..','kbbbbbbbbbbbbbk.','kbbbbbbbbbbbbbk.','.kbbbbbbbbbbbk..','.kkbbkkkkkkbbk..','..kk........kk..'],
@@ -121,28 +138,57 @@ const GRIDS: Record<SpriteId,string[]> = {
     '.vvvvvvvvvvvvvv.','vvvpvvvvvvvvpvvv','vpvvvvvvvvvvvvpv','vvvvvvvvvvvvvvvv','kkkkkkkkkkkkkkkk','.k.k.k.k.k.k.k.k'],
   choir: ['....tttttt......','...ttyyyyytt....','..tyyyyyyyyyt...','..tyykyyykyyt...','..tyyyyyyyyyt...',
     '...tyyyyyyyt....','..tttttttttt...','.tttttttttttt..','tttttttttttttt.','tttttttttttttt.'],
-  player: ['.....nnnnn......','....nnnnnnn.....','....nnnnnnn.....','....kpppppk.....','....kpkpkpk.....',
-    '....kppppk......','...kTTTTTTk.....','..kTTTTTTTTk....','..kTTbbbbTTk....','..kTTTTTTTTk....',
-    '..kTTTTTTTTk....','...kkkkkkkkk....','...kkk...kkk....','...kk.....kk....'],
+  player: ['.....kkkkk......','....kbgggbk.....','...kbgggggbk....','..kkbbbbbbbkk...','....kppwppk.....',
+    '....kppppk......','...kmTTTTk......','..kmTTTTTTk.....','..ktTtbbTTkkgk..','..ktTTTTTTkkbk..',
+    '..ktTTTTTTkkgk..','...kTTTTTkk.....','...kbbkkbbk.....','...kkk..kkk.....'],
 };
 const frames = new Map<string,HTMLCanvasElement>();
-// Dissolve pattern: a fixed scatter so each death frame removes the same pixels.
-function scatter(x:number,y:number) { return ((x*73+y*151)%97)/97; }
+export function animationFrame(state: SpriteState, phase: number, motion: boolean) {
+  return motion ? Math.min(FRAMES[state]-1, Math.max(0, Math.floor(phase*FRAMES[state]))) : state==='death' ? FRAMES.death-1 : 0;
+}
+const POSES: Record<SpriteState, readonly number[][]> = {
+  idle:[[0,0,0],[0,0,-1],[0,0,0]],
+  walk:[[0,1,0],[0,0,-1],[0,-1,0],[0,0,-1]],
+  dodge:[[-2,0,2],[0,0,4],[2,0,3],[1,0,1]],
+  fire:[[0,0,0],[-2,0,0],[-1,0,0]],
+  telegraph:[[-1,0,1],[-2,0,2],[-1,0,1]],
+  active:[[2,1,-1],[3,1,0],[2,0,1],[1,0,0]],
+  recover:[[1,0,2],[0,0,1],[0,0,0]],
+  death:[[0,0,2],[0,0,4],[0,0,5],[0,0,6]],
+};
 function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean) {
   const key = `${id}|${state}|${frame}|${flash}`;
   const cached = frames.get(key);
   if (cached) return cached;
   const img = document.createElement('canvas'); img.width = img.height = 16;
   const g = img.getContext('2d')!;
-  const dy = state==='walk' ? [0,-1,0,-1][frame] : state==='idle' ? -frame : state==='active' ? -1 : (state==='telegraph'||state==='recover') ? 2 : 0;
-  const leg = state==='walk' ? [0,1,0,-1][frame] : 0;
-  const bright = flash || (state==='telegraph' && frame===1);
+  const [lean,stride,bob] = POSES[state][frame];
+  const length=GRIDS[id].length, airborne=id==='caster'||id==='lamprey'||id==='choir';
   GRIDS[id].forEach((row,y) => [...row.padEnd(16,'.').slice(0,16)].forEach((ch,x) => {
     const color = PAL[ch];
-    if (!color || (state==='death' && scatter(x,y) < (frame+0.5)/4.5)) return;
-    g.fillStyle = bright ? '#fff1cd' : color;
-    g.fillRect(x + (y>=10 ? leg : 0), y + dy, 1, 1);
+    if (!color) return;
+    const lower=y>=length-4, side=x<8?-1:1;
+    let dx=x+Math.round(lean*(length-y)/length);
+    let dy=y+(lower ? stride*side : bob);
+    if (airborne && lower) { dx+=stride*side; dy=y+bob; }
+    if (state==='dodge') dy=Math.round(y*0.55)+bob+3;
+    if (state==='death') {
+      if ((x*73+y*151)%97 < frame*15) return;
+      dy=Math.round(y*(1-frame*0.20))+bob;
+    }
+    g.fillStyle = flash && ch!=='k' && ch!=='K' ? '#fff1cd' : color;
+    g.fillRect(dx,dy,1,1);
   }));
+  if (state==='fire') {
+    pixels(g,[['#342640',11,8,4,3],[brass,12,8,3,2],[gold,15,7,1,4]]);
+  } else if (state==='telegraph') {
+    pixels(g,[[frame===1?'#ffe6a1':'#ffae83',4,Math.max(0,bob-1),2,1],
+      ['#ff856e',11,Math.max(0,bob-1),2,1]]);
+  } else if (state==='active') {
+    pixels(g,[['#df765d',13-frame,6+frame,3,1],['#ffe0a0',14-frame,7+frame,2,1]]);
+  } else if (state==='recover' && frame<2) {
+    box(g,'#7196a5',2+frame,2-frame,2,1);
+  }
   frames.set(key,img);
   return img;
 }
@@ -162,27 +208,31 @@ export function affixMark(c:Ink, x:number, y:number, affix:Affix) {
 // Gallery of every sprite, state and frame for visual review at ?gallery.
 export const GALLERY_IDS: SpriteId[] = ['mudskipper','warden','caster','lamprey','acolyte','diver','siltMortar','mirrorCrab',
   'netWeaver','swarmling','keeper','matron','choir','player'];
-const GALLERY_CELLS: [SpriteState,number,boolean][] = [['idle',0,false],['idle',1,false],['walk',0,false],['walk',1,false],
-  ['walk',2,false],['walk',3,false],['telegraph',0,false],['telegraph',1,false],['active',0,false],['recover',0,false],
-  ['death',0,false],['death',1,false],['death',2,false],['death',3,false],['idle',0,true]];
+const GALLERY_CELLS: [SpriteState,number][] = [['idle',0],['idle',1],['walk',0],['walk',1],
+  ['walk',2],['walk',3],['telegraph',0],['telegraph',1],['active',0],['active',2],['recover',0],
+  ['recover',2],['death',0],['death',2],['death',3]];
 export function drawGallery(c:Ink) {
   c.fillStyle='#1c2727'; c.fillRect(0,0,WIDTH,GALLERY_IDS.length*56);
   GALLERY_IDS.forEach((id,row) => {
     c.font='12px Georgia, serif'; c.fillStyle='#eee9d6'; c.textAlign='left'; c.textBaseline='middle';
     c.fillText(id,6,row*56+28);
-    GALLERY_CELLS.forEach(([state,frame,flash],col) => sprite(c,id,state,frame,140+col*44,row*56+28,2,flash));
+    GALLERY_CELLS.forEach(([state,frame],col) => {
+      const pose=id==='player' ? state==='telegraph' ? 'fire' : state==='active' ? 'dodge' : state : state;
+      sprite(c,id,pose,frame,140+col*44,row*56+28,2);
+    });
   });
 }
 
 function pavement(c:Ink,tile:string[],rand:()=>number) {
-  box(c,'#4b5151',0,0,WIDTH,HEIGHT);
-  for(let row=0;row<HEIGHT/18;row++) for(let col=-1;col<WIDTH/38;col++) {
-    const x=col*38+(row%2)*19,y=row*18;
-    box(c,tile[Math.floor(rand()*tile.length)],x+1,y+1,36,16);
-    box(c,'#ffffff0d',x+2,y+1,34,1); box(c,'#22262a21',x+4,y+15,30,1);
+  box(c,'#15212b',0,0,WIDTH,HEIGHT);
+  for(let row=0;row<HEIGHT/24;row++) for(let col=-1;col<WIDTH/46;col++) {
+    const x=col*46+(row%2)*23,y=row*24;
+    box(c,tile[Math.floor(rand()*tile.length)],x+1,y+1,44,22);
+    box(c,'#a7c5c619',x+2,y+1,42,1); box(c,'#09161e66',x+3,y+22,42,1);
     if(rand()<0.35) {
-      const sx=x+6+rand()*18,sy=y+4+rand()*8;
-      box(c,'#303b3a38',sx,sy,4,1); box(c,'#303b3a38',sx+3,sy+1,3,1);
+      const sx=x+6+rand()*24,sy=y+5+rand()*12;
+      box(c,'#15242a60',sx,sy,6,1); box(c,'#15242a60',sx+4,sy+1,4,1);
+      box(c,'#628c842a',sx-2,sy+4,12,2);
     }
   }
 }
@@ -190,9 +240,9 @@ function pavement(c:Ink,tile:string[],rand:()=>number) {
 export function scenery(seed:number, room:string, walls:Rect[]) {
   const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
   const c=layer.getContext('2d')!, rand=makeRng(seed,'masonry-'+room);
-  const tile=room==='shrine' ? ['#585e5c','#626965','#69716a','#616964'] :
-    room==='boss' ? ['#514b53','#5a5158','#62595e','#564e56'] : ['#606364','#616766','#686c68','#5d6363'];
-  pavement(c,tile,rand);
+  const floor=room==='shrine' ? ['#354843','#3c4c47','#42524c','#384b46'] :
+    room==='boss' ? ['#3d3944','#47414b','#48424c','#3c3b48'] : ['#34444e','#3a4a53','#3c4b53','#344550'];
+  pavement(c,floor,rand);
   // A double border and inset river-stone pavement frame the dry court.
   const inset=room==='landing'||room==='shrine'?103:22;
   c.strokeStyle='#454d4c'; c.lineWidth=5; c.strokeRect(inset,24,WIDTH-2*inset,HEIGHT-47);
@@ -217,6 +267,8 @@ export function scenery(seed:number, room:string, walls:Rect[]) {
     }
   }
   for(const x of [inset+30,WIDTH-inset-30]) for(const y of [63,366]) lantern(c,x,y);
+  for(const x of [inset+14,WIDTH-inset-34]) tile(c,'town-clay-jar',x,326,20,0.8);
+  if(room==='boss') tile(c,'dungeon-rune',380,42,40,0.8);
   const vignette=c.createRadialGradient(400,216,100,400,216,450);
   vignette.addColorStop(0,'transparent'); vignette.addColorStop(1,'#151c2775');
   c.fillStyle=vignette; c.fillRect(0,0,WIDTH,HEIGHT);
@@ -230,14 +282,12 @@ function lantern(c: Ink,x:number,y:number) {
 function block(c: Ink,w:Rect) {
   const {x,y,w:width,h}=w;
   c.save(); c.beginPath(); c.rect(x,y,width,h); c.clip();
-  box(c,'#383c40',x,y,width,h);
-  for (let row=0;row*14<h-5;row++) for (let col=-1;col*28<width;col++) {
-    const sx=x+col*28+(row%2)*14, sy=y+row*14;
-    box(c,['#646963','#71736a','#626962'][Math.abs(col+row*2)%3],sx+1,sy+1,26,12);
-    box(c,'#85877a',sx+2,sy+1,24,1);
+  box(c,'#22323e',x,y,width,h);
+  for (let dy=0;dy<h-5;dy+=24) for (let dx=0;dx<width;dx+=24) {
+    tile(c,'dungeon-masonry',x+dx,y+dy,24,0.6);
   }
-  box(c,'#3e4544',x,y+h-6,width,6); box(c,'#929181',x,y+h-8,width,2);
-  box(c,'#242c30',x,y+h-1,width,1); c.restore();
+  box(c,'#253442',x,y+h-6,width,6); box(c,'#82969a',x,y+h-8,width,2);
+  box(c,'#121b27',x,y+h-2,width,2); c.restore();
 }
 function water(c:Ink,w:Rect,rand:()=>number) {
   c.save(); c.beginPath(); c.rect(w.x,w.y,w.w,w.h); c.clip();
@@ -286,7 +336,7 @@ export function arch(c:Ink,open:boolean,stair:boolean) {
   c.restore();
 }
 export function label(c:Ink,x:number,y:number,text:string,active=false) {
-  c.font='bold 11px Georgia, serif'; c.textAlign='center'; c.textBaseline='middle';
+  c.font='bold 11px monospace'; c.textAlign='center'; c.textBaseline='middle';
   const w=Math.ceil(c.measureText(text).width)+16;
   box(c,active?'#242f29f5':'#222a2bef',x-w/2,y-7,w,15);
   box(c,active?'#efc37c':'#92947b',x-w/2,y-7,w,1);
@@ -314,19 +364,124 @@ export function greatBell(c:Ink,x:number,y:number,hit:boolean) {
 export function stripScenery(seed:number, index:number, last:number, cover:Rect[], landmark?:'shrine'|'bell') {
   const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
   const c=layer.getContext('2d')!, rand=makeRng(seed,'strip-masonry-'+index);
-  pavement(c,['#606364','#616766','#686c68','#5d6363'],rand);
+  const floor = landmark==='bell' ? ['#3a343e','#3c3947','#403846','#3c414c'] :
+    landmark==='shrine' ? ['#294b48','#345752','#304d49','#395851'] :
+    ['#30434e','#354954','#2e414d','#3a4e58'];
+  pavement(c,floor,rand);
+  for(const x of [27,WIDTH-95]) {
+    box(c,'#152e3e',x,0,68,HEIGHT);
+    water(c,{x,y:0,w:68,h:HEIGHT},rand);
+  }
+  for(const x of [105,WIDTH-107]) {
+    box(c,'#778c7e56',x,0,2,HEIGHT);
+    for(let y=15;y<HEIGHT;y+=32) box(c,'#b1a77e62',x-2,y,6,2);
+  }
+  for(const x of [350,448]) {
+    box(c,'#86978837',x,0,2,HEIGHT);
+    for(let y=24;y<HEIGHT;y+=40) box(c,'#a0afa03c',x-4,y,10,2);
+  }
+  if(landmark) {
+    const cy=landmark==='shrine'?224:132;
+    c.save(); c.translate(400,cy); c.scale(1,0.52);
+    for(const r of [74,105,153]) {
+      c.strokeStyle=landmark==='shrine'?'#6db1a573':'#bc8c667d'; c.lineWidth=r===105?5:2;
+      c.beginPath(); c.arc(0,0,r,0,Math.PI*2); c.stroke();
+    }
+    c.restore();
+  }
   block(c,{x:0,y:0,w:24,h:HEIGHT}); block(c,{x:WIDTH-24,y:0,w:24,h:HEIGHT});
   for(const [y,end] of [[0,index===last],[HEIGHT-24,index===0]] as const) {
     if(end) block(c,{x:0,y,w:WIDTH,h:24});
-    else { block(c,{x:0,y,w:352,h:24}); block(c,{x:448,y,w:WIDTH-448,h:24}); }
+    else {
+      block(c,{x:0,y,w:352,h:24}); block(c,{x:448,y,w:WIDTH-448,h:24});
+      for(const x of [353,429]) box(c,'#b38a5c',x,y,17,3);
+      for(const x of [359,423]) tile(c,'dungeon-grate',x,y+5,18,0.8);
+    }
   }
-  for(const wall of cover) { box(c,'#242b2e55',wall.x+4,wall.y+6,wall.w,wall.h); block(c,wall); }
-  for(const x of [52,WIDTH-52]) for(const y of [63,366]) lantern(c,x,y);
-  if(landmark==='shrine') label(c,400,120,'Tide shrine',true);
-  if(landmark==='bell') label(c,400,70,'Bell chamber',true);
+  for(const wall of cover) {
+    box(c,'#101d268c',wall.x+5,wall.y+7,wall.w,wall.h); block(c,wall);
+    if(wall.w>32 && wall.h>28) tile(c,'town-clay-jar',wall.x+wall.w-26,wall.y+7,20,0.75);
+  }
+  for(const x of [52,WIDTH-52]) for(const y of [90,340]) {
+    tile(c,landmark==='shrine'?'dungeon-brazier':'dungeon-rune',x-16,y-16,32,0.9);
+    glow(c,x,y,52,landmark==='shrine'?'#80e9c848':'#66bbd832');
+  }
+  if(landmark==='shrine') label(c,400,118,'Tide Shrine',true);
+  if(landmark==='bell') {
+    tile(c,'town-chain',353,31,30,0.8); tile(c,'town-chain',417,31,30,0.8);
+  }
   else if(index===last) {
     glow(c,400,42,60,'#f4bd6355'); diamond(c,400,42,18,gold); diamond(c,400,42,11,dark); diamond(c,400,42,5,tide);
     label(c,400,70,'North marker',true);
   }
   return layer;
+}
+
+export function waterSurface(c:Ink,top:number,bottom:number,time:number) {
+  if(top>=bottom) return;
+  const frame=Math.floor(time*5)%4;
+  const y=Math.round(top);
+  c.save(); c.beginPath(); c.rect(0,y,WIDTH,bottom-y); c.clip();
+  box(c,'#174961a8',0,y,WIDTH,bottom-y);
+  for(let row=0;row<(bottom-y)/16;row++) {
+    for(let col=-1;col<WIDTH/53;col++) {
+      const x=col*53+(row*37)%53+frame*3, yy=y+row*16+(col*3+5)%9+4;
+      box(c,row%3?'#77b9bf51':'#8ee6df60',x,yy,9+(row+col+12)%4*5,1);
+      if((row+col)%3===0) box(c,'#53a2ba74',x+10,yy+2,12,2);
+    }
+  }
+  c.restore();
+  box(c,'#123948',0,y-2,WIDTH,5);
+  box(c,'#67bfc7',0,y,WIDTH,2);
+  for(let x=-20;x<WIDTH;x+=42) box(c,'#b4e4d6',x+frame*5,y-1,14,2);
+}
+
+/** Title scene drawn with integer steps so the bell and stonework scale as pixel art. */
+export function titleScenery(c:Ink,time:number) {
+  box(c,'#0b151f',0,0,WIDTH,HEIGHT);
+  const frame=Math.floor(time*4)%4;
+  for(let row=0;row<23;row++) for(let col=0;col<18;col++) {
+    const x=col*50-(row%2)*25, y=row*20;
+    const color=['#132531','#152a35','#1a303a','#132833'][(row*13+col*11)%4];
+    box(c,color,x+1,y+1,48,18);
+    if((row*3+col)%7===0) box(c,'#28434c',x+7,y+2,11,2);
+  }
+  for(let y=20;y<332;y+=4) {
+    const widen=Math.round(Math.sqrt(Math.max(0,1-((y-184)/170)**2))*35)*4;
+    box(c,'#2b4952',575-widen,y,widen*2,4);
+    box(c,'#678181',575-widen+4,y,widen*2-8,2);
+    box(c,'#101d26',592-widen,y,widen*2-34,4);
+    if(y%16===0) for(const side of [-1,1]) box(c,'#102730',575+side*(widen-8)-4,y,12,2);
+  }
+  for(const x of [424,723]) {
+    block(c,{x,y:182,w:35,h:147});
+    tile(c,'dungeon-brazier',x-2,247,40,0.85);
+    glow(c,x+17,269,50,'#53d1bd4f');
+  }
+  for(let i=0;i<12;i++) tile(c,'town-chain',566,i*7-5,20,0.58);
+  glow(c,577,224,172,'#b7775538');
+  c.save();
+  c.translate(578,171); c.scale(5,5);
+  pixels(c,[['#322b29',-4,-15,8,7],['#b48155',-3,-15,6,6],['#734b38',-8,-9,16,11],
+    ['#b47953',-7,-9,13,11],['#dfa56b',-6,-8,5,10],['#f0c38a',-5,-7,2,9],
+    ['#935a43',2,-7,3,10],['#593a32',6,-5,2,10],['#573a31',-10,1,20,5],
+    ['#b67e51',-9,1,17,4],['#ecc28a',-8,2,4,2],['#462d29',-12,5,24,3],
+    ['#dba56d',-12,5,22,1],['#9f654a',-12,6,24,1],['#4a312e',-2,8,4,4],
+    ['#b77d56',-1,8,2,3],['#ce9564',-4,-12,8,1]]);
+  c.restore();
+  for(let i=0;i<22;i++) {
+    const x=452+(i*31)%243, y=80+(i*37)%232-(i%4)*frame;
+    box(c,i%3?'#c2906572':'#d8ac78b8',x,y,i%4===0?2:1,i%4===0?2:1);
+  }
+  box(c,'#233d46',0,326,WIDTH,HEIGHT-326);
+  for(let i=0;i<8;i++) box(c,i%2?'#4c6a71':'#314b55',459-i*8,313+i*5,236+i*16,5);
+  waterSurface(c,350,HEIGHT,time);
+  for(let row=0;row<18;row++) {
+    const y=354+row*3, x=516-row*2+(row%2)*9;
+    box(c,row%3?'#b7865750':'#e8a46379',x+frame*2,y,122+row*4,1);
+  }
+  const dim=c.createLinearGradient(0,0,465,0);
+  dim.addColorStop(0,'#080e18ed'); dim.addColorStop(0.63,'#080f19ce'); dim.addColorStop(1,'#080f1900');
+  c.fillStyle=dim; c.fillRect(0,0,465,HEIGHT);
+  box(c,'#0a121b',0,0,WIDTH,4); box(c,'#0a121b',0,HEIGHT-4,WIDTH,4);
 }

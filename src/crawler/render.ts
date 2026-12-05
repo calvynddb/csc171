@@ -2,18 +2,23 @@ import { WIDTH, HEIGHT } from './planner.ts';
 import type { Point } from './planner.ts';
 import { WEAPONS, PERKS, ITEMS, ENEMIES } from './content.ts';
 import type { Reward, Weapon } from './content.ts';
-import { RACKS, SHRINE_POINTS, PRACTICE_BELL } from './simulation.ts';
+import { DODGE_COOLDOWN, RACKS, SHRINE_POINTS, PRACTICE_BELL, prompt } from './simulation.ts';
 import type { Game, Enemy } from './simulation.ts';
-import type { GameEvent } from './combat.ts';
-import { STRIP_CHUNKS, toWorld } from './strip.ts';
+import type { GameEvent, Projectile } from './combat.ts';
+import { bossTiming, CHARGE_RADIUS, PULSE_BAND, PULSE_GAP, TOLL_DELAYS, TOLL_TRAVEL, VOLLEY_SPREAD } from './champion.ts';
+import { MIN_RECOVER, MIN_TELEGRAPH, scaleFor } from './difficulty.ts';
+import { SHRINE_REACH, STRIP_CHUNKS, chunkIndexAt, toWorld } from './strip.ts';
 import type { StripRun } from './strip.ts';
-import { scenery, stripScenery, arch, glyph, rack, greatBell, label, sprite, affixMark } from './art.ts';
+import { scenery, stripScenery, arch, glyph, rack, greatBell, label, sprite, affixMark,
+  animationFrame, artVersion, titleScenery, waterSurface } from './art.ts';
 import type { SpriteId, SpriteState } from './art.ts';
 
 type Ink = CanvasRenderingContext2D;
 export interface RenderSettings { flash:boolean; motion:boolean }
-interface Fx { kind:'dissolve'|'muzzle'|'reflect'; sprite?:SpriteId; x:number; y:number; life:number; maxLife:number; color:string }
+interface Fx { kind:'dissolve'|'muzzle'|'reflect'; sprite?:SpriteId; x:number; y:number; life:number; maxLife:number; color:string; scale?:number }
 const amber='#f3cb86', danger='#ff967a', mint='#a4ebce', cobalt='#6f8fd6';
+const BOSS_NAMES = {keeper:'Bell Keeper',matron:'Matron',choir:'Choir'};
+const clamp = (n:number) => Math.min(1,Math.max(0,n));
 const MUZZLE: Record<Weapon,string> = { echo:amber, reed:mint, fan:danger, lance:'#fff1cd', mortar:amber, chakram:mint };
 function ring(c:Ink, p:Point, radius:number, color:string, width=2) {
   c.strokeStyle=color; c.lineWidth=width; c.beginPath(); c.arc(p.x,p.y,radius,0,Math.PI*2); c.stroke();
@@ -57,31 +62,55 @@ function pattern(c:Ink,p:Point,weapon:Weapon,time:number) {
   c.restore();
 }
 // Telegraph art per enemy kind. Each shape shows where and when the damage lands.
-function enemyTelegraph(c:Ink,game:Game,e:Enemy) {
-  const progress=Math.min(1,Math.max(0,1-e.timer/ENEMIES[e.kind].telegraph));
+function enemyTelegraph(c:Ink,game:Game,e:Enemy,settings:RenderSettings) {
+  const progress=clamp(1-e.timer/Math.max(MIN_TELEGRAPH,ENEMIES[e.kind].telegraph*scaleFor(game.depth).telegraph));
   switch(e.kind) {
     case 'warden': ring(c,e,56,danger); break;
-    case 'caster': lane(c,game,e,e.angle,950,11); break;
-    case 'siltMortar': ring(c,{x:e.aimX,y:e.aimY},6+progress*24,amber,3); ring(c,{x:e.aimX,y:e.aimY},24,amber,1); break;
-    case 'netWeaver': lane(c,game,e,e.angle,135,16,'#c9d6e2'); break;
+    case 'caster': for(const offset of game.depth>=3?[-0.22,0,0.22]:[0]) lane(c,game,e,e.angle+offset,950,11); break;
+    case 'siltMortar': ring(c,{x:e.aimX,y:e.aimY},6+progress*40,amber,3); break;
+    case 'netWeaver': break; // The committed net zone is drawn at its actual size below the actors.
     case 'mirrorCrab': arc(c,e,26,e.angle-0.6,e.angle+0.6,mint); break;
-    case 'diver': for(let i=0;i<3;i++) { const t=(game.time*1.5+i/3)%1; ring(c,{x:e.x+(i-1)*7,y:e.y-t*26},3,mint,1); } break;
+    case 'diver': for(let i=0;i<3;i++) { const t=((settings.motion?game.time*1.5:0)+i/3)%1; ring(c,{x:e.x+(i-1)*7,y:e.y-t*26},3,mint,1); } break;
+    case 'acolyte': ring(c,e,34,amber,2); break;
     default: lane(c,game,e,e.angle,135,27);
   }
   if(e.affix==='vengeful') ring(c,e,40,danger,1);
 }
-function bossTelegraph(c:Ink,game:Game,boss:NonNullable<Game['boss']>) {
-  switch(boss.action) {
-    case 'pulse': c.setLineDash([9,5]); arc(c,boss,190,boss.angle+0.35,boss.angle+Math.PI*2-0.35,danger,2); c.setLineDash([]); ring(c,boss,26,danger); break;
-    case 'charge': lane(c,game,boss,boss.angle,260,46); break;
-    case 'shield': lane(c,game,boss,boss.angle,95,46); break;
-    case 'sweep': c.fillStyle=amber+'40'; c.beginPath(); c.moveTo(boss.x,boss.y); c.arc(boss.x,boss.y,110,boss.angle-0.52,boss.angle+0.52); c.fill();
-      arc(c,boss,110,boss.angle-0.52,boss.angle+0.52,amber,3); break;
-    case 'toll': for(const r of [60,100,140]) ring(c,boss,r,danger,2); break;
-    case 'volley': for(const offset of [-0.3,-0.15,0,0.15,0.3]) lane(c,game,boss,boss.angle+offset,200,3); break;
-    case 'flood': lane(c,game,boss,boss.angle-0.5,260,40,danger); lane(c,game,boss,boss.angle,260,40,mint); lane(c,game,boss,boss.angle+0.5,260,40,danger); break;
-    case 'summon': c.setLineDash([4,4]); ring(c,boss,34,mint,1); c.setLineDash([]); break;
-    default: break;
+function warning(c:Ink,p:Point,y:number,progress:number) {
+  c.fillStyle='#241d27'; c.fillRect(Math.round(p.x)-12,Math.round(p.y)+y,24,5);
+  c.fillStyle=danger; c.fillRect(Math.round(p.x)-11,Math.round(p.y)+y+1,Math.max(3,Math.round(22*progress)),3);
+  c.fillStyle='#ffe1ad'; c.fillRect(Math.round(p.x)-1,Math.round(p.y)+y-8,2,4);
+  c.fillRect(Math.round(p.x)-1,Math.round(p.y)+y-3,2,1);
+}
+function bossCue(c:Ink,game:Game,boss:NonNullable<Game['boss']>,body:Point,timing:ReturnType<typeof bossTiming>) {
+  const angle=body===boss?boss.angle:Math.atan2(boss.aimY-body.y,boss.aimX-body.x);
+  const start=angle+(body===boss?0:Math.PI)+PULSE_GAP, end=start+Math.PI*2-PULSE_GAP*2;
+  if(boss.action==='pulse' || boss.action==='toll') {
+    if(boss.phase==='telegraph') {
+      c.setLineDash([9,5]);
+      arc(c,body,timing.range,start,end,danger,2);
+      c.setLineDash([]);
+      ring(c,body,26,danger);
+    } else if(boss.phase==='active') {
+      const travel=boss.action==='toll'?TOLL_TRAVEL:timing.active;
+      for(const delay of boss.action==='toll'?TOLL_DELAYS:[0]) {
+        const age=timing.active-boss.timer-delay;
+        if(age>=0 && age<=travel) {
+          const radius=Math.max(1,timing.range*age/travel);
+          arc(c,body,radius,start,end,danger+'4b',PULSE_BAND*2);
+          arc(c,body,radius,start,end,danger,3);
+        }
+      }
+    }
+  } else if(boss.phase==='telegraph') {
+    if(boss.action==='charge' && (body===boss || (body.x===boss.x && body.y===boss.y)))
+      lane(c,game,body,angle,timing.speed*timing.active,CHARGE_RADIUS*2);
+    if(boss.action==='volley') for(const offset of VOLLEY_SPREAD) lane(c,game,body,angle+offset,950,3);
+    if(boss.action==='sweep') {
+      const from=angle-Math.PI/3, to=angle+Math.PI/3;
+      c.fillStyle=amber+'40'; c.beginPath(); c.moveTo(body.x,body.y); c.arc(body.x,body.y,timing.range,from,to); c.fill();
+      arc(c,body,timing.range,from,to,amber,3);
+    }
   }
 }
 export function nearbyRack(game:Game) {
@@ -96,83 +125,149 @@ export function rewardName(reward:Reward) {
 
 function pushFx(fx:Fx[],game:Game,events:GameEvent[]) {
   for(const ev of events) {
-    if(ev.type==='death') fx.push({kind:'dissolve',sprite:ev.tag as SpriteId,x:ev.x,y:ev.y,life:0.4,maxLife:0.4,color:''});
+    if(ev.type==='death' && ev.tag) {
+      const scale=ev.tag in BOSS_NAMES ? 3 : 2;
+      fx.push({kind:'dissolve',sprite:ev.tag as SpriteId,x:ev.x,y:ev.y,life:0.48,maxLife:0.48,color:'',scale});
+    }
     if(ev.type==='reflect') fx.push({kind:'reflect',x:ev.x,y:ev.y,life:0.3,maxLife:0.3,color:mint});
     if(ev.type==='shot' && ev.tag==='player' && game.player.build) fx.push({kind:'muzzle',x:ev.x,y:ev.y,life:0.08,maxLife:0.08,color:MUZZLE[game.player.build.weapon]});
   }
 }
-/** World-space entities, shared by rooms and the strip. `at` is where the player is drawn. */
-function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:number) {
-  const weapon=game.player.build?.weapon??null, {x:px,y:py}=at;
-    for(const zone of game.zones) {
-      if(zone.owner==='player') ring(c,zone,zone.r,zone.armIn>0?amber:cobalt,1);
+
+function projectile(c:Ink,s:Projectile,time:number,motion:boolean) {
+  const color=s.owner==='enemy'?danger:s.source==='reed'?mint:amber;
+  const frame=motion?Math.floor(time*16+s.id)%4:0;
+  const x=Math.round(s.x),y=Math.round(s.y);
+  c.save(); c.translate(x,y);
+  if(s.motion==='boomerang') {
+    for(let i=0;i<4;i++) {
+      const a=i*Math.PI/2+frame*Math.PI/8;
+      c.fillStyle=i%2?color:'#fff1ce';
+      c.fillRect(Math.round(Math.cos(a)*6)-2,Math.round(Math.sin(a)*6)-2,4,4);
     }
-    const boss=game.boss;
-    for(const e of game.enemies) if(e.phase==='telegraph') enemyTelegraph(c,game,e);
-    if(boss && boss.hp>0) {
-      if(boss.phase==='telegraph') bossTelegraph(c,game,boss);
-      else if(boss.phase==='active' && boss.action==='pulse') ring(c,boss,Math.max(1,(1-boss.timer/0.65)*190),danger,7);
-      const frame=Math.floor(game.time*8)%2, flip=Math.cos(boss.angle)<0;
-      if(boss.id==='choir') { for(const body of boss.bodies) if(body.hp>0) sprite(c,'choir',boss.phase==='telegraph'?'telegraph':'idle',frame,body.x,body.y,3,false,flip); }
-      else sprite(c,boss.id,boss.phase,boss.phase==='telegraph'?frame:0,boss.x,boss.y,3,boss.hitFlash>0&&settings.flash,flip);
-      if(boss.action==='shield' && boss.phase!=='recover') arc(c,boss,28,boss.angle-1,boss.angle+1,amber,4);
-    }
-    for(const e of game.enemies) {
-      if(e.kind==='acolyte' && e.hp>0) { c.fillStyle='#f3cb8614'; c.beginPath(); c.arc(e.x,e.y,64,0,Math.PI*2); c.fill(); }
-      const moving=Math.hypot(e.vx,e.vy)>8;
-      const [state,frame]:[SpriteState,number] = e.phase==='telegraph' ? ['telegraph',Math.floor(game.time*8)%2] :
-        e.phase==='active' ? ['active',0] : e.phase==='recover' ? ['recover',0] :
-        moving ? ['walk',Math.floor(game.time*8)%4] : ['idle',Math.floor(game.time*2)%2];
-      c.save(); if(e.phase==='submerged') c.globalAlpha=0.3; else if(e.phase==='reveal') c.globalAlpha=0.6;
-      ellipse(c,e.x+2,e.y+6,11,4,'#22272b88');
-      sprite(c,e.kind,state,frame,e.x,e.y,2,e.hitFlash>0&&settings.flash,Math.cos(e.angle)<0);
-      c.restore();
-      if(e.affix) affixMark(c,e.x,e.y,e.affix);
-      if(e.phase==='reveal') ring(c,e,19,'#fff0c9a0',1);
-      if(e.hp<e.maxHp) {
-        c.fillStyle='#26302e'; c.fillRect(e.x-13,e.y-23,26,3);
-        c.fillStyle=amber; c.fillRect(e.x-13,e.y-23,26*e.hp/e.maxHp,2);
+  } else {
+    const speed=Math.hypot(s.vx,s.vy);
+    if(speed>0) {
+      for(let i=1;i<=3;i++) {
+        const distance=i*4+(motion?(frame+i)%3:0);
+        c.fillStyle=i===3?color+'50':color;
+        c.fillRect(Math.round(-s.vx/speed*distance)-2,Math.round(-s.vy/speed*distance)-1,5-i,4-i);
       }
     }
-    const p=game.player;
-    if(game.status!=='dead') {
-      const state:SpriteState = p.dodgeTime>0 ? 'active' : Math.hypot(p.vx,p.vy)>8 ? 'walk' : 'idle';
-      const frame = state==='walk' ? Math.floor(game.time*10)%4 : state==='idle' ? Math.floor(game.time*2)%2 : 0;
-      if(p.dodgeTime>0) { c.globalAlpha=0.35; sprite(c,'player','active',0,px-p.dodgeX*12,py-p.dodgeY*12,2,false,false); c.globalAlpha=1; }
-      sprite(c,'player',state,frame,px,py,2,p.hitFlash>0&&settings.flash,Math.cos(p.angle)<0);
-      if(weapon && p.shotCooldown>WEAPONS[weapon].cooldown-0.05) {
-        c.fillStyle=MUZZLE[weapon]; c.fillRect(Math.round(px+Math.cos(p.angle)*16)-2,Math.round(py+Math.sin(p.angle)*16)-2,5,5);
-      }
-    }
-    for(const s of game.projectiles) {
-      const color=s.owner==='enemy'?danger:s.source==='reed'?mint:amber;
-      c.lineWidth=s.owner==='enemy'?4:3; c.strokeStyle=color; c.beginPath();
-      c.moveTo(s.x-s.vx*0.017,s.y-s.vy*0.017); c.lineTo(s.x,s.y); c.stroke();
-      c.fillStyle='#fff1cd'; c.fillRect(s.x-2,s.y-2,4,4);
-    }
-    for(const effect of game.effects) {
-      c.globalAlpha=Math.min(1,effect.life/effect.maxLife*1.4);
-      ring(c,effect,5+(1-effect.life/effect.maxLife)*effect.radius,effect.kind==='hit'?danger:effect.kind==='wake'?mint:amber);
-    }
-    c.globalAlpha=1;
-    for(let i=fx.length-1;i>=0;i--) {
-      const f=fx[i]; f.life-=dt;
-      if(f.life<=0) { fx.splice(i,1); continue; }
-      const t=1-f.life/f.maxLife;
-      if(f.kind==='dissolve' && f.sprite) sprite(c,f.sprite,'death',Math.min(3,Math.floor(t*4)),f.x,f.y,2);
-      else if(f.kind==='muzzle') ring(c,f,4+t*8,f.color,3);
-      else ring(c,f,6+t*16,f.color,2);
-    }
+    const r=s.motion==='lob'?5:s.owner==='enemy'?3:2;
+    c.fillStyle='#20202d'; c.fillRect(-r-1,-r-1,r*2+2,r*2+2);
+    c.fillStyle=color; c.fillRect(-r,-r,r*2,r*2);
+    c.fillStyle='#fff1ce'; c.fillRect(-1,-2,2,3);
+  }
+  c.restore();
+  if(s.motion==='lob' && s.tx!==undefined && s.ty!==undefined) ring(c,{x:s.tx,y:s.ty},s.radius??24,color,2);
 }
-function pedestals(c:Ink,origin:Point,offers:Reward[]|undefined,used:boolean) {
+/** World-space entities shared by rooms and the strip. */
+function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:number) {
+  for(const zone of game.zones) {
+    const color=zone.owner==='enemy'?danger:zone.armIn>0?amber:mint;
+    if(zone.w && zone.h) {
+      c.save(); c.translate(zone.x,zone.y); c.rotate(zone.angle??0);
+      c.fillStyle=color+'25'; c.fillRect(-zone.w/2,-zone.h/2,zone.w,zone.h);
+      c.strokeStyle=color; c.lineWidth=1; c.strokeRect(-zone.w/2,-zone.h/2,zone.w,zone.h);
+      c.restore();
+    } else {
+      ring(c,zone,zone.r,color+'82',zone.kind==='aura'?1:2);
+    }
+  }
+  for(const e of game.enemies) if(e.phase==='telegraph') enemyTelegraph(c,game,e,settings);
+  const boss=game.boss;
+  if(boss && boss.hp>0) {
+    const timing=bossTiming(boss.action,game.depth);
+    const progress=clamp(1-boss.timer/Math.max(0.1,timing[boss.phase]));
+    const pose:SpriteState=boss.action==='hold' && boss.phase!=='telegraph' ? boss.phase==='active'?'walk':'idle' : boss.phase;
+    const phase=pose==='walk' || pose==='idle' ? (game.time*2)%1 : progress;
+    const frame=animationFrame(pose,phase,settings.motion);
+    const flip=Math.cos(boss.angle)<0;
+    const bodies=boss.id==='choir'?boss.bodies.filter(body=>body.hp>0):[boss];
+    for(const body of bodies) bossCue(c,game,boss,body,timing);
+    for(const body of bodies) {
+      ellipse(c,body.x,body.y+14,25,8,'#101722b0');
+      sprite(c,boss.id,pose,frame,body.x,body.y,3,boss.hitFlash>0&&settings.flash,flip);
+      if(boss.phase==='telegraph') warning(c,body,-29,progress);
+    }
+    if(boss.action==='shield' && boss.phase!=='recover') arc(c,boss,28,boss.angle-1,boss.angle+1,amber,4);
+  }
+  for(const e of game.enemies) {
+    const spec=ENEMIES[e.kind], scale=scaleFor(game.depth);
+    const state:SpriteState = e.phase==='idle'||e.phase==='reveal'||e.phase==='submerged'
+      ? Math.hypot(e.vx,e.vy)>8?'walk':'idle' : e.phase;
+    const cycle=game.time+e.id*0.031;
+    const phase=state==='telegraph'?1-e.timer/Math.max(MIN_TELEGRAPH,spec.telegraph*scale.telegraph) :
+      state==='active'?1-e.timer/spec.active : state==='recover'?1-e.timer/Math.max(MIN_RECOVER,spec.recover*scale.recover) :
+      (cycle*(state==='walk'?2.8:1.25))%1;
+    c.save();
+    if(e.phase==='submerged') c.globalAlpha=0.38;
+    else if(e.phase==='reveal') c.globalAlpha=0.72;
+    ellipse(c,e.x,e.y+10,12,4,'#101a24a0');
+    sprite(c,e.kind,state,animationFrame(state,phase,settings.motion),e.x,e.y,2,e.hitFlash>0&&settings.flash,Math.cos(e.angle)<0);
+    c.restore();
+    if(e.affix) affixMark(c,e.x,e.y,e.affix);
+    if(e.phase==='reveal') ring(c,e,19,'#fff0c990',1);
+    if(e.phase==='telegraph') warning(c,e,-25,clamp(phase));
+    else if(e.hp<e.maxHp) {
+      c.fillStyle='#181e2b'; c.fillRect(Math.round(e.x)-13,Math.round(e.y)-21,26,4);
+      c.fillStyle=amber; c.fillRect(Math.round(e.x)-12,Math.round(e.y)-20,Math.round(24*e.hp/e.maxHp),2);
+    }
+  }
+  const p=game.player, weapon=p.build?.weapon;
+  const shotAge=weapon ? WEAPONS[weapon].cooldown-p.shotCooldown : 1;
+  const pose:SpriteState = game.status==='dead' ? 'death' : p.dodgeTime>0 ? 'dodge' :
+    p.shots>0 && shotAge<0.10 ? 'fire' : Math.hypot(p.vx,p.vy)>8 ? 'walk' : 'idle';
+  const playerPhase=pose==='death'?1:pose==='dodge'?1-p.dodgeTime/0.18:pose==='fire'?shotAge/0.10 :
+    (game.time*(pose==='walk'?3.2:1.25))%1;
+  if(pose==='dodge' && settings.motion) {
+    c.save(); c.globalAlpha=0.26;
+    sprite(c,'player','dodge',0,at.x-p.dodgeX*16,at.y-p.dodgeY*16,2,false,p.dodgeX<0);
+    c.restore();
+  }
+  ellipse(c,at.x,at.y+10,14,5,'#102030ac');
+  sprite(c,'player',pose,animationFrame(pose,playerPhase,settings.motion),at.x,at.y,2,
+    p.hitFlash>0&&settings.flash&&game.status!=='dead',Math.cos(p.angle)<0);
+  for(const s of game.projectiles) projectile(c,s,game.time,settings.motion);
+  for(const effect of game.effects) {
+    const phase=1-effect.life/effect.maxLife;
+    c.globalAlpha=Math.min(1,1.4*(1-phase));
+    ring(c,effect,5+(settings.motion?phase:0.5)*effect.radius,effect.kind==='hit'?danger:effect.kind==='wake'?mint:amber);
+  }
+  c.globalAlpha=1;
+  for(let i=fx.length-1;i>=0;i--) {
+    const f=fx[i]; f.life-=dt;
+    if(f.life<=0) { fx.splice(i,1); continue; }
+    const phase=1-f.life/f.maxLife;
+    if(f.kind==='dissolve' && f.sprite) sprite(c,f.sprite,'death',animationFrame('death',phase,settings.motion),f.x,f.y,f.scale??2);
+    else if(f.kind==='muzzle') {
+      const size=settings.motion?Math.max(2,8-Math.floor(phase*7)):5;
+      c.fillStyle=f.color; c.fillRect(Math.round(f.x)-size,Math.round(f.y)-1,size*2,3);
+      c.fillStyle='#fff1cb'; c.fillRect(Math.round(f.x)-1,Math.round(f.y)-size,3,size*2);
+    } else ring(c,f,6+(settings.motion?phase:0.5)*16,f.color,2);
+  }
+}
+function pedestals(c:Ink,origin:Point,offers:Reward[]|undefined,used:boolean,player:Point,time:number) {
   SHRINE_POINTS.forEach((local,i)=>{
     const offer=offers?.[i];
     if(!offer) return;
-    const point={x:origin.x+local.x,y:origin.y+local.y};
-    c.save(); c.globalAlpha=used?0.45:1;
-    ring(c,point,30,'#b2bba6',2); ring(c,point,26,'#35494a',4);
-    glyph(c,offer.type==='perk'?offer.perk:offer.type==='item'?offer.item:'heart',point.x,point.y,1.25);
-    label(c,point.x,point.y+45,rewardName(offer));
+    const x=origin.x+local.x,y=origin.y+local.y;
+    const nearest=!used && Math.hypot(player.x-x,player.y-y)<SHRINE_REACH;
+    const frame=used?0:Math.floor(time*6+i)%4;
+    c.save();
+    c.globalAlpha=used?0.52:1;
+    c.fillStyle='#192c35'; c.fillRect(x-26,y-14,52,41);
+    c.fillStyle='#617471'; c.fillRect(x-28,y-18,56,31);
+    c.fillStyle='#2b4e4f'; c.fillRect(x-22,y-12,44,21);
+    c.fillStyle=nearest?'#f4ce83':'#77b5a7'; c.fillRect(x-26,y+13,52,3);
+    c.fillStyle='#314d55'; c.fillRect(x-24,y+19,48,4);
+    for(let spark=0;spark<4;spark++) {
+      const xx=x-25+spark*16, yy=y-10-((spark+frame)%4)*5;
+      c.fillStyle=spark%2?mint:amber; c.fillRect(xx,yy,2,2);
+    }
+    glyph(c,offer.type==='perk'?offer.perk:offer.type==='item'?offer.item:'heart',x,y-9-[0,2,4,2][frame],1.05);
+    label(c,x,y+36,rewardName(offer),nearest);
     c.restore();
   });
 }
@@ -184,12 +279,101 @@ export function screenToWorld(screen:Point,camera:Point): Point { return {x:scre
 export function backingPoint(clientX:number,clientY:number,bounds:{left:number;top:number;width:number;height:number}): Point {
   return {x:(clientX-bounds.left)*WIDTH/bounds.width,y:(clientY-bounds.top)*HEIGHT/bounds.height};
 }
-/** No interpolation or shake, so drawing and aiming share one invertible transform. */
+
+function panel(c:Ink,x:number,y:number,w:number,h:number) {
+  c.fillStyle='#0e1a25f5'; c.fillRect(x,y,w,h);
+  c.strokeStyle='#4e6a70'; c.lineWidth=1; c.strokeRect(x+0.5,y+0.5,w-1,h-1);
+  c.fillStyle='#a18462';
+  for(const [xx,yy] of [[x,y],[x+w-4,y],[x,y+h-4],[x+w-4,y+h-4]]) c.fillRect(xx,yy,4,4);
+}
+function hudText(c:Ink,text:string,x:number,y:number,color='#eee1bb',size=12,align:CanvasTextAlign='left') {
+  c.font=`bold ${size}px monospace`; c.textAlign=align; c.textBaseline='middle';
+  c.fillStyle=color; c.fillText(text,x,y);
+}
+function meter(c:Ink,x:number,y:number,width:number,height:number,value:number,color:string,segments:number) {
+  c.fillStyle='#263941'; c.fillRect(x,y,width,height);
+  c.fillStyle=color; c.fillRect(x,y,Math.round(width*clamp(value)),height);
+  c.fillStyle='#101a256f';
+  for(let i=1;i<segments;i++) c.fillRect(Math.round(x+width*i/segments),y,2,height);
+}
+function hud(c:Ink,game:Game,run?:StripRun) {
+  const p=game.player,build=p.build;
+  panel(c,12,12,180,72);
+  glyph(c,'heart',27,29,0.42);
+  hudText(c,'VITALS',39,27,'#eccac0',11);
+  hudText(c,`${Math.ceil(p.hp)} / ${p.maxHp}`,181,27,'#fff0d6',11,'right');
+  meter(c,21,36,162,7,p.hp/p.maxHp,'#e68878',10);
+  glyph(c,build?.weapon??'empty',27,61,0.46);
+  hudText(c,build?WEAPONS[build.weapon].name:'Unarmed',40,60);
+  const dodgeMax=DODGE_COOLDOWN*(build?.perks.undertow?0.65:1)*(1-0.08*(game.carry?.upgrades.stride??0));
+  hudText(c,'SPACE',181,58,mint,9,'right');
+  meter(c,151,65,32,4,1-p.dodgeCooldown/dodgeMax,'#7dcbb5',4);
+  if(build?.item) {
+    panel(c,12,91,180,26);
+    glyph(c,build.item,26,104,0.40);
+    hudText(c,ITEMS[build.item].name,39,104,'#d0e1d7',10);
+    hudText(c,p.itemCooldown>0?`${p.itemCooldown.toFixed(1)}s`:'Q ready',181,104,mint,10,'right');
+  }
+  panel(c,624,12,164,72);
+  const lead=run ? Math.max(0,Math.round(run.tideY-p.y)) : 0;
+  const chamber=game.room==='boss'?BOSS_NAMES[game.boss?.id??'keeper']:game.room==='shrine'?'Tide Shrine':
+    game.room==='landing'?'Lantern Landing':`Passage ${game.slot+1} / 3`;
+  if(run) {
+    hudText(c,'NORTHBOUND',635,26,mint,10);
+    hudText(c,`${chunkIndexAt(p.y)+1}/${STRIP_CHUNKS}`,777,26,'#fff0d6',12,'right');
+    meter(c,635,36,142,6,(chunkIndexAt(p.y)+1)/STRIP_CHUNKS,'#91c7b8',STRIP_CHUNKS);
+    const tideText=lead>0?`Tide ${lead} behind`:'In the tide';
+    hudText(c,run.options.tide?tideText:'Tide off',635,60,lead===0&&run.options.tide?danger:'#aacecc',11);
+  } else {
+    hudText(c,`DEPTH ${game.depth}`,635,26,mint,11);
+    hudText(c,chamber,635,48,'#fff0d6',12);
+    hudText(c,game.room==='landing'?'Esc · upgrades':`${game.kills} defeated`,635,67,'#aacecc',10);
+  }
+  const boss=game.boss;
+  if(boss && boss.hp>0) {
+    panel(c,260,12,280,46);
+    hudText(c,BOSS_NAMES[boss.id],400,26,amber,14,'center');
+    meter(c,272,38,256,8,boss.hp/boss.maxHp,'#d88075',12);
+  }
+  if(game.status==='dead' || run?.finished) return;
+  let objective=run?'Head north to the Bell Chamber':prompt(game);
+  if(run) {
+    const here=run.chunks[chunkIndexAt(p.y)];
+    if(here?.landmark==='bell') objective='Defeat the Bell Keeper';
+    if(here?.landmark==='shrine' && !here.used) {
+      const index=SHRINE_POINTS.findIndex(point=>{ const offer=toWorld(here.index,point); return Math.hypot(p.x-offer.x,p.y-offer.y)<SHRINE_REACH; });
+      const reward=here.offers?.[index];
+      objective=reward?`E · Take ${rewardName(reward)} + heal`:'Approach a tide offering';
+    }
+  }
+  c.font='bold 12px monospace';
+  const w=Math.ceil(c.measureText(objective).width)+38;
+  panel(c,Math.floor((WIDTH-w)/2),409,w,27);
+  hudText(c,objective,WIDTH/2,423,amber,12,'center');
+}
+
+export function makeTitleRenderer(canvas:HTMLCanvasElement,settings:RenderSettings) {
+  const c=canvas.getContext('2d')!;
+  c.imageSmoothingEnabled=false;
+  let elapsed=0, previousFrame=-1, version=-1;
+  return (dt:number) => {
+    elapsed+=dt;
+    const frame=settings.motion?Math.floor(elapsed*4)%4:0;
+    if(frame===previousFrame && version===artVersion()) return;
+    previousFrame=frame; version=artVersion();
+    titleScenery(c,frame/4);
+  };
+}
+
+/** No strip shake or interpolation, so drawing and aiming share the same transform. */
 export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSettings) {
   const c=canvas.getContext('2d')!;
   const layers=new Map<number,HTMLCanvasElement>(), fx:Fx[]=[];
+  let version=-1;
   return (run:StripRun, events:GameEvent[], dt:number) => {
     const game=run.game, camera=stripCamera(game.player.y);
+    const time=settings.motion?game.time:0;
+    if(version!==artVersion()) { layers.clear(); version=artVersion(); }
     pushFx(fx,game,events);
     c.save(); c.imageSmoothingEnabled=false; c.translate(-camera.x,-camera.y);
     for(const chunk of run.chunks) {
@@ -198,28 +382,35 @@ export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSetti
       let layer=layers.get(chunk.index);
       if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,STRIP_CHUNKS-1,chunk.plan.walls,chunk.landmark));
       c.drawImage(layer,0,top);
-      if(chunk.landmark==='shrine') pedestals(c,toWorld(chunk.index,{x:0,y:0}),chunk.offers,!!chunk.used);
+    }
+    if(run.options.tide && run.tideY<camera.y+HEIGHT) {
+      waterSurface(c,Math.max(run.tideY,camera.y-1),camera.y+HEIGHT,time);
+    }
+    for(const chunk of run.chunks) {
+      const top=-HEIGHT*chunk.index;
+      if(chunk.landmark==='shrine' && top<camera.y+HEIGHT && top+HEIGHT>camera.y)
+        pedestals(c,{x:0,y:top},chunk.offers,!!chunk.used,game.player,time);
     }
     actors(c,game,settings,game.player,fx,dt);
-    if(run.options.tide && run.tideY<camera.y+HEIGHT) {
-      c.fillStyle='#2b6f8f59'; c.fillRect(0,run.tideY,WIDTH,camera.y+HEIGHT-run.tideY);
-      c.fillStyle='#bfe6f0'; c.fillRect(0,run.tideY-1,WIDTH,2);
-    }
     c.restore();
+    hud(c,game,run);
   };
 }
 
 export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings) {
   const c=canvas.getContext('2d')!;
   let layer:HTMLCanvasElement, previousWalls:Game['walls']|undefined;
-  let previousRoom='', previousSeed=-1, shake=0;
+  let previousRoom='', previousSeed=-1, shake=0, version=-1, runId=-1;
   const fx:Fx[]=[];
   // events are collected per fixed step by the caller, so several steps per frame are not lost.
   return (game:Game, last:Point, alpha:number, events:GameEvent[], dt:number) => {
-    if(previousWalls!==game.walls || previousRoom!==game.room || previousSeed!==game.seed) {
+    if(previousWalls!==game.walls || previousRoom!==game.room || previousSeed!==game.seed || version!==artVersion()) {
       layer=scenery(game.seed,game.room,game.walls);
       previousWalls=game.walls; previousRoom=game.room; previousSeed=game.seed;
+      version=artVersion();
     }
+    if(game.runId!==runId) { runId=game.runId; shake=0; fx.length=0; }
+    if(game.paused) dt=0;
     pushFx(fx,game,events);
     if(events.some(ev=>ev.type==='playerHit')) shake=0.15;
     shake=Math.max(0,shake-dt);
@@ -237,17 +428,18 @@ export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings)
       for(const r of RACKS) {
         rack(c,r,r.weapon,r.weapon===weapon);
         label(c,r.x,r.y+18,WEAPONS[r.weapon].name,r===focus);
-        if(r===focus) pattern(c,r,r.weapon,game.time);
+        if(r===focus) pattern(c,r,r.weapon,settings.motion?game.time:0);
       }
     }
     if(game.room==='shrine') {
-      pedestals(c,{x:0,y:0},game.stretch?.offers,game.shrineUsed);
+      pedestals(c,{x:0,y:0},game.stretch?.offers,game.shrineUsed,game.player,settings.motion?game.time:0);
     }
     const p=game.player, stable=Math.hypot(last.x-p.x,last.y-p.y)<30;
     const px=stable?last.x+(p.x-last.x)*alpha:p.x, py=stable?last.y+(p.y-last.y)*alpha:p.y;
     actors(c,game,settings,{x:px,y:py},fx,dt);
     c.restore();
     if(game.room==='boss'&&door) label(c,400,60,'Descent stair',true);
+    hud(c,game);
   };
 }
 function ellipse(c:Ink,x:number,y:number,rx:number,ry:number,color:string) {
