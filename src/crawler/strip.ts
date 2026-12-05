@@ -4,7 +4,7 @@ import { createGame, foldOutcome, hashValue, logDeath, spawnEnemy, stateHash, st
 import type { Enemy, Game, Input } from './simulation.ts';
 import { emit } from './combat.ts';
 import { ENEMIES } from './content.ts';
-import type { Reward } from './content.ts';
+import type { Reward, Weapon } from './content.ts';
 import { spawnBoss } from './bosses.ts';
 import { bossFor, MIN_REVEAL } from './difficulty.ts';
 import { createLiveStats } from './profile.ts';
@@ -22,7 +22,9 @@ export const TIDE_DELAY = 4, TIDE_SPEED = 40, TIDE_LEAD = 192, TIDE_DPS = 12;
 /** South face of the bell chamber's jamb: water never enters the chamber. */
 export const TIDE_FLOOR = HEIGHT*(2-STRIP_CHUNKS)+WALL;
 
-export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory|null }
+export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory|null; weapon?:Weapon }
+export interface WindowLog { index:number; weapon:Weapon; landmark:boolean; target:number; predicted:number;
+  observed:number; entryHp:number; ticks:number; endTick:number; died:boolean; features:number[] }
 export const LEGACY_OPTIONS:StripOptions = {tide:false,living:false,memory:null};
 export interface Dormant { id:number; role:'patrol'|'sleeper'|'ambush'; dir:1|-1 }
 
@@ -34,6 +36,7 @@ export interface StripRun {
   parked:Enemy[];             // same array as game.parked: mutate in place
   furthestChunk:number;
   windowsClosed:number;
+  windows:WindowLog[];        // derived data, one row per closed window
   finished:boolean;
   options:StripOptions;
   tideY:number;
@@ -80,10 +83,10 @@ export function createStrip(seed:number, initial:readonly StripCommit[], options
   if (!initial.length) throw new Error('A strip needs chunk 0');
   const game = createGame(seed), parked:Enemy[] = [];
   if (options.memory?.profile) game.profile = structuredClone(options.memory.profile);
-  game.player.build = {weapon:'echo',perks:{},item:null,maxHp:100};
+  game.player.build = {weapon:options.weapon ?? 'echo',perks:{},item:null,maxHp:100};
   Object.assign(game,{room:'combat',boss:null,plan:null,doorOpen:false,parked,message:'Head north. You may pass enemies by.'});
   Object.assign(game.player,ENTRY,{invulnerable:0.8});
-  const run:StripRun = {game,chunks:[],parked,furthestChunk:0,windowsClosed:0,finished:false,
+  const run:StripRun = {game,chunks:[],parked,furthestChunk:0,windowsClosed:0,windows:[],finished:false,
     options,tideY:ENTRY.y+TIDE_LEAD,furthestY:ENTRY.y,sideTicks:{west:0,east:0},dormant:[]};
   for (const commit of initial) commitChunk(run,commit);
   advanceEncounter(run);
@@ -206,11 +209,20 @@ function advanceTide(run:StripRun): void {
   if (drain > 0) { player.hp -= drain; game.grossDamage += drain; }
 }
 
+/** Records the open window, which covers chunk `windowsClosed`. */
+function logWindow(run:StripRun, died:boolean): void {
+  const game = run.game, {plan,landmark} = run.chunks[run.windowsClosed];
+  run.windows.push({index:run.windowsClosed,weapon:game.player.build!.weapon,landmark:!!landmark,target:plan.target,predicted:plan.predictedLoss,
+    observed:game.live.damageTaken/Math.max(1,game.entryHp),entryHp:game.entryHp,ticks:game.tick-(run.windows.at(-1)?.endTick ?? 0),
+    endTick:game.tick,died,features:[...plan.features ?? []]});
+}
+
 /** One forward window per 448 px north of the start; each pays out once. */
 function closeWindows(run:StripRun): void {
   const game = run.game;
   while (game.player.y <= ENTRY.y-HEIGHT*(run.windowsClosed+1) && run.chunks[run.windowsClosed]) {
     const {plan,landmark} = run.chunks[run.windowsClosed];
+    logWindow(run,false);
     if (!landmark) foldOutcome(game,plan,game.live.damageTaken/Math.max(1,game.entryHp));
     const {previousDodge} = game.live;
     game.live = {...createLiveStats(),previousDodge};
@@ -249,6 +261,7 @@ export function stepStrip(run:StripRun, input:Input): void {
   if (game.player.hp <= 0) {
     game.status = 'dead';
     logDeath(game);
+    if (run.chunks[run.windowsClosed]) logWindow(run,true);
     game.message = 'The tide takes you. '+game.kills+' kills.';
     return;
   }
@@ -267,6 +280,7 @@ export function stepStrip(run:StripRun, input:Input): void {
 }
 
 export function stripHash(run:StripRun): string {
-  const {game,...rest} = run;
+  // windows are derived from the hashed state; leaving them out keeps stored replays valid.
+  const {game,windows,...rest} = run;
   return hashValue({combat:stateHash(game),...rest});
 }

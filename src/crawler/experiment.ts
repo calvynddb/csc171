@@ -1,5 +1,9 @@
 // Headless harness shared by the experiment runner, calibration and replay tests.
-import { SETTINGS } from './difficulty.ts';
+import { SETTINGS, STRIP_SETTINGS } from './difficulty.ts';
+import { stripBot } from './bots.ts';
+import { createStripController } from './stripPlanning.ts';
+import { LEGACY_OPTIONS } from './strip.ts';
+import type { StripOptions, WindowLog } from './strip.ts';
 import type { Weapon } from './content.ts';
 import { DIRECTORS, makeRng, planRules, requestKey } from './planner.ts';
 import type { PlanRequest, Planner, StretchPlan } from './planner.ts';
@@ -82,6 +86,20 @@ export function replay(rec:Replay):Game {
   for (const input of rec.inputs) step(game,input);
   return game;
 }
+
+/** One headless strip run over the first `chunks` windows. A timeout drops the open window. */
+export function runStrip(seed:number, weapon:Weapon, bot:Bot, params:BotParams, planner:Planner,
+  options:StripOptions={...LEGACY_OPTIONS,tide:true,living:true}, chunks:number=STRIP_SETTINGS.run.chunks) {
+  const from = performance.now(), controller = createStripController(seed,undefined,planner,{...options,weapon}), {run} = controller;
+  const drive = stripBot(bot);
+  for (let tick=0; tick<STRIP_SETTINGS.run.maxSeconds/DT && run.windowsClosed < chunks && run.game.status !== 'dead'; tick++) controller.step(drive(run.game,params));
+  const timedOut = run.windowsClosed < chunks && run.game.status !== 'dead';
+  return {windows:run.windows.filter(w => !w.landmark),timedOut,died:run.game.status === 'dead',ticks:run.game.tick,ms:performance.now()-from};
+}
+
+/** Strip research requests: v2, fixed budgets, skill 1. */
+export const fitPlanner = (base:Planner):Planner =>
+  req => base({...req,difficulty:2,experiment:true,adaptiveBudget:false,profile:{...req.profile,skill:1}});
 
 export interface Paired { n:number; diff:number; low:number; high:number }
 /** Mean paired difference with a 95% interval that resamples whole seeds. */

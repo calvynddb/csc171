@@ -24,7 +24,7 @@ export interface StripController {
 export function createStripController(seed:number, makeWorker:()=>PlanWorker|null=()=>null, planner:Planner=planStretch, options:StripOptions=LEGACY_OPTIONS): StripController {
   const request = (index:number, run?:StripRun):PlanRequest => ({
     seed,runId:1,revision:index,depth:1,
-    build:run ? structuredClone(run.game.player.build!) : {weapon:'echo',perks:{},item:null,maxHp:100},
+    build:run ? structuredClone(run.game.player.build!) : {weapon:options.weapon ?? 'echo',perks:{},item:null,maxHp:100},
     profile:structuredClone(run?.game.profile ?? options.memory?.profile ?? EMPTY_PROFILE),
     frozen:[null,null,null],adaptiveBudget:true,budgetBias:run?.game.roomState.budgetBias ?? 0,
   });

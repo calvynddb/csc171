@@ -30,7 +30,8 @@ export const SETTINGS = deepFreeze({
 });
 export const STRIP_SETTINGS = deepFreeze({
   version:'p2-0', biasCap:0.05, spend:{low:0.5,high:1.5}, engage:320,
-  run:{chunks:9, maxSeconds:180},
+  // 6, not 9: the --probe gate (over 4 s per run).
+  run:{chunks:6, maxSeconds:180},
   seeds:{fit:span(1,18), dev:span(1001,1024), heldOut:span(3001,3024)},
   // order = PREDICTOR2_FEATURES; round-0 provisional values, replaced in 2.6
   predictor:[0.02,0.236,0.236,0.236,0.236,0.236,0.236,0,0,0,0,0],

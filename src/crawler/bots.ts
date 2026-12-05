@@ -1,8 +1,9 @@
-import { EXIT } from './planner.ts';
+import { EXIT, HEIGHT } from './planner.ts';
 import type { Point, Rect } from './planner.ts';
 import type { Game, Input } from './simulation.ts';
 import { RACKS, SHRINE_POINTS } from './simulation.ts';
-import { SETTINGS } from './difficulty.ts';
+import { SETTINGS, STRIP_SETTINGS } from './difficulty.ts';
+import { chunkIndexAt, toWorld } from './strip.ts';
 import { collides, distance, lineOfSight, waypoint } from './geometry.ts';
 
 export interface BotParams { reach:number; closeRange:number; coverCycle:number; coverOut:number }
@@ -18,7 +19,7 @@ function goal(game:Game):Point {
 }
 
 function toward(game:Game, point:Point):Input {
-  const next = waypoint(game.player,point,11,game.walls);
+  const next = waypoint(game.player,point,11,game.walls,game.arena);
   const direction = {x:next.x-game.player.x,y:next.y-game.player.y};
   return {moveX:direction.x,moveY:direction.y};
 }
@@ -37,7 +38,7 @@ export function attackInput(game:Game, p:BotParams=SETTINGS.bots.default):Input 
   const angle = Math.atan2(game.player.y-enemy.y,game.player.x-enemy.x);
   const point = ('kind' in enemy && 'angle' in enemy && typeof enemy.angle === 'number' && (enemy.kind === 'mirrorCrab' || enemy.kind === 'warden') ? [enemy.angle+Math.PI-angle,2.4,-2.4] : [0.9,-0.9,1.8,-1.8,Math.PI])
     .map(offset => { const reach = game.player.build?.weapon === 'mortar' ? 150 : p.reach; return {x:enemy.x+Math.cos(angle+offset)*reach,y:enemy.y+Math.sin(angle+offset)*reach}; })
-    .find(point => !collides(point,16,game.walls) && lineOfSight(point,enemy,game.walls)) ?? enemy;
+    .find(point => !collides(point,16,game.walls,game.arena) && lineOfSight(point,enemy,game.walls)) ?? enemy;
   return {...toward(game,point),aimX:enemy.x,aimY:enemy.y,fire:game.player.build?.weapon !== 'lance' || game.tick%48 < 46};
 }
 
@@ -65,13 +66,28 @@ export function cover(game:Game, p:BotParams=SETTINGS.bots.default):Input {
       );
     }
   }
-  const point = positions.filter(point => !collides(point,16,game.walls) && !lineOfSight(point,enemy,game.walls))
+  const point = positions.filter(point => !collides(point,16,game.walls,game.arena) && !lineOfSight(point,enemy,game.walls))
     .sort((a,b) => distance(a,game.player)-distance(b,game.player)).find(() => true);
   if (!point) return attackInput(game,p);
   const sheltered = !lineOfSight(game.player,enemy,game.walls) && game.walls.some(wall => distance(game.player,{
     x:Math.max(wall.x,Math.min(game.player.x,wall.x+wall.w)),y:Math.max(wall.y,Math.min(game.player.y,wall.y+wall.h)),
   }) <= 60);
   return {...toward(game,point),aimX:enemy.x,aimY:enemy.y,fire:sheltered && (game.player.build?.weapon !== 'lance' || game.tick%48 < 46)};
+}
+
+type Bot = (game:Game, params?:BotParams) => Input;
+/** Walks north past anything it cannot see nearby; fights with `bot` otherwise. */
+export function stripBot(bot:Bot):Bot {
+  return (game,params) => {
+    const p = game.player;
+    // shortcut: bots see only solids within one chunk, because waypoint over every strip solid dominated the tick; drop once waypoint culls itself.
+    const here = chunkIndexAt(p.y), top = toWorld(here+1,{x:0,y:0}).y, bottom = toWorld(here-1,{x:0,y:HEIGHT}).y;
+    const walls = game.walls.filter(w => w.y < bottom && w.y+w.h > top);
+    const near:Game = {...game,walls,...(game.arena ? {arena:{...game.arena,solids:walls}} : {})};
+    const engaged = game.enemies.some(enemy => enemy.hp > 0 && enemy.stun < 1000 && distance(p,enemy) <= STRIP_SETTINGS.engage && lineOfSight(p,enemy,walls));
+    // 80, not 40: EXIT.y-40 stops 2 px short of the seam and the bot never crosses it.
+    return engaged ? bot(near,params) : toward(near,{x:400,y:toWorld(here,EXIT).y-80});
+  };
 }
 
 export function dodgy(game:Game, p:BotParams=SETTINGS.bots.default):Input {
