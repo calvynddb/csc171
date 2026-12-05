@@ -311,7 +311,7 @@ export function greatBell(c:Ink,x:number,y:number,hit:boolean) {
 }
 
 /** One strip chunk in local space. Side walls and jamb halves only, so joins stay visually open. */
-export function stripScenery(seed:number, index:number, last:number, cover:Rect[]) {
+export function stripScenery(seed:number, index:number, last:number, cover:Rect[], landmark?:'shrine'|'bell') {
   const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
   const c=layer.getContext('2d')!, rand=makeRng(seed,'strip-masonry-'+index);
   pavement(c,['#606364','#616766','#686c68','#5d6363'],rand);
@@ -322,7 +322,9 @@ export function stripScenery(seed:number, index:number, last:number, cover:Rect[
   }
   for(const wall of cover) { box(c,'#242b2e55',wall.x+4,wall.y+6,wall.w,wall.h); block(c,wall); }
   for(const x of [52,WIDTH-52]) for(const y of [63,366]) lantern(c,x,y);
-  if(index===last) {
+  if(landmark==='shrine') label(c,400,120,'Tide shrine',true);
+  if(landmark==='bell') label(c,400,70,'Bell chamber',true);
+  else if(index===last) {
     glow(c,400,42,60,'#f4bd6355'); diamond(c,400,42,18,gold); diamond(c,400,42,11,dark); diamond(c,400,42,5,tide);
     label(c,400,70,'North marker',true);
   }

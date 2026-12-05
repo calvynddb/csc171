@@ -2,8 +2,9 @@ import { planStretch, requestKey } from './planner.ts';
 import type { Planner, PlanRequest, StretchPlan } from './planner.ts';
 import type { Build } from './content.ts';
 import { favouredSide, fortify } from './stripMemory.ts';
+import { CHAMBER_WALLS } from './simulation.ts';
 import type { Input } from './simulation.ts';
-import { commitChunk, createStrip, stepStrip, LEGACY_OPTIONS, STRIP_CHUNKS } from './strip.ts';
+import { commitChunk, createStrip, stepStrip, LEGACY_OPTIONS, STRIP_CHUNKS, SHRINE_CHUNK, BELL_CHUNK } from './strip.ts';
 import { EMPTY_PROFILE } from './profile.ts';
 import type { StripCommit, StripOptions, StripRun } from './strip.ts';
 
@@ -30,6 +31,8 @@ export function createStripController(seed:number, makeWorker:()=>PlanWorker|nul
   const side = favouredSide(options.memory);
   function shape(index:number, result:StretchPlan, build:Build):StripCommit {
     const base = result.rooms[index%3];
+    if (index === SHRINE_CHUNK) return {index,key:result.key,plan:{...base,walls:[],waves:[]},landmark:'shrine',offers:result.offers};
+    if (index === BELL_CHUNK) return {index,key:result.key,plan:{...base,walls:CHAMBER_WALLS,waves:[]},landmark:'bell'};
     return {index,key:result.key,plan:side ? fortify(base,side,build) : base};
   }
   const opening = request(0), first = planner(opening);

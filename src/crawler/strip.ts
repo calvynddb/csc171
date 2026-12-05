@@ -1,9 +1,12 @@
 import { ENTRY, EXIT, HEIGHT, WIDTH } from './planner.ts';
 import type { Point, Rect, RoomPlan, Spawn } from './planner.ts';
-import { createGame, foldOutcome, hashValue, logDeath, spawnEnemy, stateHash, stepActors, DT } from './simulation.ts';
+import { createGame, foldOutcome, hashValue, logDeath, spawnEnemy, stateHash, stepActors, applyReward, SHRINE_POINTS, DT } from './simulation.ts';
 import type { Enemy, Game, Input } from './simulation.ts';
 import { emit } from './combat.ts';
 import { ENEMIES } from './content.ts';
+import type { Reward } from './content.ts';
+import { spawnBoss } from './bosses.ts';
+import { bossFor } from './difficulty.ts';
 import { createLiveStats } from './profile.ts';
 import { collides, distance } from './geometry.ts';
 import type { ArenaGeometry } from './geometry.ts';
@@ -12,6 +15,7 @@ import type { StripMemory } from './stripMemory.ts';
 export const STRIP_CHUNKS = 24;
 const WALL = 24, GAP = { left:352, right:448 };
 const ENCOUNTER_CAP = 9, ENTRY_SAFE = 142, PAD_SAFE = 180, FINISH_REACH = 24;
+export const SHRINE_CHUNK = 12, BELL_CHUNK = STRIP_CHUNKS-1, SHRINE_REACH = 60, BELL_ORIGIN = {x:400,y:132};
 export const TIDE_DELAY = 4, TIDE_SPEED = 40, TIDE_LEAD = 192, TIDE_DPS = 12;
 /** South face of the bell chamber's jamb: water never enters the chamber. */
 export const TIDE_FLOOR = HEIGHT*(2-STRIP_CHUNKS)+WALL;
@@ -20,7 +24,8 @@ export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory
 export const LEGACY_OPTIONS:StripOptions = {tide:false,living:false,memory:null};
 export interface Dormant { id:number; role:'patrol'|'sleeper'|'ambush'; dir:1|-1 }
 
-export interface StripChunk { index:number; plan:RoomPlan; entered:boolean; encounterTicks:number; cursors:number[]; activated:boolean[] }
+export interface StripChunk { index:number; plan:RoomPlan; entered:boolean; encounterTicks:number; cursors:number[]; activated:boolean[];
+  landmark?:'shrine'|'bell'; offers?:[Reward,Reward,Reward]; used?:boolean }
 export interface StripRun {
   game:Game;
   chunks:StripChunk[];        // contiguous committed prefix
@@ -34,7 +39,7 @@ export interface StripRun {
   sideTicks:{west:number;east:number};
   dormant:Dormant[];
 }
-export interface StripCommit { index:number; key:string; plan:RoomPlan }
+export interface StripCommit { index:number; key:string; plan:RoomPlan; landmark?:'shrine'|'bell'; offers?:[Reward,Reward,Reward] }
 
 /** Chunk 0 is southmost. A seam's exact y belongs to the chunk north of it. */
 export function chunkIndexAt(worldY:number): number {
@@ -62,7 +67,9 @@ export function buildStripArena(chunks:readonly StripChunk[]): ArenaGeometry {
 
 export function commitChunk(run:StripRun, commit:StripCommit): void {
   if (commit.index !== run.chunks.length || commit.index >= STRIP_CHUNKS) throw new Error('Chunk '+commit.index+' is not the next uncommitted chunk');
-  run.chunks.push({index:commit.index,plan:structuredClone(commit.plan),entered:false,encounterTicks:0,cursors:[],activated:[]});
+  const {landmark,offers} = commit;
+  run.chunks.push({index:commit.index,plan:structuredClone(commit.plan),entered:false,encounterTicks:0,cursors:[],activated:[],
+    ...(landmark ? {landmark} : {}),...(offers ? {offers:structuredClone(offers)} : {})});
   run.game.arena = buildStripArena(run.chunks);
   run.game.walls = run.game.arena.solids;
 }
@@ -106,6 +113,10 @@ function advanceEncounter(run:StripRun): void {
   if (!chunk) return;
   if (chunk.entered) chunk.encounterTicks++; else chunk.entered = true;
   run.furthestChunk = Math.max(run.furthestChunk,chunk.index);
+  if (chunk.landmark === 'bell' && !game.boss) {
+    game.boss = spawnBoss(bossFor(1),1);
+    Object.assign(game.boss,toWorld(BELL_CHUNK,BELL_ORIGIN),{aimX:ENTRY.x,aimY:toWorld(BELL_CHUNK,ENTRY).y});
+  }
   const {plan,index:home} = chunk, time = chunk.encounterTicks*DT;
   const living = () => [...game.enemies,...run.parked].filter(enemy => enemy.hp > 0 && enemy.homeChunk === home);
   for (let index=0; index<plan.waves.length; index++) {
@@ -143,12 +154,25 @@ function advanceTide(run:StripRun): void {
 function closeWindows(run:StripRun): void {
   const game = run.game;
   while (game.player.y <= ENTRY.y-HEIGHT*(run.windowsClosed+1) && run.chunks[run.windowsClosed]) {
-    foldOutcome(game,run.chunks[run.windowsClosed].plan,game.live.damageTaken/Math.max(1,game.entryHp));
+    const {plan,landmark} = run.chunks[run.windowsClosed];
+    if (!landmark) foldOutcome(game,plan,game.live.damageTaken/Math.max(1,game.entryHp));
     const {previousDodge} = game.live;
     game.live = {...createLiveStats(),previousDodge};
     game.entryHp = game.player.hp;
     run.windowsClosed++;
   }
+}
+
+/** One offering per shrine, taken by pressing interact beside its pedestal. */
+function takeOffering(run:StripRun): void {
+  const game = run.game, chunk = run.chunks[chunkIndexAt(game.player.y)];
+  if (chunk?.landmark !== 'shrine' || chunk.used) return;
+  const index = SHRINE_POINTS.findIndex(point => distance(toWorld(chunk.index,point),game.player) < SHRINE_REACH);
+  if (index < 0) return;
+  const name = applyReward(game,chunk.offers![index]);
+  if (name === null) return;
+  chunk.used = true;
+  game.message = name+' received.';
 }
 
 /** One fixed step of the strip. Commits are the controller's job, between steps. */
@@ -162,6 +186,7 @@ export function stepStrip(run:StripRun, input:Input): void {
     return;
   }
   if (game.status === 'playing') reconcile(run);
+  const interact = !!input.interact && !game.inputLatch.interact;
   if (!stepActors(game,input)) return;
   if (game.player.x < 376) run.sideTicks.west++;
   else if (game.player.x > 424) run.sideTicks.east++;
@@ -173,11 +198,14 @@ export function stepStrip(run:StripRun, input:Input): void {
   }
   reconcile(run);
   if (run.options.tide) advanceTide(run);
+  if (interact) takeOffering(run);
   closeWindows(run);
   advanceEncounter(run);
-  if (run.chunks.length === STRIP_CHUNKS && distance(game.player,toWorld(STRIP_CHUNKS-1,EXIT)) <= FINISH_REACH) {
+  if (run.chunks.length < STRIP_CHUNKS) return;
+  const bell = run.chunks[BELL_CHUNK].landmark === 'bell';
+  if (bell ? game.boss && game.boss.hp <= 0 : distance(game.player,toWorld(BELL_CHUNK,EXIT)) <= FINISH_REACH) {
     run.finished = true;
-    game.message = 'You reached the north marker.';
+    game.message = bell ? 'The bell falls.' : 'You reached the north marker.';
   }
 }
 

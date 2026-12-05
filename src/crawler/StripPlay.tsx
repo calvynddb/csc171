@@ -2,14 +2,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { WIDTH, HEIGHT } from './planner.ts';
 import type { Point } from './planner.ts';
-import { DT, DODGE_COOLDOWN } from './simulation.ts';
+import { DT, DODGE_COOLDOWN, SHRINE_POINTS } from './simulation.ts';
 import type { GameEvent } from './combat.ts';
 import { createStripController } from './stripPlanning.ts';
 import type { PlanWorker, StripController } from './stripPlanning.ts';
 import { recordStrip } from './stripReplay.ts';
 import { favouredSide, freshMemory, parseStripMemory, rememberRun, MEMORY_KEY } from './stripMemory.ts';
-import { STRIP_CHUNKS, chunkIndexAt } from './strip.ts';
-import { backingPoint, makeStripRenderer, screenToWorld, stripCamera } from './render.ts';
+import { STRIP_CHUNKS, SHRINE_REACH, chunkIndexAt, toWorld } from './strip.ts';
+import { backingPoint, makeStripRenderer, rewardName, screenToWorld, stripCamera } from './render.ts';
 
 function download(controller:StripController) {
   const link=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(recordStrip(controller))],{type:'application/json'}));
@@ -46,7 +46,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
     function down(e:KeyboardEvent) {
       if(e.ctrlKey||e.metaKey||e.altKey) return;
       if(e.code==='Escape'||e.code==='KeyP') { e.preventDefault(); if(!e.repeat) togglePause.current(); return; }
-      if(!['KeyW','KeyA','KeyS','KeyD','Space'].includes(e.code)) return;
+      if(!['KeyW','KeyA','KeyS','KeyD','KeyE','Space'].includes(e.code)) return;
       if(game.paused||game.status==='dead'||run.finished) return;
       e.preventDefault();
       if(!keys.has(e.code) && !e.repeat) tapped.add(e.code);
@@ -69,7 +69,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
         const recorded=controller.inputs.length;
         controller.step({
           moveX:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),moveY:Number(keys.has('KeyS'))-Number(keys.has('KeyW')),
-          aimX:world?.x,aimY:world?.y,fire:mouseDown,dodge:tapped.has('Space'),
+          aimX:world?.x,aimY:world?.y,fire:mouseDown,dodge:tapped.has('Space'),interact:tapped.has('KeyE')||keys.has('KeyE'),
         });
         tapped.clear(); debt-=DT;
         // A finished or dead run records nothing, so its last events are not replayed here.
@@ -108,6 +108,8 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
   const controller=current.current, run=controller?.run, game=run?.game, p=game?.player;
   const over=!!run && (run.finished || run.game.status==='dead');
   const side=favouredSide(controller?.options.memory ?? null);
+  const here=run && p ? run.chunks[chunkIndexAt(p.y)] : undefined;
+  const near=here?.landmark==='shrine' && !here.used ? SHRINE_POINTS.findIndex(point=>{ const at=toWorld(here.index,point); return Math.hypot(at.x-p!.x,at.y-p!.y)<SHRINE_REACH; }) : -1;
   return <main className="crawler">
     <header className="mast">
       <div className="identity"><h1>Below the Bell</h1><span className="edition">Northbound strip</span></div>
@@ -122,13 +124,13 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
           <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} tabIndex={0} aria-label="Strip game area. Move with WASD, aim with the mouse, hold to fire, Space to dodge, Escape to pause."/>
           {!run && <div className="veil"><p role="status">Charting the passage…</p></div>}
           {game && (game.paused||over) && <div className="veil"><div role="dialog" aria-modal="true" aria-label={over?'Run ended':'Paused'} className="dialog">
-            <h2>{run!.finished?'North marker reached':game.status==='dead'?'The bell falls silent':'Paused'}</h2>
+            <h2>{run!.finished?(game.boss?'The bell falls':'North marker reached'):game.status==='dead'?'The bell falls silent':'Paused'}</h2>
             <p>{over?`${game.message} Chunk ${run!.furthestChunk+1} of ${STRIP_CHUNKS} · ${game.kills} defeated`:'The tide waits.'}</p>
             {over && <button type="button" onClick={()=>download(controller!)}>Download replay (JSON)</button>}
             <button className="primary" autoFocus onClick={over?()=>setAttempt(n=>n+1):()=>togglePause.current()}>{over?'Restart':'Resume'}</button>
           </div></div>}
         </div>
-        <div className="instruction"><div><strong>Reach the north marker</strong><p>You can continue north while enemies are alive, or turn back.</p>{side && <p>The dungeon remembers: the {side} lane is fortified.</p>}</div></div>
+        <div className="instruction"><div><strong>{near>=0 ? `E · Take ${rewardName(here!.offers![near])} + heal` : 'Reach the north marker'}</strong><p>You can continue north while enemies are alive, or turn back.</p>{side && <p>The dungeon remembers: the {side} lane is fortified.</p>}</div></div>
       </section>
       <aside className="kit" aria-label="Player status">
         <h2>Field kit</h2>
@@ -144,6 +146,6 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
         <div className="item"><div className="category">Weapon</div><p>Echo Bell</p></div>
       </aside>
     </div>
-    <footer className="controls" aria-label="Controls"><span><kbd>W A S D</kbd>Move</span><span><kbd>Mouse</kbd>Aim</span><span><kbd>Hold LMB</kbd>Fire</span><span><kbd>Space</kbd>Dodge</span><span><kbd>Esc</kbd>Pause</span></footer>
+    <footer className="controls" aria-label="Controls"><span><kbd>W A S D</kbd>Move</span><span><kbd>Mouse</kbd>Aim</span><span><kbd>Hold LMB</kbd>Fire</span><span><kbd>Space</kbd>Dodge</span><span><kbd>E</kbd>Take offering</span><span><kbd>Esc</kbd>Pause</span></footer>
   </main>;
 }

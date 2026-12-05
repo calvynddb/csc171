@@ -1,7 +1,7 @@
 import { ENTRY, EXIT, HEIGHT, makeRng, planStretch } from './planner.ts';
 import type { Point, Rect, PlanRequest, Planner, RoomPlan, Spawn, StretchPlan } from './planner.ts';
 import { ENEMIES, ITEMS, PERKS, WEAPONS } from './content.ts';
-import type { Affix, Build, Item, Kind, Perk, Tactic, Weapon } from './content.ts';
+import type { Affix, Build, Item, Kind, Perk, Reward, Tactic, Weapon } from './content.ts';
 import type { Boss } from './bosses.ts';
 import type { BossSnapshot, Decision } from './champion.ts';
 import { spawnBoss, updateBoss } from './bosses.ts';
@@ -185,13 +185,14 @@ function heal(game:Game, amount:number): void {
   game.player.hp += restored; game.healing += restored;
 }
 
-function takeReward(game:Game, index:number): void {
-  const build = game.player.build, reward = game.stretch?.offers[index];
-  if (game.shrineUsed || !build || !reward) return;
+/** Grants one offering and heals a quarter. Null when nothing could be applied. */
+export function applyReward(game:Game, reward:Reward): string|null {
+  const build = game.player.build;
+  if (!build) return null;
   let name:string;
   if (reward.type === 'perk') {
     const count = build.perks[reward.perk] ?? 0;
-    if (count >= PERKS[reward.perk].maxStacks) return;
+    if (count >= PERKS[reward.perk].maxStacks) return null;
     build.perks[reward.perk] = count+1;
     if (reward.perk === 'lanternHeart') build.maxHp += 25;
     name = PERKS[reward.perk].name;
@@ -200,6 +201,14 @@ function takeReward(game:Game, index:number): void {
   } else { build.maxHp += 25; name = 'Lantern Heart'; }
   game.player.maxHp = build.maxHp;
   heal(game,game.player.maxHp*0.25);
+  return name;
+}
+
+function takeReward(game:Game, index:number): void {
+  const reward = game.stretch?.offers[index];
+  if (game.shrineUsed || !reward) return;
+  const name = applyReward(game,reward);
+  if (name === null) return;
   game.shrineUsed = true; game.doorOpen = true; game.revision++;
   replan(game);
   game.message = name+' received. The north arch is open.';

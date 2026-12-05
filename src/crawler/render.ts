@@ -5,7 +5,7 @@ import type { Reward, Weapon } from './content.ts';
 import { RACKS, SHRINE_POINTS, PRACTICE_BELL } from './simulation.ts';
 import type { Game, Enemy } from './simulation.ts';
 import type { GameEvent } from './combat.ts';
-import { STRIP_CHUNKS } from './strip.ts';
+import { STRIP_CHUNKS, toWorld } from './strip.ts';
 import type { StripRun } from './strip.ts';
 import { scenery, stripScenery, arch, glyph, rack, greatBell, label, sprite, affixMark } from './art.ts';
 import type { SpriteId, SpriteState } from './art.ts';
@@ -164,6 +164,18 @@ function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:numb
       else ring(c,f,6+t*16,f.color,2);
     }
 }
+function pedestals(c:Ink,origin:Point,offers:Reward[]|undefined,used:boolean) {
+  SHRINE_POINTS.forEach((local,i)=>{
+    const offer=offers?.[i];
+    if(!offer) return;
+    const point={x:origin.x+local.x,y:origin.y+local.y};
+    c.save(); c.globalAlpha=used?0.45:1;
+    ring(c,point,30,'#b2bba6',2); ring(c,point,26,'#35494a',4);
+    glyph(c,offer.type==='perk'?offer.perk:offer.type==='item'?offer.item:'heart',point.x,point.y,1.25);
+    label(c,point.x,point.y+45,rewardName(offer));
+    c.restore();
+  });
+}
 export function stripCamera(playerY:number): Point {
   return {x:0,y:Math.max(-(STRIP_CHUNKS-1)*HEIGHT,Math.min(0,playerY-HEIGHT/2))};
 }
@@ -184,8 +196,9 @@ export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSetti
       const top=-HEIGHT*chunk.index;
       if(top>=camera.y+HEIGHT || top+HEIGHT<=camera.y) { layers.delete(chunk.index); continue; }
       let layer=layers.get(chunk.index);
-      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,STRIP_CHUNKS-1,chunk.plan.walls));
+      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,STRIP_CHUNKS-1,chunk.plan.walls,chunk.landmark));
       c.drawImage(layer,0,top);
+      if(chunk.landmark==='shrine') pedestals(c,toWorld(chunk.index,{x:0,y:0}),chunk.offers,!!chunk.used);
     }
     actors(c,game,settings,game.player,fx,dt);
     if(run.options.tide && run.tideY<camera.y+HEIGHT) {
@@ -228,15 +241,7 @@ export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings)
       }
     }
     if(game.room==='shrine') {
-      SHRINE_POINTS.forEach((point,i)=>{
-        const offer=game.stretch?.offers[i];
-        if(!offer) return;
-        c.save(); c.globalAlpha=game.shrineUsed?0.45:1;
-        ring(c,point,30,'#b2bba6',2); ring(c,point,26,'#35494a',4);
-        glyph(c,offer.type==='perk'?offer.perk:offer.type==='item'?offer.item:'heart',point.x,point.y,1.25);
-        label(c,point.x,point.y+45,rewardName(offer));
-        c.restore();
-      });
+      pedestals(c,{x:0,y:0},game.stretch?.offers,game.shrineUsed);
     }
     const p=game.player, stable=Math.hypot(last.x-p.x,last.y-p.y)<30;
     const px=stable?last.x+(p.x-last.x)*alpha:p.x, py=stable?last.y+(p.y-last.y)*alpha:p.y;
