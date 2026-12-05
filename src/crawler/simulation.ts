@@ -354,7 +354,7 @@ export function step(game:Game, input:Input={}): void {
   useExit(game);
 }
 
-function logDeath(game:Game): void {
+export function logDeath(game:Game): void {
   const plan = game.plan, build = game.player.build!;
   const hit = game.events.filter(event => event.type === 'playerHit').pop();
   const enemies = [...game.enemies.map(enemy => enemy.kind+(enemy.affix ? ` (${enemy.affix})` : '')), ...(game.boss ? [game.boss.id] : [])];

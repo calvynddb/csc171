@@ -1,5 +1,7 @@
 import { planStretch, requestKey } from './planner.ts';
 import type { Planner, PlanRequest, StretchPlan } from './planner.ts';
+import type { Build } from './content.ts';
+import { favouredSide, fortify } from './stripMemory.ts';
 import type { Input } from './simulation.ts';
 import { commitChunk, createStrip, stepStrip, LEGACY_OPTIONS, STRIP_CHUNKS } from './strip.ts';
 import { EMPTY_PROFILE } from './profile.ts';
@@ -25,8 +27,13 @@ export function createStripController(seed:number, makeWorker:()=>PlanWorker|nul
     profile:structuredClone(run?.game.profile ?? options.memory?.profile ?? EMPTY_PROFILE),
     frozen:[null,null,null],adaptiveBudget:true,budgetBias:run?.game.roomState.budgetBias ?? 0,
   });
-  const first = planner(request(0));
-  const initial = first.rooms.map((plan,index) => ({index,key:first.key,plan}));
+  const side = favouredSide(options.memory);
+  function shape(index:number, result:StretchPlan, build:Build):StripCommit {
+    const base = result.rooms[index%3];
+    return {index,key:result.key,plan:side ? fortify(base,side,build) : base};
+  }
+  const opening = request(0), first = planner(opening);
+  const initial = [0,1,2].map(index => shape(index,first,opening.build));
   const run = createStrip(seed,initial,options);
   const inputs:Input[] = [], commits:RecordedCommit[] = [];
   let pending:{index:number;key:string;req:PlanRequest;plan?:StretchPlan}|null = null;
@@ -61,7 +68,7 @@ export function createStripController(seed:number, makeWorker:()=>PlanWorker|nul
       while (run.chunks.length <= Math.min(STRIP_CHUNKS-1,run.furthestChunk+2)) {
         const index = run.chunks.length, saved = pending?.index === index ? pending : null;
         const req = saved?.req ?? request(index,run), result = saved?.plan ?? planner(req);
-        const commit = {index,key:result.key,plan:result.rooms[index%3]};
+        const commit = shape(index,result,run.game.player.build!);
         commitChunk(run,commit);
         commits.push({afterInput:inputs.length-1,...commit});
         if (saved) pending = null;

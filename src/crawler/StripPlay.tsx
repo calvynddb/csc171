@@ -7,7 +7,7 @@ import type { GameEvent } from './combat.ts';
 import { createStripController } from './stripPlanning.ts';
 import type { PlanWorker, StripController } from './stripPlanning.ts';
 import { recordStrip } from './stripReplay.ts';
-import { freshMemory } from './stripMemory.ts';
+import { favouredSide, freshMemory, parseStripMemory, rememberRun, MEMORY_KEY } from './stripMemory.ts';
 import { STRIP_CHUNKS, chunkIndexAt } from './strip.ts';
 import { backingPoint, makeStripRenderer, screenToWorld, stripCamera } from './render.ts';
 
@@ -24,7 +24,10 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
 
   useEffect(()=>{
     const surface=canvas.current!;
-    const options={tide,living:true,memory:memory ? freshMemory() : null};
+    let stored:string|null=null;
+    try { stored=localStorage.getItem(MEMORY_KEY); } catch { /* Storage is optional. */ }
+    const options={tide,living:true,memory:memory ? parseStripMemory(stored) ?? freshMemory() : null};
+    let saved=false;
     const controller=createStripController(seed,()=>new Worker(new URL('./planning.worker.ts',import.meta.url),{type:'module'}) as unknown as PlanWorker,undefined,options);
     const run=controller.run, game=run.game;
     const draw=makeStripRenderer(surface,{flash:true,motion:false});
@@ -73,6 +76,10 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
         if(controller.inputs.length>recorded) events.push(...game.events);
       }
       draw(run,events,game.paused?0:elapsed);
+      if(options.memory && !saved && (run.finished||game.status==='dead')) {
+        saved=true;
+        try { localStorage.setItem(MEMORY_KEY,JSON.stringify(rememberRun(options.memory,run))); } catch { /* Storage is optional. */ }
+      }
       if(now-lastHud>80) {
         lastHud=now; repaint();
         if(import.meta.env.DEV) surface.dataset.state=JSON.stringify({status:game.status,paused:game.paused,finished:run.finished,
@@ -100,6 +107,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
 
   const controller=current.current, run=controller?.run, game=run?.game, p=game?.player;
   const over=!!run && (run.finished || run.game.status==='dead');
+  const side=favouredSide(controller?.options.memory ?? null);
   return <main className="crawler">
     <header className="mast">
       <div className="identity"><h1>Below the Bell</h1><span className="edition">Northbound strip</span></div>
@@ -120,7 +128,7 @@ export default function StripPlay({seed,tide,memory}:{seed:number;tide:boolean;m
             <button className="primary" autoFocus onClick={over?()=>setAttempt(n=>n+1):()=>togglePause.current()}>{over?'Restart':'Resume'}</button>
           </div></div>}
         </div>
-        <div className="instruction"><div><strong>Reach the north marker</strong><p>You can continue north while enemies are alive, or turn back.</p></div></div>
+        <div className="instruction"><div><strong>Reach the north marker</strong><p>You can continue north while enemies are alive, or turn back.</p>{side && <p>The dungeon remembers: the {side} lane is fortified.</p>}</div></div>
       </section>
       <aside className="kit" aria-label="Player status">
         <h2>Field kit</h2>

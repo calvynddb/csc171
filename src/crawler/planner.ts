@@ -125,7 +125,7 @@ function allSpawns(room:RoomPlan):Spawn[] {
   for (const wave of room.waves) for (const spawn of wave.spawns) out.push(spawn);
   return out;
 }
-const countered = (spawn:Spawn,counters:Tactic[]) => tags(spawn).some(tactic => counters.includes(tactic));
+export const countered = (spawn:Spawn,counters:Tactic[]) => tags(spawn).some(tactic => counters.includes(tactic));
 function tools(build:Build):Tool[] {
   return [build.weapon,...(Object.keys(build.perks) as Perk[]).filter(perk => (build.perks[perk] ?? 0)>0),...(build.item ? [build.item] : [])];
 }

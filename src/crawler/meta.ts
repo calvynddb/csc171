@@ -51,13 +51,13 @@ function shaped(value:unknown, template:unknown):boolean {
   return keys.every(key => key in value && shaped(value[key],template[key]));
 }
 
-function profileFrom(value:unknown):Profile|null {
+export function profileFrom(value:unknown):Profile|null {
   if (!isRecord(value) || !shaped(value,EMPTY_PROFILE)) return null;
   const profile = value as unknown as Profile;
   return {...profile, rooms:Math.max(0,profile.rooms), skill:clamp(profile.skill,0.25,3)};
 }
 
-function deathFrom(value:unknown):RoomLog|null {
+export function deathFrom(value:unknown):RoomLog|null {
   if (!isRecord(value) || !isRecord(value.death)) return null;
   const detail = value.death;
   const ok = finite(value.depth) && finite(value.slot) && finite(value.target) && finite(value.predicted) && finite(value.time) &&

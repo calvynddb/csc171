@@ -1,6 +1,6 @@
 import { ENTRY, EXIT, HEIGHT, WIDTH } from './planner.ts';
 import type { Point, Rect, RoomPlan, Spawn } from './planner.ts';
-import { createGame, foldOutcome, hashValue, spawnEnemy, stateHash, stepActors, DT } from './simulation.ts';
+import { createGame, foldOutcome, hashValue, logDeath, spawnEnemy, stateHash, stepActors, DT } from './simulation.ts';
 import type { Enemy, Game, Input } from './simulation.ts';
 import { emit } from './combat.ts';
 import { ENEMIES } from './content.ts';
@@ -163,8 +163,11 @@ export function stepStrip(run:StripRun, input:Input): void {
   }
   if (game.status === 'playing') reconcile(run);
   if (!stepActors(game,input)) return;
+  if (game.player.x < 376) run.sideTicks.west++;
+  else if (game.player.x > 424) run.sideTicks.east++;
   if (game.player.hp <= 0) {
     game.status = 'dead';
+    logDeath(game);
     game.message = 'The tide takes you. '+game.kills+' kills.';
     return;
   }
