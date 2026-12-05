@@ -61,6 +61,7 @@ test('the keeper wakes at the translated origin on first entry and the run finis
   assert.deepEqual([boss.id,boss.x,boss.y,boss.aimY],['keeper',...Object.values(toWorld(23,BELL_ORIGIN)),toWorld(23,ENTRY).y]);
   at(run,toWorld(23,EXIT));
   assert.deepEqual([run.finished,run.game.boss === boss],[false,true]);
+  assert.equal(run.game.bossPolicy,'script');
   boss.hp = 0;
   stepStrip(run,{});
   assert.equal(run.finished,true);

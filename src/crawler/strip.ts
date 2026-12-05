@@ -153,6 +153,8 @@ function advanceEncounter(run:StripRun): void {
   run.furthestChunk = Math.max(run.furthestChunk,chunk.index);
   if (chunk.landmark === 'bell' && !game.boss) {
     game.boss = spawnBoss(bossFor(1),1);
+    // shortcut: the minimax costs 16 ms median against 118 strip solids; drop this once it culls walls to the chamber.
+    game.bossPolicy = 'script';
     Object.assign(game.boss,toWorld(BELL_CHUNK,BELL_ORIGIN),{aimX:ENTRY.x,aimY:toWorld(BELL_CHUNK,ENTRY).y});
   }
   const {plan,index:home} = chunk, time = chunk.encounterTicks*DT, living = livingIn(run,home);
