@@ -6,15 +6,17 @@ import { emit } from './combat.ts';
 import { ENEMIES } from './content.ts';
 import type { Reward } from './content.ts';
 import { spawnBoss } from './bosses.ts';
-import { bossFor } from './difficulty.ts';
+import { bossFor, MIN_REVEAL } from './difficulty.ts';
 import { createLiveStats } from './profile.ts';
-import { collides, distance } from './geometry.ts';
+import { collides, distance, lineOfSight, move } from './geometry.ts';
 import type { ArenaGeometry } from './geometry.ts';
 import type { StripMemory } from './stripMemory.ts';
 
 export const STRIP_CHUNKS = 24;
 const WALL = 24, GAP = { left:352, right:448 };
 const ENCOUNTER_CAP = 9, ENTRY_SAFE = 142, PAD_SAFE = 180, FINISH_REACH = 24;
+const SLEEP_STUN = 1e6, ROLES = ['patrol','sleeper','ambush'] as const;
+const SLEEPER_SIGHT = 170, PATROL_SIGHT = 220, AMBUSH_REACH = 96, PATROL_SPEED = 50, PATROL_MIN_X = 96, PATROL_MAX_X = 704;
 export const SHRINE_CHUNK = 12, BELL_CHUNK = STRIP_CHUNKS-1, SHRINE_REACH = 60, BELL_ORIGIN = {x:400,y:132};
 export const TIDE_DELAY = 4, TIDE_SPEED = 40, TIDE_LEAD = 192, TIDE_DPS = 12;
 /** South face of the bell chamber's jamb: water never enters the chamber. */
@@ -107,37 +109,89 @@ function placement(run:StripRun, spawn:Spawn, pad:Point, range:number): boolean 
     [...game.enemies,...game.parked ?? []].every(enemy => enemy.hp <= 0 || distance(enemy,pad) >= ENEMIES[enemy.kind].radius+radius+2);
 }
 
-/** Only the player's chunk runs its wave clock and admits spawns. */
+/** Admits wave `index` from its cursor and returns the first position spawned. */
+function admit(run:StripRun, chunk:StripChunk, index:number): Point|undefined {
+  const game = run.game, {plan,index:home} = chunk, wave = plan.waves[index], living = livingIn(run,home);
+  // Frozen by stun: enemies.ts returns early, so the reveal and swarm packs wait for the wake-up.
+  const dormant = run.options.living && index === 0;
+  // Reinforcements flank: the outermost pad across from the player first.
+  const flanking = run.options.living && wave.trigger !== 'entry';
+  const flank = (pad:Point) => ((pad.x < ENTRY.x) !== (game.player.x < ENTRY.x) ? 1000 : 0)+Math.abs(pad.x-ENTRY.x);
+  const pads = wave.altPads.map(pad => toWorld(home,pad));
+  if (flanking) pads.sort((a,b) => flank(b)-flank(a));
+  let next = chunk.cursors[index] ?? 0, first:Point|undefined;
+  while (next < wave.spawns.length && living().length < ENCOUNTER_CAP) {
+    const spawn = wave.spawns[next], authored = toWorld(home,spawn);
+    const position = wave.trigger === 'entry' && placement(run,spawn,authored,ENTRY_SAFE) ? authored :
+      pads.find(pad => placement(run,spawn,pad,PAD_SAFE));
+    if (!position) break;
+    const enemy = spawnEnemy(game,spawn,position,home);
+    if (dormant && enemy.affix !== 'anchored') {
+      const role = ROLES[next%3];
+      enemy.stun = SLEEP_STUN;
+      if (role === 'ambush') enemy.phase = 'submerged';
+      run.dormant.push({id:enemy.id,role,dir:next%2 ? -1 : 1});
+    }
+    first ??= position;
+    next++;
+  }
+  chunk.cursors[index] = next;
+  if (first || wave.spawns.length === 0) chunk.activated[index] = true;
+  return first;
+}
+
+function livingIn(run:StripRun, home:number): ()=>Enemy[] {
+  return () => [...run.game.enemies,...run.parked].filter(enemy => enemy.hp > 0 && enemy.homeChunk === home);
+}
+
+/** Only the player's chunk runs its wave clock. Living strips also pre-place the next entry wave. */
 function advanceEncounter(run:StripRun): void {
   const game = run.game, chunk = run.chunks[chunkIndexAt(game.player.y)];
   if (!chunk) return;
-  if (chunk.entered) chunk.encounterTicks++; else chunk.entered = true;
+  const first = !chunk.entered;
+  if (first) chunk.entered = true; else chunk.encounterTicks++;
   run.furthestChunk = Math.max(run.furthestChunk,chunk.index);
   if (chunk.landmark === 'bell' && !game.boss) {
     game.boss = spawnBoss(bossFor(1),1);
     Object.assign(game.boss,toWorld(BELL_CHUNK,BELL_ORIGIN),{aimX:ENTRY.x,aimY:toWorld(BELL_CHUNK,ENTRY).y});
   }
-  const {plan,index:home} = chunk, time = chunk.encounterTicks*DT;
-  const living = () => [...game.enemies,...run.parked].filter(enemy => enemy.hp > 0 && enemy.homeChunk === home);
+  const {plan,index:home} = chunk, time = chunk.encounterTicks*DT, living = livingIn(run,home);
   for (let index=0; index<plan.waves.length; index++) {
-    const wave = plan.waves[index], cursor = chunk.cursors[index] ?? 0;
+    const wave = plan.waves[index];
     const previousDone = index === 0 || (chunk.cursors[index-1] ?? 0) >= plan.waves[index-1].spawns.length;
     const livingCost = living().reduce((sum,enemy) => sum+ENEMIES[enemy.kind].cost+(enemy.affix ? 1 : 0),0);
     const trigger = wave.trigger === 'entry' || (previousDone && (livingCost <= 0.4*plan.budget || (wave.trigger === 'time' && time >= wave.at)));
     if (!chunk.activated[index] && !trigger) continue;
-    let spawned = 0, next = cursor;
-    while (next < wave.spawns.length && living().length < ENCOUNTER_CAP) {
-      const spawn = wave.spawns[next], authored = toWorld(home,spawn);
-      const position = wave.trigger === 'entry' && placement(run,spawn,authored,ENTRY_SAFE) ? authored :
-        wave.altPads.map(pad => toWorld(home,pad)).find(pad => placement(run,spawn,pad,PAD_SAFE));
-      if (!position) break;
-      spawnEnemy(game,spawn,position,home);
-      next++; spawned++;
-    }
-    chunk.cursors[index] = next;
-    if (spawned || wave.spawns.length === 0) chunk.activated[index] = true;
-    if (spawned) emit(game,{type:'wave',...toWorld(home,ENTRY),tag:String(index)});
+    const position = admit(run,chunk,index);
+    if (position) emit(game,{type:'wave',...(run.options.living && wave.trigger !== 'entry' ? position : toWorld(home,ENTRY)),tag:String(index)});
   }
+  const ahead = run.chunks[chunk.index+1];
+  if (run.options.living && first && ahead?.plan.waves[0]?.trigger === 'entry') admit(run,ahead,0);
+}
+
+/** Wakes sleepers on damage or approach and walks dormant patrols. Parked records are kept untouched. */
+function updateDormant(run:StripRun): void {
+  const game = run.game, player = game.player;
+  run.dormant = run.dormant.filter(record => {
+    const enemy = game.enemies.find(enemy => enemy.id === record.id);
+    if (!enemy) return run.parked.some(enemy => enemy.id === record.id);
+    const ambush = record.role === 'ambush';
+    const reach = ambush ? AMBUSH_REACH : record.role === 'sleeper' ? SLEEPER_SIGHT : PATROL_SIGHT;
+    if (enemy.hp < enemy.maxHp || (distance(enemy,player) <= reach && (ambush || lineOfSight(enemy,player,game.walls)))) {
+      enemy.stun = 0;
+      if (ambush) { enemy.phase = 'reveal'; enemy.timer = MIN_REVEAL; }
+      return false;
+    }
+    if (record.role === 'patrol') {
+      const x = enemy.x, step = PATROL_SPEED*DT;
+      move(enemy,record.dir*step,0,ENEMIES[enemy.kind].radius,game.walls,game.arena);
+      // Only an outward heading turns at a bound, so a patrol spawned outside it does not jitter.
+      if (Math.abs(enemy.x-x) < step/2 || (record.dir < 0 ? enemy.x < PATROL_MIN_X : enemy.x > PATROL_MAX_X)) record.dir = record.dir > 0 ? -1 : 1;
+      enemy.angle = record.dir > 0 ? 0 : Math.PI;
+      enemy.vx = record.dir*PATROL_SPEED;
+    }
+    return true;
+  });
 }
 
 /** Monotonic waterline. Drains gross health only, never below 1: adaptation measures enemy pressure. */
@@ -197,6 +251,7 @@ export function stepStrip(run:StripRun, input:Input): void {
     return;
   }
   reconcile(run);
+  updateDormant(run);
   if (run.options.tide) advanceTide(run);
   if (interact) takeOffering(run);
   closeWindows(run);
