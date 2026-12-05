@@ -1,3 +1,11 @@
+# Below the Bell
+
+Run `npm run dev` and open the local URL shown by Vite. Move with WASD, aim with the mouse, hold the left mouse button to fire, press Space to dodge, E to interact, and Esc to pause. Q uses the held item. The descent is endless: each depth is three rooms, a shrine and a boss, and it gets harder.
+
+Walk up to a rack to preview its firing pattern. Equip a weapon, try it on the practice bell, then cross the north arch. The opening uses seed `171` so you can compare starters on the same descent. To try a different layout, add `?seed=172` to the URL.
+
+Run `npm test` with Node 24 to check the headless simulation and planners. Run `npm run build` for a production build.
+
 # High Ground
 
 Same Rain, Different Damage: Using Particle Swarm Optimization to Discover Flood Vulnerabilities in Simulated Settlements

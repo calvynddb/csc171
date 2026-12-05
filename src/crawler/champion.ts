@@ -1,0 +1,353 @@
+import type { BossId } from './content.ts';
+import type { Profile } from './profile.ts';
+import type { Point, Rect } from './planner.ts';
+import { BOUNDARY, circleHit, collides, distance, lineOfSight, unit, wallHit } from './geometry.ts';
+import { MIN_RECOVER, scaleFor } from './difficulty.ts';
+import { floodGeometry, pulseHits } from './bosses.ts';
+export type BossAction = 'pulse'|'shield'|'charge'|'hold'|'toll'|'sweep'|'summon'|'flood'|'volley';
+export type Reply = 'stand'|'strafeL'|'strafeR'|'dodgeL'|'dodgeR'|'dodgeThrough'|'retreat'|'cover'|'close';
+export interface BossSnapshot { id:BossId; depth:number; phase2:boolean; boss:Point; bodies:Point[]; hpFraction:number;
+  player:Point&{hp:number;maxHp:number;dodgeCooldown:number;vx:number;vy:number}; walls:Rect[];
+  incoming:number; cooldowns:Partial<Record<BossAction,number>>; lastActions:BossAction[]; legal:BossAction[] }
+export interface Decision { action:BossAction; aimOffset:number; replies:Reply[]; table:Record<string,Record<string,number>>; plies:1|2; ms?:never }
+
+const ACTION_ORDER = ['pulse','shield','charge','toll','sweep','volley','flood','summon','hold'] as const;
+const REPLY_ORDER = ['stand','strafeL','strafeR','dodgeL','dodgeR','dodgeThrough','retreat','cover','close'] as const;
+const DT = 1/30;
+const WALK_SPEED = 166;
+const DODGE_TIME = 0.18;
+const DODGE_SPEED = 510;
+const PLAYER_RADIUS = 11;
+
+type ActionSpec = {telegraph:number; active:number; recover:number; cooldown:number; damage:number; speed:number; range:number};
+
+export const ACTIONS:Record<BossAction,ActionSpec> = {
+  pulse:  {telegraph:0.64,active:0.70,recover:0.64,cooldown:2.65,damage:20,speed:0,range:230},
+  toll:   {telegraph:0.62,active:0.96,recover:0.62,cooldown:3.60,damage:16,speed:0,range:230},
+  charge: {telegraph:0.53,active:0.67,recover:0.58,cooldown:2.35,damage:24,speed:530,range:0},
+  shield: {telegraph:0.49,active:0.69,recover:0.48,cooldown:2.25,damage:0,speed:170,range:0},
+  hold:   {telegraph:0.45,active:0.65,recover:0.45,cooldown:0,damage:0,speed:225,range:0},
+  sweep:  {telegraph:0.48,active:0.42,recover:0.62,cooldown:2.70,damage:22,speed:0,range:110},
+  volley: {telegraph:0.59,active:0.92,recover:0.54,cooldown:2.30,damage:15,speed:520,range:0},
+  flood:  {telegraph:0.75,active:0.80,recover:0.62,cooldown:4.40,damage:8,speed:0,range:0},
+  summon: {telegraph:1.00,active:0.35,recover:0.50,cooldown:6.50,damage:0,speed:0,range:0},
+};
+
+export const VOLLEY_SPREAD = [-0.48,-0.24,0,0.24,0.48];
+export const TOLL_DELAYS = [0,0.20,0.40];
+export const TOLL_TRAVEL = 0.56;
+export const PULSE_GAP = Math.PI/9;
+export const PULSE_BAND = 18;
+export const CHARGE_RADIUS = 39;
+export function aimAngle(origin:Point,target:Point):number { return Math.atan2(target.y-origin.y,target.x-origin.x); }
+export function angleDelta(from:number,to:number):number { return Math.atan2(Math.sin(from-to),Math.cos(from-to)); }
+
+export function bossTiming(action:BossAction,depth:number):ActionSpec {
+  const scale = scaleFor(depth), spec = ACTIONS[action];
+  return {...spec,telegraph:Math.max(0.45,spec.telegraph*scale.telegraph),recover:Math.max(MIN_RECOVER,spec.recover*scale.recover),
+    damage:spec.damage*scale.damage,speed:spec.speed*scale.speed};
+}
+
+function toward(from:Point, to:Point):Point { return unit(to.x-from.x,to.y-from.y); }
+
+function replyVector(reply:Reply, player:Point, boss:Point, cover:Point|null):Point {
+  const front = toward(player,boss);
+  switch (reply) {
+    case 'stand': return {x:0,y:0};
+    case 'strafeL': case 'dodgeL': return {x:front.y,y:-front.x};
+    case 'strafeR': case 'dodgeR': return {x:-front.y,y:front.x};
+    case 'retreat': return {x:-front.x,y:-front.y};
+    case 'cover': return cover ? toward(player,cover) : {x:0,y:0};
+    case 'close': case 'dodgeThrough': return front;
+  }
+}
+
+function coverPoint(player:Point, boss:Point, walls:Rect[]):Point|null {
+  let best:Point|null = null, length = Infinity;
+  for (const wall of walls) {
+    const x = Math.max(wall.x,Math.min(player.x,wall.x+wall.w));
+    const y = Math.max(wall.y,Math.min(player.y,wall.y+wall.h));
+    if (distance(player,{x,y}) > 120) continue;
+    const r = PLAYER_RADIUS+2;
+    const candidates = [{x:wall.x-r,y},{x:wall.x+wall.w+r,y},{x,y:wall.y-r},{x,y:wall.y+wall.h+r}];
+    if (!lineOfSight(boss,player,[wall])) candidates.push(player);
+    for (const candidate of candidates) {
+      const travel = distance(player,candidate);
+      if (travel >= length || collides(candidate,PLAYER_RADIUS,walls) || lineOfSight(boss,candidate,walls)) continue;
+      if (walls.some(rect => wallHit(player,candidate.x-player.x,candidate.y-player.y,rect,PLAYER_RADIUS))) continue;
+      best = candidate; length = travel;
+    }
+  }
+  return best;
+}
+
+function canDodge(reply:Reply, player:Point, boss:Point, walls:Rect[]):boolean {
+  const dir = replyVector(reply,player,boss,null);
+  const dx = dir.x*DODGE_SPEED*DODGE_TIME, dy = dir.y*DODGE_SPEED*DODGE_TIME;
+  return !collides({x:player.x+dx,y:player.y+dy},PLAYER_RADIUS,walls) &&
+    !walls.some(wall => wallHit(player,dx,dy,wall,PLAYER_RADIUS));
+}
+
+function repliesFor(s:BossSnapshot, profile:Profile, walls:Rect[]) {
+  const cover = coverPoint(s.player,s.boss,s.walls);
+  const legal = REPLY_ORDER.filter(reply => {
+    if (reply === 'cover') return cover !== null;
+    if (reply.startsWith('dodge')) return s.player.dodgeCooldown <= 0 && canDodge(reply,s.player,s.boss,walls);
+    return true;
+  });
+  // After a few decisions, only habits seen often enough are modelled. Changing habit is the player's opening.
+  const seen = profile.bossDecisions >= 4 ? legal.filter(reply => (profile.bossReplies[reply] ?? 0) >= 0.12) : [];
+  const replies = seen.length ? seen : legal;
+  return {replies,cover};
+}
+
+export type ChampionAction = 'pulse' | 'shield' | 'charge' | 'hold';
+type LegacyReply = 'stand' | 'dodge';
+export type ActionTable = Partial<Record<ChampionAction, Partial<Record<LegacyReply, number>>>>;
+
+/** A fixed order resolves ties without consuming another subsystem's random stream. */
+export function minimax<A extends string,R extends string>(table:Partial<Record<A,Partial<Record<R,number>>>>, replies:R[], order:readonly A[]): A {
+  let chosen = order[order.length-1];
+  let best = -Infinity;
+  for (const action of order) {
+    const row = table[action];
+    if (!row) continue;
+    const guaranteed = Math.min(...replies.map(reply => row[reply] ?? -Infinity));
+    if (guaranteed > best) { best = guaranteed; chosen = action; }
+  }
+  return chosen;
+}
+
+export interface ChampionSnapshot {
+  distance: number;
+  dodgeReady: boolean;
+  dodgeLegal: boolean;
+  lineOfSight: boolean;
+  incomingShots: number;
+  healthFraction: number;
+  lastAction: ChampionAction | null;
+  cooldowns: Record<ChampionAction, number>;
+}
+
+/** The first descent uses the plan's smallest two-reply model of a committed exchange.
+ * Values combine damage opportunity (0..6), exposure (0..4), and a repetition cost.
+ * Only visible state enters the table. The action remains fixed through its warning.
+ */
+export function chooseChampionAction(snapshot: ChampionSnapshot): ChampionAction {
+  const { distance, lineOfSight, incomingShots, healthFraction, cooldowns } = snapshot;
+  const exposure = Math.min(2, incomingShots * 0.25);
+  const repetition = (action: ChampionAction) => snapshot.lastAction === action ? 0.6 : 0;
+  const table: ActionTable = { hold: { stand: -0.8, dodge: -0.8 } };
+  if (cooldowns.pulse <= 0) {
+    const reach = distance < 190 ? 1 : -2;
+    table.pulse = { stand: 2 + reach - repetition('pulse'), dodge: 1 + reach - repetition('pulse') };
+  }
+  if (cooldowns.charge <= 0 && lineOfSight) {
+    const reach = distance > 90 && distance < 470 ? 1 : -2;
+    table.charge = { stand: 6 + reach - exposure - repetition('charge'), dodge: -4 + reach - repetition('charge') };
+  }
+  if (cooldowns.shield <= 0) {
+    const position = distance > 170 ? 1.3 : 0;
+    const defense = Math.min(1.5, incomingShots * 0.3) + (1 - healthFraction) * 0.4;
+    table.shield = { stand: position + defense - repetition('shield'), dodge: position + defense - 0.4 - repetition('shield') };
+  }
+  return minimax(table, snapshot.dodgeReady && snapshot.dodgeLegal ? ['stand', 'dodge'] : ['stand'], ['pulse','shield','charge','hold']);
+}
+
+function clippedDistance(origin:Point, dir:Point, length:number, radius:number, walls:Rect[]):number {
+  let fraction = 1;
+  for (const wall of walls) {
+    const hit = wallHit(origin,dir.x*length,dir.y*length,wall,radius);
+    if (hit) fraction = Math.min(fraction,hit.t);
+  }
+  return length*fraction;
+}
+
+function walkAxis(player:Point, dx:number, dy:number, walls:Rect[]):void {
+  const x = player.x+dx;
+  if (!wallOverlap(x,player.y,walls)) player.x = x;
+  const y = player.y+dy;
+  if (!wallOverlap(player.x,y,walls)) player.y = y;
+}
+
+function advanceReply(player:Point, dx:number, dy:number, walls:Rect[]):void {
+  const steps = Math.max(1,Math.ceil(Math.hypot(dx,dy)/5));
+  for (let i=0; i<steps; i++) walkAxis(player,dx/steps,dy/steps,walls);
+}
+
+function wallOverlap(x:number,y:number,walls:Rect[]):boolean {
+  for (const wall of walls) {
+    const right = wall.x+wall.w, bottom = wall.y+wall.h;
+    if (x <= wall.x-PLAYER_RADIUS || x >= right+PLAYER_RADIUS || y <= wall.y-PLAYER_RADIUS || y >= bottom+PLAYER_RADIUS) continue;
+    const dx = Math.max(wall.x-x,0,x-right), dy = Math.max(wall.y-y,0,y-bottom);
+    if (dx*dx+dy*dy < PLAYER_RADIUS*PLAYER_RADIUS) return true;
+  }
+  return false;
+}
+
+function prepare(s:BossSnapshot, action:BossAction, walls:Rect[], lead:number) {
+  const timing = bossTiming(action,s.depth);
+  const angle = aimAngle(s.boss,s.player)+(action === 'charge' ? lead : 0);
+  const dir = {x:Math.cos(angle),y:Math.sin(angle)};
+  const moving = action === 'hold' || action === 'shield' || action === 'charge';
+  const stride = moving ? clippedDistance(s.boss,dir,timing.speed*timing.active,25,walls) : 0;
+  const origins = s.bodies.length ? s.bodies : [s.boss];
+  const rings = action === 'pulse' || action === 'toll' ? origins.map(origin => {
+    const angle = aimAngle(origin,s.player)+Math.PI;
+    return {origin,angle,gap:{x:Math.cos(angle),y:Math.sin(angle)}};
+  }) : [];
+  const rays = action === 'volley' ? origins.flatMap(origin => VOLLEY_SPREAD.map(offset => {
+    const aim = aimAngle(origin,s.player)+offset;
+    const dir = {x:Math.cos(aim),y:Math.sin(aim)};
+    return {origin,dir,length:clippedDistance(origin,dir,timing.speed*timing.active,3,walls)};
+  })) : [];
+  const lanes = action === 'flood' ? floodGeometry(s.boss,s.player,s.walls).filter(lane => !lane.safe) : [];
+  const repeats = s.lastActions.slice(-2).filter(previous => previous === action).length;
+  return {action,timing,angle,dir,stride,rings,rays,lanes,repeats};
+}
+
+function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, cover:Point|null, walls:Rect[]) {
+  const {action,timing,angle,dir,stride,rings,rays,lanes,repeats} = model;
+  const player = {...s.player}, boss = {x:s.boss.x,y:s.boss.y};
+  const moving = replyVector(reply,player,boss,cover);
+  const dodges = reply.startsWith('dodge');
+  const dodgeAt = Math.max(0,timing.telegraph-0.10);
+  const dodgeUntil = dodgeAt+DODGE_TIME;
+  const horizon = Math.min(1.6,timing.telegraph+timing.active);
+  const onFlood = (point:Point) => lanes.some(lane => point.x >= lane.x && point.x <= lane.x+lane.w && point.y >= lane.y && point.y <= lane.y+lane.h);
+  let dealt = 0, exposed = 0, lastHit = -Infinity, ringHits = 0, sample = 0;
+  for (let time=0; time < horizon;) {
+    const dt = Math.min(DT,horizon-time), start = time;
+    time += dt;
+    const dodgeStep = dodges ? Math.max(0,Math.min(time,dodgeUntil)-Math.max(start,dodgeAt)) : 0;
+    const dodging = dodgeStep > 0;
+    const slow = lanes.length && time >= timing.telegraph && onFlood(player) ? 0.30 : 0;
+    const travel = WALK_SPEED*(dt-dodgeStep)*(1-slow)+DODGE_SPEED*dodgeStep;
+    const stopAt = reply === 'cover' ? cover : reply === 'close' ? boss : null;
+    const step = stopAt ? Math.min(travel,Math.max(0,distance(player,stopAt)-(reply === 'close' ? 34 : 0))) : travel;
+    if (step && (moving.x || moving.y)) {
+      if (dodging) advanceReply(player,moving.x*step,moving.y*step,walls);
+      else walkAxis(player,moving.x*step,moving.y*step,walls);
+    }
+    const active = time-timing.telegraph;
+    if (active >= 0) {
+      const previousX = boss.x, previousY = boss.y;
+      const progress = Math.min(stride,timing.speed*active);
+      boss.x = s.boss.x+dir.x*progress; boss.y = s.boss.y+dir.y*progress;
+      if (!dodging && time-lastHit >= 0.40-1e-8) {
+        let hit = false;
+        switch (action) {
+          case 'pulse': case 'toll': {
+            const delays = action === 'toll' ? TOLL_DELAYS : [0];
+            const duration = action === 'toll' ? TOLL_TRAVEL : timing.active;
+            for (let ring=0; ring<delays.length; ring++) {
+              const elapsed = active-delays[ring];
+              if ((ringHits & (1<<ring)) || elapsed < 0 || elapsed > duration) continue;
+              const radius = timing.range*elapsed/duration;
+              if (rings.some(({origin,angle,gap}) => pulseHits(player,origin,radius,angle,gap))) {
+                ringHits |= 1<<ring; hit = true; break;
+              }
+            }
+            break;
+          }
+          case 'charge': hit = dealt === 0 && circleHit({x:previousX,y:previousY},boss.x-previousX,boss.y-previousY,player,CHARGE_RADIUS) !== null; break;
+          case 'sweep': hit = dealt === 0 && distance(boss,player) <= timing.range && Math.abs(angleDelta(aimAngle(boss,player),angle)) <= Math.PI/3; break;
+          case 'volley': {
+            const from = timing.speed*Math.max(0,start-timing.telegraph), end = active*timing.speed;
+            for (const {origin,dir,length} of rays) {
+              const to = Math.min(length,end);
+              if (to <= from) continue;
+              const dx = player.x-origin.x, dy = player.y-origin.y;
+              const along = Math.max(from,Math.min(to,dx*dir.x+dy*dir.y));
+              const x = dx-along*dir.x, y = dy-along*dir.y;
+              if (x*x+y*y <= (PLAYER_RADIUS+3)**2) { hit = true; break; }
+            }
+            break;
+          }
+          case 'flood': if (onFlood(player)) dealt += timing.damage*dt; break;
+        }
+        if (hit) { dealt += timing.damage; lastHit = time; }
+      }
+    }
+    // Average the firing window at 10 Hz. Motion and damage still advance at 30 Hz.
+    if (++sample%3 === 0 && lineOfSight(player,boss,s.walls)) exposed += 3*dt;
+  }
+  const guarded = action === 'shield' && Math.abs(angleDelta(aimAngle(boss,player),angle)) < Math.acos(0.52);
+  const recoverExposure = lineOfSight(player,boss,s.walls) ? timing.recover : 0;
+  const taken = (exposed*(guarded ? 0.42 : 1)+recoverExposure)*0.075 + Math.min(6,s.incoming)*(guarded ? 0.002 : 0.012);
+  const desiredRange = s.id === 'matron' ? 175 : 95;
+  const position = 1-Math.min(2,Math.abs(distance(boss,player)-desiredRange)/120)+(action === 'summon' ? 0.6 : 0);
+  const value = 10*dealt/s.player.maxHp-2*taken-0.5*recoverExposure+0.3*position-0.6*repeats;
+  player.hp = Math.max(0,player.hp-dealt);
+  const elapsed = horizon+timing.recover;
+  player.dodgeCooldown = Math.max(0,(dodges ? dodgeAt+1.45 : s.player.dodgeCooldown)-elapsed);
+  return {value,boss,player,elapsed,taken};
+}
+
+function choices(s:BossSnapshot):BossAction[] {
+  return ACTION_ORDER.filter(action => s.legal.includes(action) && (s.cooldowns[action] ?? 0) <= 1e-8);
+}
+
+function nextValue(s:BossSnapshot, profile:Profile, walls:Rect[], lead:number, cutoff:number):number {
+  const {replies,cover} = repliesFor(s,profile,walls);
+  let best = -Infinity;
+  for (const action of choices(s)) {
+    const model = prepare(s,action,walls,lead);
+    let worst = Infinity;
+    for (const reply of replies) {
+      worst = Math.min(worst,rollout(s,model,reply,cover,walls).value);
+      if (worst <= best) break;
+    }
+    best = Math.max(best,worst);
+    if (best >= cutoff) break;
+  }
+  return best === -Infinity ? 0 : best;
+}
+
+/** Authored phase script: first ready attack not used recently; order reverses below half health. */
+export function scriptedBossAction(s:BossSnapshot):Decision {
+  const ready = choices(s).filter(action => action !== 'hold');
+  if (s.hpFraction < 0.5) ready.reverse();
+  const action = ready.find(action => !s.lastActions.includes(action)) ?? ready[0] ?? 'hold';
+  return {action,aimOffset:0,replies:[],table:{},plies:1};
+}
+
+export function chooseBossAction(s:BossSnapshot, profile:Profile):Decision {
+  const walls = [...BOUNDARY,...s.walls];
+  const lead = Math.abs(profile.strafeCW) > 0.4 ? 0.25*Math.sign(profile.strafeCW) : 0;
+  const {replies,cover} = repliesFor(s,profile,walls);
+  const plies = s.phase2 || s.depth >= 4 ? 2 : 1;
+  const order = choices(s);
+  const table:Decision['table'] = {};
+  let action:BossAction = order[0] ?? 'hold', best = -Infinity;
+  let bestIndex = 0;
+  const branches = order.map((candidate,index) => {
+    const model = prepare(s,candidate,walls,lead);
+    const outcomes = replies.map(reply => ({reply,result:rollout(s,model,reply,cover,walls)}));
+    if (plies === 2) outcomes.sort((a,b) => a.result.value-b.result.value);
+    return {candidate,index,model,outcomes};
+  });
+  if (plies === 2) branches.sort((a,b) => b.outcomes[0].result.value-a.outcomes[0].result.value);
+  for (const {candidate,index,model,outcomes} of branches) {
+    const row:Record<string,number> = {};
+    let worst = Infinity;
+    for (const {reply,result} of outcomes) {
+      let follow = 0;
+      if (plies === 2 && result.player.hp > 0) {
+        const cooldowns = {...s.cooldowns,[candidate]:model.timing.cooldown};
+        for (const key of ACTION_ORDER) cooldowns[key] = Math.max(0,(cooldowns[key] ?? 0)-result.elapsed);
+        const bodies = s.bodies.map(body => body.x === s.boss.x && body.y === s.boss.y ? result.boss : body);
+        follow = nextValue({...s,boss:result.boss,bodies,player:result.player,cooldowns,incoming:0,
+          hpFraction:Math.max(0,s.hpFraction-result.taken),lastActions:[...s.lastActions.slice(-1),candidate]},profile,walls,lead,
+          2*(worst-result.value));
+      }
+      row[reply] = result.value+0.5*follow;
+      worst = Math.min(worst,row[reply]);
+      // A later candidate cannot win a tie. Unvisited entries are omitted from the table.
+      if (plies === 2 && (worst < best || (worst === best && index > bestIndex))) break;
+    }
+    table[candidate] = row;
+    if (worst > best || (worst === best && index < bestIndex)) { action = candidate; best = worst; bestIndex = index; }
+  }
+  return {action,aimOffset:action === 'charge' ? lead : 0,replies,table,plies};
+}
