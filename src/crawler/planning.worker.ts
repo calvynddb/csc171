@@ -1,7 +1,5 @@
-import { planStretch } from './planner.ts';
-import type { PlanRequest } from './planner.ts';
+import { planInWorker } from './stripPlanning.ts';
 
-self.onmessage = ({data}:MessageEvent<{req:PlanRequest}>) => {
-  const plan=planStretch(data.req);
-  self.postMessage({key:plan.key,plan});
+self.onmessage = ({data}:MessageEvent<Parameters<typeof planInWorker>[0]>) => {
+  self.postMessage(planInWorker(data));
 };

@@ -82,7 +82,7 @@ function clear(point:Point,radius:number,walls:Rect[]):boolean {
 }
 interface Layout { walls:Rect[]; pads:Point[]; reaches:(point:Point)=>boolean }
 const layouts = new Map<string,Layout>();
-function layoutFor(walls:Rect[]):Layout {
+function layoutFor(walls:Rect[], authored=false):Layout {
   const key = JSON.stringify(walls), cached = layouts.get(key);
   if (cached) return cached;
   const pitch = 8, cols = WIDTH/pitch, rows = HEIGHT/pitch;
@@ -102,10 +102,10 @@ function layoutFor(walls:Rect[]):Layout {
   const reaches = (point:Point) => clear(point,11,walls) && grid[index(point)]===2;
   const result = {walls,pads:PADS.filter(p => clear(p,17,walls) && reaches(p)),reaches};
   // Only the fifteen authored layouts are retained across requests.
-  if (layouts.size<15) layouts.set(key,result);
+  if (authored && layouts.size<15) layouts.set(key,result);
   return result;
 }
-export function layout(shell:Shell,cover:number):Layout { return layoutFor(architecture(shell,cover)); }
+export function layout(shell:Shell,cover:number):Layout { return layoutFor(architecture(shell,cover),true); }
 function blocked(a:Point,b:Point,walls:Rect[]):boolean {
   return walls.some(wall => {
     let lo=0,hi=1;
@@ -373,7 +373,8 @@ function offerUtility(stretch:Stretch,req:PlanRequest):number {
   },0)/stretch.offers.length;
 }
 export interface Stretch { rooms:[RoomPlan,RoomPlan,RoomPlan]; offers:[Reward,Reward,Reward] }
-function stamp(room:RoomPlan,req:PlanRequest):RoomPlan {
+/** Recomputes predictor features and the weapon opening from the room's final geometry. */
+export function stampRoom(room:RoomPlan,req:PlanRequest):RoomPlan {
   const features=predictorFeatures(room,req),predictedLoss=predictLoss(room,req,features),opening=hasOpening(room,req.build.weapon);
   return {...room,features,predictedLoss,score:1.5*Math.abs(predictedLoss-room.target)+0.15*(opening ? 0 : 1),
     opportunity:opening ? OPENINGS[req.build.weapon] : 'Watch the committed lanes, flank during recovery and keep a clear route around cover.'};
@@ -418,25 +419,25 @@ function cloneRoom(room:RoomPlan):RoomPlan {
   return {...room,waves:room.waves.map(wave => ({...wave,spawns:wave.spawns.map(spawn => ({...spawn}))}))};
 }
 function seedStretch(req:PlanRequest,make:(slot:0|1|2,low:boolean,budget?:number)=>RoomPlan,counters:Tactic[]):{initial:Stretch,fallback:boolean,repaired:number[]} {
-  let rooms=([0,1,2] as const).map(slot => req.frozen[slot] ?? stamp(make(slot,false),req)) as Stretch['rooms'];
+  let rooms=([0,1,2] as const).map(slot => req.frozen[slot] ?? stampRoom(make(slot,false),req)) as Stretch['rooms'];
   let initial:Stretch={rooms,offers:seedOffers(rooms[2],req)};
   let fallback=false;
   const repaired:number[]=[];
   if (stretchEnergy(initial,req,counters)===null) {
-    rooms=([0,1,2] as const).map(slot => req.frozen[slot] ?? stamp(make(slot,true),req)) as Stretch['rooms'];
+    rooms=([0,1,2] as const).map(slot => req.frozen[slot] ?? stampRoom(make(slot,true),req)) as Stretch['rooms'];
     initial={rooms,offers:seedOffers(rooms[2],req)}; fallback=true;
     if (stretchEnergy(initial,req,counters)===null) {
       rooms=rooms.map((room,index) => {
         if (req.frozen[index] || isLegal(room,req.build)) return room;
         repaired.push(index);
         for (let budget=room.budget;budget<=40;budget++) {
-          const candidate=budget===room.budget ? room : stamp(make(index as 0|1|2,true,budget),req);
+          const candidate=budget===room.budget ? room : stampRoom(make(index as 0|1|2,true,budget),req);
           if (isLegal(candidate,req.build) && (!counters.length || counterShare(candidate)>0)) return candidate;
           // Cross-wave openings can work at the original cost with a different socket.
           for (const pad of layoutFor(candidate.walls).pads) {
             const moved=cloneRoom(candidate);
             Object.assign(moved.waves[1].spawns[0],pad);
-            if (isLegal(moved,req.build) && (!counters.length || counterShare(moved)>0)) return stamp(moved,req);
+            if (isLegal(moved,req.build) && (!counters.length || counterShare(moved)>0)) return stampRoom(moved,req);
           }
         }
         return room;
@@ -489,7 +490,7 @@ export function stretchProblem(req:PlanRequest):StretchProblem {
         if (equal.length) {
           const otherSpawn=equal[pick(equal.length)],[kind,affix]=[spawn.kind,spawn.affix];
           spawn.kind=otherSpawn.kind; spawn.affix=otherSpawn.affix; otherSpawn.kind=kind; otherSpawn.affix=affix;
-          trial.rooms[otherSlot]=stamp(other,req);
+          trial.rooms[otherSlot]=stampRoom(other,req);
         }
       }
     } else if (move===7) {
@@ -502,7 +503,7 @@ export function stretchProblem(req:PlanRequest):StretchProblem {
     } else if (move===10 && wave.spawns.length>1) {
       wave.spawns.splice(spawnIndex,1); room.budget-=spawnCost(spawn);
     }
-    room=stamp(room,req); trial.rooms[slot]=room;
+    room=stampRoom(room,req); trial.rooms[slot]=room;
     return trial;
   };
   // Hard cap instead of the live counter-share penalty; B's own seed share is always allowed.

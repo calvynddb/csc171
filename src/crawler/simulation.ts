@@ -11,10 +11,11 @@ import { ENEMY_AI } from './enemies.ts';
 import { ITEM_USE, onDodgeEnd, WEAPON_FIRE } from './arsenal.ts';
 import type { Profile, LiveStats } from './profile.ts';
 import type { Carry } from './meta.ts';
+import { upgradedBuild } from './meta.ts';
 import { createLiveStats, EMPTY_PROFILE, foldRoom, recordTick } from './profile.ts';
 import { collides, distance, move, unit } from './geometry.ts';
 import type { ArenaGeometry } from './geometry.ts';
-import { bossFor, MIN_REVEAL, scaleFor } from './difficulty.ts';
+import { bossFor, MIN_REVEAL, scaleFor, STRIP_SETTINGS } from './difficulty.ts';
 export { collides } from './geometry.ts';
 export { advanceProjectiles } from './combat.ts';
 export { WEAPONS, PERKS } from './content.ts';
@@ -32,7 +33,9 @@ export type RoomId = 'landing'|'combat'|'shrine'|'boss';
 export interface Input { moveX?:number; moveY?:number; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean }
 export interface Enemy extends Point { id:number; kind:Kind; affix:Affix|null; hp:number; maxHp:number;
   phase:'reveal'|'idle'|'telegraph'|'active'|'recover'|'submerged'; timer:number; angle:number; aimX:number; aimY:number;
-  hit:boolean; vx:number; vy:number; hitFlash:number; stun:number; slow:number; marked:number; scratch:number; born:number; homeChunk?:number }
+  hit:boolean; vx:number; vy:number; hitFlash:number; stun:number; slow:number; marked:number; scratch:number; born:number; homeChunk?:number;
+  /** R7 reserves x/y as the landing pad while presentation draws the side-water hop. */
+  entry?:{side:'left'|'right';tick:number} }
 export interface Player extends Point { hp:number; maxHp:number; build:Build|null; shotCooldown:number; charge:number; itemCooldown:number;
   dodgeCooldown:number; dodgeTime:number; invulnerable:number; dodgeX:number; dodgeY:number; angle:number; vx:number; vy:number; still:number; shots:number; hitFlash:number }
 export interface Effect extends Point { kind:'bell'|'wake'|'hit'|'block'|'death'; life:number; maxLife:number; radius:number }
@@ -94,8 +97,8 @@ function replan(game:Game): void {
 
 export function equipWeapon(game:Game, weapon:Weapon): void {
   if (game.room !== 'landing' || game.status === 'dead') return;
-  const upgrades = game.carry?.upgrades, maxHp = 100+10*(upgrades?.vigor ?? 0), edge = upgrades?.edge ?? 0;
-  game.player.build = {weapon,perks:{},item:null,maxHp,...(edge ? {power:1+0.08*edge} : {})};
+  game.player.build = upgradedBuild(weapon,game.carry?.upgrades);
+  const maxHp = game.player.build.maxHp;
   game.player.maxHp = game.player.hp = maxHp;
   if (game.carry?.profile) {
     const carried = game.carry.profile;
@@ -120,6 +123,23 @@ export function spawnEnemy(game:Game, spawn:Spawn, position:Point=spawn, homeChu
   if (homeChunk !== undefined) enemy.homeChunk = homeChunk;
   game.enemies.push(enemy);
   return enemy;
+}
+
+/** Water telegraph and flight have no combat body. Landing is vulnerable. */
+export function enemyAirborne(enemy:Enemy):boolean {
+  return !!enemy.entry && enemy.entry.tick < STRIP_SETTINGS.entry.splashTicks+STRIP_SETTINGS.entry.hopTicks;
+}
+
+function advanceEntry(enemy:Enemy):void {
+  if (!enemy.entry) return;
+  // splash -> hop -> vulnerable landing -> AI. Stun never stalls an entrance.
+  const {splashTicks,hopTicks,landingTicks} = STRIP_SETTINGS.entry;
+  enemy.entry.tick++;
+  if (enemy.entry.tick >= splashTicks+hopTicks+landingTicks) {
+    delete enemy.entry;
+    if (enemy.stun <= 0 && enemy.phase === 'reveal') { enemy.phase = 'idle'; enemy.timer = STRIP_SETTINGS.entry.idleDelay; }
+  }
+  enemy.vx = enemy.vy = 0;
 }
 
 function activateWaves(game:Game): void {
@@ -327,9 +347,14 @@ export function stepActors(game:Game, input:Input={}): boolean {
   for (const enemy of game.enemies) {
     const old = {x:enemy.x,y:enemy.y};
     enemy.hitFlash = Math.max(0,enemy.hitFlash-DT);
+    if (enemy.entry) {
+      advanceEntry(enemy);
+      continue;
+    }
     ENEMY_AI[enemy.kind].update(game,enemy);
     enemy.vx = (enemy.x-old.x)/DT; enemy.vy = (enemy.y-old.y)/DT;
   }
+  for (const enemy of game.parked ?? []) advanceEntry(enemy);
   if (game.boss) { game.boss.hitFlash = Math.max(0,game.boss.hitFlash-DT); updateBoss(game,game.boss); }
   advanceProjectiles(game);
   recordTick(game,input);

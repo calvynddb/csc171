@@ -1,6 +1,6 @@
 import { ENTRY, EXIT, HEIGHT, WIDTH } from './planner.ts';
 import type { Point, Rect, RoomPlan, Spawn } from './planner.ts';
-import { createGame, foldOutcome, hashValue, logDeath, spawnEnemy, stateHash, stepActors, applyReward, SHRINE_POINTS, DT } from './simulation.ts';
+import { createGame, foldOutcome, hashValue, logDeath, spawnEnemy, stateHash, stepActors, applyReward, SHRINE_POINTS, DT, PLAYER_RADIUS } from './simulation.ts';
 import type { Enemy, Game, Input } from './simulation.ts';
 import { emit } from './combat.ts';
 import { ENEMIES } from './content.ts';
@@ -11,9 +11,13 @@ import { createLiveStats } from './profile.ts';
 import { collides, distance, lineOfSight, move } from './geometry.ts';
 import type { ArenaGeometry } from './geometry.ts';
 import type { StripMemory } from './stripMemory.ts';
+import { upgradedBuild } from './meta.ts';
+import type { Upgrade } from './meta.ts';
 
 export const STRIP_CHUNKS = 24;
 const WALL = 24, GAP = { left:352, right:448 };
+/** Open gate dimensions, also used by the strip layout validator. */
+export { WALL as STRIP_WALL, GAP as STRIP_GATE_GAP };
 const ENCOUNTER_CAP = 9, ENTRY_SAFE = 142, PAD_SAFE = 180, FINISH_REACH = 24;
 const SLEEP_STUN = 1e6, ROLES = ['patrol','sleeper','ambush'] as const;
 const SLEEPER_SIGHT = 170, PATROL_SIGHT = 220, AMBUSH_REACH = 96, PATROL_SPEED = 50, PATROL_MIN_X = 96, PATROL_MAX_X = 704;
@@ -22,7 +26,8 @@ export const TIDE_DELAY = 4, TIDE_SPEED = 40, TIDE_LEAD = 192, TIDE_DPS = 12;
 /** South face of the bell chamber's jamb: water never enters the chamber. */
 export const TIDE_FLOOR = HEIGHT*(2-STRIP_CHUNKS)+WALL;
 
-export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory|null; weapon?:Weapon; gated?:boolean }
+export interface StripOptions { tide:boolean; living:boolean; memory:StripMemory|null; weapon?:Weapon; gated?:boolean;
+  upgrades?:Record<Upgrade,number>; entrance?:Point }
 export interface WindowLog { index:number; weapon:Weapon; landmark:boolean; target:number; predicted:number;
   observed:number; entryHp:number; ticks:number; endTick:number; died:boolean; features:number[] }
 export const LEGACY_OPTIONS:StripOptions = {tide:false,living:false,memory:null};
@@ -43,6 +48,8 @@ export interface StripRun {
   furthestY:number;
   sideTicks:{west:number;east:number};
   dormant:Dormant[];
+  /** Present only for runs leaving the descent. The gate closes behind the player. */
+  descentOpen?:boolean;
 }
 export interface StripCommit { index:number; key:string; plan:RoomPlan; landmark?:'shrine'|'bell'; offers?:[Reward,Reward,Reward] }
 
@@ -72,15 +79,19 @@ export function stripGate(index:number): Rect {
 }
 
 /** Chunks form a contiguous retained range. Plans are read, never offset in place. */
-export function buildStripArena(chunks:readonly StripChunk[], endless=false): ArenaGeometry {
-  const first=chunks[0]?.index ?? 0, last=chunks.at(-1)?.index ?? 0;
-  const top = -HEIGHT*last, height = HEIGHT*chunks.length, complete = !endless && last === STRIP_CHUNKS-1;
+export function buildStripArena(chunks:readonly StripChunk[], endless=false, descentOpen?:boolean): ArenaGeometry {
+  const retained=chunks[0]?.index ?? 0, first=retained===0 && descentOpen!==undefined ? -1 : retained, last=chunks.at(-1)?.index ?? 0;
+  const top = -HEIGHT*last, height = HEIGHT*(last-first+1), complete = !endless && last === STRIP_CHUNKS-1;
   const perimeter:Rect[] = [
     {x:-40,y:top-40,w:40+WALL,h:height+80},{x:WIDTH-WALL,y:top-40,w:40+WALL,h:height+80},
     {x:-40,y:HEIGHT-HEIGHT*first-WALL,w:WIDTH+80,h:WALL+40},
     // End wall, or a temporary cap just outside the committed prefix.
     complete ? {x:-40,y:top-40,w:WIDTH+80,h:WALL+40} : {x:-40,y:top-64,w:WIDTH+80,h:64},
   ];
+  if (first === -1) {
+    perimeter.push({x:0,y:HEIGHT-WALL,w:GAP.left,h:WALL*2},{x:GAP.right,y:HEIGHT-WALL,w:WIDTH-GAP.right,h:WALL*2});
+    if (!descentOpen) perimeter.push(stripGate(-1));
+  }
   for (const chunk of chunks) {
     const index=chunk.index;
     if (!endless && index >= STRIP_CHUNKS-1) continue;
@@ -98,7 +109,7 @@ export function commitChunk(run:StripRun, commit:StripCommit): void {
   run.chunks.push({index:commit.index,plan:structuredClone(commit.plan),entered:false,encounterTicks:0,cursors:[],activated:[],
     ...(run.options.gated ? {gateOpen:landmark === 'shrine'} : {}),
     ...(landmark ? {landmark} : {}),...(offers ? {offers:structuredClone(offers)} : {})});
-  run.game.arena = buildStripArena(run.chunks,!!run.options.gated);
+  run.game.arena = buildStripArena(run.chunks,!!run.options.gated,run.descentOpen);
   run.game.walls = run.game.arena.solids;
 }
 
@@ -106,12 +117,16 @@ export function createStrip(seed:number, initial:readonly StripCommit[], options
   if (!initial.length) throw new Error('A strip needs chunk 0');
   const game = createGame(seed), parked:Enemy[] = [];
   if (options.memory?.profile) game.profile = structuredClone(options.memory.profile);
-  game.player.build = {weapon:options.weapon ?? 'echo',perks:{},item:null,maxHp:100};
+  game.player.build = upgradedBuild(options.weapon ?? 'echo',options.upgrades);
+  game.player.hp = game.player.maxHp = game.entryHp = game.player.build.maxHp;
+  if (options.upgrades) game.carry = {upgrades:structuredClone(options.upgrades),profile:null,death:null};
   Object.assign(game,{room:'combat',boss:null,plan:null,doorOpen:false,parked,
     message:options.gated ? 'Clear every wave to open the north gate.' : 'Head north. You may pass enemies by.'});
-  Object.assign(game.player,ENTRY,{invulnerable:0.8});
+  const entrance = options.entrance ?? ENTRY;
+  Object.assign(game.player,entrance,{invulnerable:0.8});
   const run:StripRun = {game,chunks:[],parked,furthestChunk:0,windowsClosed:0,windows:[],finished:false,
-    options,tideY:ENTRY.y+TIDE_LEAD,furthestY:ENTRY.y,sideTicks:{west:0,east:0},dormant:[]};
+    options,tideY:entrance.y+TIDE_LEAD,furthestY:entrance.y,sideTicks:{west:0,east:0},dormant:[],
+    ...(options.entrance ? {descentOpen:true} : {})};
   for (const commit of initial) commitChunk(run,commit);
   advanceEncounter(run);
   openGates(run);
@@ -158,6 +173,10 @@ function admit(run:StripRun, chunk:StripChunk, index:number): Point|undefined {
         pads.find(pad => placement(run,spawn,pad,PAD_SAFE,true));
     if (!position) break;
     const enemy = spawnEnemy(game,spawn,position,home);
+    if (run.options.gated && !chunk.landmark) {
+      const side = (spawn as Spawn & {side?:'left'|'right'}).side;
+      enemy.entry = {side:side === 'left' || side === 'right' ? side : spawn.x < WIDTH/2 ? 'left' : 'right',tick:0};
+    }
     if (dormant && enemy.affix !== 'anchored') {
       const role = ROLES[next%3];
       enemy.stun = SLEEP_STUN;
@@ -178,6 +197,7 @@ function livingIn(run:StripRun, home:number): ()=>Enemy[] {
 
 /** Only the player's chunk runs its wave clock. Living strips also pre-place the next entry wave. */
 function advanceEncounter(run:StripRun): void {
+  if (run.descentOpen) return;
   const game = run.game, chunk = chunkAt(run,chunkIndexAt(game.player.y,!!run.options.gated));
   if (!chunk) return;
   const first = !chunk.entered;
@@ -227,7 +247,7 @@ function openGates(run:StripRun): void {
     changed = true;
   }
   if (changed) {
-    run.game.arena = buildStripArena(run.chunks,!!run.options.gated);
+    run.game.arena = buildStripArena(run.chunks,!!run.options.gated,run.descentOpen);
     run.game.walls = run.game.arena.solids;
   }
 }
@@ -238,6 +258,7 @@ function updateDormant(run:StripRun): void {
   run.dormant = run.dormant.filter(record => {
     const enemy = game.enemies.find(enemy => enemy.id === record.id);
     if (!enemy) return run.parked.some(enemy => enemy.id === record.id);
+    if (enemy.entry) return true;
     const ambush = record.role === 'ambush';
     const reach = ambush ? AMBUSH_REACH : record.role === 'sleeper' ? SLEEPER_SIGHT : PATROL_SIGHT;
     if (enemy.hp < enemy.maxHp || (distance(enemy,player) <= reach && (ambush || lineOfSight(enemy,player,game.walls)))) {
@@ -263,7 +284,7 @@ function advanceTide(run:StripRun): void {
   run.furthestY = Math.min(run.furthestY,player.y);
   const limit = run.options.gated ? -Infinity : Math.max(run.furthestY+TIDE_LEAD,TIDE_FLOOR);
   if (game.time >= TIDE_DELAY) run.tideY = Math.max(limit,run.tideY-TIDE_SPEED*DT);
-  if (player.y <= run.tideY || player.dodgeTime > 0 || game.cheats.invulnerable) return;
+  if ((run.options.entrance && player.y > HEIGHT) || player.y <= run.tideY || player.dodgeTime > 0 || game.cheats.invulnerable) return;
   const drain = Math.min(TIDE_DPS*DT,player.hp-1);
   if (drain > 0) { player.hp -= drain; game.grossDamage += drain; }
 }
@@ -320,6 +341,11 @@ export function stepStrip(run:StripRun, input:Input): void {
   if (game.status === 'playing') reconcile(run);
   const interact = !!input.interact && !game.inputLatch.interact;
   if (!stepActors(game,input)) return;
+  if (run.descentOpen && game.player.y <= HEIGHT-WALL-PLAYER_RADIUS) {
+    run.descentOpen = false;
+    game.arena = buildStripArena(run.chunks,!!run.options.gated,false);
+    game.walls = game.arena.solids;
+  }
   if (game.player.x < 376) run.sideTicks.west++;
   else if (game.player.x > 424) run.sideTicks.east++;
   if (game.player.hp <= 0) {
@@ -347,7 +373,7 @@ export function stepStrip(run:StripRun, input:Input): void {
       run.parked.splice(0,run.parked.length,...run.parked.filter(enemy => (enemy.homeChunk ?? chunkIndexAt(enemy.y,true)) >= first));
       const ids = new Set([...game.enemies,...run.parked].map(enemy => enemy.id));
       run.dormant = run.dormant.filter(record => ids.has(record.id));
-      game.arena = buildStripArena(run.chunks,true);
+      game.arena = buildStripArena(run.chunks,true,run.descentOpen);
       game.walls = game.arena.solids;
     }
     return;

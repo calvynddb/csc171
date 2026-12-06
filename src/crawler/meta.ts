@@ -1,4 +1,5 @@
 import { WEAPONS } from './content.ts';
+import type { Build, Weapon } from './content.ts';
 import type { Game, RoomLog } from './simulation.ts';
 import type { Profile } from './profile.ts';
 import { EMPTY_PROFILE, foldRoom } from './profile.ts';
@@ -12,6 +13,26 @@ export const UPGRADES:Record<Upgrade,{name:string;effect:string;costs:number[]}>
 };
 export interface Meta { version:1; shards:number; upgrades:Record<Upgrade,number>; profile:Profile|null; death:RoomLog|null }
 export type Carry = Pick<Meta,'upgrades'|'profile'|'death'>;
+export const META_KEY = 'below-the-bell:meta';
+export interface MetaStorage { getItem(key:string):string|null; setItem(key:string,value:string):void }
+
+function browserStorage():MetaStorage|undefined {
+  try { return globalThis.localStorage; } catch { return undefined; }
+}
+
+export function loadMeta(storage:MetaStorage|undefined=browserStorage()):Meta {
+  try { return parseMeta(storage?.getItem(META_KEY) ?? null); } catch { return parseMeta(null); }
+}
+
+export function saveMeta(meta:Meta, storage:MetaStorage|undefined=browserStorage()):boolean {
+  try { if (!storage) return false; storage.setItem(META_KEY,JSON.stringify(meta)); return true; } catch { return false; }
+}
+
+/** The same permanent bonuses equip room games, the descent and the opening strip request. */
+export function upgradedBuild(weapon:Weapon, upgrades?:Record<Upgrade,number>):Build {
+  const maxHp = 100+10*(upgrades?.vigor ?? 0), edge = upgrades?.edge ?? 0;
+  return {weapon,perks:{},item:null,maxHp,...(edge ? {power:1+0.08*edge} : {})};
+}
 
 const clamp = (value:number, low:number, high:number) => Math.min(high,Math.max(low,value));
 const finite = (value:unknown): value is number => typeof value === 'number' && Number.isFinite(value);

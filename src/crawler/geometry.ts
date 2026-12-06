@@ -75,7 +75,7 @@ export function turnToward(enemy: Point & { angle:number }, angle: number, rate:
 }
 
 /** Does a disk moving along (dx,dy) touch the rectangle: two widened boxes plus four corner circles. */
-function diskHit(start: Point, dx: number, dy: number, wall: Rect, radius: number): boolean {
+export function diskHit(start: Point, dx: number, dy: number, wall: Rect, radius: number): boolean {
   const { x, y, w, h } = wall;
   return wallHit(start, dx, dy, { x: x - radius, y, w: w + 2 * radius, h }, 0) !== null ||
     wallHit(start, dx, dy, { x, y: y - radius, w, h: h + 2 * radius }, 0) !== null ||

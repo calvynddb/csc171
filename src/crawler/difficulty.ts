@@ -30,8 +30,14 @@ export const SETTINGS = deepFreeze({
 });
 export const STRIP_SETTINGS = deepFreeze({
   rooms:{fightsPerShrine:2,bossEvery:10},
+  // R7 entrance frames at the fixed 60 Hz simulation rate, followed by normal AI.
+  entry:{splashTicks:12,hopTicks:33,landingTicks:15,edgeX:81,idleDelay:0.15},
   stream:{keepBehind:2,windowLogs:64,replayInputs:36000,replayCommits:256},
   offers:{weight:0.15},
+  // Fixed proposal counts keep layout results independent of machine speed.
+  layout:{proposals:24,pitch:16,placementStep:16,maxWalls:6,maxCoverDistance:128,
+    targetExposure:0.55,targetAttackLanes:0.6,weights:{exposure:0.5,attackLanes:0.3,coverDistance:0.2},
+    routeXs:[200,400,600],routeYs:[100,180,260,340],laneXs:[80,240,400,560,720],laneNorth:48,laneSouth:400},
   version:'p2-2', biasCap:0.05, spend:{low:0.5,high:1.5}, engage:320,
   // 6, not 9: the --probe gate (over 4 s per run).
   run:{chunks:6, maxSeconds:180},

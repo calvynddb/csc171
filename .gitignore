@@ -1,3 +1,6 @@
 node_modules/
 dist/
 results/
+!/results/
+/results/*
+!/results/strip-layouts.md

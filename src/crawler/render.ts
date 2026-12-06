@@ -9,8 +9,10 @@ import { bossTiming, CHARGE_RADIUS, PULSE_BAND, PULSE_GAP, TOLL_DELAYS, TOLL_TRA
 import { MIN_RECOVER, MIN_TELEGRAPH, STRIP_SETTINGS, scaleFor } from './difficulty.ts';
 import { SHRINE_REACH, STRIP_CHUNKS, chunkAt, chunkIndexAt, toWorld, stripGate } from './strip.ts';
 import type { StripRun } from './strip.ts';
-import { scenery, stripScenery, arch, glyph, rack, greatBell, label, sprite, affixMark,
-  animationFrame, artVersion, titleScenery, waterSurface } from './art.ts';
+import { DESCENT_GATE, DESCENT_RACKS, DESCENT_SHOP, nearbyDescent } from './descent.ts';
+import type { Descent } from './descent.ts';
+import { scenery, stripScenery, arch, glyph, rack, greatBell, label, shopkeeper, sprite, affixMark,
+  animationFrame, artVersion, waterSurface, STRIP_BANK_X, entrySplash, entryPad, entryDust } from './art.ts';
 import type { SpriteId, SpriteState } from './art.ts';
 
 type Ink = CanvasRenderingContext2D;
@@ -162,8 +164,34 @@ function projectile(c:Ink,s:Projectile,time:number,motion:boolean) {
   c.restore();
   if(s.motion==='lob' && s.tx!==undefined && s.ty!==undefined) ring(c,{x:s.tx,y:s.ty},s.radius??24,color,2);
 }
+/** Draw the strip entrance from fixed simulation ticks. Returns true on touchdown. */
+function enteringEnemy(c:Ink,e:Enemy,settings:RenderSettings) {
+  const {tick,side}=e.entry!;
+  const {splashTicks,hopTicks,landingTicks,edgeX}=STRIP_SETTINGS.entry;
+  const right=side==='right', startX=right ? WIDTH-edgeX : edgeX;
+  const flight=(tick-splashTicks)/hopTicks;
+  if(flight>=1) {
+    const phase=(tick-splashTicks-hopTicks)/landingTicks;
+    ellipse(c,e.x,e.y+10,12,4,'#101a24a0');
+    entryDust(c,e.x,e.y+8,phase,settings.motion);
+    sprite(c,e.kind,'land',animationFrame('land',phase,settings.motion),e.x,e.y,2,e.hitFlash>0&&settings.flash,right);
+    return true;
+  }
+  entryPad(c,e.x,e.y+10);
+  const foam=flight<0 ? 0.35*tick/splashTicks : 0.35+flight*0.9;
+  if(foam<1) entrySplash(c,startX,e.y,foam,right?-1:1,settings.motion);
+  if(flight<0) return false;
+
+  const x=startX+(e.x-startX)*flight;
+  const lift=4*(settings.motion?42:18)*flight*(1-flight);
+  const shadowX=right ? Math.min(WIDTH-STRIP_BANK_X,x) : Math.max(STRIP_BANK_X,x);
+  ellipse(c,shadowX,e.y+10,12-lift*0.08,4-lift*0.035,'#101a24a0');
+  sprite(c,e.kind,'hop',animationFrame('hop',flight,settings.motion),x,e.y-lift,2,false,right);
+  return false;
+}
+
 /** World-space entities shared by rooms and the strip. */
-function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:number) {
+function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:number,poseTime=game.time) {
   for(const zone of game.zones) {
     const color=zone.owner==='enemy'?danger:zone.armIn>0?amber:mint;
     if(zone.w && zone.h) {
@@ -194,6 +222,7 @@ function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:numb
     if(boss.action==='shield' && boss.phase!=='recover') arc(c,boss,28,boss.angle-1,boss.angle+1,amber,4);
   }
   for(const e of game.enemies) {
+    if(e.entry && !enteringEnemy(c,e,settings)) continue;
     const spec=ENEMIES[e.kind], scale=scaleFor(game.depth);
     const state:SpriteState = e.phase==='idle'||e.phase==='reveal'||e.phase==='submerged'
       ? Math.hypot(e.vx,e.vy)>8?'walk':'idle' : e.phase;
@@ -201,12 +230,14 @@ function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:numb
     const phase=state==='telegraph'?1-e.timer/Math.max(MIN_TELEGRAPH,spec.telegraph*scale.telegraph) :
       state==='active'?1-e.timer/spec.active : state==='recover'?1-e.timer/Math.max(MIN_RECOVER,spec.recover*scale.recover) :
       (cycle*(state==='walk'?2.8:1.25))%1;
-    c.save();
-    if(e.phase==='submerged') c.globalAlpha=0.38;
-    else if(e.phase==='reveal') c.globalAlpha=0.72;
-    ellipse(c,e.x,e.y+10,12,4,'#101a24a0');
-    sprite(c,e.kind,state,animationFrame(state,phase,settings.motion),e.x,e.y,2,e.hitFlash>0&&settings.flash,Math.cos(e.angle)<0);
-    c.restore();
+    if(!e.entry) {
+      c.save();
+      if(e.phase==='submerged') c.globalAlpha=0.38;
+      else if(e.phase==='reveal') c.globalAlpha=0.72;
+      ellipse(c,e.x,e.y+10,12,4,'#101a24a0');
+      sprite(c,e.kind,state,animationFrame(state,phase,settings.motion),e.x,e.y,2,e.hitFlash>0&&settings.flash,Math.cos(e.angle)<0);
+      c.restore();
+    }
     if(e.affix) affixMark(c,e.x,e.y,e.affix);
     if(e.phase==='reveal') ring(c,e,19,'#fff0c990',1);
     if(e.phase==='telegraph') warning(c,e,-25,clamp(phase));
@@ -220,7 +251,7 @@ function actors(c:Ink,game:Game,settings:RenderSettings,at:Point,fx:Fx[],dt:numb
   const pose:SpriteState = game.status==='dead' ? 'death' : p.dodgeTime>0 ? 'dodge' :
     p.shots>0 && shotAge<0.10 ? 'fire' : Math.hypot(p.vx,p.vy)>8 ? 'walk' : 'idle';
   const playerPhase=pose==='death'?1:pose==='dodge'?1-p.dodgeTime/0.18:pose==='fire'?shotAge/0.10 :
-    (game.time*(pose==='walk'?3.2:1.25))%1;
+    (poseTime*(pose==='walk'?3.2:1.25))%1;
   if(pose==='dodge' && settings.motion) {
     c.save(); c.globalAlpha=0.26;
     sprite(c,'player','dodge',0,at.x-p.dodgeX*16,at.y-p.dodgeY*16,2,false,p.dodgeX<0);
@@ -271,11 +302,13 @@ function pedestals(c:Ink,origin:Point,offers:Reward[]|undefined,used:boolean,pla
     c.restore();
   });
 }
-export function stripCamera(playerY:number,endless=false): Point {
-  return {x:0,y:Math.max(endless ? -Infinity : -(STRIP_CHUNKS-1)*HEIGHT,Math.min(0,playerY-HEIGHT/2))};
+export function stripCamera(playerY:number,endless=false,pixelScale?:number,descent=false): Point {
+  const y=Math.max(endless ? -Infinity : -(STRIP_CHUNKS-1)*HEIGHT,Math.min(descent?HEIGHT:0,playerY-HEIGHT/2));
+  // The renderer and input use the same camera snapped to a physical pixel.
+  return {x:0,y:pixelScale && pixelScale>0 ? Math.round(y*pixelScale)/pixelScale : y};
 }
 export function screenToWorld(screen:Point,camera:Point): Point { return {x:screen.x+camera.x,y:screen.y+camera.y}; }
-/** CSS client coordinates to canvas backing pixels. */
+/** CSS client coordinates inside the rendered canvas to logical 800 x 448 coordinates. */
 export function backingPoint(clientX:number,clientY:number,bounds:{left:number;top:number;width:number;height:number}): Point {
   return {x:(clientX-bounds.left)*WIDTH/bounds.width,y:(clientY-bounds.top)*HEIGHT/bounds.height};
 }
@@ -296,7 +329,14 @@ function meter(c:Ink,x:number,y:number,width:number,height:number,value:number,c
   c.fillStyle='#101a256f';
   for(let i=1;i<segments;i++) c.fillRect(Math.round(x+width*i/segments),y,2,height);
 }
-function hud(c:Ink,game:Game,run?:StripRun) {
+export function descentPrompt(descent:Descent):string {
+  const near=nearbyDescent(descent);
+  if(near?.type==='shop') return 'E / Click · Talk to the shopkeeper';
+  if(near?.type==='weapon') return `E / Click · Equip ${WEAPONS[near.weapon].name}`;
+  return descent.game.player.build?'Approach the north gate':'Choose a weapon at a rack';
+}
+
+function hud(c:Ink,game:Game,run?:StripRun,lobby?:Descent) {
   const p=game.player,build=p.build;
   panel(c,12,12,180,72);
   glyph(c,'heart',27,29,0.42);
@@ -305,9 +345,11 @@ function hud(c:Ink,game:Game,run?:StripRun) {
   meter(c,21,36,162,7,p.hp/p.maxHp,'#e68878',10);
   glyph(c,build?.weapon??'empty',27,61,0.46);
   hudText(c,build?WEAPONS[build.weapon].name:'Unarmed',40,60);
-  const dodgeMax=DODGE_COOLDOWN*(build?.perks.undertow?0.65:1)*(1-0.08*(game.carry?.upgrades.stride??0));
-  hudText(c,'SPACE',181,58,mint,9,'right');
-  meter(c,151,65,32,4,1-p.dodgeCooldown/dodgeMax,'#7dcbb5',4);
+  if(!lobby) {
+    const dodgeMax=DODGE_COOLDOWN*(build?.perks.undertow?0.65:1)*(1-0.08*(game.carry?.upgrades.stride??0));
+    hudText(c,'SPACE',181,58,mint,9,'right');
+    meter(c,151,65,32,4,1-p.dodgeCooldown/dodgeMax,'#7dcbb5',4);
+  }
   if(build?.item) {
     panel(c,12,91,180,26);
     glyph(c,build.item,26,104,0.40);
@@ -318,7 +360,11 @@ function hud(c:Ink,game:Game,run?:StripRun) {
   const lead=run ? Math.max(0,Math.round(run.tideY-p.y)) : 0;
   const chamber=game.room==='boss'?BOSS_NAMES[game.boss?.id??'keeper']:game.room==='shrine'?'Tide Shrine':
     game.room==='landing'?'Lantern Landing':`Passage ${game.slot+1} / 3`;
-  if(run) {
+  if(lobby) {
+    hudText(c,'DESCENT ROOM',635,27,amber,11);
+    hudText(c,`${lobby.meta.shards} shards`,635,47,'#fff0d6',12);
+    hudText(c,'WASD / click to move',635,66,'#aacecc',10);
+  } else if(run) {
     hudText(c,'NORTHBOUND',635,26,mint,10);
     const room=chunkIndexAt(p.y,!!run.options.gated)+1, interval=run.options.gated ? STRIP_SETTINGS.rooms.bossEvery : STRIP_CHUNKS;
     hudText(c,run.options.gated ? `${room}` : `${room}/${STRIP_CHUNKS}`,777,26,'#fff0d6',12,'right');
@@ -337,7 +383,7 @@ function hud(c:Ink,game:Game,run?:StripRun) {
     meter(c,272,38,256,8,boss.hp/boss.maxHp,'#d88075',12);
   }
   if(game.status==='dead' || run?.finished) return;
-  let objective=run?'Continue north':prompt(game);
+  let objective=lobby?descentPrompt(lobby):run?'Continue north':prompt(game);
   if(run) {
     if(!run.options.gated) objective='Head north to the Bell Chamber';
     const here=chunkAt(run,chunkIndexAt(p.y,!!run.options.gated));
@@ -355,62 +401,91 @@ function hud(c:Ink,game:Game,run?:StripRun) {
   hudText(c,objective,WIDTH/2,423,amber,12,'center');
 }
 
-export function makeTitleRenderer(canvas:HTMLCanvasElement,settings:RenderSettings) {
-  const c=canvas.getContext('2d')!;
-  c.imageSmoothingEnabled=false;
-  let elapsed=0, previousFrame=-1, version=-1;
-  return (dt:number) => {
-    elapsed+=dt;
-    const frame=settings.motion?Math.floor(elapsed*4)%4:0;
-    if(frame===previousFrame && version===artVersion()) return;
-    previousFrame=frame; version=artVersion();
-    titleScenery(c,frame/4);
-  };
+function drawStripGate(c:Ink,index:number) {
+  const gate=stripGate(index);
+  c.fillStyle='#171e22'; c.fillRect(gate.x,gate.y,gate.w,gate.h);
+  c.fillStyle='#99896b';
+  for(let x=gate.x+4;x<gate.x+gate.w;x+=8) c.fillRect(x,gate.y,2,gate.h);
+  c.fillStyle='#a78358'; c.fillRect(gate.x,gate.y+gate.h/2,gate.w,3);
 }
 
 /** No strip shake or interpolation, so drawing and aiming share the same transform. */
 export function makeStripRenderer(canvas:HTMLCanvasElement, settings:RenderSettings) {
   const c=canvas.getContext('2d')!;
   const layers=new Map<number,HTMLCanvasElement>(), fx:Fx[]=[];
-  let version=-1, first=-1;
-  return (run:StripRun, events:GameEvent[], dt:number) => {
-    const game=run.game, camera=stripCamera(game.player.y,!!run.options.gated);
+  let version=-1, first=-1, width=0, height=0, seed=-1, lobbyTime=0;
+  function release(index:number) {
+    const layer=layers.get(index);
+    if(layer) { layer.width=0; layer.height=0; layers.delete(index); }
+  }
+  const clearLayers=()=>{ for(const index of layers.keys()) release(index); };
+  const dispose=()=>{ clearLayers(); fx.length=0; };
+  const draw=(lobby:Descent, run:StripRun|undefined, events:GameEvent[], dt:number) => {
+    const scale=canvas.width/WIDTH;
+    const game=run?.game??lobby.game, camera=stripCamera(game.player.y,true,scale,true);
     const time=settings.motion?game.time:0;
-    if(version!==artVersion()) { layers.clear(); version=artVersion(); }
-    if(first!==run.chunks[0].index) {
-      first=run.chunks[0].index;
-      layers.delete(first);
+    const chunks=run?.chunks??[];
+    const firstChunk=chunks[0]?.index??-1;
+    const lobbyVisible=camera.y+HEIGHT>HEIGHT && firstChunk<=0;
+    if(version!==artVersion() || width!==canvas.width || height!==canvas.height || seed!==game.seed) {
+      clearLayers(); version=artVersion(); width=canvas.width; height=canvas.height; seed=game.seed;
     }
-    for(const index of layers.keys()) if(!chunkAt(run,index)) layers.delete(index);
+    if(first!==firstChunk) {
+      first=firstChunk;
+      release(first);
+    }
+    // A logical-height viewport intersects at most two chunks. Evict before baking replacements.
+    for(const index of layers.keys()) {
+      const top=-HEIGHT*index;
+      const visible=index===-1 ? lobbyVisible : !!run&&!!chunkAt(run,index)&&top<camera.y+HEIGHT&&top+HEIGHT>camera.y;
+      if(!visible) release(index);
+    }
     pushFx(fx,game,events);
+    c.setTransform(scale,0,0,canvas.height/HEIGHT,0,0);
     c.clearRect(0,0,WIDTH,HEIGHT);
     c.save(); c.imageSmoothingEnabled=false; c.translate(-camera.x,-camera.y);
-    for(const chunk of run.chunks) {
+    if(lobbyVisible) {
+      let layer=layers.get(-1);
+      if(!layer) layers.set(-1,layer=stripScenery(game.seed,-1,-1,Infinity,[],'descent',scale));
+      c.drawImage(layer,0,HEIGHT,WIDTH,HEIGHT);
+    }
+    for(const chunk of chunks) {
       const top=-HEIGHT*chunk.index;
-      if(top>=camera.y+HEIGHT || top+HEIGHT<=camera.y) { layers.delete(chunk.index); continue; }
+      if(top>=camera.y+HEIGHT || top+HEIGHT<=camera.y) continue;
       let layer=layers.get(chunk.index);
-      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,first,run.options.gated ? -1 : STRIP_CHUNKS-1,chunk.plan.walls,chunk.landmark));
-      c.drawImage(layer,0,top);
+      const south=first===0?-1:first;
+      if(!layer) layers.set(chunk.index,layer=stripScenery(game.seed,chunk.index,south,-1,chunk.plan.walls,chunk.landmark,scale));
+      c.drawImage(layer,0,top,WIDTH,HEIGHT);
     }
-    if(run.options.tide && run.tideY<camera.y+HEIGHT) {
-      waterSurface(c,Math.max(run.tideY,camera.y-1),camera.y+HEIGHT,time);
+    const waterBottom=Math.min(camera.y+HEIGHT,HEIGHT);
+    if(run?.options.tide && run.tideY<waterBottom) {
+      waterSurface(c,Math.max(run.tideY,camera.y-1),waterBottom,time,scale>=1);
     }
-    for(const chunk of run.chunks) {
-      const top=-HEIGHT*chunk.index;
-      if(chunk.gateOpen===false) {
-        const gate=stripGate(chunk.index);
-        c.fillStyle='#171e22'; c.fillRect(gate.x,gate.y,gate.w,gate.h);
-        c.fillStyle='#99896b';
-        for(let x=gate.x+4;x<gate.x+gate.w;x+=8) c.fillRect(x,gate.y,2,gate.h);
-        c.fillStyle='#a78358'; c.fillRect(gate.x,gate.y+gate.h/2,gate.w,3);
+    if(lobbyVisible) {
+      const near=run?undefined:nearbyDescent(lobby);
+      if(run ? !run.descentOpen : !lobby.gateOpen) drawStripGate(c,-1);
+      if(!run) label(c,DESCENT_GATE.x,DESCENT_GATE.y+22,'North Gate',!!game.player.build);
+      shopkeeper(c,DESCENT_SHOP,near?.type==='shop');
+      label(c,DESCENT_SHOP.x,DESCENT_SHOP.y+22,'Shopkeeper',near?.type==='shop');
+      for(const station of DESCENT_RACKS) {
+        const selected=game.player.build?.weapon===station.weapon;
+        rack(c,station,station.weapon,selected);
+        label(c,station.x,station.y+20,WEAPONS[station.weapon].name,selected||(near?.type==='weapon'&&near.weapon===station.weapon));
       }
-      if(chunk.landmark==='shrine' && top<camera.y+HEIGHT && top+HEIGHT>camera.y)
+    }
+    for(const chunk of chunks) {
+      const top=-HEIGHT*chunk.index;
+      if(top>=camera.y+HEIGHT || top+HEIGHT<=camera.y) continue;
+      if(chunk.gateOpen===false) drawStripGate(c,chunk.index);
+      if(chunk.landmark==='shrine')
         pedestals(c,{x:0,y:top},chunk.offers,!!chunk.used,game.player,time);
     }
-    actors(c,game,settings,game.player,fx,dt);
+    if(!run) lobbyTime+=dt;
+    actors(c,game,settings,game.player,fx,dt,run?game.time:lobbyTime);
     c.restore();
-    hud(c,game,run);
+    hud(c,game,run,run?undefined:lobby);
   };
+  return Object.assign(draw,{dispose});
 }
 
 export function makeRenderer(canvas: HTMLCanvasElement, settings:RenderSettings) {

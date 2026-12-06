@@ -1,6 +1,7 @@
 import { WIDTH, HEIGHT, makeRng } from './planner.ts';
 import type { Point, Rect } from './planner.ts';
 import type { Affix, BossId, Item, Kind, Weapon, Perk } from './content.ts';
+import { MAX_BACKING_SCALE } from './viewport.ts';
 
 type Ink = CanvasRenderingContext2D;
 const dark = '#20242b', shadow = '#444849', brass = '#c89051', gold = '#f2c77a', tide = '#7ad1bf';
@@ -108,8 +109,8 @@ const ICON: Partial<Record<Glyph,(c:Ink)=>void>> = {
 const PAL: Record<string,string> = { T:'#5fb3a8', K:dark, k:dark, s:'#6d7479', S:'#b9c0c2', b:brass, g:gold, t:'#3f8f85', m:'#a4ebce', r:'#ff967a',
   R:'#b5523f', w:'#fff1cd', o:'#7a5a3c', j:'#58715f', c:'#6f8fd6', v:'#8d6fb0', y:'#d9d2b0', p:'#c58c8c', e:'#151a1c', n:'#2b3a4a', a:'#f3cb86' };
 export type SpriteId = Kind|BossId|'player';
-export type SpriteState = 'idle'|'walk'|'dodge'|'fire'|'telegraph'|'active'|'recover'|'death';
-const FRAMES: Record<SpriteState,number> = { idle:3, walk:4, dodge:4, fire:3, telegraph:3, active:4, recover:3, death:4 };
+export type SpriteState = 'idle'|'walk'|'dodge'|'fire'|'telegraph'|'active'|'recover'|'death'|'hop'|'land';
+const FRAMES: Record<SpriteState,number> = { idle:3, walk:4, dodge:4, fire:3, telegraph:3, active:4, recover:3, death:4, hop:4, land:3 };
 const GRIDS: Record<SpriteId,string[]> = {
   mudskipper: ['................','................','................','................','.....kkkkk......','...kkbbbbbkk....','..kbwkbbbwkbk...',
     '.kbbbbbbbbbbbk..','kbbbbbbbbbbbbbk.','kbbbbbbbbbbbbbk.','.kbbbbbbbbbbbk..','.kkbbkkkkkkbbk..','..kk........kk..'],
@@ -155,6 +156,8 @@ const POSES: Record<SpriteState, readonly number[][]> = {
   active:[[2,1,-1],[3,1,0],[2,0,1],[1,0,0]],
   recover:[[1,0,2],[0,0,1],[0,0,0]],
   death:[[0,0,2],[0,0,4],[0,0,5],[0,0,6]],
+  hop:[[1,1,1],[2,-1,0],[1,-1,-1],[0,1,0]],
+  land:[[0,1,4],[0,1,2],[0,0,0]],
 };
 function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean) {
   const key = `${id}|${state}|${frame}|${flash}`;
@@ -172,6 +175,8 @@ function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean) {
     let dy=y+(lower ? stride*side : bob);
     if (airborne && lower) { dx+=stride*side; dy=y+bob; }
     if (state==='dodge') dy=Math.round(y*0.55)+bob+3;
+    if (state==='hop' && lower) { dx=x+stride*side; dy=y+(stride<0?-2:1); }
+    if (state==='land') { dx=x+(lower?stride*side:0); dy=Math.round(y+(15-y)*bob/16); }
     if (state==='death') {
       if ((x*73+y*151)%97 < frame*15) return;
       dy=Math.round(y*(1-frame*0.20))+bob;
@@ -197,6 +202,52 @@ export function sprite(c:Ink, id:SpriteId, state:SpriteState, frame:number, x:nu
   c.drawImage(frameOf(id,state,frame%FRAMES[state],flash),-8*scale,-8*scale,16*scale,16*scale);
   c.restore();
 }
+/** Inner edge of each side channel, measured in from the nearest wall. */
+export const STRIP_BANK_X = 95;
+const SPLASH_DROPS = [[-19,8],[-14,-8],[-10,4],[-5,-13],[3,-16],[7,7],[13,-12],[19,3],[24,-5]];
+const DUST_PIECES = [[-24,2],[-19,9],[-14,-5],[-9,13],[9,-6],[15,11],[21,5],[25,-1]];
+
+/** Pixel foam warns before takeoff and fans out over the water as the enemy rises. */
+export function entrySplash(c:Ink,x:number,y:number,phase:number,dir:number,motion:boolean) {
+  const spread=motion ? 0.4+phase*0.85 : 0.9;
+  const lift=motion ? 20*phase*(1-phase) : 4;
+  const ripple=Math.round(6+spread*10);
+  c.save(); c.globalAlpha*=1-phase;
+  box(c,tide,x-ripple,y+3,ripple*2,2);
+  box(c,'#cdf3ea',x-ripple+4,y+1,ripple,2);
+  box(c,'#568c85',x-ripple+3,y+7,ripple*2-4,1);
+  for(const [i,[dx,dy]] of SPLASH_DROPS.entries()) {
+    const size=i%3===0 ? 3 : 2;
+    box(c,i%3===0?'#cdf3ea':tide,x+dir*dx*spread,y+dy*spread-lift,size,size);
+  }
+  c.restore();
+}
+
+/** A floor marker previews the exact pad that the enemy will touch down on. */
+export function entryPad(c:Ink,x:number,y:number) {
+  const color='#a4ebcea8';
+  for(const side of [-1,1]) {
+    const edge=x+side*16, h=side<0?edge:edge-5;
+    box(c,color,edge,y-6,2,4); box(c,color,edge,y+2,2,4);
+    box(c,color,h,y-6,7,1); box(c,color,h,y+5,7,1);
+  }
+}
+
+/** The impact flicks grit away from the pad while the pose settles. */
+export function entryDust(c:Ink,x:number,y:number,phase:number,motion:boolean) {
+  const spread=motion ? 0.55+phase*0.8 : 0.8;
+  c.save(); c.globalAlpha*=1-phase;
+  for(const [i,[dx,dy]] of DUST_PIECES.entries()) {
+    box(c,i%3===0?'#fff1cd':i%2===0?gold:'#a5a38a',x+dx*spread,y+dy*spread,5-i%3,2);
+  }
+  const edge=Math.round(10+12*spread);
+  for(const side of [-1,1]) {
+    box(c,gold,x+side*edge-4,y+1,8,2);
+    box(c,'#a5a38a',x+side*(edge-4)-3,y+5,6,2);
+  }
+  c.restore();
+}
+
 const AFFIX_MARK: Record<Affix,[string,string]> = { armored:['#b9c0c2','A'], swift:['#a4ebce','S'], deflecting:['#f3cb86','D'],
   anchored:['#c89051','N'], vengeful:['#ff967a','V'], splitting:['#8d6fb0','P'] };
 export function affixMark(c:Ink, x:number, y:number, affix:Affix) {
@@ -237,8 +288,18 @@ function pavement(c:Ink,tile:string[],rand:()=>number) {
   }
 }
 
+function sceneryLayer(scale:number) {
+  const bounded=Number.isFinite(scale) ? Math.max(1/32,Math.min(MAX_BACKING_SCALE,scale)) : 1;
+  const layer=document.createElement('canvas');
+  layer.width=Math.round(WIDTH*bounded); layer.height=Math.round(HEIGHT*bounded);
+  const c=layer.getContext('2d')!;
+  c.setTransform(layer.width/WIDTH,0,0,layer.height/HEIGHT,0,0);
+  c.imageSmoothingEnabled=false;
+  return layer;
+}
+
 export function scenery(seed:number, room:string, walls:Rect[]) {
-  const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
+  const layer=sceneryLayer(1);
   const c=layer.getContext('2d')!, rand=makeRng(seed,'masonry-'+room);
   const floor=room==='shrine' ? ['#354843','#3c4c47','#42524c','#384b46'] :
     room==='boss' ? ['#3d3944','#47414b','#48424c','#3c3b48'] : ['#34444e','#3a4a53','#3c4b53','#344550'];
@@ -350,6 +411,22 @@ export function rack(c:Ink,p:Point,weapon:Weapon,selected:boolean) {
   if(selected) glow(c,x,y-13,29,'#f5cc7466');
   glyph(c,weapon,x,y-14,0.93);
 }
+export function shopkeeper(c:Ink, p:Point, nearby:boolean) {
+  const {x,y}=p;
+  ellipse(c,x,y+7,33,9,'#1a202775');
+  if(nearby) glow(c,x,y-6,45,'#f5cc7450');
+  c.save(); c.translate(x,y); c.scale(2,2);
+  pixels(c,[
+    [dark,-9,-11,18,17],['#51403c',-7,-9,14,13],['#9e6c4c',-7,-7,14,5],
+    [dark,-5,-17,10,7],['#7b6048',-4,-16,8,5],['#d2aa78',-3,-14,6,4],
+    [dark,-2,-13,1,1],[dark,2,-13,1,1],['#e2d3b4',-3,-11,6,3],
+    ['#7e4941',-5,-7,10,7],[brass,-1,-7,2,7],
+    [dark,-14,-2,28,8],['#6a4b39',-13,-1,26,6],['#a47b55',-14,-2,28,2],
+    [brass,-9,1,3,4],[brass,6,1,3,4],[gold,0,2,2,2],
+  ]);
+  c.restore();
+  glyph(c,'lantern',x+21,y-12,0.55);
+}
 export function greatBell(c:Ink,x:number,y:number,hit:boolean) {
   ellipse(c,x+3,y+8,41,11,'#272e3055');
   block(c,{x:x-35,y:y-2,w:70,h:13});
@@ -361,14 +438,15 @@ export function greatBell(c:Ink,x:number,y:number,hit:boolean) {
 }
 
 /** One strip chunk in local space, with open seams between retained rooms. */
-export function stripScenery(seed:number, index:number, first:number, last:number, cover:Rect[], landmark?:'shrine'|'bell') {
-  const layer=document.createElement('canvas'); layer.width=WIDTH; layer.height=HEIGHT;
+export function stripScenery(seed:number, index:number, first:number, last:number, cover:Rect[], landmark?:'shrine'|'bell'|'descent', scale=1) {
+  const layer=sceneryLayer(scale);
   const c=layer.getContext('2d')!, rand=makeRng(seed,'strip-masonry-'+index);
   const floor = landmark==='bell' ? ['#3a343e','#3c3947','#403846','#3c414c'] :
     landmark==='shrine' ? ['#294b48','#345752','#304d49','#395851'] :
+    landmark==='descent' ? ['#403e41','#454548','#474548','#3d4045'] :
     ['#30434e','#354954','#2e414d','#3a4e58'];
   pavement(c,floor,rand);
-  for(const x of [27,WIDTH-95]) {
+  if(landmark!=='descent') for(const x of [STRIP_BANK_X-68,WIDTH-STRIP_BANK_X]) {
     box(c,'#152e3e',x,0,68,HEIGHT);
     water(c,{x,y:0,w:68,h:HEIGHT},rand);
   }
@@ -380,7 +458,7 @@ export function stripScenery(seed:number, index:number, first:number, last:numbe
     box(c,'#86978837',x,0,2,HEIGHT);
     for(let y=24;y<HEIGHT;y+=40) box(c,'#a0afa03c',x-4,y,10,2);
   }
-  if(landmark) {
+  if(landmark==='shrine'||landmark==='bell') {
     const cy=landmark==='shrine'?224:132;
     c.save(); c.translate(400,cy); c.scale(1,0.52);
     for(const r of [74,105,153]) {
@@ -403,8 +481,11 @@ export function stripScenery(seed:number, index:number, first:number, last:numbe
     if(wall.w>32 && wall.h>28) tile(c,'town-clay-jar',wall.x+wall.w-26,wall.y+7,20,0.75);
   }
   for(const x of [52,WIDTH-52]) for(const y of [90,340]) {
-    tile(c,landmark==='shrine'?'dungeon-brazier':'dungeon-rune',x-16,y-16,32,0.9);
-    glow(c,x,y,52,landmark==='shrine'?'#80e9c848':'#66bbd832');
+    if(landmark==='descent') lantern(c,x,y);
+    else {
+      tile(c,landmark==='shrine'?'dungeon-brazier':'dungeon-rune',x-16,y-16,32,0.9);
+      glow(c,x,y,52,landmark==='shrine'?'#80e9c848':'#66bbd832');
+    }
   }
   if(landmark==='shrine') label(c,400,118,'Tide Shrine',true);
   if(landmark==='bell') {
@@ -417,71 +498,40 @@ export function stripScenery(seed:number, index:number, first:number, last:numbe
   return layer;
 }
 
-export function waterSurface(c:Ink,top:number,bottom:number,time:number) {
+const waterRipples: {color:string;path:Path2D}[][]=[];
+function ripplePaths(frame:number) {
+  if(waterRipples[frame]) return waterRipples[frame];
+  const paths=['#77b9bf51','#8ee6df60','#53a2ba74'].map(color=>({color,path:new Path2D()}));
+  // One visible field, plus a row for rounding at the top of the camera.
+  for(let row=0;row<(HEIGHT+16)/16;row++) for(let col=-1;col<WIDTH/53;col++) {
+    const x=col*53+(row*37)%53+frame*3, y=row*16+(col*3+5)%9+4;
+    paths[row%3?0:1].path.rect(x,y,9+(row+col+12)%4*5,1);
+    if((row+col)%3===0) paths[2].path.rect(x+10,y+2,12,2);
+  }
+  waterRipples[frame]=paths;
+  return paths;
+}
+
+export function waterSurface(c:Ink,top:number,bottom:number,time:number,batched=false) {
   if(top>=bottom) return;
   const frame=Math.floor(time*5)%4;
   const y=Math.round(top);
   c.save(); c.beginPath(); c.rect(0,y,WIDTH,bottom-y); c.clip();
   box(c,'#174961a8',0,y,WIDTH,bottom-y);
-  for(let row=0;row<(bottom-y)/16;row++) {
-    for(let col=-1;col<WIDTH/53;col++) {
-      const x=col*53+(row*37)%53+frame*3, yy=y+row*16+(col*3+5)%9+4;
-      box(c,row%3?'#77b9bf51':'#8ee6df60',x,yy,9+(row+col+12)%4*5,1);
-      if((row+col)%3===0) box(c,'#53a2ba74',x+10,yy+2,12,2);
+  if(batched && bottom-y<=HEIGHT+16) {
+    c.translate(0,y);
+    for(const {color,path} of ripplePaths(frame)) { c.fillStyle=color; c.fill(path); }
+  } else {
+    for(let row=0;row<(bottom-y)/16;row++) {
+      for(let col=-1;col<WIDTH/53;col++) {
+        const x=col*53+(row*37)%53+frame*3, yy=y+row*16+(col*3+5)%9+4;
+        box(c,row%3?'#77b9bf51':'#8ee6df60',x,yy,9+(row+col+12)%4*5,1);
+        if((row+col)%3===0) box(c,'#53a2ba74',x+10,yy+2,12,2);
+      }
     }
   }
   c.restore();
   box(c,'#123948',0,y-2,WIDTH,5);
   box(c,'#67bfc7',0,y,WIDTH,2);
   for(let x=-20;x<WIDTH;x+=42) box(c,'#b4e4d6',x+frame*5,y-1,14,2);
-}
-
-/** Title scene drawn with integer steps so the bell and stonework scale as pixel art. */
-export function titleScenery(c:Ink,time:number) {
-  box(c,'#0b151f',0,0,WIDTH,HEIGHT);
-  const frame=Math.floor(time*4)%4;
-  for(let row=0;row<23;row++) for(let col=0;col<18;col++) {
-    const x=col*50-(row%2)*25, y=row*20;
-    const color=['#132531','#152a35','#1a303a','#132833'][(row*13+col*11)%4];
-    box(c,color,x+1,y+1,48,18);
-    if((row*3+col)%7===0) box(c,'#28434c',x+7,y+2,11,2);
-  }
-  for(let y=20;y<332;y+=4) {
-    const widen=Math.round(Math.sqrt(Math.max(0,1-((y-184)/170)**2))*35)*4;
-    box(c,'#2b4952',575-widen,y,widen*2,4);
-    box(c,'#678181',575-widen+4,y,widen*2-8,2);
-    box(c,'#101d26',592-widen,y,widen*2-34,4);
-    if(y%16===0) for(const side of [-1,1]) box(c,'#102730',575+side*(widen-8)-4,y,12,2);
-  }
-  for(const x of [424,723]) {
-    block(c,{x,y:182,w:35,h:147});
-    tile(c,'dungeon-brazier',x-2,247,40,0.85);
-    glow(c,x+17,269,50,'#53d1bd4f');
-  }
-  for(let i=0;i<12;i++) tile(c,'town-chain',566,i*7-5,20,0.58);
-  glow(c,577,224,172,'#b7775538');
-  c.save();
-  c.translate(578,171); c.scale(5,5);
-  pixels(c,[['#322b29',-4,-15,8,7],['#b48155',-3,-15,6,6],['#734b38',-8,-9,16,11],
-    ['#b47953',-7,-9,13,11],['#dfa56b',-6,-8,5,10],['#f0c38a',-5,-7,2,9],
-    ['#935a43',2,-7,3,10],['#593a32',6,-5,2,10],['#573a31',-10,1,20,5],
-    ['#b67e51',-9,1,17,4],['#ecc28a',-8,2,4,2],['#462d29',-12,5,24,3],
-    ['#dba56d',-12,5,22,1],['#9f654a',-12,6,24,1],['#4a312e',-2,8,4,4],
-    ['#b77d56',-1,8,2,3],['#ce9564',-4,-12,8,1]]);
-  c.restore();
-  for(let i=0;i<22;i++) {
-    const x=452+(i*31)%243, y=80+(i*37)%232-(i%4)*frame;
-    box(c,i%3?'#c2906572':'#d8ac78b8',x,y,i%4===0?2:1,i%4===0?2:1);
-  }
-  box(c,'#233d46',0,326,WIDTH,HEIGHT-326);
-  for(let i=0;i<8;i++) box(c,i%2?'#4c6a71':'#314b55',459-i*8,313+i*5,236+i*16,5);
-  waterSurface(c,350,HEIGHT,time);
-  for(let row=0;row<18;row++) {
-    const y=354+row*3, x=516-row*2+(row%2)*9;
-    box(c,row%3?'#b7865750':'#e8a46379',x+frame*2,y,122+row*4,1);
-  }
-  const dim=c.createLinearGradient(0,0,465,0);
-  dim.addColorStop(0,'#080e18ed'); dim.addColorStop(0.63,'#080f19ce'); dim.addColorStop(1,'#080f1900');
-  c.fillStyle=dim; c.fillRect(0,0,465,HEIGHT);
-  box(c,'#0a121b',0,0,WIDTH,4); box(c,'#0a121b',0,HEIGHT-4,WIDTH,4);
 }

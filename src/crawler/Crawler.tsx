@@ -5,7 +5,7 @@ import { SETTINGS } from './difficulty.ts';
 import type { Planner, StretchPlan } from './planner.ts';
 import { createGame, step, restart, equipWeapon, DT, prompt, planRequest, stateHash } from './simulation.ts';
 import type { RoomLog } from './simulation.ts';
-import { UPGRADES, bank, buy, earnings, parseMeta } from './meta.ts';
+import { UPGRADES, bank, buy, earnings, loadMeta, saveMeta } from './meta.ts';
 import type { Meta, Upgrade } from './meta.ts';
 import { WEAPONS, PERKS, ITEMS } from './content.ts';
 import type { Perk } from './content.ts';
@@ -13,7 +13,7 @@ import type { GameEvent } from './combat.ts';
 import { tacticWeights } from './profile.ts';
 import { glyph, drawGallery } from './art.ts';
 import type { Glyph } from './art.ts';
-import { makeRenderer, makeTitleRenderer, nearbyRack, rewardName } from './render.ts';
+import { makeRenderer, nearbyRack, rewardName } from './render.ts';
 import type { RenderSettings } from './render.ts';
 import StripPlay, { GameMenu } from './StripPlay.tsx';
 import './crawler.css';
@@ -25,10 +25,7 @@ const seed=/^\d{1,10}$/.test(seedText) ? Number(seedText)>>>0 : 171;
 const inspect=import.meta.env.DEV && query.has('inspect');
 const gallery=import.meta.env.DEV && query.has('gallery');
 const BEST_KEY='below-the-bell:best-depth';
-const META_KEY='below-the-bell:meta';
 function bestDepth() { try { return Number(localStorage.getItem(BEST_KEY))||0; } catch { return 0; } }
-function loadMeta():Meta { let text:string|null=null; try { text=localStorage.getItem(META_KEY); } catch { /* Storage is optional. */ } return parseMeta(text); }
-function saveMeta(meta:Meta) { try { localStorage.setItem(META_KEY,JSON.stringify(meta)); } catch { /* Storage is optional. */ } }
 // Room rows from finished runs, kept so human play can be scored against the predictor.
 const LOG_KEY='btb-room-log';
 function storedRooms():RoomLog[] { try { const rows=JSON.parse(localStorage.getItem(LOG_KEY)??'[]'); return Array.isArray(rows)?rows:[]; } catch { return []; } }
@@ -78,9 +75,7 @@ function Gallery() {
   return <main className="crawler"><canvas ref={ref} width={800} height={784} className="gallery" aria-label="Sprite gallery"/></main>;
 }
 
-type Mode = 'strip'|'rooms';
 export default function Crawler() {
-  const [mode,setMode]=useState<Mode|null>(null);
   const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const settings=useRef<RenderSettings>({flash:!reduced,motion:!reduced});
   useEffect(()=>{
@@ -89,36 +84,10 @@ export default function Crawler() {
     media.addEventListener('change',change);
     return ()=>media.removeEventListener('change',change);
   },[]);
-  const home=()=>setMode(null);
   if(gallery) return <Gallery/>;
-  if(mode==='strip') return <StripPlay seed={seed} tide={query.get('tide')!=='0'} memory={query.get('memory')!=='0'} settings={settings.current} reduced={reduced} onTitle={home}/>;
-  if(mode==='rooms') return <Play settings={settings.current} reduced={reduced} onTitle={home}/>;
-  return <Title settings={settings.current} onStart={setMode}/>;
+  return <StripPlay seed={seed} tide={query.get('tide')!=='0'} memory={query.get('memory')!=='0'} settings={settings.current} reduced={reduced}/>;
 }
-function Title({settings,onStart}:{settings:RenderSettings;onStart:(mode:Mode)=>void}) {
-  const canvas=useRef<HTMLCanvasElement>(null);
-  const preferred:Mode=query.get('mode')==='rooms'?'rooms':'strip';
-  useEffect(()=>{
-    const draw=makeTitleRenderer(canvas.current!,settings);
-    let frame=0, last=performance.now();
-    const loop=(now:number)=>{ draw(Math.min(0.1,(now-last)/1000)); last=now; frame=requestAnimationFrame(loop); };
-    frame=requestAnimationFrame(loop);
-    return ()=>cancelAnimationFrame(frame);
-  },[settings]);
-  return <main className="crawler title-screen"><div className="viewport">
-    <canvas ref={canvas} className="world" width={WIDTH} height={HEIGHT} aria-hidden="true"/>
-    <section className="title-menu" aria-labelledby="game-title">
-      <h1 id="game-title">Below<br/>the Bell</h1>
-      <p>The river rises.<br/>The dungeon remembers.</p>
-      <div className="title-actions">
-        <button className="primary" autoFocus onClick={()=>onStart(preferred)}>{preferred==='strip'?'Begin descent':'Begin room descent'}<span aria-hidden="true">↵</span></button>
-        <button onClick={()=>onStart(preferred==='strip'?'rooms':'strip')}>{preferred==='strip'?'Room descent':'Seamless descent'}</button>
-      </div>
-    </section>
-    <p className="title-controls">WASD move · Mouse aim & fire · Space dodge · E interact · Q item · Esc pause</p>
-  </div></main>;
-}
-function Play({settings,reduced,onTitle}:{settings:RenderSettings;reduced:boolean;onTitle:()=>void}) {
+export function RoomPlay({settings,reduced,onTitle}:{settings:RenderSettings;reduced:boolean;onTitle:()=>void}) {
   const planCache=useRef<{key:string;plan:StretchPlan}|null>(null), pending=useRef('');
   // Uses the worker's plan when its key matches the request; otherwise plans synchronously.
   const planner:Planner=req=>{ const key=requestKey(req); return planCache.current?.key===key ? planCache.current.plan : planStretch(req); };

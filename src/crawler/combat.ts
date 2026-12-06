@@ -2,7 +2,7 @@ import { ENEMIES } from './content.ts';
 import type { Weapon, Kind, BossId } from './content.ts';
 import type { Point } from './planner.ts';
 import type { Game, Enemy, Player } from './simulation.ts';
-import { DT, PLAYER_RADIUS, PRACTICE_BELL } from './simulation.ts';
+import { DT, PLAYER_RADIUS, PRACTICE_BELL, enemyAirborne } from './simulation.ts';
 import type { Boss } from './bosses.ts';
 import { bossShot } from './bosses.ts';
 import { ENEMY_AI } from './enemies.ts';
@@ -41,7 +41,7 @@ export function hurtPlayer(game:Game, damage:number, source:DamageSource): boole
 }
 
 export function damageEnemy(game:Game, target:Enemy|Boss, amount:number, shot:Projectile|null): void {
-  if (target.hp <= 0 || amount <= 0) return;
+  if (target.hp <= 0 || amount <= 0 || ('kind' in target && enemyAirborne(target))) return;
   const applied = Math.min(target.hp,Math.max(0,amount*(shot ? damageMultiplier(game,target,shot) : 1)));
   const nearest = game.enemies.filter(enemy => enemy.hp > 0).sort((a,b) => distance(a,game.player)-distance(b,game.player))[0];
   target.hp -= applied;
@@ -120,7 +120,7 @@ export function tickZones(game:Game): void {
     if (zone.life <= 0 || zone.armIn > 0) continue;
     if (zone.owner === 'enemy' && inZone(game.player,zone) && zone.dps > 0) applyPlayerDamage(game,zone.dps*DT,'zone',0);
     if (zone.owner === 'player') {
-      const targets = game.enemies.filter(enemy => enemy.phase !== 'submerged' && enemy.hp > 0 && inZone(enemy,zone));
+      const targets = game.enemies.filter(enemy => !enemyAirborne(enemy) && enemy.phase !== 'submerged' && enemy.hp > 0 && inZone(enemy,zone));
       const bossInside = !!game.boss && (game.boss.bodies.length ? game.boss.bodies.filter(body => body.hp > 0) : [game.boss]).some(body => inZone(body,zone));
       if (zone.kind === 'mine' && (targets.length || bossInside)) {
         for (const target of targets) damageEnemy(game,target,40,null);
@@ -145,7 +145,7 @@ function detonate(game:Game, shot:Projectile): void {
   if (shot.owner === 'enemy') {
     if (distance(shot,game.player) <= radius+PLAYER_RADIUS) hurtPlayer(game,shot.damage,shot.source as DamageSource);
   } else {
-    for (const target of game.enemies.filter(enemy => enemy.phase !== 'submerged')) {
+    for (const target of game.enemies.filter(enemy => !enemyAirborne(enemy) && enemy.phase !== 'submerged')) {
       if (distance(shot,target) <= radius+ENEMIES[target.kind].radius) damageEnemy(game,target,shot.damage,shot);
     }
     damageBossArea(game,point => distance(shot,point) <= radius+25,shot.damage,shot);
@@ -193,7 +193,7 @@ export function advanceProjectiles(game:Game): void {
       const actorId = (target:Point):number => target === game.player ? -2 : target === game.boss ? -1 :
         bodies.includes(target as Point & {hp:number}) ? -100-bodies.indexOf(target as Point & {hp:number}) : 'id' in target ? (target as Enemy).id : -3;
       const targets:(Enemy|Boss|Player|Point)[] = shot.owner === 'enemy' ? [game.player] : [
-        ...game.enemies.filter(enemy => enemy.hp > 0 && enemy.phase !== 'submerged'),
+        ...game.enemies.filter(enemy => enemy.hp > 0 && !enemyAirborne(enemy) && enemy.phase !== 'submerged'),
         ...(game.boss && game.boss.hp > 0 ? bodies.length ? bodies.filter(body => body.hp > 0) : [game.boss] : []),...(game.room === 'landing' ? [PRACTICE_BELL] : []),
       ];
       for (const target of targets) {

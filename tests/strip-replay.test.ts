@@ -54,7 +54,7 @@ test('JSON replay reproduces per-commit and final hashes without a planner', () 
 });
 
 test('finite strip recordings retain compatibility with earlier content envelopes', () => {
-  for (const version of ['strip-2+','strip-3+','strip-4+']) {
+  for (const version of ['strip-2+','strip-3+','strip-4+','strip-5+','strip-6+']) {
     const data = JSON.parse(recording().json) as StripReplay;
     data.contentVersion = version+SETTINGS.contentVersion;
     assert.equal(stripHash(replayStrip(data)),data.hash);

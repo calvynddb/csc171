@@ -11,7 +11,7 @@ export interface EnemyAI { update(game:Game, e:Enemy):void; onShot?(game:Game, e
 
 /** A living source keeps its aura until killed, including during its toll recovery. */
 export function hasAcolyteAura(game:Game, enemy:Enemy): boolean {
-  return game.enemies.some(source => source !== enemy && source.kind === 'acolyte' && source.hp > 0 && source.phase !== 'reveal' && distance(source,enemy) <= 120);
+  return game.enemies.some(source => source !== enemy && source.kind === 'acolyte' && source.hp > 0 && !source.entry && source.phase !== 'reveal' && distance(source,enemy) <= 120);
 }
 
 function walk(game:Game, enemy:Enemy, x:number, y:number, multiplier=1): void {
@@ -228,6 +228,7 @@ function update(game:Game, enemy:Enemy): void {
 
 function onShot(game:Game, enemy:Enemy, shot:Projectile): 'hit'|'block'|'reflect'|'ignore' {
   if (enemy.hp <= 0 || enemy.phase === 'submerged') return 'ignore';
+  if (enemy.entry) return 'hit';
   if (enemy.affix === 'deflecting' && shot.bounced) return 'block';
   if (shot.motion === 'lob') return 'hit';
   const incoming = unit(-shot.vx,-shot.vy);
