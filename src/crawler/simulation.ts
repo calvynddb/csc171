@@ -1,7 +1,8 @@
-import { ENTRY, EXIT, HEIGHT, makeRng, planStretch } from './planner.ts';
-import type { Point, Rect, PlanRequest, Planner, RoomPlan, Spawn, StretchPlan } from './planner.ts';
-import { ENEMIES, ITEMS, PERKS, WEAPONS } from './content.ts';
+import { APPROACH, approachAllowed, ENTRY, EXIT, HEIGHT, makeRng, planStretch } from './planner.ts';
+import type { Approach, Point, Rect, PlanRequest, Planner, RoomPlan, Spawn, StretchPlan } from './planner.ts';
+import { AFFIXES, ENEMIES, ITEMS, PERKS, WEAPONS, isHunter } from './content.ts';
 import type { Affix, Build, Item, Kind, Perk, Reward, Tactic, Weapon } from './content.ts';
+import type { Rush } from './rush.ts';
 import type { Boss } from './bosses.ts';
 import type { BossSnapshot, Decision } from './champion.ts';
 import { spawnBoss, updateBoss } from './bosses.ts';
@@ -12,7 +13,7 @@ import { ITEM_USE, onDodgeEnd, WEAPON_FIRE } from './arsenal.ts';
 import type { Profile, LiveStats } from './profile.ts';
 import type { Carry } from './meta.ts';
 import { upgradedBuild } from './meta.ts';
-import { createLiveStats, EMPTY_PROFILE, foldRoom, recordTick } from './profile.ts';
+import { createLiveStats, EMPTY_PROFILE, foldRoom, recordTick, updateFit } from './profile.ts';
 import { collides, distance, move, unit } from './geometry.ts';
 import type { ArenaGeometry } from './geometry.ts';
 import { bossFor, MIN_REVEAL, scaleFor, STRIP_SETTINGS } from './difficulty.ts';
@@ -30,14 +31,24 @@ export const SHRINE_POINTS = [{x:260,y:224},{x:400,y:224},{x:540,y:224}];
 export const CHAMBER_WALLS:Rect[] = [{x:250,y:158,w:44,h:66},{x:506,y:158,w:44,h:66}];
 export const LANDMARK_WALLS:Rect[] = [{x:0,y:0,w:90,h:HEIGHT},{x:710,y:0,w:90,h:HEIGHT}];
 export type RoomId = 'landing'|'combat'|'shrine'|'boss';
-export interface Input { moveX?:number; moveY?:number; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean }
+export interface Input { moveX?:number; moveY?:number; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean; /** Live strip: choose card 0 or 1 of a weapon-mod offer. */ pick?:0|1 }
 export interface Enemy extends Point { id:number; kind:Kind; affix:Affix|null; hp:number; maxHp:number;
   phase:'reveal'|'idle'|'telegraph'|'active'|'recover'|'submerged'; timer:number; angle:number; aimX:number; aimY:number;
   hit:boolean; vx:number; vy:number; hitFlash:number; stun:number; slow:number; marked:number; scratch:number; born:number; homeChunk?:number;
   /** R7 reserves x/y as the landing pad while presentation draws the side-water hop. */
-  entry?:{side:'left'|'right';tick:number} }
+  entry?:{side:'left'|'right';tick:number};
+  /** Live strip only: speed-up memory, see rush.ts. */
+  rush?:Rush;
+  /** Live strip attack tracking, charged volleys and delayed follow-ups. */
+  lock?:number; charge?:number; castAt?:number; volley?:{left:number;timer:number}; landings?:Point[];
+  /** Planned movement. Absent means chase. `flankSign` and `engaged` are set lazily by enemies.ts. */
+  approach?:Approach; flankSign?:1|-1; engaged?:boolean;
+  hunter?:{cooldown:number;windup:number;opening:number;shots:number;shotTimer:number;aimX:number;aimY:number;pauseOpened:boolean} }
 export interface Player extends Point { hp:number; maxHp:number; build:Build|null; shotCooldown:number; charge:number; itemCooldown:number;
-  dodgeCooldown:number; dodgeTime:number; invulnerable:number; dodgeX:number; dodgeY:number; angle:number; vx:number; vy:number; still:number; shots:number; hitFlash:number }
+  dodgeCooldown:number; dodgeTime:number; invulnerable:number; dodgeX:number; dodgeY:number; angle:number; vx:number; vy:number; still:number; shots:number; hitFlash:number;
+  /** Set only once the matching new perk is owned, so older state hashes are unchanged. */
+  backwashUntil?:number; lastShot?:number; tideSpent?:boolean; curseUntil?:number; /** Live strip reed spin-up, 0..1. */ spin?:number; dodgeAt?:number;
+  hunterMemory?:{fireAgo:number;pause:number;fired:boolean;lastDodge?:{x:number;y:number;dx:number;dy:number}} }
 export interface Effect extends Point { kind:'bell'|'wake'|'hit'|'block'|'death'; life:number; maxLife:number; radius:number }
 export interface Game { seed:number; runId:number; revision:number; depth:number; slot:0|1|2; room:RoomId;
   status:'playing'|'dead'; paused:boolean; time:number; tick:number; roomTime:number; player:Player; walls:Rect[];
@@ -46,7 +57,7 @@ export interface Game { seed:number; runId:number; revision:number; depth:number
   profile:Profile; live:LiveStats; entryHp:number; grossDamage:number; healing:number; kills:number; bellHits:number;
   counterNote:string; rooms:RoomLog[]; combatRng:()=>number; decorationRng:()=>number; planner:Planner;
   /** Strip only; absent in room games. `parked` is the strip's dormant list, for encounter caps. */
-  arena?:ArenaGeometry; parked?:Enemy[];
+  arena?:ArenaGeometry; parked?:Enemy[]; /** Live strip only: attackers cast faster after misses. */ rushOn?:boolean; /** Live strip only: rebalanced weapons, mods and new perks. */ liveKit?:true;
   cheats:{invulnerable?:boolean}; carry?:Carry; inputLatch:Record<'interact'|'pause'|'dodge'|'item'|'fire',boolean>; nextId:number; roomState:RoomState;
   /** Champion experiment hooks. */
   bossPolicy?:'script'|'mcts'; onBossDecision?:(snapshot:BossSnapshot,decision:Decision)=>void }
@@ -114,13 +125,22 @@ export function equipWeapon(game:Game, weapon:Weapon): void {
 
 /** P2 may use this same constructor for boss summons. */
 export function spawnEnemy(game:Game, spawn:Spawn, position:Point=spawn, homeChunk?:number):Enemy {
-  const hp = ENEMIES[spawn.kind].hp*scaleFor(game.depth).hp*(spawn.affix === 'swift' ? 0.8 : 1);
+  const hp = ENEMIES[spawn.kind].hp*scaleFor(game.depth).hp*(spawn.affix === 'swift' ? 0.8 : isHunter(spawn.affix) ? 1.6 : 1);
   const enemy:Enemy = {
     x:position.x,y:position.y,kind:spawn.kind,affix:spawn.affix,id:game.nextId++,hp,maxHp:hp,
     phase:'reveal',timer:MIN_REVEAL,angle:Math.PI/2,aimX:game.player.x,aimY:game.player.y,hit:false,
     vx:0,vy:0,hitFlash:0,stun:0,slow:0,marked:0,scratch:0,born:game.time,
   };
+  if (isHunter(spawn.affix)) {
+    enemy.hunter={cooldown:spawn.affix==='tidebound' ? 0 : 2,windup:0,opening:0,shots:0,shotTimer:0,aimX:game.player.x,aimY:game.player.y,pauseOpened:false};
+    game.player.hunterMemory ??= {fireAgo:Infinity,pause:0,fired:false};
+  }
   if (homeChunk !== undefined) enemy.homeChunk = homeChunk;
+  if (spawn.approach && spawn.approach !== 'chase' && approachAllowed(spawn.kind,spawn.approach)) {
+    enemy.approach = spawn.approach;
+    // An ambusher waits submerged (untargetable) until enemies.ts wakes it.
+    if (spawn.approach === 'ambush') { enemy.phase = 'submerged'; enemy.timer = APPROACH.ambushWake; }
+  }
   game.enemies.push(enemy);
   return enemy;
 }
@@ -148,7 +168,7 @@ function activateWaves(game:Game): void {
   for (let index=0; index<game.plan.waves.length; index++) {
     const wave = game.plan.waves[index], cursor = state.cursors[index] ?? 0;
     const previousDone = index === 0 || (state.cursors[index-1] ?? 0) >= game.plan.waves[index-1].spawns.length;
-    const livingCost = game.enemies.filter(enemy => enemy.hp > 0).reduce((sum,enemy) => sum+ENEMIES[enemy.kind].cost+(enemy.affix ? 1 : 0),0);
+    const livingCost = game.enemies.filter(enemy => enemy.hp > 0).reduce((sum,enemy) => sum+ENEMIES[enemy.kind].cost+(enemy.affix ? AFFIXES[enemy.affix].cost : 0),0);
     const trigger = wave.trigger === 'entry' || (previousDone && (livingCost <= 0.4*game.plan.budget || (wave.trigger === 'time' && game.roomTime >= wave.at)));
     if (!state.activated[index] && !trigger) continue;
     const reinforcement = game.roomTime > DT || index > 0;
@@ -215,12 +235,13 @@ export function applyReward(game:Game, reward:Reward): string|null {
     if (count >= PERKS[reward.perk].maxStacks) return null;
     build.perks[reward.perk] = count+1;
     if (reward.perk === 'lanternHeart') build.maxHp += 25;
+    if (game.liveKit && reward.perk === 'barnaclePlate') build.maxHp += 35;
     name = PERKS[reward.perk].name;
   } else if (reward.type === 'item') {
     build.item = reward.item; game.player.itemCooldown = 0; name = ITEMS[reward.item].name;
   } else { build.maxHp += 25; name = 'Lantern Heart'; }
   game.player.maxHp = build.maxHp;
-  heal(game,game.player.maxHp*0.25);
+  heal(game,game.liveKit && build.perks.bellDebt ? 0 : game.player.maxHp*0.25);
   return name;
 }
 
@@ -271,15 +292,30 @@ function finishCombat(game:Game): void {
 }
 
 /** Profile, heal, skill and budget update shared by cleared rooms and strip distance windows. */
-export function foldOutcome(game:Game, plan:RoomPlan, observed:number): void {
+export function foldOutcome(game:Game, plan:RoomPlan, observed:number, predictedBase?:number,liveStrip=false,stripDepth=game.depth): void {
   game.profile = foldRoom(game.profile,game.live,game.entryHp);
   heal(game,6+4*(game.carry?.upgrades.mending ?? 0));
   // skill < 1: the player loses less than predicted, so rooms grow. It settles where observed matches predicted.
   // The first room outweighs the neutral prior, so it moves skill and budget harder.
   const first = game.profile.rooms === 1, gain = first ? 0.7 : 0.35;
-  const ratio = Math.min(3,observed/Math.max(0.03,plan.predictedLoss));
-  game.profile.skill = Math.max(0.25,Math.min(3,game.profile.skill*(1-gain+gain*ratio)));
+  if (predictedBase!==undefined) {
+    const tuning=STRIP_SETTINGS.director.fit;
+    const fit=liveStrip ? updateFit(game.profile.fit ?? {scale:game.profile.skill,bias:0},predictedBase,observed,tuning.scaleClamp,tuning.logGain,tuning.ratioFloor) :
+      updateFit(game.profile.fit ?? {scale:game.profile.skill,bias:0},predictedBase,observed);
+    game.profile.fit=fit; game.profile.skill=fit.scale;
+  } else {
+    const ratio = Math.min(3,observed/Math.max(0.03,plan.predictedLoss));
+    game.profile.skill = Math.max(0.25,Math.min(3,game.profile.skill*(1-gain+gain*ratio)));
+    if (game.profile.fit) game.profile.fit={scale:game.profile.skill,bias:0};
+  }
   const state = game.roomState, pressure = Math.min(plan.target*2,observed);
+  if(liveStrip) {
+    const tuning=STRIP_SETTINGS.director.bias;
+    const e=Math.max(tuning.errorClamp[0],Math.min(tuning.errorClamp[1],(plan.target-observed)/plan.target));
+    const step=(Math.round(tuning.gain*e)+(e>0 ? Math.floor(stripDepth/tuning.depthEvery) : 0))*(first ? tuning.firstMultiplier : 1);
+    state.budgetBias=Math.max(tuning.clamp[0],Math.min(tuning.clamp[1],state.budgetBias+step));
+    return;
+  }
   const step = (observed < plan.target*0.5 ? 1+Math.floor(game.depth/3) : pressure > plan.target*1.5 ? -2 : 0)*(first ? 2 : 1);
   state.budgetBias = Math.max(-3,Math.min(12,state.budgetBias+step));
 }
@@ -325,9 +361,11 @@ export function stepActors(game:Game, input:Input={}): boolean {
   if (dodge && player.dodgeCooldown <= 0 && player.dodgeTime <= 0) {
     player.dodgeTime = 0.18;
     game.roomState.nettedDodge = netted;
-    player.dodgeCooldown = DODGE_COOLDOWN*(player.build?.perks.undertow ? 0.65 : 1)*(1-0.08*(game.carry?.upgrades.stride ?? 0));
+    player.dodgeCooldown = DODGE_COOLDOWN*(player.build?.perks.undertow ? 0.65 : 1)*(1-0.08*(game.carry?.upgrades.stride ?? 0))*(game.liveKit && player.build?.perks.barnaclePlate ? 1.2 : 1);
     player.dodgeX = movement.x || movement.y ? movement.x : Math.cos(player.angle);
     player.dodgeY = movement.x || movement.y ? movement.y : Math.sin(player.angle);
+    if (game.liveKit) player.dodgeAt = game.tick;
+    if (player.hunterMemory) player.hunterMemory.lastDodge={x:player.x,y:player.y,dx:player.dodgeX,dy:player.dodgeY};
   }
   if (player.dodgeTime > 0) {
     const dodgeScale = game.roomState.nettedDodge ? 0.5 : 1;
@@ -342,7 +380,13 @@ export function stepActors(game:Game, input:Input={}): boolean {
     player.itemCooldown = ITEMS[player.build.item].cooldown;
     emit(game,{type:'item',x:player.x,y:player.y,tag:player.build.item});
   }
+  const shotsBefore=player.shots;
   if (player.build) WEAPON_FIRE[player.build.weapon](game,!!input.fire,released);
+  if (player.hunterMemory) {
+    player.hunterMemory.fireAgo=player.shots>shotsBefore ? 0 : player.hunterMemory.fireAgo+DT;
+    if (player.shots>shotsBefore) player.hunterMemory.fired=true;
+    player.hunterMemory.pause=input.fire ? 0 : player.hunterMemory.pause+DT;
+  }
   tickZones(game);
   for (const enemy of game.enemies) {
     const old = {x:enemy.x,y:enemy.y};
@@ -399,7 +443,9 @@ export function logDeath(game:Game): void {
 
 export function stateHash(game:Game):string {
   const {combatRng,decorationRng,planner,carry,...state} = game;
-  return hashValue({state});
+  // Applied hit amounts are presentation metadata; preserve hashes from before that field existed.
+  const events=state.events.map(({amount: _amount,...event})=>event);
+  return hashValue({state:{...state,events}});
 }
 
 export function hashValue(input:unknown):string {

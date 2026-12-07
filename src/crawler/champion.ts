@@ -2,16 +2,16 @@ import type { BossId } from './content.ts';
 import type { Profile } from './profile.ts';
 import type { Point, Rect } from './planner.ts';
 import { BOUNDARY, circleHit, collides, distance, lineOfSight, unit, wallHit } from './geometry.ts';
-import { MIN_RECOVER, scaleFor } from './difficulty.ts';
-import { floodGeometry, pulseHits } from './bosses.ts';
-export type BossAction = 'pulse'|'shield'|'charge'|'hold'|'toll'|'sweep'|'summon'|'flood'|'volley';
+import { MIN_RECOVER, STRIP_SETTINGS, scaleFor } from './difficulty.ts';
+import { chordHits, floodGeometry, pulseHits, quakeHits, spitGeometry } from './bosses.ts';
+export type BossAction = 'pulse'|'shield'|'charge'|'hold'|'toll'|'sweep'|'summon'|'flood'|'volley'|'quake'|'ringIn'|'spit'|'riptide'|'canon'|'chord';
 export type Reply = 'stand'|'strafeL'|'strafeR'|'dodgeL'|'dodgeR'|'dodgeThrough'|'retreat'|'cover'|'close';
 export interface BossSnapshot { id:BossId; depth:number; phase2:boolean; boss:Point; bodies:Point[]; hpFraction:number;
   player:Point&{hp:number;maxHp:number;dodgeCooldown:number;vx:number;vy:number}; walls:Rect[];
-  incoming:number; cooldowns:Partial<Record<BossAction,number>>; lastActions:BossAction[]; legal:BossAction[] }
+  incoming:number; cooldowns:Partial<Record<BossAction,number>>; lastActions:BossAction[]; legal:BossAction[]; preferred?:BossAction[]; stripOffset?:number }
 export interface Decision { action:BossAction; aimOffset:number; replies:Reply[]; table:Record<string,Record<string,number>>; plies:1|2; ms?:never }
 
-const ACTION_ORDER = ['pulse','shield','charge','toll','sweep','volley','flood','summon','hold'] as const;
+const ACTION_ORDER = ['pulse','shield','charge','toll','sweep','volley','flood','summon','hold','quake','ringIn','spit','riptide','canon','chord'] as const;
 const REPLY_ORDER = ['stand','strafeL','strafeR','dodgeL','dodgeR','dodgeThrough','retreat','cover','close'] as const;
 const DT = 1/30;
 const MAX_HORIZON = 1.6;
@@ -32,6 +32,8 @@ export const ACTIONS:Record<BossAction,ActionSpec> = {
   volley: {telegraph:0.59,active:0.92,recover:0.54,cooldown:2.30,damage:15,speed:520,range:0},
   flood:  {telegraph:0.75,active:0.80,recover:0.62,cooldown:4.40,damage:8,speed:0,range:0},
   summon: {telegraph:1.00,active:0.35,recover:0.50,cooldown:6.50,damage:0,speed:0,range:0},
+  quake:STRIP_SETTINGS.live.boss.quake,ringIn:STRIP_SETTINGS.live.boss.ringIn,spit:STRIP_SETTINGS.live.boss.spit,
+  riptide:STRIP_SETTINGS.live.boss.riptide,canon:STRIP_SETTINGS.live.boss.canon,chord:STRIP_SETTINGS.live.boss.chord,
 };
 const MOVING_ACTIONS:readonly BossAction[] = ['hold','shield','charge'];
 
@@ -203,7 +205,7 @@ function prepare(s:BossSnapshot, action:BossAction, walls:Rect[], lead:number) {
     const dir = {x:Math.cos(aim),y:Math.sin(aim)};
     return {origin,dir,length:clippedDistance(origin,dir,timing.speed*timing.active,3,walls)};
   })) : [];
-  const lanes = action === 'flood' ? floodGeometry(s.boss,s.player,s.walls).filter(lane => !lane.safe) : [];
+  const lanes = action === 'flood' ? floodGeometry(s.boss,s.player,s.walls,s.stripOffset).filter(lane => !lane.safe) : [];
   const repeats = s.lastActions.slice(-2).filter(previous => previous === action).length;
   return {action,timing,angle,dir,stride,rings,rays,lanes,repeats};
 }
@@ -299,6 +301,41 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
             break;
           }
           case 'flood': if (onFlood(player)) dealt += timing.damage*dt; break;
+          case 'quake':
+            for (let segment=0;segment<STRIP_SETTINGS.live.boss.quake.segments;segment++) {
+              const age=active-segment*STRIP_SETTINGS.live.boss.quake.interval;
+              if (age>=0 && age<=STRIP_SETTINGS.live.boss.quake.eruption && !(ringHits & (1<<segment)) && quakeHits(player,boss,angle,segment)) {
+                ringHits|=1<<segment; hit=true; break;
+              }
+            }
+            break;
+          case 'ringIn': hit=dealt===0 && pulseHits(player,boss,timing.range*Math.max(0,1-active/timing.active),angle+Math.PI); break;
+          case 'spit':
+            if (dealt===0 && active>=STRIP_SETTINGS.live.boss.spit.flight && start-timing.telegraph<STRIP_SETTINGS.live.boss.spit.flight) {
+              const target={x:s.player.x+s.player.vx*STRIP_SETTINGS.live.boss.spit.lead,y:s.player.y+s.player.vy*STRIP_SETTINGS.live.boss.spit.lead};
+              hit=spitGeometry(s.boss,target).some(point => distance(point,player)<=STRIP_SETTINGS.live.boss.spit.radius);
+            }
+            break;
+          case 'riptide': {
+            const pull=toward(player,boss);
+            walkAxis(player,pull.x*STRIP_SETTINGS.live.boss.riptide.pull*dt,pull.y*STRIP_SETTINGS.live.boss.riptide.pull*dt,walls.movement);
+            if (distance(player,boss)<=timing.range) dealt+=timing.damage*dt;
+            break;
+          }
+          case 'canon': {
+            const canon=STRIP_SETTINGS.live.boss.canon;
+            for (let shot=0;shot<canon.shots;shot++) {
+              const travel=active-shot*canon.interval;
+              if (travel<0 || (ringHits & (1<<shot))) continue;
+              const target={x:s.player.x+s.player.vx*(shot%2 ? canon.lead : 0),y:s.player.y+s.player.vy*(shot%2 ? canon.lead : 0)};
+              if (s.bodies.some(origin => {
+                const aim=aimAngle(origin,target),dir={x:Math.cos(aim),y:Math.sin(aim)},length=canon.speed*travel;
+                return circleHit({x:origin.x+dir.x*Math.max(0,length-canon.speed*dt),y:origin.y+dir.y*Math.max(0,length-canon.speed*dt)},dir.x*canon.speed*dt,dir.y*canon.speed*dt,player,PLAYER_RADIUS+3)!==null;
+              })) { ringHits|=1<<shot; hit=true; break; }
+            }
+            break;
+          }
+          case 'chord': hit=dealt===0 && chordHits(player,s.bodies); break;
         }
         if (hit) { dealt += timing.damage; lastHit = time; }
       }
@@ -311,7 +348,8 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
   const taken = (exposed*(guarded ? 0.42 : 1)+recoverExposure)*0.075 + Math.min(6,s.incoming)*(guarded ? 0.002 : 0.012);
   const desiredRange = s.id === 'matron' ? 175 : 95;
   const position = 1-Math.min(2,Math.abs(distance(boss,player)-desiredRange)/120)+(action === 'summon' ? 0.6 : 0);
-  const value = 10*dealt/s.player.maxHp-2*taken-0.5*recoverExposure+0.3*position-0.6*repeats;
+  const value = 10*dealt/s.player.maxHp-2*taken-0.5*recoverExposure+0.3*position-0.6*repeats+
+    (s.preferred?.includes(action) ? STRIP_SETTINGS.live.boss.habitBonus : 0);
   player.hp = Math.max(0,player.hp-dealt);
   const elapsed = horizon+timing.recover;
   player.dodgeCooldown = Math.max(0,(dodges ? dodgeAt+1.45 : s.player.dodgeCooldown)-elapsed);
@@ -352,6 +390,7 @@ function nextValue(s:BossSnapshot, profile:Profile, walls:Rect[], lead:number, c
 export function scriptedBossAction(s:BossSnapshot):Decision {
   const ready = choices(s).filter(action => action !== 'hold');
   if (s.hpFraction < 0.5) ready.reverse();
+  if (s.preferred) ready.sort((a,b) => Number(s.preferred!.includes(b))-Number(s.preferred!.includes(a)));
   const action = ready.find(action => !s.lastActions.includes(action)) ?? ready[0] ?? 'hold';
   return {action,aimOffset:0,replies:[],table:{},plies:1};
 }

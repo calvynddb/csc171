@@ -3,14 +3,17 @@ import type { Build, Item, Tactic } from './content.ts';
 import type { DamageSource } from './combat.ts';
 import type { Reply } from './champion.ts';
 import type { Point } from './planner.ts';
+import { modPrior } from './mods.ts';
 import type { Game, Input } from './simulation.ts';
 import { distance, lineOfSight, unit } from './geometry.ts';
+import type { OnlineFit } from './onlineFit.ts';
+export { applyFit, updateFit } from './onlineFit.ts';
 
 export interface Profile { rooms:number; range:{close:number;mid:number;far:number}; meanRange:number;
   coverShare:number|null; bankShare:number|null; accuracy:number|null; dodgesPerMin:number;
   dodgeDir:{toward:number;lateral:number;away:number}; reactiveDodge:number|null; strafeCW:number; stillFiring:number;
   damageTakenBy:Partial<Record<DamageSource,number>>; killOrder:number; itemUses:Partial<Record<Item,number>>;
-  clearTime:number; lossFraction:number; fireShare:number; skill:number; bossReplies:Partial<Record<Reply,number>>; bossDecisions:number }
+  clearTime:number; lossFraction:number; fireShare:number; skill:number; fit?:OnlineFit; bossReplies:Partial<Record<Reply,number>>; bossDecisions:number }
 
 export interface LiveStats {
   ticks:number; firing:number; range:{close:number;mid:number;far:number}; rangeTotal:number; rangeSamples:number;
@@ -129,7 +132,7 @@ export function foldRoom(profile:Profile, live:LiveStats, entryHp:number): Profi
   };
   const seconds = live.ticks/60;
   return {
-    rooms:profile.rooms+1, skill:profile.skill, fireShare:blend(profile.fireShare,live.firing/(live.ticks || 1)),
+    rooms:profile.rooms+1, skill:profile.skill, ...(profile.fit ? {fit:{...profile.fit}} : {}), fireShare:blend(profile.fireShare,live.firing/(live.ticks || 1)),
     range:{close:blend(profile.range.close,live.range.close/(live.rangeSamples || 1)),mid:blend(profile.range.mid,live.range.mid/(live.rangeSamples || 1)),far:blend(profile.range.far,live.range.far/(live.rangeSamples || 1))},
     meanRange:blend(profile.meanRange,live.rangeTotal/(live.rangeSamples || 1)),
     coverShare:optional(profile.coverShare,live.coverOpportunities ? live.coverShots/live.coverOpportunities : null),
@@ -156,7 +159,7 @@ export function tacticWeights(profile:Profile, build:Build): Record<Tactic,numbe
   };
   const result = {} as Record<Tactic,number>;
   for (const tactic of Object.keys(observations) as Tactic[]) {
-    const prior = WEAPONS[build.weapon].prior[tactic] ?? 0;
+    const prior = modPrior(build,tactic);
     const observed = observations[tactic];
     result[tactic] = observed === null ? prior : Math.max(0,Math.min(1,(prior*2 + observed*profile.rooms)/(2+profile.rooms)));
   }

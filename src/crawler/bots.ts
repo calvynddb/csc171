@@ -80,6 +80,12 @@ type Bot = (game:Game, params?:BotParams) => Input;
 export function stripBot(bot:Bot):Bot {
   return (game,params) => {
     const p = game.player;
+    if (game.liveKit && game.arena) {
+      const seams=game.arena.perimeter.filter(wall => wall.x===0 && wall.h===48).map(wall => wall.y+24);
+      const seam=Math.max(...seams.filter(y => y<p.y));
+      const engaged=game.enemies.some(enemy => enemy.hp>0 && enemy.stun<1000 && distance(p,enemy)<=STRIP_SETTINGS.engage && lineOfSight(p,enemy,game.walls));
+      return engaged ? bot(game,params) : toward(game,{x:400,y:(Number.isFinite(seam) ? seam : game.arena.bounds.y)-38});
+    }
     // shortcut: bots see only solids within one chunk, because waypoint over every strip solid dominated the tick; drop once waypoint culls itself.
     const here = chunkIndexAt(p.y), top = toWorld(here+1,{x:0,y:0}).y, bottom = toWorld(here-1,{x:0,y:HEIGHT}).y;
     const walls = game.walls.filter(w => w.y < bottom && w.y+w.h > top);
@@ -95,3 +101,23 @@ export function dodgy(game:Game, p:BotParams=SETTINGS.bots.default):Input {
   input.dodge = game.player.dodgeCooldown <= 0 && (game.enemies.some(enemy => enemy.phase === 'telegraph') || game.boss?.phase === 'telegraph');
   return input;
 }
+
+/** Stateful bot: starts as `mobile`, cycles habit (close, mobile, dodgy) after a room that cost more than `threshold` of max hp, then ignores the next `cooldown` rooms. */
+export function makeReactive(habits:Bot[]=[close,mobile,dodgy], start:number=1, threshold:number=0.35, cooldown:number=2):Bot & {readonly habit:number} {
+  let habit = start, room = -1, lastHp = -1, lost = 0, pending = false, wait = 0;
+  const bot = ((game:Game,params?:BotParams):Input => {
+    const liveRoom=game.liveKit && game.arena?.rooms?.find(room => room.top<game.player.y && game.player.y<=room.top+room.h);
+    const index = liveRoom ? -liveRoom.top : chunkIndexAt(game.player.y,true);
+    if (index !== room) {
+      if (room >= 0) { if (pending) { habit = (habit+1)%habits.length; wait = cooldown; pending = false; } else if (wait > 0) wait--; }
+      room = index; lost = 0;
+    } else if (game.player.hp < lastHp) lost += lastHp-game.player.hp;
+    lastHp = game.player.hp;
+    if (wait === 0 && lost > threshold*game.player.maxHp) pending = true;
+    return habits[habit](game,params);
+  }) as Bot & {habit:number};
+  Object.defineProperty(bot,'habit',{get:() => habit});
+  return bot;
+}
+/** Shared instance for one-off use; its state persists across calls, so make a fresh one per run with `makeReactive()`. */
+export const reactive:Bot = makeReactive();

@@ -30,7 +30,7 @@
 
 ## Implementation Notes
 
-- `CODEX_TASKS.md` Task 1.
+- `docs/archive/CODEX_TASKS.md` Task 1.
 
 ## Out of Scope
 

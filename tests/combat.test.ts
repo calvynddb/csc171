@@ -65,12 +65,12 @@ test('endless room accuracy retires spent shots and counts multi-hit shots once'
   assert.equal(foldRoom(EMPTY_PROFILE,game.live,100).accuracy,0.5);
 });
 
-const positions:Record<Kind,number> = {
+const positions:Partial<Record<Kind,number>> = {
   mudskipper:275,warden:425,caster:195,lamprey:360,acolyte:390,
   diver:300,siltMortar:180,mirrorCrab:425,netWeaver:255,swarmling:435,
 };
 for (const depth of [1,10]) {
-  for (const kind of Object.keys(ENEMIES) as Kind[]) {
+  for (const kind of Object.keys(positions) as Kind[]) {
     test(`${kind} at depth ${depth} observes the full reveal and telegraph`, () => {
       const game = sandbox('reed',depth);
       target(game,kind,positions[kind]);

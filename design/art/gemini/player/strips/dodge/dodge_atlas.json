@@ -1,0 +1,114 @@
+{
+  "asset": "dodge",
+  "frames": {
+    "dodge_1_anticipation": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 394,
+        "h": 384
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 394,
+        "h": 384
+      },
+      "sourceSize": {
+        "w": 394,
+        "h": 384
+      }
+    },
+    "dodge_2_launch": {
+      "frame": {
+        "x": 394,
+        "y": 0,
+        "w": 523,
+        "h": 384
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 523,
+        "h": 384
+      },
+      "sourceSize": {
+        "w": 523,
+        "h": 384
+      }
+    },
+    "dodge_3_smear": {
+      "frame": {
+        "x": 917,
+        "y": 0,
+        "w": 459,
+        "h": 384
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 459,
+        "h": 384
+      },
+      "sourceSize": {
+        "w": 459,
+        "h": 384
+      }
+    },
+    "dodge_4_unroll": {
+      "frame": {
+        "x": 1376,
+        "y": 0,
+        "w": 416,
+        "h": 384
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 384
+      },
+      "sourceSize": {
+        "w": 416,
+        "h": 384
+      }
+    },
+    "dodge_5_settle": {
+      "frame": {
+        "x": 1792,
+        "y": 0,
+        "w": 414,
+        "h": 384
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 414,
+        "h": 384
+      },
+      "sourceSize": {
+        "w": 414,
+        "h": 384
+      }
+    }
+  },
+  "meta": {
+    "image": "dodge_sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2206,
+      "h": 384
+    },
+    "scale": "1"
+  }
+}

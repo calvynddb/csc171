@@ -19,11 +19,11 @@ function pointClear(point:Point, radius:number, walls:readonly Rect[]):boolean {
 }
 
 /** Open seams use the same jambs as the strip arena. A locked gate is checked in its open state. */
-function roomSolids(walls:readonly Rect[]):Rect[] {
+function roomSolids(walls:readonly Rect[],h=HEIGHT):Rect[] {
   const gap=STRIP_GATE_GAP, edge=STRIP_WALL;
   return [
-    {x:-40,y:-40,w:40+edge,h:HEIGHT+80},{x:WIDTH-edge,y:-40,w:40+edge,h:HEIGHT+80},
-    ...[-edge,HEIGHT-edge].flatMap(y => [
+    {x:-40,y:-40,w:40+edge,h:h+80},{x:WIDTH-edge,y:-40,w:40+edge,h:h+80},
+    ...[-edge,h-edge].flatMap(y => [
       {x:0,y,w:gap.left,h:edge*2},{x:gap.right,y,w:WIDTH-gap.right,h:edge*2},
     ]),
     ...walls,
@@ -32,9 +32,9 @@ function roomSolids(walls:readonly Rect[]):Rect[] {
 
 interface Navigation { reaches:(point:Point)=>boolean }
 
-function navigation(walls:readonly Rect[]):Navigation {
-  const {pitch}=settings, cols=WIDTH/pitch, rows=HEIGHT/pitch;
-  const solids=roomSolids(walls), open=new Uint8Array(cols*rows), reached=new Uint8Array(open.length), queue=new Int32Array(open.length);
+function navigation(walls:readonly Rect[],h=HEIGHT):Navigation {
+  const {pitch}=settings, cols=WIDTH/pitch, rows=h/pitch;
+  const solids=roomSolids(walls,h), open=new Uint8Array(cols*rows), reached=new Uint8Array(open.length), queue=new Int32Array(open.length);
   const center=(i:number):Point => ({x:(i%cols+0.5)*pitch,y:(Math.floor(i/cols)+0.5)*pitch});
   // A half-cell margin makes every cardinal connection safe for the full enemy disk.
   for (let i=0;i<open.length;i++) open[i]=pointClear(center(i),landingRadius+pitch/2,solids) ? 1 : 0;
@@ -51,7 +51,7 @@ function navigation(walls:readonly Rect[]):Navigation {
     return false;
   };
   let head=0,tail=0;
-  nearby(ENTRY,i => { reached[i]=1; queue[tail++]=i; return true; });
+  nearby({...ENTRY,y:ENTRY.y+h-HEIGHT},i => { reached[i]=1; queue[tail++]=i; return true; });
   while (head<tail) {
     const i=queue[head++], col=i%cols;
     for (const next of [col>0 ? i-1 : -1,col<cols-1 ? i+1 : -1,i-cols,i+cols]) {
@@ -63,21 +63,22 @@ function navigation(walls:readonly Rect[]):Navigation {
 }
 
 function requiredPoints(room:RoomPlan, required:readonly Point[]):Point[] {
-  const points=[ENTRY,EXIT,{x:WIDTH/2,y:0},{x:WIDTH/2,y:HEIGHT},...required];
+  const h=room.h??HEIGHT;
+  const points=[{...ENTRY,y:ENTRY.y+h-HEIGHT},EXIT,{x:WIDTH/2,y:0},{x:WIDTH/2,y:h},...required];
   for (const wave of room.waves) points.push(...wave.spawns,...wave.altPads);
   return [...new Map(points.map(point => [point.x+','+point.y,point])).values()];
 }
 
 function hardRules(room:RoomPlan, ground:Navigation, required:readonly Point[]):boolean {
   return room.walls.every(wall => [wall.x,wall.y,wall.w,wall.h].every(Number.isFinite) && wall.w>0 && wall.h>0 &&
-    wall.x>=STRIP_WALL && wall.x+wall.w<=WIDTH-STRIP_WALL && wall.y>=STRIP_WALL && wall.y+wall.h<=HEIGHT-STRIP_WALL) &&
+    wall.x>=STRIP_WALL && wall.x+wall.w<=WIDTH-STRIP_WALL && wall.y>=STRIP_WALL && wall.y+wall.h<=(room.h??HEIGHT)-STRIP_WALL) &&
     room.waves.every(wave => [...wave.spawns,...wave.altPads].every(point => pointClear(point,landingRadius,room.walls))) &&
     requiredPoints(room,required).every(ground.reaches);
 }
 
 /** Both open gate mouths, all spawn disks and every alternate landing pad share one navigable component. */
 export function validateStripLayout(room:RoomPlan, required:readonly Point[]=[]):boolean {
-  return hardRules(room,navigation(room.walls),required);
+  return hardRules(room,navigation(room.walls,room.h??HEIGHT),required);
 }
 
 function measure(room:RoomPlan, ground:Navigation):StripLayoutMeasure {
@@ -105,7 +106,7 @@ function measure(room:RoomPlan, ground:Navigation):StripLayoutMeasure {
 }
 
 /** Lower is better. E and A are fractions, D is mean distance to cover capped at 128 pixels and divided by 128. */
-export function measureStripLayout(room:RoomPlan):StripLayoutMeasure { return measure(room,navigation(room.walls)); }
+export function measureStripLayout(room:RoomPlan):StripLayoutMeasure { return measure(room,navigation(room.walls,room.h??HEIGHT)); }
 
 /**
  * Takes an already valid authored planner room. Deterministic hill climbing reuses
@@ -114,7 +115,7 @@ export function measureStripLayout(room:RoomPlan):StripLayoutMeasure { return me
 export function generateStripLayout(room:RoomPlan, seed:number, build:Build):RoomPlan {
   const opening=hasOpening(room,build.weapon);
   const evaluate=(candidate:RoomPlan):number|null => {
-    const ground=navigation(candidate.walls);
+    const ground=navigation(candidate.walls,candidate.h??HEIGHT);
     if (!hardRules(candidate,ground,[]) || (opening && !hasOpening(candidate,build.weapon))) return null;
     return measure(candidate,ground).score;
   };

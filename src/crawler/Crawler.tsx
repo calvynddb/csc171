@@ -11,7 +11,7 @@ import { WEAPONS, PERKS, ITEMS } from './content.ts';
 import type { Perk } from './content.ts';
 import type { GameEvent } from './combat.ts';
 import { tacticWeights } from './profile.ts';
-import { glyph, drawGallery } from './art.ts';
+import { glyph, drawGallery, GALLERY_IDS, artVersion, spriteFrame } from './art.ts';
 import type { Glyph } from './art.ts';
 import { makeRenderer, nearbyRack, rewardName } from './render.ts';
 import type { RenderSettings } from './render.ts';
@@ -71,8 +71,19 @@ function Icon({id,size=28}:{id:Glyph;size?:number}) {
 }
 function Gallery() {
   const ref=useRef<HTMLCanvasElement>(null);
-  useEffect(()=>{ const c=ref.current?.getContext('2d'); if(c) drawGallery(c); },[]);
-  return <main className="crawler"><canvas ref={ref} width={800} height={784} className="gallery" aria-label="Sprite gallery"/></main>;
+  useEffect(()=>{
+    const canvas=ref.current,c=canvas?.getContext('2d'); if(!canvas||!c) return;
+    let frame=0,version=-1;
+    const draw=()=>{
+      if(version!==artVersion()) {
+        version=artVersion(); drawGallery(c);
+        canvas.dataset.ready=String(GALLERY_IDS.every(id=>!!spriteFrame(id,'idle',0)));
+      }
+      frame=requestAnimationFrame(draw);
+    };
+    draw(); return ()=>cancelAnimationFrame(frame);
+  },[]);
+  return <main className="crawler"><canvas ref={ref} width={800} height={GALLERY_IDS.length*56} className="gallery" aria-label="Sprite gallery"/></main>;
 }
 
 export default function Crawler() {

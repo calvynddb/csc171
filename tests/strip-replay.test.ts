@@ -9,6 +9,7 @@ import type { StripRun } from '../src/crawler/strip.ts';
 import type { Input } from '../src/crawler/simulation.ts';
 import { waypoint } from '../src/crawler/geometry.ts';
 import { SETTINGS } from '../src/crawler/difficulty.ts';
+import { liveBosses } from '../src/crawler/bosses.ts';
 
 /** Inputs only, so playback can reproduce them: steer north (or south) and shoot ahead. */
 function drive(controller:StripController, direction:1|-1): Input {
@@ -54,7 +55,7 @@ test('JSON replay reproduces per-commit and final hashes without a planner', () 
 });
 
 test('finite strip recordings retain compatibility with earlier content envelopes', () => {
-  for (const version of ['strip-2+','strip-3+','strip-4+','strip-5+','strip-6+']) {
+  for (const version of ['strip-2+','strip-3+','strip-4+','strip-5+','strip-6+','strip-7+']) {
     const data = JSON.parse(recording().json) as StripReplay;
     data.contentVersion = version+SETTINGS.contentVersion;
     assert.equal(stripHash(replayStrip(data)),data.hash);
@@ -113,4 +114,24 @@ test('options round-trip through the replay record and an edited option fails th
   assert.equal(stripHash(replayStrip(data)),data.hash);
   data.options.tide = false;
   assert.throws(() => replayStrip(data),/hash/);
+});
+
+test('strip-14 live replays retain legacy boss actions', () => {
+  const controller=createStripController(171,undefined,undefined,{gated:true,tide:false,living:false,memory:null});
+  controller.step({moveY:-1});
+  const data=recordStrip(controller);
+  data.contentVersion='strip-14+'+SETTINGS.contentVersion;
+  const run=replayStrip(data);
+  assert.equal(stripHash(run),data.hash);
+  assert.equal(liveBosses(run.game),false);
+});
+
+test('strip-15 live replays retain live boss actions with their recorded geometry mode', () => {
+  const controller=createStripController(171,undefined,undefined,{gated:true,tide:false,living:false,memory:null});
+  controller.step({moveY:-1});
+  const data=recordStrip(controller);
+  data.contentVersion='strip-15+'+SETTINGS.contentVersion;
+  const run=replayStrip(data);
+  assert.equal(stripHash(run),data.hash);
+  assert.equal(liveBosses(run.game),true);
 });

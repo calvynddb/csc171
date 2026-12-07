@@ -1,3 +1,4 @@
+import { hasMod } from './mods.ts';
 import { ENEMIES } from './content.ts';
 import type { Weapon, Kind, BossId } from './content.ts';
 import type { Point } from './planner.ts';
@@ -5,18 +6,21 @@ import type { Game, Enemy, Player } from './simulation.ts';
 import { DT, PLAYER_RADIUS, PRACTICE_BELL, enemyAirborne } from './simulation.ts';
 import type { Boss } from './bosses.ts';
 import { bossShot } from './bosses.ts';
-import { ENEMY_AI } from './enemies.ts';
+import { ENEMY_AI, hunterDamage } from './enemies.ts';
 import { damageMultiplier, onPlayerHit } from './arsenal.ts';
+import { rushHolder, rushOutcome } from './rush.ts';
 import { BOUNDARY, circleHit, distance, unit, wallHit } from './geometry.ts';
 import type { WallHit } from './geometry.ts';
 
 export type DamageSource = Kind|BossId|'projectile'|'zone'|'vengeful';
 export interface Projectile extends Point { id:number; vx:number; vy:number; life:number; bounces:number; bounced:boolean; damage:number;
-  owner:'player'|'enemy'; source:Weapon|Kind|BossId; motion:'shot'|'pierce'|'lob'|'boomerang'; pierce:number; hitIds:number[];
-  tx?:number; ty?:number; flight?:number; t?:number; radius?:number }
+  owner:'player'|'enemy'; source:Weapon|Kind|BossId|'lanternFish'; motion:'shot'|'pierce'|'lob'|'boomerang'; pierce:number; hitIds:number[];
+  tx?:number; ty?:number; flight?:number; t?:number; radius?:number;
+  /** Enemy shots, live strip: shooter id (-1 boss), cast number and whether it hurt the player. */
+  ownerId?:number; cast?:number; landed?:boolean; /** Live strip enemy orb turn rate, radians/s. */ homing?:number }
 export interface Zone extends Point { id:number; kind:'net'|'flood'|'smoke'|'mine'|'mark'|'ward'|'aura'; r:number; w?:number; h?:number; angle?:number;
-  life:number; maxLife:number; owner:'player'|'enemy'; slow:number; dps:number; blocksSight:boolean; armIn:number }
-export type GameEvent = { type:'shot'|'hit'|'block'|'reflect'|'telegraph'|'death'|'wave'|'clear'|'decision'|'depth'|'item'|'counter'|'playerHit'; x:number; y:number; tag?:string };
+  life:number; maxLife:number; owner:'player'|'enemy'; slow:number; dps:number; blocksSight:boolean; armIn:number; dmg?:number }
+export type GameEvent = { type:'shot'|'hit'|'block'|'reflect'|'telegraph'|'death'|'wave'|'clear'|'decision'|'depth'|'item'|'counter'|'playerHit'; x:number; y:number; tag?:string; amount?:number };
 
 export function emit(game:Game, e:GameEvent): void { game.events.push(e); }
 
@@ -42,9 +46,10 @@ export function hurtPlayer(game:Game, damage:number, source:DamageSource): boole
 
 export function damageEnemy(game:Game, target:Enemy|Boss, amount:number, shot:Projectile|null): void {
   if (target.hp <= 0 || amount <= 0 || ('kind' in target && enemyAirborne(target))) return;
-  const applied = Math.min(target.hp,Math.max(0,amount*(shot ? damageMultiplier(game,target,shot) : 1)));
+  const applied = Math.min(target.hp,Math.max(0,amount*(shot ? damageMultiplier(game,target,shot) : 1)*('kind' in target ? hunterDamage(game,target,shot) : 1)));
   const nearest = game.enemies.filter(enemy => enemy.hp > 0).sort((a,b) => distance(a,game.player)-distance(b,game.player))[0];
   target.hp -= applied;
+  if ('kind' in target && applied>0 && target.hp>0) ENEMY_AI[target.kind].onHit?.(game,target);
   target.hitFlash = 0.12;
   game.live.damage += applied;
   if (shot) {
@@ -52,7 +57,7 @@ export function damageEnemy(game:Game, target:Enemy|Boss, amount:number, shot:Pr
     if (shot.bounced) game.live.bouncedDamage += applied;
   }
   game.effects.push({kind:'hit',x:target.x,y:target.y,radius:18,life:0.2,maxLife:0.2});
-  emit(game,{type:'hit',x:target.x,y:target.y,tag:'kind' in target ? target.kind : target.id});
+  emit(game,{type:'hit',x:target.x,y:target.y,tag:'kind' in target ? target.kind : target.id,amount:applied});
   if (target.hp <= 0) {
     game.kills++;
     game.live.kills++;
@@ -123,8 +128,8 @@ export function tickZones(game:Game): void {
       const targets = game.enemies.filter(enemy => !enemyAirborne(enemy) && enemy.phase !== 'submerged' && enemy.hp > 0 && inZone(enemy,zone));
       const bossInside = !!game.boss && (game.boss.bodies.length ? game.boss.bodies.filter(body => body.hp > 0) : [game.boss]).some(body => inZone(body,zone));
       if (zone.kind === 'mine' && (targets.length || bossInside)) {
-        for (const target of targets) damageEnemy(game,target,40,null);
-        damageBossArea(game,point => inZone(point,zone),40,null);
+        for (const target of targets) damageEnemy(game,target,zone.dmg ?? 40,null);
+        damageBossArea(game,point => inZone(point,zone),zone.dmg ?? 40,null);
         zone.life = 0;
       } else {
         for (const target of targets) {
@@ -143,12 +148,21 @@ function detonate(game:Game, shot:Projectile): void {
   shot.y = shot.ty ?? shot.y;
   const radius = shot.radius ?? 48;
   if (shot.owner === 'enemy') {
-    if (distance(shot,game.player) <= radius+PLAYER_RADIUS) hurtPlayer(game,shot.damage,shot.source as DamageSource);
+    if (distance(shot,game.player) <= radius+PLAYER_RADIUS && hurtPlayer(game,shot.damage,shot.source as DamageSource)) shot.landed = true;
   } else {
     for (const target of game.enemies.filter(enemy => !enemyAirborne(enemy) && enemy.phase !== 'submerged')) {
-      if (distance(shot,target) <= radius+ENEMIES[target.kind].radius) damageEnemy(game,target,shot.damage,shot);
+      if (distance(shot,target) <= radius+ENEMIES[target.kind].radius) {
+        damageEnemy(game,target,shot.damage,shot);
+        if (game.liveKit && shot.source === 'mortar' && hasMod(game,'tidalSlam') && target.affix !== 'anchored') target.stun = Math.max(target.stun,0.4);
+      }
     }
     damageBossArea(game,point => distance(shot,point) <= radius+25,shot.damage,shot);
+  }
+  if (game.liveKit && shot.owner === 'player' && shot.source === 'mortar') {
+    const base = {x:shot.x,y:shot.y,owner:'player' as const,blocksSight:false};
+    if (hasMod(game,'mineShells')) addZone(game,{...base,kind:'mine',r:50,life:8,maxLife:8,slow:0,dps:0,armIn:0.3,dmg:30});
+    else if (hasMod(game,'tarPit')) addZone(game,{...base,kind:'flood',r:64,life:3.5,maxLife:3.5,slow:0.5,dps:6,armIn:0});
+    else addZone(game,{...base,kind:'flood',r:radius,life:2,maxLife:2,slow:0,dps:10,armIn:0});
   }
   game.effects.push({kind:'wake',x:shot.x,y:shot.y,radius,life:0.3,maxLife:0.3});
   shot.life = 0;
@@ -157,6 +171,25 @@ function detonate(game:Game, shot:Projectile): void {
 /** Sweeps each segment to the first wall/actor. A rebound consumes remaining step time. */
 export function advanceProjectiles(game:Game): void {
   for (const shot of game.projectiles) {
+    if (game.liveKit && shot.owner==='enemy' && shot.homing && shot.life>0) {
+      const speed=Math.hypot(shot.vx,shot.vy),angle=Math.atan2(shot.vy,shot.vx),aim=Math.atan2(game.player.y-shot.y,game.player.x-shot.x);
+      const difference=Math.atan2(Math.sin(aim-angle),Math.cos(aim-angle)),turned=angle+Math.max(-shot.homing*DT,Math.min(shot.homing*DT,difference));
+      shot.vx=Math.cos(turned)*speed; shot.vy=Math.sin(turned)*speed;
+    }
+    if (game.liveKit && game.player.build?.perks.lodestone && shot.owner === 'player' && shot.motion === 'shot' && shot.life > 0) {
+      let nearest:Enemy|undefined, reach = 200;
+      for (const enemy of game.enemies) {
+        if (enemy.hp <= 0 || enemy.phase === 'submerged' || enemyAirborne(enemy)) continue;
+        const d = distance(shot,enemy);
+        if (d < reach || (d === reach && (!nearest || enemy.id < nearest.id))) { nearest = enemy; reach = d; }
+      }
+      if (nearest) {
+        const speed = Math.hypot(shot.vx,shot.vy), angle = Math.atan2(shot.vy,shot.vx);
+        const aim = Math.atan2(nearest.y-shot.y,nearest.x-shot.x), difference = Math.atan2(Math.sin(aim-angle),Math.cos(aim-angle));
+        const turned = angle+Math.max(-1.5*DT,Math.min(1.5*DT,difference));
+        shot.vx = Math.cos(turned)*speed; shot.vy = Math.sin(turned)*speed;
+      }
+    }
     if (shot.motion === 'lob') {
       shot.t = (shot.t ?? 0)+DT;
       shot.life -= DT;
@@ -174,7 +207,7 @@ export function advanceProjectiles(game:Game): void {
         if (owner) {
           const direction = unit(owner.x-shot.x,owner.y-shot.y), speed = Math.hypot(shot.vx,shot.vy);
           shot.vx = direction.x*speed; shot.vy = direction.y*speed;
-          if (distance(shot,owner) < speed*DT+8) { shot.life = 0; continue; }
+          if (distance(shot,owner) < speed*DT+8) { shot.life = 0; if (game.liveKit && owner === game.player) game.player.shotCooldown = 0; continue; }
         }
       }
     }
@@ -210,7 +243,7 @@ export function advanceProjectiles(game:Game): void {
         let result:'hit'|'block'|'reflect'|'ignore' = 'hit';
         if (actor === game.player) {
           if (game.zones.some(zone => zone.kind === 'ward' && zone.owner === 'player' && zone.armIn <= 0 && inZone(actor!,zone))) result = 'block';
-          else hurtPlayer(game,shot.damage,shot.source as DamageSource);
+          else if (hurtPlayer(game,shot.damage,shot.source as DamageSource)) shot.landed = true;
         } else if (actor === PRACTICE_BELL) {
           game.bellHits++;
           game.effects.push({kind:'bell',...PRACTICE_BELL,radius:48,life:0.65,maxLife:0.65});
@@ -240,6 +273,9 @@ export function advanceProjectiles(game:Game): void {
         shot.x += dx; shot.y += dy; remaining = 0;
       }
     }
+  }
+  if (game.rushOn) for (const shot of game.projectiles) {
+    if (shot.life <= 0 && shot.owner === 'enemy' && shot.ownerId !== undefined) rushOutcome(rushHolder(game,shot.ownerId),shot.cast ?? 0,!!shot.landed);
   }
   game.projectiles = game.projectiles.filter(shot => shot.life > 0);
 }

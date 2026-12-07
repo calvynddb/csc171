@@ -55,7 +55,8 @@ export function buy(meta:Meta, id:Upgrade):Meta|null {
 
 export function carryProfile(game:Game):Profile {
   const folded = game.live.ticks > 0 ? foldRoom(game.profile,game.live,game.entryHp) : game.profile;
-  return {...folded, rooms:Math.min(folded.rooms,6), skill:clamp(folded.skill*1.2,0.25,3)};
+  const skill=clamp(folded.skill*1.2,0.25,3);
+  return {...folded, rooms:Math.min(folded.rooms,6), skill,...(folded.fit ? {fit:{...folded.fit,scale:skill}} : {})};
 }
 
 export function bank(meta:Meta, game:Game):Meta {
@@ -73,9 +74,11 @@ function shaped(value:unknown, template:unknown):boolean {
 }
 
 export function profileFrom(value:unknown):Profile|null {
-  if (!isRecord(value) || !shaped(value,EMPTY_PROFILE)) return null;
+  const {fit:_fit,...template}=EMPTY_PROFILE;
+  if (!isRecord(value) || !shaped(value,template) || (value.fit!==undefined && !shaped(value.fit,{scale:1,bias:0}))) return null;
   const profile = value as unknown as Profile;
-  return {...profile, rooms:Math.max(0,profile.rooms), skill:clamp(profile.skill,0.25,3)};
+  const skill=clamp(profile.skill,0.25,3);
+  return {...profile, rooms:Math.max(0,profile.rooms), skill,...(profile.fit ? {fit:{...profile.fit,scale:skill}} : {})};
 }
 
 export function deathFrom(value:unknown):RoomLog|null {

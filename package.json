@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "experiment": "node scripts/experiment.ts",
     "calibrate": "node scripts/calibrate-predictor.ts",
-    "champion": "node scripts/champion-check.ts"
+    "champion": "node scripts/champion-check.ts",
+    "shots": "node scripts/screenshot.ts"
   },
   "dependencies": {
     "@types/three": "^0.187.0",
@@ -23,6 +24,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.65.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }

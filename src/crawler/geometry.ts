@@ -15,7 +15,7 @@ export const unit = (x: number, y: number) => {
 };
 
 /** World-space terrain. `solids` already contains the perimeter, so BOUNDARY is not added to it. */
-export interface ArenaGeometry { perimeter: Rect[]; solids: Rect[]; bounds: Rect }
+export interface ArenaGeometry { perimeter: Rect[]; solids: Rect[]; bounds: Rect; rooms?:{top:number;h:number}[] }
 
 export function collides(position: Point, radius: number, walls: Rect[], arena?: ArenaGeometry): boolean {
   return (arena ? arena.solids : [...BOUNDARY, ...walls]).some(wall => {
@@ -89,12 +89,24 @@ export function waypoint(start: Point, goal: Point, radius: number, walls: Rect[
   if (arena) {
     walls = arena.solids;
     // Search only this chunk and the next one toward the goal. Chunk i spans y in (-448i, 448-448i].
-    const last = Math.round(-arena.bounds.y / HEIGHT);
-    const chunk = (y: number) => Math.max(0, Math.min(last, Math.floor((HEIGHT - y) / HEIGHT)));
-    const from = chunk(start.y), to = chunk(goal.y), step = Math.sign(to - from);
-    if (Math.abs(to - from) > 1) goal = { x: WIDTH / 2, y: step > 0 ? -HEIGHT * from - 32 : HEIGHT - HEIGHT * from + 32 };
-    top = -HEIGHT * Math.max(from, from + step);
-    rows *= step ? 2 : 1;
+    if (arena.rooms) {
+      const rooms=arena.rooms;
+      const chunk=(y:number) => {
+        const index=rooms.findIndex(room => room.top<y && y<=room.top+room.h);
+        return index>=0 ? index : y<=rooms.at(-1)!.top ? rooms.length-1 : 0;
+      };
+      const from=chunk(start.y), to=chunk(goal.y), step=Math.sign(to-from), next=Math.max(0,Math.min(rooms.length-1,from+step));
+      if (Math.abs(to-from)>1) goal={x:WIDTH/2,y:step>0 ? rooms[from].top-32 : rooms[from].top+rooms[from].h+32};
+      top=Math.min(rooms[from].top,rooms[next].top);
+      rows=(Math.max(rooms[from].top+rooms[from].h,rooms[next].top+rooms[next].h)-top)/pitch;
+    } else {
+      const last = Math.round(-arena.bounds.y / HEIGHT);
+      const chunk = (y: number) => Math.max(0, Math.min(last, Math.floor((HEIGHT - y) / HEIGHT)));
+      const from = chunk(start.y), to = chunk(goal.y), step = Math.sign(to - from);
+      if (Math.abs(to - from) > 1) goal = { x: WIDTH / 2, y: step > 0 ? -HEIGHT * from - 32 : HEIGHT - HEIGHT * from + 32 };
+      top = -HEIGHT * Math.max(from, from + step);
+      rows *= step ? 2 : 1;
+    }
     // Only solids near the grid, start or goal can affect the result; the whole dungeon is far too slow to test per cell.
     const reach = radius + 1;
     const x0 = Math.min(0, start.x, goal.x) - reach, x1 = Math.max(WIDTH, start.x, goal.x) + reach;

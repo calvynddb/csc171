@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Point, Rect, RoomPlan, Wave } from '../src/crawler/planner.ts';
-import { createStrip, stepStrip, stripHash, LEGACY_OPTIONS } from '../src/crawler/strip.ts';
+import { createStrip, stepStrip, stepTide, stripHash, LEGACY_OPTIONS } from '../src/crawler/strip.ts';
 import type { StripCommit, StripOptions, StripRun } from '../src/crawler/strip.ts';
 import { createStripController } from '../src/crawler/stripPlanning.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
 import type { Kind, Affix } from '../src/crawler/content.ts';
+import { STRIP_SETTINGS } from '../src/crawler/difficulty.ts';
 
 const PADS = [{x:120,y:78},{x:680,y:78},{x:120,y:142},{x:680,y:142}];
 const spawn = (x:number, y:number, kind:Kind='siltMortar', affix:Affix|null=null) => ({x,y,kind,affix});
@@ -84,4 +85,54 @@ test('a tide run replays to the same hash', () => {
   const record = JSON.parse(JSON.stringify(recordStrip(controller)));
   assert.ok(controller.run.tideY < 578);
   assert.equal(stripHash(replayStrip(record)),record.hash);
+});
+
+const tide=STRIP_SETTINGS.tide;
+const tideInput={playerY:0,hp:100,time:tide.delay+1,dt:1,paused:false,startY:578};
+
+test('live tide step pauses movement, contact grace and drain behind a closed gate', () => {
+  const state={y:-100,contact:tide.grace+1};
+  assert.deepEqual(stepTide(state,{...tideInput,paused:true}),{...state,drain:0});
+});
+
+test('live tide rubber band respects its slow and fast bounds and reference lead', () => {
+  for(const [lead,multiplier] of [[-100,tide.minSpeed],[0,tide.minSpeed],[tide.reference,1],[1000,tide.maxSpeed]]) {
+    const next=stepTide({y:lead,contact:0},tideInput);
+    assert.equal(lead-next.y,tide.speed*multiplier);
+  }
+});
+
+test('live clear pushes water back by its reward distance and caps it at the start', () => {
+  const next=stepTide({y:100,contact:0},{...tideInput,dt:0,clear:true});
+  assert.equal(next.y,100+tide.pushBack);
+  assert.equal(stepTide({y:tideInput.startY-1,contact:0},{...tideInput,dt:0,clear:true}).y,tideInput.startY);
+});
+
+test('live tide grants contact grace, then gentle drain with a health floor and fresh grace on escape', () => {
+  const input={...tideInput,playerY:100};
+  const caught=stepTide({y:0,contact:0},{...input,dt:tide.grace});
+  assert.equal(caught.drain,0);
+  const drained=stepTide(caught,input);
+  assert.equal(drained.drain,tide.dps);
+  assert.equal(stepTide(caught,{...input,hp:tide.minHp+0.5}).drain,0.5);
+  assert.equal(stepTide(caught,{...input,hp:0}).drain,0);
+  assert.equal(stepTide(caught,{...input,protected:true}).drain,0);
+  const escaped=stepTide(caught,{...input,playerY:-1000});
+  assert.equal(escaped.contact,0);
+  assert.equal(stepTide(escaped,{...input,dt:tide.grace}).drain,0);
+});
+
+test('live locked combat freezes caught water and clearing rewards retreat before the tide resumes', () => {
+  const run=strip({...tidal,gated:true},[plan([entry(spawn(400,100))])]);
+  run.game.enemies[0].stun=1e6;
+  run.tideY=100; run.game.time=tide.delay+1;
+  at(run,{x:400,y:300},120);
+  assert.deepEqual([run.tideY,run.game.player.hp,run.tideContact],[100,100,0]);
+  run.game.enemies[0].hp=0;
+  stepStrip(run,{});
+  assert.equal(run.chunks[0].gateOpen,true);
+  assert.equal(run.tideY,100+tide.pushBack);
+  assert.match(run.notice!.text,/tide recedes/);
+  stepStrip(run,{});
+  assert.ok(run.tideY<100+tide.pushBack);
 });

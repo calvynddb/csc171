@@ -47,8 +47,8 @@ test('eval-bounded search is deterministic per seed', () => {
   }
 });
 
-test('sa search equals planStretch', () => {
-  const result = run('sa'), plan = planStretch(request);
+test('hill search equals planStretch', () => {
+  const result = run('hill'), plan = planStretch(request);
   assert.deepEqual([result.best.rooms,result.best.offers,result.energy],[plan.rooms,plan.offers,plan.energy]);
 });
 

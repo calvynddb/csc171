@@ -95,7 +95,54 @@ export function playDraftPickFx(): void {
   playTone(440, 660, 0.13, 'triangle', 0.065);
 }
 
+/** Quiet delayed tone used by the strip's render-only echo quirk. */
+export function playEchoFx(): void {
+  playTone(620, 360, 0.085, 'sine', 0.012, 0.08);
+}
+
 export function playDefeatFx(): void {
   playTone(260, 175, 0.22, 'sawtooth', 0.055, 0);
   playTone(195, 110, 0.34, 'sawtooth', 0.055, 0.18);
+}
+
+export type HitFx = 'hit' | 'crit' | 'kill' | 'playerHit' | 'dodge' | 'shot';
+
+/** Quiet, short combat cues. Context creation stays lazy and Node never starts audio. */
+export function playHitFx(kind: HitFx): void {
+  if (isSoundMuted() || typeof AudioContext === 'undefined') return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const voices: Record<HitFx, {from:number;to:number;seconds:number;gain:number;noise:number;type:OscillatorType}> = {
+    hit: {from:210,to:85,seconds:0.065,gain:0.025,noise:0.35,type:'triangle'},
+    crit: {from:480,to:120,seconds:0.095,gain:0.032,noise:0.45,type:'square'},
+    kill: {from:160,to:45,seconds:0.12,gain:0.03,noise:0.6,type:'triangle'},
+    playerHit: {from:120,to:42,seconds:0.11,gain:0.035,noise:0.7,type:'sawtooth'},
+    dodge: {from:340,to:660,seconds:0.08,gain:0.012,noise:0.8,type:'sine'},
+    shot: {from:620,to:260,seconds:0.035,gain:0.012,noise:0.25,type:'triangle'},
+  };
+  try {
+    const voice = voices[kind], now = ctx.currentTime, end = now + voice.seconds;
+    const osc = ctx.createOscillator(), noise = ctx.createBufferSource();
+    const envelope = ctx.createGain(), noiseGain = ctx.createGain(), filter = ctx.createBiquadFilter();
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * voice.seconds), ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    // Independent cosmetic noise; never use the simulation's RNG.
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    noise.buffer = buffer;
+    noiseGain.gain.value = voice.noise;
+    filter.type = 'lowpass'; filter.frequency.value = kind === 'dodge' ? 2600 : 1500;
+    osc.type = voice.type;
+    osc.frequency.setValueAtTime(voice.from, now);
+    osc.frequency.exponentialRampToValueAtTime(voice.to, end);
+    envelope.gain.setValueAtTime(0, now);
+    envelope.gain.linearRampToValueAtTime(voice.gain, now + 0.003);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, end - 0.002);
+    envelope.gain.linearRampToValueAtTime(0, end);
+    osc.connect(envelope); noise.connect(noiseGain); noiseGain.connect(filter); filter.connect(envelope);
+    envelope.connect(ctx.destination);
+    osc.onended = () => { osc.disconnect(); noise.disconnect(); noiseGain.disconnect(); filter.disconnect(); envelope.disconnect(); };
+    osc.start(now); noise.start(now); osc.stop(end); noise.stop(end);
+  } catch {
+    // Autoplay and unavailable audio hardware are optional.
+  }
 }

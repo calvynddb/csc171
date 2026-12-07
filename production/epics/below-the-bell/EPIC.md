@@ -16,4 +16,4 @@ Redesign of 2026-12-06: tasks R1-R7 in `REDESIGN_TASKS.md`.
 | 003 | Pixel-art frontend with animations | Visual/Feel | Ready | N/A |
 | 004 | Weapon choice in seamless mode | UI | Ready | N/A |
 | 005 | Lance, Mortar and Chakram near targets | Logic | Ready | N/A |
-| 006 | Search algorithm against rule directors | Logic | Ready | N/A |
+| 006 | Adaptation study (headline); search vs rules is secondary | Logic | Ready | N/A |

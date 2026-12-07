@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createStripController } from '../src/crawler/stripPlanning.ts';
-import { chunkAt, chunkIndexAt, nextChunkIndex, stripHash, toWorld } from '../src/crawler/strip.ts';
+import { chunkAt, chunkIndexAt, nextChunkIndex, stripHash, roomPoint } from '../src/crawler/strip.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
 import { STRIP_SETTINGS } from '../src/crawler/difficulty.ts';
 import { requestKey } from '../src/crawler/planner.ts';
@@ -22,7 +22,7 @@ test('endless rooms keep a bounded suffix and a harder locked Keeper every confi
   const bosses:number[]=[], shrines:number[]=[], health:number[]=[];
   const rooms=Math.ceil((STRIP_SETTINGS.stream.replayCommits+1)/STRIP_SETTINGS.rooms.bossEvery)*STRIP_SETTINGS.rooms.bossEvery;
   for(let index=0;index<rooms;index++) {
-    Object.assign(run.game.player,toWorld(index,{x:400,y:320}));
+    Object.assign(run.game.player,roomPoint(chunkAt(run,index)!,{x:400,y:320}));
     controller.step({});
     const chunk=chunkAt(run,index)!;
     assert.ok(chunk,'committed room '+index);
@@ -54,7 +54,7 @@ test('endless rooms keep a bounded suffix and a harder locked Keeper every confi
   for(let tick=0;tick<600;tick++) controller.step({moveY:1});
   assert.equal(run.chunks[0].index,first);
   assert.ok(run.game.player.y<=run.game.arena!.perimeter[2].y-PLAYER_RADIUS+1e-8,'retired rooms have a solid south boundary');
-  assert.ok(chunkAt(run,chunkIndexAt(run.game.player.y,true)),'retreat remains in retained terrain');
+  assert.ok(chunkAt(run,chunkIndexAt(run.game.player.y,true,run.chunks)),'retreat remains in retained terrain');
   run.game.cheats.invulnerable=false;
   run.game.time=1e6;
   run.tideY=run.game.player.y+10;
@@ -94,7 +94,7 @@ test('endless replay retains deterministic hashes with a discarded dungeon prefi
 });
 
 test('an actual first strip boss kill opens its gate once and replays deterministically', () => {
-  const controller=createStripController(171,undefined,fake,{...options,tide:false}), {run}=controller;
+  const controller=createStripController(171,undefined,fake,{...options,tide:false,upgrades:{vigor:20,edge:10,stride:0,mending:0}}), {run}=controller; // strip bosses carry 2.5x hp: the scripted bot needs vigor and edge to finish the longer fight
   for(let tick=0;tick<10000 && run.game.status==='playing';tick++) {
     const boss=run.game.boss;
     controller.step(boss && boss.hp>0 ? dodgy(run.game) : {moveY:-1});

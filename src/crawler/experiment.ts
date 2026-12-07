@@ -2,17 +2,20 @@
 import { SETTINGS, STRIP_SETTINGS } from './difficulty.ts';
 import { stripBot } from './bots.ts';
 import { createStripController } from './stripPlanning.ts';
-import { LEGACY_OPTIONS } from './strip.ts';
-import type { StripOptions, WindowLog } from './strip.ts';
+import { chunkAt, chunkIndexAt, LEGACY_OPTIONS, toWorld } from './strip.ts';
+import type { StripOptions, StripRun, WindowLog } from './strip.ts';
+import { distance, waypoint } from './geometry.ts';
+import { PERKS } from './content.ts';
 import type { Weapon } from './content.ts';
-import { DIRECTORS, makeRng, planRules, requestKey } from './planner.ts';
+import { DIRECTORS, EXIT, HEIGHT, makeRng, markExperimentPlan, planRules, requestKey } from './planner.ts';
 import type { PlanRequest, Planner, StretchPlan } from './planner.ts';
 import type { Profile } from './profile.ts';
 import { EMPTY_PROFILE } from './profile.ts';
-import { createGame, DT, enterSlot, equipWeapon, stateHash, step } from './simulation.ts';
+import { createGame, DT, enterSlot, equipWeapon, PLAYER_RADIUS, SHRINE_POINTS, stateHash, step } from './simulation.ts';
 import type { Game, Input } from './simulation.ts';
 import { walk } from './bots.ts';
 import type { BotParams } from './bots.ts';
+import type { RoomEntry } from './sessionLog.ts';
 
 export type Director = 'A'|'B'|'C';
 export type Bot = (game:Game, params?:BotParams) => Input;
@@ -26,7 +29,7 @@ export function experimentPlanner(director:Director, {adapt=false,budgetMs=Infin
   const log:PlanCall[] = [], memo = new Map<string,{plan:StretchPlan;ms:number}>();
   const planner:Planner = req => {
     const research:PlanRequest = {...req,adaptiveBudget:false,experiment:true,
-      profile:{...req.profile,skill:adapt ? req.profile.skill : 1},...(adapt && director !== 'A' ? {skillAware:true} : {})};
+      profile:{...req.profile,skill:adapt ? req.profile.skill : 1,...(!adapt ? {fit:{scale:1,bias:0}} : {})},...(adapt && director !== 'A' ? {skillAware:true} : {})};
     const call = log.length, key = requestKey(research);
     let made = memo.get(key);
     if (!made) {
@@ -40,7 +43,7 @@ export function experimentPlanner(director:Director, {adapt=false,budgetMs=Infin
       plan = {...rules,fallback:true,rooms:rules.rooms.map((room,i) => research.frozen[i] ? room : {...room,fallback:true}) as StretchPlan['rooms']};
     }
     log.push({call,ms:made.ms,latencyFallback,seedFallback:made.plan.fallback,plan});
-    return plan;
+    return markExperimentPlan(plan);
   };
   return {planner,log};
 }
@@ -70,7 +73,7 @@ export function play(game:Game, bot:Bot, params:BotParams, done:(game:Game)=>boo
 export function warmProfile(seed:number, weapon:Weapon, bot:Bot, params:BotParams):Profile {
   const game = startGame({seed,weapon,depth:1,slot:0,profile:EMPTY_PROFILE},experimentPlanner('B').planner);
   play(game,bot,params,g => g.rooms.length >= 2,2*SETTINGS.experiment.maxRoomSeconds);
-  return {...structuredClone(game.profile),skill:1};
+  return {...structuredClone(game.profile),skill:1,fit:{scale:1,bias:0}};
 }
 
 export function record(start:Start, director:Director, bot:Bot, options:Options={}, seconds:number=SETTINGS.experiment.maxRoomSeconds) {
@@ -87,10 +90,51 @@ export function replay(rec:Replay):Game {
   return game;
 }
 
-/** One headless strip run over the first `chunks` windows. A timeout drops the open window. */
+/** Gated bots clear their room, take the first applicable offering, and cross the open north gate. */
+function gatedStripInput(run:StripRun, bot:Bot, params:BotParams):Input {
+  const game = run.game, index = chunkIndexAt(game.player.y,true), chunk = chunkAt(run,index)!;
+  const top = toWorld(index+1,{x:0,y:0}).y, bottom = toWorld(index-1,{x:0,y:HEIGHT}).y;
+  const walls = game.walls.filter(wall => wall.y < bottom && wall.y+wall.h > top);
+  const near:Game = {...game,walls,enemies:game.enemies.filter(enemy => enemy.homeChunk === index),
+    ...(game.arena ? {arena:{...game.arena,solids:walls}} : {})};
+  const offer = chunk.landmark === 'shrine' && !chunk.used ? chunk.offers!.findIndex(reward =>
+    reward.type !== 'perk' || (game.player.build!.perks[reward.perk] ?? 0) < PERKS[reward.perk].maxStacks) : -1;
+  const offering = offer >= 0;
+  if (!offering && chunk.gateOpen === false && (near.enemies.some(enemy => enemy.hp > 0) || (game.boss && game.boss.hp > 0))) return bot(near,params);
+  const goal = toWorld(index,offering ? SHRINE_POINTS[offer] : {...EXIT,y:EXIT.y-80});
+  const next = waypoint(game.player,goal,PLAYER_RADIUS,walls,near.arena);
+  return {moveX:next.x-game.player.x,moveY:next.y-game.player.y,interact:offering && distance(game.player,goal) < 50};
+}
+
+/** Legacy runs retain their finite timeout. Gated runs count every cleared room, including landmarks. */
 export function runStrip(seed:number, weapon:Weapon, bot:Bot, params:BotParams, planner:Planner,
-  options:StripOptions={...LEGACY_OPTIONS,tide:true,living:true}, chunks:number=STRIP_SETTINGS.run.chunks) {
-  const from = performance.now(), controller = createStripController(seed,undefined,planner,{...options,weapon}), {run} = controller;
+  options:StripOptions={...LEGACY_OPTIONS,tide:true,living:true}, chunks:number=STRIP_SETTINGS.run.chunks, onRoom?:(entry:RoomEntry)=>void) {
+  const from = performance.now(), controller = createStripController(seed,undefined,planner,{...options,weapon},onRoom), {run} = controller;
+  if (options.gated) {
+    const windows:WindowLog[] = [], encounters = new Set<string>();
+    let stalled = false, recorded = 0, entered = -1, roomTick = run.game.tick, closed = run.windowsClosed;
+    try {
+      while (run.windowsClosed < chunks && run.game.status !== 'dead') {
+        if (run.furthestChunk !== entered) {
+          entered = run.furthestChunk;
+          const current = chunkAt(run,entered)!;
+          if (!current.landmark) encounters.add(JSON.stringify(current.plan.waves.flatMap(wave => wave.spawns.map(spawn => spawn.kind)).sort()));
+        }
+        controller.step(gatedStripInput(run,bot,params));
+        if (run.windowsClosed !== closed) {
+          for (const window of run.windows) {
+            if (window.index < recorded || window.index >= run.windowsClosed) continue;
+            recorded = window.index+1;
+            if (!window.landmark) windows.push(window);
+          }
+          closed = run.windowsClosed; roomTick = run.game.tick;
+        }
+        // A bot that cannot clear a room ends its run there. The run is kept, so paired comparisons are not biased by dropping it.
+        if (run.game.tick-roomTick >= SETTINGS.experiment.maxRoomSeconds/DT && run.game.player.hp > 0 && run.windowsClosed < chunks) { stalled = true; break; }
+      }
+      return {windows,timedOut:false,stalled,died:run.game.status === 'dead',ticks:run.game.tick,ms:performance.now()-from,encounterVariety:encounters.size};
+    } finally { controller.dispose(); }
+  }
   const drive = stripBot(bot);
   for (let tick=0; tick<STRIP_SETTINGS.run.maxSeconds/DT && run.windowsClosed < chunks && run.game.status !== 'dead'; tick++) controller.step(drive(run.game,params));
   const timedOut = run.windowsClosed < chunks && run.game.status !== 'dead';
@@ -99,7 +143,7 @@ export function runStrip(seed:number, weapon:Weapon, bot:Bot, params:BotParams, 
 
 /** Strip research requests: v2, fixed budgets, skill 1. */
 export const fitPlanner = (base:Planner):Planner =>
-  req => base({...req,difficulty:2,experiment:true,adaptiveBudget:false,profile:{...req.profile,skill:1}});
+  req => markExperimentPlan(base({...req,difficulty:2,experiment:true,adaptiveBudget:false,profile:{...req.profile,skill:1,fit:{scale:1,bias:0}}}));
 
 export interface Paired { n:number; diff:number; low:number; high:number }
 /** Mean paired difference with a 95% interval that resamples whole seeds. */

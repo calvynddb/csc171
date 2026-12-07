@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { anneal, budgetFor, ENTRY, layout, legalRoom, planRules, planStretch, predictLoss, predictorFeatures, PREDICTOR2_FEATURES, stretchProblem } from '../src/crawler/planner.ts';
+import { budgetFor, hillClimb, ENTRY, layout, legalRoom, planRules, planStretch, predictLoss, predictorFeatures, PREDICTOR2_FEATURES, stretchProblem } from '../src/crawler/planner.ts';
 import type { PlanRequest, RoomPlan } from '../src/crawler/planner.ts';
 import { lossTarget, SETTINGS, STRIP_SETTINGS } from '../src/crawler/difficulty.ts';
 import { WEAPONS } from '../src/crawler/content.ts';
@@ -60,10 +60,10 @@ test('flex spend stays within 50-150% and legal; v1 spend is exact', () => {
   }
 });
 
-test('stretchProblem plus anneal reproduces planStretch', () => {
+test('stretchProblem plus hillClimb reproduces planStretch', () => {
   for (const req of [request('echo'),v2('reed',3),request('fan',6,{experiment:undefined}),v2('lance',6)]) {
-    const {key,initial,evaluate,propose} = stretchProblem(req), mode = req.experiment ? SETTINGS.experiment : SETTINGS.live;
-    const result = anneal(initial,evaluate,propose,parseInt(key,16),SETTINGS.proposals,mode.tStart,mode.tEnd), plan = planStretch(req);
+    const {key,initial,evaluate,propose} = stretchProblem(req);
+    const result = hillClimb(initial,evaluate,propose,parseInt(key,16),SETTINGS.proposals), plan = planStretch(req);
     assert.deepEqual([result.best.rooms,result.energy],[plan.rooms,plan.energy]);
   }
 });

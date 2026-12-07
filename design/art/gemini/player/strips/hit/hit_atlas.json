@@ -1,0 +1,94 @@
+{
+  "asset": "hit",
+  "frames": {
+    "hit_1_impact": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 371,
+        "h": 768
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 371,
+        "h": 768
+      },
+      "sourceSize": {
+        "w": 371,
+        "h": 768
+      }
+    },
+    "hit_2_knockback": {
+      "frame": {
+        "x": 371,
+        "y": 0,
+        "w": 321,
+        "h": 768
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 321,
+        "h": 768
+      },
+      "sourceSize": {
+        "w": 321,
+        "h": 768
+      }
+    },
+    "hit_3_rebound": {
+      "frame": {
+        "x": 692,
+        "y": 0,
+        "w": 341,
+        "h": 768
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 768
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 768
+      }
+    },
+    "hit_4_settle": {
+      "frame": {
+        "x": 1033,
+        "y": 0,
+        "w": 343,
+        "h": 768
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 343,
+        "h": 768
+      },
+      "sourceSize": {
+        "w": 343,
+        "h": 768
+      }
+    }
+  },
+  "meta": {
+    "image": "hit_sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1376,
+      "h": 768
+    },
+    "scale": "1"
+  }
+}

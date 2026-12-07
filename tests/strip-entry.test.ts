@@ -34,7 +34,7 @@ test('side-water entry completes in bounded fixed ticks, including stunned and p
     stepStrip(run,{});
     assert.equal(enemy.entry,undefined);
     assert.equal(run.game.player.hp,100);
-    assert.equal(enemy.phase,living ? 'reveal' : 'idle');
+    assert.equal(enemy.phase,'idle'); // landed enemies hunt at once; no sleepers in gated play
   }
   const parked=strip(), enemy=parked.game.enemies[0];
   Object.assign(parked.game.player,toWorld(3,{x:400,y:300}));
@@ -127,11 +127,11 @@ test('pending admissions, airborne arrivals and landed survivors each hold the r
   assert.equal(run.chunks[0].gateOpen,true);
 });
 
-test('entry preserves the climbing tide and the boss room simulation', () => {
+test('entry preserves the paused tide behind a locked gate and the boss room simulation', () => {
   const wet=strip(undefined,{tide:true}), dry=strip();
   wet.game.cheats.invulnerable=dry.game.cheats.invulnerable=true;
   for (let tick=0;tick<400;tick++) { stepStrip(wet,{}); stepStrip(dry,{}); }
-  assert.ok(wet.tideY<dry.tideY);
+  assert.equal(wet.tideY,dry.tideY);
   const flooded=strip(undefined,{tide:true});
   flooded.tideY=0;
   Object.assign(flooded.game.player,{x:400,y:420,hp:1});
@@ -160,7 +160,7 @@ test('R7 records side metadata and entry clocks and rejects earlier gated replay
   for (let tick=0;tick<30;tick++) controller.step({});
   const record=JSON.parse(JSON.stringify(recordStrip(controller)));
   assert.equal(record.contentVersion,STRIP_CONTENT);
-  assert.match(STRIP_CONTENT,/^strip-7\+/);
+  assert.match(STRIP_CONTENT,/^strip-18\+/);
   assert.equal(record.initial[0].plan.waves[0].spawns[0].side,'right');
   const played=replayStrip(record);
   assert.deepEqual(played.game.enemies[0].entry,{side:'right',tick:30});

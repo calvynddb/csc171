@@ -1,5 +1,5 @@
 // Bake-off search algorithms. Imported by scripts and tests only; the game never ships this.
-import { anneal, exposureShare, lanes, makeRng, stretchProblem } from './planner.ts';
+import { anneal, exposureShare, hillClimb, lanes, makeRng, stretchProblem } from './planner.ts';
 import type { Planner, Stretch, StretchProblem } from './planner.ts';
 import { SETTINGS } from './difficulty.ts';
 
@@ -29,8 +29,9 @@ export function search(algorithm:Algorithm, problem:StretchProblem, seed:number,
     ({best,energy,evaluations,legal,ms:performance.now()-from,...(cells === undefined ? {} : {cells})});
   if (algorithm === 'rules' || !mutable.length) return done(initial,evaluate(initial)!,0,0);
   if (algorithm === 'random' || algorithm === 'hill' || algorithm === 'sa') {
-    const [tStart,tEnd] = algorithm === 'random' ? [1e9,1e9] : algorithm === 'hill' ? [1e-12,1e-12] : [SETTINGS.experiment.tStart,SETTINGS.experiment.tEnd];
-    const result = anneal(initial,evaluate,propose,seed,budget.evaluations,tStart,tEnd,budget.ms);
+    const [tStart,tEnd] = algorithm === 'random' ? [1e9,1e9] : [SETTINGS.experiment.tStart,SETTINGS.experiment.tEnd];
+    const result = algorithm === 'hill' ? hillClimb(initial,evaluate,propose,seed,budget.evaluations,budget.ms)
+      : anneal(initial,evaluate,propose,seed,budget.evaluations,tStart,tEnd,budget.ms);
     return done(result.best,result.energy,result.proposals,result.legalProposals);
   }
   const rng = makeRng(seed,algorithm), pick = <T>(list:T[]) => list[Math.floor(rng()*list.length)];

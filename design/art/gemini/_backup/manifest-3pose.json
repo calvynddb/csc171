@@ -1,0 +1,1502 @@
+{
+  "player": {
+    "file": "player.png",
+    "cell": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      90
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "dodge",
+      "fire",
+      "death"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "dodge": 12,
+      "fire": 12,
+      "death": 12
+    },
+    "baked": true,
+    "height": 52,
+    "grips": {
+      "idle": [
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -33
+        ],
+        [
+          13,
+          -33
+        ],
+        [
+          13,
+          -33
+        ],
+        [
+          13,
+          -33
+        ],
+        [
+          13,
+          -33
+        ],
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -32
+        ]
+      ],
+      "walk": [
+        [
+          9,
+          -23
+        ],
+        [
+          9,
+          -23
+        ],
+        [
+          9,
+          -23
+        ],
+        [
+          8,
+          -24
+        ],
+        [
+          8,
+          -24
+        ],
+        [
+          8,
+          -24
+        ],
+        [
+          9,
+          -23
+        ],
+        [
+          9,
+          -23
+        ],
+        [
+          9,
+          -23
+        ],
+        [
+          8,
+          -24
+        ],
+        [
+          8,
+          -24
+        ],
+        [
+          8,
+          -24
+        ]
+      ],
+      "dodge": [
+        [
+          13,
+          -32
+        ],
+        [
+          14,
+          -28
+        ],
+        [
+          9,
+          -16
+        ],
+        [
+          8,
+          -18
+        ],
+        [
+          8,
+          -19
+        ],
+        [
+          8,
+          -19
+        ],
+        [
+          8,
+          -19
+        ],
+        [
+          8,
+          -19
+        ],
+        [
+          8,
+          -18
+        ],
+        [
+          9,
+          -16
+        ],
+        [
+          14,
+          -28
+        ],
+        [
+          13,
+          -32
+        ]
+      ],
+      "fire": [
+        [
+          13,
+          -32
+        ],
+        [
+          17,
+          -35
+        ],
+        [
+          16,
+          -35
+        ],
+        [
+          16,
+          -35
+        ],
+        [
+          16,
+          -35
+        ],
+        [
+          16,
+          -35
+        ],
+        [
+          17,
+          -35
+        ],
+        [
+          17,
+          -35
+        ],
+        [
+          17,
+          -35
+        ],
+        [
+          17,
+          -35
+        ],
+        [
+          13,
+          -32
+        ],
+        [
+          13,
+          -32
+        ]
+      ],
+      "death": [
+        [
+          13,
+          -32
+        ],
+        [
+          12,
+          -29
+        ],
+        [
+          11,
+          -23
+        ],
+        [
+          9,
+          -16
+        ],
+        [
+          8,
+          -13
+        ],
+        [
+          21,
+          -2
+        ],
+        [
+          20,
+          -2
+        ],
+        [
+          20,
+          -2
+        ],
+        [
+          20,
+          -2
+        ],
+        [
+          20,
+          -2
+        ],
+        [
+          20,
+          -2
+        ],
+        [
+          20,
+          -2
+        ]
+      ]
+    }
+  },
+  "mudskipper": {
+    "file": "mudskipper.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "warden": {
+    "file": "warden.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "caster": {
+    "file": "caster.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "lamprey": {
+    "file": "lamprey.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "acolyte": {
+    "file": "acolyte.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "diver": {
+    "file": "diver.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "siltMortar": {
+    "file": "siltMortar.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 0,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "mirrorCrab": {
+    "file": "mirrorCrab.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "netWeaver": {
+    "file": "netWeaver.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "swarmling": {
+    "file": "swarmling.png",
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      28
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "keeper": {
+    "file": "keeper.png",
+    "cell": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      88
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12
+    },
+    "baked": true
+  },
+  "matron": {
+    "file": "matron.png",
+    "cell": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      88
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12
+    },
+    "baked": true
+  },
+  "choir": {
+    "file": "choir.png",
+    "cell": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      88
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12
+    },
+    "baked": true
+  },
+  "shopkeeper": {
+    "file": "shopkeeper.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "talk",
+      "happy"
+    ],
+    "frames": {
+      "idle": 12,
+      "talk": 12,
+      "happy": 12
+    },
+    "baked": true
+  },
+  "rack": {
+    "file": "rack.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "front",
+    "rows": [
+      "unselected",
+      "selected"
+    ],
+    "frames": {
+      "unselected": 6,
+      "selected": 6
+    },
+    "baked": false
+  },
+  "lobby-bell": {
+    "file": "lobby-bell.png",
+    "cell": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      90
+    ],
+    "facing": "front",
+    "rows": [
+      "sway"
+    ],
+    "frames": {
+      "sway": 4
+    },
+    "baked": false
+  },
+  "lobby-boat": {
+    "file": "lobby-boat.png",
+    "cell": [
+      96,
+      64
+    ],
+    "anchor": [
+      48,
+      54
+    ],
+    "facing": "right",
+    "rows": [
+      "static"
+    ],
+    "frames": {
+      "static": 1
+    },
+    "baked": false
+  },
+  "weapons": {
+    "file": "weapons.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      24
+    ],
+    "facing": "right",
+    "rows": [
+      "held",
+      "icon"
+    ],
+    "frames": {
+      "held": 6,
+      "icon": 6
+    },
+    "baked": false
+  },
+  "projectiles": {
+    "file": "projectiles.png",
+    "cell": [
+      24,
+      24
+    ],
+    "anchor": [
+      12,
+      12
+    ],
+    "facing": "right",
+    "rows": [
+      "echoShot",
+      "reedBolt",
+      "fanPellet",
+      "brineLance",
+      "mortarShell",
+      "chakram",
+      "enemyBolt",
+      "enemyLob",
+      "casterBolt"
+    ],
+    "frames": {
+      "echoShot": 4,
+      "reedBolt": 4,
+      "fanPellet": 4,
+      "brineLance": 2,
+      "mortarShell": 4,
+      "chakram": 4,
+      "enemyBolt": 4,
+      "enemyLob": 4,
+      "casterBolt": 4
+    },
+    "baked": false
+  },
+  "perks": {
+    "file": "perks.png",
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "facing": "front",
+    "rows": [
+      "tier1",
+      "tier2",
+      "tier3"
+    ],
+    "frames": {
+      "tier1": 4,
+      "tier2": 4,
+      "tier3": 4
+    },
+    "baked": false
+  },
+  "items": {
+    "file": "items.png",
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "facing": "front",
+    "rows": [
+      "idle",
+      "active"
+    ],
+    "frames": {
+      "idle": 4,
+      "active": 4
+    },
+    "baked": false
+  },
+  "pickups": {
+    "file": "pickups.png",
+    "cell": [
+      24,
+      24
+    ],
+    "anchor": [
+      12,
+      18
+    ],
+    "facing": "front",
+    "rows": [
+      "heart",
+      "shard",
+      "smallShard",
+      "largeShard",
+      "bellToken"
+    ],
+    "frames": {
+      "heart": 4,
+      "shard": 4,
+      "smallShard": 4,
+      "largeShard": 4,
+      "bellToken": 4
+    },
+    "baked": false
+  },
+  "pedestal-glow": {
+    "file": "pedestal-glow.png",
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      24
+    ],
+    "facing": "front",
+    "rows": [
+      "pulse"
+    ],
+    "frames": {
+      "pulse": 4
+    },
+    "baked": false
+  },
+  "tiles-dungeon": {
+    "file": "tiles-dungeon.png",
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "facing": "front",
+    "rows": [
+      "floorVariants",
+      "puddlesAndWalls",
+      "wallFaces",
+      "wallShadows",
+      "extraA",
+      "extraB"
+    ],
+    "frames": {
+      "floorVariants": 8,
+      "puddlesAndWalls": 8,
+      "wallFaces": 8,
+      "wallShadows": 4,
+      "extraA": 0,
+      "extraB": 0
+    },
+    "baked": false
+  },
+  "tiles-water": {
+    "file": "tiles-water.png",
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "facing": "front",
+    "rows": [
+      "deep",
+      "shallow",
+      "edgeLeft",
+      "edgeRight",
+      "lilyPads"
+    ],
+    "frames": {
+      "deep": 4,
+      "shallow": 4,
+      "edgeLeft": 4,
+      "edgeRight": 4,
+      "lilyPads": 4
+    },
+    "baked": false
+  },
+  "gate": {
+    "file": "gate.png",
+    "cell": [
+      64,
+      48
+    ],
+    "anchor": [
+      32,
+      44
+    ],
+    "facing": "front",
+    "rows": [
+      "states"
+    ],
+    "frames": {
+      "states": 6
+    },
+    "baked": false
+  },
+  "props": {
+    "file": "props.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      42
+    ],
+    "facing": "front",
+    "rows": [
+      "row1",
+      "row2"
+    ],
+    "frames": {
+      "row1": 8,
+      "row2": 8
+    },
+    "baked": false
+  },
+  "fx-splash": {
+    "file": "fx-splash.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      40
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 5
+    },
+    "baked": false
+  },
+  "fx-hop-shadow": {
+    "file": "fx-hop-shadow.png",
+    "cell": [
+      48,
+      24
+    ],
+    "anchor": [
+      24,
+      12
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 5
+    },
+    "baked": false
+  },
+  "fx-landing-dust": {
+    "file": "fx-landing-dust.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      34
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 5
+    },
+    "baked": false
+  },
+  "fx-hit-spark": {
+    "file": "fx-hit-spark.png",
+    "cell": [
+      24,
+      24
+    ],
+    "anchor": [
+      12,
+      12
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 4
+    },
+    "baked": false
+  },
+  "fx-hit-player": {
+    "file": "fx-hit-player.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      24
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 4
+    },
+    "baked": false
+  },
+  "fx-muzzle": {
+    "file": "fx-muzzle.png",
+    "cell": [
+      24,
+      24
+    ],
+    "anchor": [
+      6,
+      12
+    ],
+    "facing": "right",
+    "rows": [
+      "echo",
+      "reed",
+      "fan",
+      "lance",
+      "mortar",
+      "chakram"
+    ],
+    "frames": {
+      "echo": 3,
+      "reed": 3,
+      "fan": 3,
+      "lance": 3,
+      "mortar": 3,
+      "chakram": 3
+    },
+    "baked": false
+  },
+  "fx-bell-toll": {
+    "file": "fx-bell-toll.png",
+    "cell": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      48
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 6
+    },
+    "baked": false
+  },
+  "fx-tide-front": {
+    "file": "fx-tide-front.png",
+    "cell": [
+      32,
+      48
+    ],
+    "anchor": [
+      16,
+      24
+    ],
+    "facing": "front",
+    "rows": [
+      "loop"
+    ],
+    "frames": {
+      "loop": 4
+    },
+    "baked": false
+  },
+  "fx-dissolve": {
+    "file": "fx-dissolve.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      36
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 6
+    },
+    "baked": false
+  },
+  "fx-pickup": {
+    "file": "fx-pickup.png",
+    "cell": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      24
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 5
+    },
+    "baked": false
+  },
+  "fx-gate-open": {
+    "file": "fx-gate-open.png",
+    "cell": [
+      64,
+      48
+    ],
+    "anchor": [
+      32,
+      36
+    ],
+    "facing": "front",
+    "rows": [
+      "play"
+    ],
+    "frames": {
+      "play": 5
+    },
+    "baked": false
+  },
+  "hud": {
+    "file": "hud.png",
+    "cell": [
+      256,
+      128
+    ],
+    "anchor": [
+      128,
+      64
+    ],
+    "facing": "front",
+    "rows": [
+      "kit"
+    ],
+    "frames": {
+      "kit": 1
+    },
+    "baked": false
+  },
+  "boss-portrait-keeper": {
+    "file": "boss-portrait-keeper.png",
+    "cell": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      64
+    ],
+    "facing": "front",
+    "rows": [
+      "portrait"
+    ],
+    "frames": {
+      "portrait": 1
+    },
+    "baked": false
+  },
+  "boss-portrait-matron": {
+    "file": "boss-portrait-matron.png",
+    "cell": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      64
+    ],
+    "facing": "front",
+    "rows": [
+      "portrait"
+    ],
+    "frames": {
+      "portrait": 1
+    },
+    "baked": false
+  },
+  "boss-portrait-choir": {
+    "file": "boss-portrait-choir.png",
+    "cell": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      64
+    ],
+    "facing": "front",
+    "rows": [
+      "portrait"
+    ],
+    "frames": {
+      "portrait": 1
+    },
+    "baked": false
+  },
+  "title-scene": {
+    "file": "title-scene.png",
+    "cell": [
+      800,
+      448
+    ],
+    "anchor": [
+      400,
+      224
+    ],
+    "facing": "front",
+    "rows": [
+      "plate"
+    ],
+    "frames": {
+      "plate": 1
+    },
+    "baked": false
+  },
+  "barbel": {
+    "file": "barbel.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "harrier": {
+    "file": "harrier.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "snapjaw": {
+    "file": "snapjaw.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "bellows": {
+    "file": "bellows.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  },
+  "shellDrake": {
+    "file": "shellDrake.png",
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      58
+    ],
+    "facing": "right",
+    "rows": [
+      "idle",
+      "walk",
+      "telegraph",
+      "active",
+      "recover",
+      "death",
+      "hop",
+      "land"
+    ],
+    "frames": {
+      "idle": 12,
+      "walk": 12,
+      "telegraph": 12,
+      "active": 12,
+      "recover": 12,
+      "death": 12,
+      "hop": 12,
+      "land": 12
+    },
+    "baked": true
+  }
+}

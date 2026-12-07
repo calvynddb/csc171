@@ -1,0 +1,285 @@
+You are the sprite animator for a 2D pixel-art action game set in a drowned bell-tower. This whole message is your work order. Do not explain it, summarise it or ask questions about it. Start generating CHARACTER 1 now.
+
+Use image generation for all art, never code-drawn art. The attached image is the approved hero. It is the STYLE reference for everything: rendering, outline weight, shading, palette mood. Copy its style, not its design.
+
+ORDER OF WORK
+For each character: make one MASTER image (idle pose), then every animation using that master as the character reference, then give one ZIP. Then stop. When I reply "next", do the next character.
+
+STYLE
+- Detailed hand-crafted pixel art: big clean pixel clusters, crisp square pixels, no blur, no anti-aliasing, bold dark outline, 3 to 4 hard-edged tones per material, light from upper left, limited palette.
+- Compact, chunky, solid anatomy like the hero. Humanoids are about 4 heads tall. Not a bobblehead, not a mascot, not thin, not a stiff mannequin.
+- Three-quarter view facing RIGHT.
+- Flat solid magenta #ff00ff background. No ground line, shadow, speed lines, dust, effects, text, numbers, grid lines or borders.
+
+FRAMES: SMALL CANVAS, 16 PER ANIMATION
+- Every animation is exactly 16 frames. The game plays 12; the other 4 are spares. Never fewer than 12.
+- Draw each animation as ONE image of 1024x1024 pixels: a grid of 4 columns and 4 rows, 16 equal cells of 256x256, read left to right, top to bottom.
+- Keep the figure small in its cell: normal enemies about 150 pixels tall, tiny ones about 90, large ones and bosses about 200. Leave empty margin. Nothing may cross into another cell or be cropped.
+- All 16 frames must be different. No duplicated frames. Each frame moves a little from the one before.
+
+MOTION
+- Anticipation, ease in and ease out (small changes near held poses, large changes mid-action), arcs, one stretched or squashed frame at peak speed, overshoot, follow-through, settle.
+- Loose parts (cloth, chains, bells, tails, whiskers) lag behind the body and settle last.
+- Loops join: frame 16 flows into frame 1.
+
+CONSISTENCY (most important)
+- Same design, colours, proportions and size in all 16 cells and in every animation of that character.
+- Feet on the same height in every cell, torso centred at the same place in every cell. Animate in place. Only jumps and falls leave the ground.
+- Check all 16 cells against the master before delivering. Redo the sheet if any cell drifts.
+
+DELIVERY
+ZIP named <id>.zip containing <id>/master.png, <id>/<animation>.png (the 4x4 sheet for each animation) and <id>/manifest.json listing each animation's loop (true/false) and, for "active", the "hitFrame" number.
+
+=== CHARACTER 1: "warden" ===
+(size in game: large).
+Design: the Warden, a drowned gaoler in heavy barnacle-crusted slate-grey plate armour, a domed helmet with one narrow visor slit glowing green, a rust leather strap across the chest, a tower shield made from a cracked iron-banded wooden door with a big brass ring handle held in front, and a short iron club in the other hand.
+Movement personality: ponderous; every step sinks, the shield has inertia, chains rattle late
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: door shield raised high overhead in both hands, body arched back, visor blazing green.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: shield slammed down into the ground in front, body lunging forward.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: collapsed on its side, shield fallen flat beside it, visor dark.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 2: "mudskipper" ===
+(size in game: small).
+Design: the Mudskipper, a predatory mudfish walking on two thick muscular fin-arms, a wide flat head with two bulging glowing green eyes on top, a wide frowning mouth, a ridged dorsal fin, a thick curled tail, wet mottled mud-brown skin and a pale belly.
+Movement personality: twitchy; snaps between poses with few in-betweens, the tail whips through after every move
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: coiled back on the tail, head raised, mouth opening, eyes flared.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: leaping forward fully stretched, mouth wide open, fins swept back.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: belly-up and still, eyes dark.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 3: "caster" ===
+(size in game: medium).
+Design: the Caster, a drowned hierophant in a heavy deep-violet robe with a tall pointed cowl, a black void face with two pale violet eye-lights, tarnished brass chain belt and shoulder clasps, ragged robe hem, thin grey hands with long fingers, one hand raised with violet light at the fingertips.
+Movement personality: floaty and gliding; the hands lead, the robe hem lags heavily, motion is smooth like a sine wave
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: both arms drawn back over the shoulder, a violet orb forming in the palm.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: arm thrust forward, palm open, the orb just released at the fingertips, robe flaring back.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: an empty robe crumpled on the ground with the brass belt on top.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 4: "lamprey" ===
+(size in game: small).
+Design: the Lamprey, a thick muscular eel rearing upright in an S-curve like a cobra, its tail coiled on the ground, a round sucker mouth ringed with pale bone teeth, small dark eyes, gill holes along the neck, slick teal-grey skin with wet highlights and a pale underside.
+Movement personality: whip-like; every move is an S-wave travelling from the head down to the tail
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: coiled tight and low, head pulled far back, sucker mouth wide open.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: body launched straight out to the right, mouth open, tail trailing.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: lying in a loose limp spiral.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 5: "acolyte" ===
+(size in game: medium).
+Design: the Acolyte, a stooped bell-cult servant in a heavy bone-white and ochre robe with a stiff high collar, a smooth pale ceramic mask with no mouth on a bald head, a rope belt with three tiny brass bells, bare grey feet, and a brass censer swinging on a chain from one hand, glowing warm pale yellow with pale smoke.
+Movement personality: a shuffling sway; the censer pendulum is the main secondary motion and always lags and overshoots
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: the censer swung high overhead, body arched back, glow brighter.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: the censer held out at arm's length with a ring of pale yellow smoke puffing out.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: face-down, mask cracked, the censer tipped over beside it, glow out.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 6: "diver" ===
+(size in game: medium).
+Design: the Diver, a drowned salvage diver in a heavy deep-blue canvas diving suit, a big round brass helmet with one front porthole glowing cyan and bolted side windows, brass collar bolts, a rusty air hose to a small back tank, holding a long harpoon gun with a clearly barbed tip.
+Movement personality: deliberate and stiff; heavy boots, a big recoil, and the air hose sways late
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: kneeling on one knee, the harpoon gun at the shoulder aimed right, porthole glowing brighter.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: firing, the gun kicked up, the barrel empty, body rocked back.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: lying on its back, porthole dark, the gun beside it.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 7: "siltMortar" ===
+(size in game: medium).
+Design: the Silt Mortar, a squat living mound of packed river silt and stacked stones with a short wide rusted iron mortar tube set into its top, angled up to the right. Two small glowing green eyes in the front, gill slits on the sides, pale shells stuck to it, and thick root-like legs gripping the ground.
+Movement personality: a sloshing mass; squash and stretch, a slow build then a violent pop.
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: it never moves. Make it a restless sloshing shuffle on the spot.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: the mound squashed low, the tube tilted steeply up, a dull amber glow inside the tube mouth.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: the mound jolted up, the tube recoiled, a grey-brown puff of silt smoke at the mouth.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: a flat spread pile of silt and stones with the rusty tube lying on its side.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 8: "mirrorCrab" ===
+(size in game: medium, wide).
+Design: the Mirror Crab, a wide heavy crab whose back is one big polished slab of dark mirror-stone with a sharp pale diagonal reflection streak across it. Two thick claws firmly attached and raised, the right claw bigger. Six jointed slate-grey legs with teal joints, and small stalked eyes with green points.
+Movement personality: a sideways scuttle with staccato leg ripples; the shell stays level and stable; the claw snaps
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: claws pulled in, the mirror shell tilted up with the streak flaring bright.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: the big claw snapped forward to the right, fully open.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: flipped on its back, legs curled, mirror cracked.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 9: "netWeaver" ===
+(size in game: medium).
+Design: the Net Weaver, a spider crab with six sturdy jointed legs, a spiny dusty-rose shell, small glowing green eye points, and two strong front arms holding a bundled fishing net of pale bone-coloured cord with brass float weights.
+Movement personality: eerie and tall; the legs ripple in sequence, the body rises and falls, the net drapes with lag
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: reared back on its hind legs, the net swung high behind it.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: lunging forward, the net flung out to the right as a wide open mesh.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: flat on the ground, legs curled in, the net tangled over it.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 10: "swarmling" ===
+(size in game: tiny, very simple shapes).
+Design: the Swarmling, a small fish-grub with a dark green back, a glowing pale green underside and tail tip, two tiny dark eyes, a short mouth of needle teeth, and two little fins it skitters on. No red at all.
+Movement personality: frantic; constant wiggle, snap poses, very simple shapes
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: curled back, mouth open, glow brighter.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: lunged straight right, fully stretched.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: belly-up, glow out.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 11: "barbel" ===
+(size in game: small).
+Design: the Barbel, a heavy armoured catfish walking on four short thick lizard legs, a broad flat head with four long drooping whiskers, a wide lipped mouth, small glowing green eyes, bony plates down the back, slate-teal skin and a pale belly.
+Movement personality: a bulldog swagger; low-slung shoulders roll, and the whiskers lag heavily and whip
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: reared up on its back legs, mouth open, whiskers flared.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: slammed forward head-first, mouth wide.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: belly-up, whiskers limp, eyes dark.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 12: "harrier" ===
+(size in game: medium).
+Design: the Harrier, a hovering spined pufferfish held up by four beating teal fins drawn as clear fan shapes, a body covered in long sharp bone-white spines, a small hard beak, two narrow glowing green eyes, violet-slate skin (not bright blue) and a paler belly. It floats above the ground.
+Movement personality: a hovering bob; the fins flap in a cycle, and inflation is the big squash and stretch
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: puffed up bigger with every spine standing straight out, eyes flared.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: deflating with a jolt, several spines missing from the right side, body tilted back.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: lying deflated, spines flat, eyes dark.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 13: "snapjaw" ===
+(size in game: medium, long).
+Design: the Snapjaw, a low river predator with a crocodile-like snout as long as half its body, lined with an uneven row of bone-white teeth, small glowing green eyes on heavy brows, four thick clawed legs splayed wide, a ridged armoured back, and mud-tan hide with darker bands and a pale throat. No pink, no red.
+Movement personality: patient and low; dead still, then sudden; the jaw carries the motion and the tail counterbalances
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: jaws gaping wide open, body pulled back low, back legs coiled.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: lunged fully forward, jaws slammed shut, body stretched long.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: belly-up, jaw hanging open, eyes dark.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 14: "bellows" ===
+(size in game: medium).
+Design: the Bellows, a hulking toad-like creature whose whole back is a living leather bellows with brass ribs, a wide head with a long brass-ringed nozzle snout pointing right, small glowing green eyes, thick front legs, warty slate-green skin and a pale belly.
+Movement personality: breathing rhythm drives everything; the bellows inflate and deflate and the belly wobbles
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: bellows fully inflated and tall, leaning back, nozzle raised.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: bellows crushed flat, nozzle thrust forward, a round pale grey puff at the tip.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: on its side, the bellows torn and empty, eyes dark.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 15: "shellDrake" ===
+(size in game: large).
+Design: the Shell Drake, a massive old river turtle with a domed barnacle-crusted slate shell, three short rusted iron chimneys growing from the shell, a beaked head with small glowing green eyes on a thick wrinkled neck, four elephant-like legs, and olive-grey skin.
+Movement personality: glacial and heavy; the head telescopes in and out, the chimneys puff
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: head pulled into the shell, legs braced, chimneys glowing dull amber inside.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: shell jolted down, a dark grey smoke puff from each chimney.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: shell cracked and flat on the ground, head out and still, one chimney broken off.
+- hop: it leaps into the room. Frames 1-4 crouch, 5-8 launch and stretch, 9-12 apex, 13-16 falling.
+- land: frames 1-3 touch down, 4-7 deep squash, 8-12 rebound past standing, 13-16 settle to the idle pose.
+
+=== CHARACTER 16: "keeper" ===
+(size in game: boss, huge).
+Design: the Bell Keeper, a giant whose torso IS a huge cracked bronze church bell flaring wide at the hem, with teal verdigris in the cracks. From the bell's crown rises a small hooded head with two glowing green eyes under a little stone belfry roof. Long arms in dark chain-mail and slate cloth swing a long-handled iron hammer with a big block head. Armoured legs stand under the bell hem, and a heavy iron clapper hangs between them.
+Movement personality: titanic weight; long anticipation, delayed follow-through of the bell sway and clapper
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: hammer raised high overhead in both hands, bell tilted back, eyes blazing.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: hammer slammed into the ground in front, body bent forward, stone chips at the hammer head.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: fallen to its knees, the bell split down the middle, hammer dropped, eyes dark.
+
+=== CHARACTER 17: "matron" ===
+(size in game: boss, huge).
+Design: the Matron, a towering drowned abbess in a heavy dripping deep-violet gown with a tall dark veil, a narrow pale grey face with closed eyes glowing faint green under the lids, and a high brass collar. She has four arms: the upper pair grips a crooked driftwood staff topped with a caged glowing violet orb; the lower pair is folded in prayer at the waist. Kelp strands and tiny brass bells hang from the sleeves.
+Movement personality: regal and floating; the gown ripples from the bottom up, the four arms move in staggered sequence 1 frame apart
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: staff raised high, lower arms spread with glowing violet palms, eyes open and glowing green.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: staff swept forward, the orb flaring, three small violet orbs leaving it in a fan.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: the gown collapsed in a heap, veil across it, staff broken, orb dark.
+
+=== CHARACTER 18: "choir" ===
+(size in game: boss, huge).
+Design: the Choir, three drowned singers hanging by their wrists from a broken brass bell-yoke beam that rests on two short stone posts. Left: a tall singer. Middle: the leader, with a cracked brass halo. Right: a small hunched singer. They wear tattered slate-blue choir robes with bone-white collars, have pale grey faces, and sing with wide open mouths glowing green. Kelp hangs from the beam.
+Movement personality: pendulum swinging; the three singers move offset in phase (left first, middle 1 frame later, right 2 frames later) and their chests swell as they breathe
+Animations:
+- idle: a loop of breathing and small shifts in that personality.
+- walk: one complete seamless travel cycle, in place. Limbs alternate: one side leads in frames 1-8, the OTHER side leads in frames 9-16.
+- telegraph: the warning before the attack. Ease slowly from idle into this and hold it in the last frames: all three heads thrown back, mouths shut, robes drawn in.
+- active: the attack itself. Explode from the telegraph pose into this, with one stretched smear frame and an overshoot: all three singing at full force, mouths wide and blazing green, robes blown outward, beam shaking.
+- recover: from the end of the attack back to the idle pose, slow and heavy at first, loose parts settling last.
+- death: stagger, collapse, come to rest. Final pose: yoke broken in the middle, all three singers fallen in a heap under it, mouths dark.
+
+=== AFTER THE LAST CHARACTER: "shopkeeper" ===
+A hunched old ferryman-merchant of the drowned tower: wide patched hat, long coat, a huge pack hung with lanterns, jars and small bells, one amber lantern. Master plus one idle animation (small bob, lantern swinging late).
+
+=== LAST: "weapons" (one still image, no animation) ===
+One item sheet for a 2D action game, in detailed hand-crafted pixel art: six separate hand-held weapons in a 3-by-2 grid with wide gaps, each pointing right, each roughly the same length, chunky and readable at small size.
+(1) Echo Horn: a flared brass bell-trumpet with a short grip. (2) Reed Blowpipe: a long bamboo blowpipe with brass bands. (3) Tide Fan: a large folding war fan with seashell-pink paper and dark wood ribs. (4) Brine Lance: a short spear with a wrapped shaft and a glowing teal crystal tip. (5) Silt Mortar: a stubby rusted-iron hand mortar with a wooden stock. (6) Chakram: a steel ring blade with notched teeth and a leather grip.
+Pixel art rules: big clean pixel clusters, crisp square pixels, no blur, bold dark outline, 3 to 4 hard-edged tones per material, light from upper left, limited palette, no bright red. Flat solid magenta #ff00ff background. No hands, no ground, no shadow, no text, no labels, no border.

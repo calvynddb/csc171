@@ -4,3 +4,13 @@ results/
 !/results/
 /results/*
 !/results/strip-layouts.md
+!/results/strip-directors.md
+
+# local tool and session files
+tsconfig.tsbuildinfo
+.claude/settings.local.json
+.claude/worktrees/
+**/production/session-logs/
+production/session-state/
+__pycache__/
+my-game/

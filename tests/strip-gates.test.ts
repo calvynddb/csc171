@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStrip, stepStrip, stripHash, toWorld, chunkAt } from '../src/crawler/strip.ts';
+import { createStrip, stepStrip, stripHash, toWorld, chunkAt, roomPoint } from '../src/crawler/strip.ts';
 import type { StripOptions } from '../src/crawler/strip.ts';
 import { createStripController } from '../src/crawler/stripPlanning.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
@@ -75,7 +75,7 @@ test('controller repeats two fights and an empty shrine offering around inserted
   const controller=createStripController(171,undefined,fake,options), {run}=controller;
   const shrines:number[]=[], bells:number[]=[];
   for(let index=0;index<24;index++) {
-    Object.assign(run.game.player,toWorld(index,{x:400,y:300}));
+    Object.assign(run.game.player,roomPoint(chunkAt(run,index)!,{x:400,y:300}));
     run.game.enemies.forEach(enemy=>{enemy.hp=0;});
     controller.step({});
     const chunk=chunkAt(run,index)!;
@@ -86,10 +86,11 @@ test('controller repeats two fights and an empty shrine offering around inserted
       shrines.push(index);
       assert.deepEqual(chunk.plan.waves,[]);
       assert.deepEqual(chunk.plan.walls,[]);
-      assert.deepEqual(chunk.offers,OFFERS);
+      // The last offering is swapped for a new perk or item in live strip play; the first two are the planner's.
+      assert.deepEqual(chunk.offers!.slice(0,2),OFFERS.slice(0,2));
     }
     if(index===2) {
-      Object.assign(run.game.player,toWorld(2,SHRINE_POINTS[1]));
+      Object.assign(run.game.player,roomPoint(chunkAt(run,2)!,SHRINE_POINTS[1]));
       controller.step({interact:true});
       assert.equal(run.game.player.build!.perks.undertow,1);
       controller.step({}); controller.step({interact:true});
@@ -100,13 +101,13 @@ test('controller repeats two fights and an empty shrine offering around inserted
   assert.deepEqual(bells,[9,19]);
 });
 
-test('tide floods a locked room to 1 HP and submerged pending waves remain admissible', () => {
+test('live tide waits while a room is locked and pending waves remain admissible', () => {
   const run=strip([entry,{...entry,trigger:'time',at:80}],{tide:true});
   run.game.enemies[0].stun=1e6;
   Object.assign(run.game.player,{x:400,y:350});
   for(let tick=0;tick<1800;tick++) stepStrip(run,{});
-  assert.ok(run.tideY<0,String(run.tideY));
-  assert.equal(run.game.player.hp,1);
+  assert.equal(run.tideY,578);
+  assert.equal(run.game.player.hp,100);
   assert.equal(run.chunks[0].gateOpen,false);
   run.game.enemies[0].hp=0;
   stepStrip(run,{});

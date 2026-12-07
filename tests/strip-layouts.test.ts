@@ -1,16 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ENTRY, EXIT, HEIGHT, WIDTH, layout, legalRoom, predictorFeatures } from '../src/crawler/planner.ts';
+import { ENTRY, EXIT, HEIGHT, WIDTH, layout, legalRoom, predictorFeatures, stageStripWaves } from '../src/crawler/planner.ts';
 import type { Planner, Rect, RoomPlan, Shell } from '../src/crawler/planner.ts';
 import { CHAMBER_WALLS, SHRINE_POINTS } from '../src/crawler/simulation.ts';
-import { BELL_ORIGIN, LEGACY_OPTIONS, STRIP_WALL, stripHash, toWorld } from '../src/crawler/strip.ts';
+import { BELL_ORIGIN, LEGACY_OPTIONS, STRIP_WALL, stripHash, roomPoint } from '../src/crawler/strip.ts';
 import { generateStripLayout, measureStripLayout, validateStripLayout } from '../src/crawler/stripLayouts.ts';
 import { createStripController, planInWorker } from '../src/crawler/stripPlanning.ts';
 import type { PlanWorker } from '../src/crawler/stripPlanning.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
+import { stripFightDepth } from '../src/crawler/difficulty.ts';
 
 const options = {...LEGACY_OPTIONS,gated:true};
 const seed = 171;
+
+/** Planner assertions use the authored 448-high coordinates, before the live middle band is inserted. */
+function authored(room:RoomPlan):RoomPlan {
+  const delta=(room.h??HEIGHT)-HEIGHT;
+  const restore=<T extends {y:number}>(point:T):T=>({...point,y:point.y-(point.y>=HEIGHT/2+delta?delta:0)});
+  const {h,...plan}=room;
+  return {...plan,walls:room.walls.map(restore),waves:room.waves.map(wave=>({...wave,spawns:wave.spawns.map(restore),altPads:wave.altPads.map(restore)}))};
+}
 
 test('fixed-shell fallbacks connect both open gates and all usable sockets', () => {
   const shells:Shell[] = ['elbow','court','market','cistern','belfryStair'];
@@ -48,12 +57,12 @@ test('opening layouts are deterministic, keep encounter pads, and replay from re
   assert.deepEqual(controller.initial,repeat.initial);
   let changed = 0;
   for (const {index,plan} of controller.initial.slice(0,2)) {
-    const base = fixed!.rooms[index];
-    assert.deepEqual(plan.waves,base.waves);
+    const base = fixed!.rooms[index], local=authored(plan);
+    assert.deepEqual(local.waves,stageStripWaves(base,controller.run.game.player.build!,stripFightDepth(index)).waves);
     assert.ok(validateStripLayout(plan));
-    assert.ok(legalRoom(plan,controller.run.game.player.build!));
-    assert.ok(measureStripLayout(plan).score<=measureStripLayout(base).score);
-    changed += Number(JSON.stringify(plan.walls)!==JSON.stringify(base.walls));
+    assert.ok(legalRoom(local,controller.run.game.player.build!,true));
+    assert.ok(measureStripLayout({...base,walls:local.walls}).score<=measureStripLayout(base).score);
+    changed += Number(JSON.stringify(local.walls)!==JSON.stringify(base.walls));
   }
   assert.ok(changed>0);
   for (let tick=0;tick<120;tick++) controller.step({});
@@ -72,14 +81,15 @@ test('gated lookahead commits the worker-generated geometry and restamps predict
   controller.step({});
   assert.equal(jobs.length,1);
   assert.equal(jobs[0].strip?.index,3);
-  Object.assign(run.game.player,toWorld(1,ENTRY));
+  Object.assign(run.game.player,roomPoint(run.chunks[1],ENTRY));
   controller.step({});
   assert.equal(run.chunks.length,3);
 
   const job = jobs[0], reply = planInWorker(job), commit = reply.commit!;
   const base = reply.plan.rooms[0];
-  assert.deepEqual(commit.plan.walls,generateStripLayout(base,parseInt(reply.key,16)^3,job.req.build).walls);
-  assert.deepEqual(commit.plan.features,predictorFeatures(commit.plan,job.req));
+  assert.deepEqual(authored(commit.plan).walls,generateStripLayout(base,parseInt(reply.key,16)^3,job.req.build).walls);
+  assert.deepEqual(commit.plan.features,predictorFeatures(authored(commit.plan),job.req));
+  assert.ok(validateStripLayout(commit.plan));
   mock.onmessage!({data:reply});
   controller.step({});
   assert.deepEqual(run.chunks[3].plan,commit.plan);
