@@ -22,7 +22,7 @@ test('cold start scales only live strip budgets, preserving room and experiment 
 
 test('live strip cold start rounds before applying existing budget bounds',()=>{
   const req=request();
-  assert.equal(budgetFor({...req,difficulty:2,liveStrip:true,budgetBias:0},0),13);
+  assert.equal(budgetFor({...req,difficulty:2,liveStrip:true,budgetBias:0},0),7);
   assert.equal(budgetFor({...req,difficulty:2,liveStrip:true,depth:20,budgetBias:12},0),40);
   assert.equal(budgetFor({...req,difficulty:2,liveStrip:true,skillAware:true,budgetBias:-3,
     build:{...req.build,perks:{}},profile:{...req.profile,skill:100}},0),1);

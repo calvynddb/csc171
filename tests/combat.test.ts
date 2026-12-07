@@ -161,6 +161,46 @@ test('chakram hits on each pass and cannot be fired while in flight', () => {
   assert.equal(game.projectiles.length,0);
 });
 
+test('tactical mortar aims its landing over cover at the cursor', () => {
+  const game = sandbox('mortar');
+  game.liveKit = game.tacticalKit = true;
+  game.walls = [{x:365,y:130,w:20,h:180}];
+  step(game,{fire:true,aimX:310,aimY:220});
+  const shell = game.projectiles.find(shot => shot.source === 'mortar');
+  assert.ok(shell?.tx !== undefined && shell.ty !== undefined);
+  closeTo(shell.tx,310);
+  closeTo(shell.ty,220);
+});
+
+test('a deliberate Echo bank drops a target that survives a direct hit', () => {
+  for (const bank of [false,true]) {
+    const game = sandbox('echo');
+    game.liveKit = game.tacticalKit = true;
+    game.walls = [{x:570,y:100,w:20,h:240}];
+    game.player.angle = bank ? 0 : Math.PI;
+    const dummy = target(game,'siltMortar',350);
+    WEAPON_FIRE.echo(game,true,false);
+    fly(game,100);
+    if (bank) {
+      assert.equal(dummy.hp,0);
+      assert.ok(game.live.bouncedDamage>0);
+    } else assert.equal(dummy.hp,dummy.maxHp-34);
+  }
+});
+
+test('catching a tactical chakram clears recovery while throwing into a wall does not', () => {
+  for (const blocked of [false,true]) {
+    const game = sandbox('chakram');
+    game.liveKit = game.tacticalKit = true;
+    if (blocked) game.walls = [{x:350,y:140,w:25,h:160}];
+    step(game,{fire:true,aimX:210,aimY:220});
+    for (let tick=0; tick<82; tick++) step(game,{});
+    assert.equal(game.projectiles.length,0);
+    if (blocked) assert.ok(game.player.shotCooldown>0);
+    else assert.equal(game.player.shotCooldown,0);
+  }
+});
+
 test('mirror crab warns before returning half damage, and its rear takes a reed shot', () => {
   const game = sandbox();
   const crab = target(game,'mirrorCrab',380);

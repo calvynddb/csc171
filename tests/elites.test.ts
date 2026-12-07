@@ -17,7 +17,7 @@ function request(habit:Tactic='close',extra:Partial<PlanRequest>={}):PlanRequest
   if (habit==='close' || habit==='far') profile.range={close:habit==='close'?1:0,mid:0,far:habit==='far'?1:0};
   if (habit==='dodge') profile.dodgesPerMin=20;
   if (habit==='sustain') profile.fireShare=1;
-  return {seed:171,runId:1,revision:3,depth:2,difficulty:2,liveStrip:true,elites:true,
+  return {seed:171,runId:1,revision:4,depth:2,difficulty:2,liveStrip:true,elites:true,
     build:{weapon:'reed',perks:{},item:null,maxHp:100},profile,frozen:[null,null,null],adaptiveBudget:false,budgetBias:0,...extra};
 }
 const spawns=(room:RoomPlan) => room.waves.flatMap(wave=>wave.spawns);
@@ -57,7 +57,7 @@ test('all weapon openings survive promotion and the room budget is unchanged',()
   }
 });
 
-test('promotion requires the live gate, two observed rooms, and a supported top habit',()=>{
+test('promotion requires the live gate, completed introductions, two observed rooms, and a supported top habit',()=>{
   const req=request(),absent={...req}; delete absent.elites;
   for (const gated of [absent,{...req,profile:{...req.profile,rooms:1}},{...req,experiment:true},
     {...req,difficulty:undefined},{...req,liveStrip:undefined},{...req,freezeMoves:true},{...req,noCounters:true},request('far')] as PlanRequest[]) {
@@ -65,7 +65,7 @@ test('promotion requires the live gate, two observed rooms, and a supported top 
   }
   const initial=planRules(request('close',{revision:0}));
   assert.equal(hunters(initial.rooms[0]).length,0);
-  assert.equal(hunters(initial.rooms[1]).length,1);
+  assert.equal(hunters(initial.rooms[1]).length,0);
   const threshold=request(); threshold.profile.rooms=2;
   assert.ok(planRules(threshold).rooms.every(room=>hunters(room).length===1));
 });

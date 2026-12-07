@@ -52,6 +52,8 @@ import * as splash from './fx/water/splash.js';
 // @ts-ignore
 import * as ripples from './fx/water/ripples.js';
 // @ts-ignore
+import * as waterBubbles from 'pixelfx/fx/water/bubbles';
+// @ts-ignore
 import * as geyser from './fx/water/geyser.js';
 // @ts-ignore
 import * as waterJet from './fx/water/water-jet.js';
@@ -117,7 +119,9 @@ import * as spellCharge from './fx/arcane/spell-charge.js';
 import { createFx as coreCreateFx, createFrame, composite } from './core/index.js';
 export type PixelFxModule = any;
 export interface PixelFx { update(dt:number):void; draw(frame:any,layer?:'back'|'front'):void; stop():void; done():boolean; t:number }
-export const PFX = { hitSpark, critHit, bluntHit, ricochet, parry, shieldBlock, groundSlam, hitFlash, mortarBurst, smokeBomb, poof, shatterDeath, disintegrate, soulRise, summonRise, burning, poisoned, frozen, slowed, stunned, bleeding, haste, rage, splash, ripples, geyser, waterJet, whirlpool, waveCrash, drip, collectBurst, heartPickup, lootBeam, powerStar, potion, damageNumber, critNumber, comboCounter, levelUp, heal, divineShield, blessing, torch, brazier, candle, sparkArc, chainLightning, spearSweep, swordSlash, thrust, muzzlePistol, muzzleShotgun, muzzleSmg, bulletTracer, energyDisc, spellCharge } as const;
+// Use the upstream particles over our own baked water and vent layers.
+const bubbles = {meta:waterBubbles.meta,draw:waterBubbles.draw};
+export const PFX = { hitSpark, critHit, bluntHit, ricochet, parry, shieldBlock, groundSlam, hitFlash, mortarBurst, smokeBomb, poof, shatterDeath, disintegrate, soulRise, summonRise, burning, poisoned, frozen, slowed, stunned, bleeding, haste, rage, splash, ripples, bubbles, geyser, waterJet, whirlpool, waveCrash, drip, collectBurst, heartPickup, lootBeam, powerStar, potion, damageNumber, critNumber, comboCounter, levelUp, heal, divineShield, blessing, torch, brazier, candle, sparkArc, chainLightning, spearSweep, swordSlash, thrust, muzzlePistol, muzzleShotgun, muzzleSmg, bulletTracer, energyDisc, spellCharge } as const;
 export type PixelFxName = keyof typeof PFX;
 /** Start an effect: `spawnPixelFx('hitSpark',{x,y,angle,seed})`. */
 export const createPixelFx = (name:PixelFxName, o:Record<string,unknown>):PixelFx => coreCreateFx(PFX[name] as PixelFxModule, o);

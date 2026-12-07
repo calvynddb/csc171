@@ -14,11 +14,11 @@ const req:PlanRequest={seed:1001,runId:1,revision:0,depth:1,build:{weapon:'reed'
 
 test('strip ramp counts fight rooms while skipping shrines and bosses',()=>{
   assert.deepEqual(Array.from({length:12},(_,i)=>stripFightDepth(i)),[1,2,2,3,4,4,5,6,6,6,7,8]);
-  assert.equal(budgetFor(req,0),11);
-  assert.equal(budgetFor(req,1),13);
-  assert.equal(budgetFor({...req,revision:4},1),14);
-  assert.equal(budgetFor({...req,budgetBias:100},0),40);
-  assert.equal(budgetFor({...req,budgetBias:-100},0),4);
+  assert.equal(budgetFor(req,0),6);
+  assert.equal(budgetFor(req,1),8);
+  assert.equal(budgetFor({...req,revision:4},1),9);
+  assert.equal(budgetFor({...req,budgetBias:100},0),30);
+  assert.equal(budgetFor({...req,budgetBias:-100},0),2);
 });
 
 test('strip target and budget tuning stay behind the live-strip request gate',()=>{

@@ -48,11 +48,11 @@ test('rush is on only in gated live strips, never in rooms or experiments', () =
   assert.equal(createGame(171).rushOn,undefined);
 });
 
-test('a mudskipper that whiffs its lunge casts faster next time', async () => {
+test('a strip-19 mudskipper that whiffs its lunge casts faster next time', async () => {
   const { stepStrip } = await import('../src/crawler/strip.ts');
   const wave = {trigger:'entry' as const,at:0,spawns:[{x:120,y:100,kind:'mudskipper' as const,affix:null}],altPads:[{x:680,y:100}]};
   const room = {shell:'court',cover:1,walls:[],waves:[wave],budget:6,target:0.1,opportunity:'',counters:[],predictedLoss:0.2,score:0,fallback:false};
-  const run = createStrip(171,[0,1,2,3].map(index => ({index,key:'k'+index,plan:index ? {...room,waves:[]} : room})) as never,{tide:false,living:false,memory:null,gated:true});
+  const run = createStrip(171,[0,1,2,3].map(index => ({index,key:'k'+index,plan:index ? {...room,waves:[]} : room})) as never,{tide:false,living:false,memory:null,gated:true},true);
   run.game.cheats.invulnerable = true; // an unhurt player makes every lunge a miss
   const enemy = run.game.enemies[0];
   for (let tick=0;tick<1500 && (enemy.rush?.n ?? 0) < 2;tick++) stepStrip(run,{});
