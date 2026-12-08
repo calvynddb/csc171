@@ -1,5 +1,5 @@
 // The Harrier: hovering spined pufferfish held up by four fan fins.
-import { THREE, TAU, ball, box, cone, group, lerp, mesh, tube } from '../core.js';
+import { THREE, TAU, ball, box, cone, group, lerp, mesh, tube , span } from '../core.js';
 import { ROWS, frame, timeline } from './barbel.js';
 
 const SKIN = ['#211e33', '#3b3756', '#5a547a', '#8680a8'];
@@ -74,10 +74,11 @@ export default {
   id: 'harrier',
   cell: [72, 72],
   foot: [36, 58],
-  rows: ROWS,
+  rows: [...ROWS,'telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2'],
   build,
   pose(m, row, t) {
-    const p = timeline(SPEC, row, t);
+    const second = row.endsWith('Alt2');
+    const p = timeline(SPEC, second || row.endsWith('Alt') ? 'idle' : row, second ? 0 : t);
     // One-shot rows keep the fins beating on top of the pose.
     if (row === 'hop' || row === 'land' || row === 'recover') p.flap = Math.sin(t * TAU * 2);
     if (row === 'land') p.lift -= p.sq * 14;
@@ -92,7 +93,33 @@ export default {
       g.scale.setScalar(lerp(1, 0.75, p.flat) * (p.puff > 1.15 ? 1.06 : 1));
       g.visible = !(shed && p.shed > 0.5);
     }
-    for (const { swing, back } of m.fins) swing.rotation.z = lerp(p.flap * (back ? -1 : 1) * p.flapAmp, -0.15, p.droop);
+    for (const { swing, back } of m.fins) swing.rotation.set(0, 0, lerp(p.flap * (back ? -1 : 1) * p.flapAmp, -0.15, p.droop));
     m.grounded = [m.core];
+    // Hood-to-star: gather the fins in front while the spines nest; expand at once.
+    if (second) {
+      const fold = row === 'telegraphAlt2' ? span(t, 0, .75) : row === 'activeAlt2' ? 1 - span(t, 0, .29) : 0;
+      const pop = row === 'activeAlt2' ? span(t, .04, .29) * (1 - .46 * span(t, .34, 1))
+        : row === 'recoverAlt2' ? .54 * (1 - span(t, .04, .9)) : 0;
+      m.lift = HOVER + 4.3 * fold - 3.9 * pop;
+      m.body.rotation.x = -.4 * fold + .18 * pop;
+      m.body.scale.set(1 - .22 * fold + .2 * pop, 1 + .22 * fold - .075 * pop, 1 - .16 * fold + .12 * pop);
+      m.fins.forEach(({ swing, back }, i) => {
+        // The hinge is mirrored, so local yaw gathers both fans where the beak points.
+        const side = i % 2 ? -1 : 1;
+        swing.rotation.set(0, side * (.66 * fold - .34 * pop) * (back ? .7 : 1),
+          -.69 * fold + (back ? -.69 : .92) * pop);
+      });
+      for (const { g } of m.spines) g.scale.multiplyScalar(1 - .35 * fold + .24 * pop);
+    }
+    // Wing shear: one flank folds while the opposite fin pair cuts down and across.
+    if(row.endsWith('Alt')) {
+      const k=row==='telegraphAlt'?-span(t,0,.72):row==='activeAlt'?-1+2.05*span(t,0,.32)-.27*span(t,.55,1):.78*(1-span(t,0,.88));
+      const brace=row==='recoverAlt'?1-span(t,0,.9):row==='telegraphAlt'?span(t,0,.72):1;
+      m.body.rotation.set(.18*brace,-.22*k,-.62*k);
+      m.body.scale.set(1+.07*brace,1-.16*brace,1+.09*brace);
+      m.fins.forEach(({swing,back},i)=>{
+        swing.rotation.set((i%2?-1:1)*.12*k,0,(i%2?-.98:.48)*k*(back?.73:1));
+      });
+    }
   },
 };

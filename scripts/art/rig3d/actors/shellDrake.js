@@ -1,5 +1,5 @@
 // The Shell Drake: huge old river turtle with a barnacled dome and three iron chimneys.
-import { THREE, TAU, ball, box, cone, glow, group, lerp, mesh, ramp, ring, tube } from '../core.js';
+import { THREE, TAU, ball, box, cone, glow, group, lerp, mesh, ramp, ring, span, tube } from '../core.js';
 import { ROWS, frame, timeline } from './barbel.js';
 
 const SKIN = ['#2a2c1d', '#4b5033', '#71784c', '#9ea36e'];
@@ -85,10 +85,13 @@ export default {
   id: 'shellDrake',
   cell: [96, 96],
   foot: [48, 68],
-  rows: ROWS,
+  rows: [...ROWS,'telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2'],
   build,
   pose(m, row, t) {
-    const p = timeline(SPEC, row, t);
+    const alt2=row.endsWith('Alt2');
+    const alt=row.endsWith('Alt');
+    if(alt) row=row.slice(0,-3);
+    const p = timeline(SPEC, alt2 ? '' : row, t);
     frame(m, p);
     if (row === 'hop') p.out = lerp(1, 0.4, p.air);
     const roll = Math.sin(p.phase) * p.step;
@@ -97,6 +100,7 @@ export default {
     m.shell.scale.set(2 - p.flat > 1.2 ? 1.14 : 1, p.flat, 1);
     m.head.position.set(0, -1 - p.nod * 4, lerp(2, 22, p.out));
     m.head.rotation.set(p.nod, roll * 0.12, 0);
+    m.head.scale.set(1,1,1);
     m.tail.position.z = lerp(-21, -27, p.out);
     for (const c of m.chimneys) {
       c.mouth.material = p.heat > 0.4 ? glow('#e0a640') : ramp(['#05070a', '#05070a', '#0a0d12', '#10141c']);
@@ -117,7 +121,36 @@ export default {
       const front = i < 2, s = i % 2 ? -1 : 1, q = p.phase + (i === 0 || i === 3 ? 0 : Math.PI);
       g.rotation.set(-Math.sin(q) * 0.4 * p.step + (front ? -p.air * 0.6 : p.air * 0.6), 0, s * (p.brace * 0.28 + p.air * 0.2));
       g.position.y = 15 - Math.min(p.drop, 7) + Math.max(0, Math.cos(q)) * 4 * p.step;
+      g.position.x = s*18; g.position.z = front?13:-13;
     });
+    if(alt){
+      const a=span(t,0,.75),f=span(t,.04,.36),r=1-span(t,.10,.92);
+      const tuck=row==='telegraph'?a:row==='active'?1-.53*f:.47*r;
+      const roll=row==='telegraph'?-.25*a:row==='active'?lerp(-.25,.48,f):.48*r;
+      m.head.position.z=lerp(m.head.position.z,4,tuck);m.head.rotation.x+=tuck*.45;m.tail.position.z+=9*tuck;
+      m.body.rotation.z+=roll;m.body.rotation.y+=roll*.34;m.body.position.y-=tuck*3.8;m.shell.scale.x*=1+tuck*.12;
+      for(const [i,leg] of m.legs.entries())leg.rotation.x+=(i<2?-1:1)*tuck*.45;
+    }
+    // Chimney trident: hide the extremities, tip the dome back, then thrust
+    // head and both forelegs through the front together.
+    if(alt2){
+      const release=span(t,.03,.27), settle=span(t,.34,.86);
+      const u=row==='telegraphAlt2'?span(t,0,.73):row==='activeAlt2'?1-release:0;
+      const v=row==='activeAlt2'?release*(1-.42*settle):row==='recoverAlt2'?.58*(1-span(t,0,.94)):0;
+      m.head.position.set(0,-1-6*u+4*v,22-22*u+11*v);
+      m.head.rotation.set(.48*u-.45*v,0,0);
+      m.head.scale.z=1+.28*v;
+      m.tail.position.z=-27+12*u;
+      m.body.rotation.x=-.31*u+.21*v;
+      m.body.position.y=15-4*u+3*v;
+      m.shell.scale.set(1+.10*u,1-.10*u,1);
+      m.legs.forEach((leg,i)=>{
+        const s=i%2?-1:1, front=i<2;
+        leg.position.set(s*(18-7*u+3*v),15-4*u+(front?4*v:0),(front?13:-13)*(1-.6*u)+(front?6*v:0));
+        leg.rotation.set(front?.74*u-1.04*v:-.38*u+.32*v,0,s*(.24*u+.22*v));
+      });
+      for (const c of m.chimneys) c.g.rotation.x+=.42*u-.34*v;
+    }
     if (row !== 'death') m.grounded = m.legs;
   },
 };

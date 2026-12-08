@@ -69,6 +69,7 @@ function set(m, { sq = 0, tilt = 0.6, lean = 0, charge = 0, recoil = 0, puff = 0
   }
   m.barrel.position.set(-lean * 22, m.mound.position.y + 22 * m.mound.scale.y - recoil * 6, flat * 10);
   m.barrel.rotation.set(tilt, 0, 0);
+  m.barrel.scale.set(1,1,1);
   m.bore.material = glow(charge > 0.7 ? '#ffd870' : charge > 0.2 ? '#b08430' : '#05070a');
   m.bore.scale.setScalar(1 + charge * 0.18);
   m.root.updateMatrixWorld(true);
@@ -81,6 +82,23 @@ function set(m, { sq = 0, tilt = 0.6, lean = 0, charge = 0, recoil = 0, puff = 0
   }
   m.grounded = [...m.roots, m.mound];
   for (const r of m.roots) r.visible = flat < 0.8;
+}
+
+// Breathing chamber: grow wide above planted roots, swallow the tube, then telescope and vent.
+function chamber(m, air, vent, sag) {
+  set(m,{sq:.18*vent+.13*sag, tilt:.60-.45*air+.33*vent, charge:air,
+    recoil:.20*sag, puff:.50*vent+.86*sag});
+  m.mound.scale.x+=.32*air;
+  m.mound.scale.z+=.25*air;
+  m.mound.scale.y+=.10*air;
+  m.barrel.position.y+=-9*air+9*vent-3*sag;
+  m.barrel.scale.set(1+.16*vent,1-.17*air+.26*vent,1+.16*vent);
+  m.bore.scale.setScalar(1+.27*air+.42*vent);
+  // Barrel geometry moved after the rest rig; re-anchor the smoke to the extended muzzle.
+  m.root.updateMatrixWorld(true);
+  const mouth=m.root.worldToLocal(m.barrel.localToWorld(new THREE.Vector3(0,20,0)));
+  m.smoke.forEach(p=>{ const q=.50*vent+.86*sag; p.position.copy(mouth).addScaledVector(p.userData.off,.3+.8*q); p.position.y+=2*q; });
+  m.roots.forEach((r,i)=>{ r.rotation.x=(i%2?.16:-.22)*air-(i%2?.12:-.16)*vent; r.scale.x+=.17*air; });
 }
 
 const POSES = {
@@ -120,13 +138,38 @@ const POSES = {
     const q = span(t, 0, 0.35) * (1 - span(t, 0.35, 0.65)), r = span(t, 0.4, 0.65) * (1 - span(t, 0.65, 1));
     set(m, { sq: q * 0.35 - r * 0.14, tilt: 0.6 + q * 0.3 - r * 0.15 });
   },
+  // Three alternating roots plant while the barrel shoulders a sideways recoil.
+  telegraphAlt(m,t) {
+    const k=span(t,0,.78);
+    set(m,{sq:.19*k,charge:k,lean:-.18*k,tilt:.6-.28*k});
+    m.roots.forEach((r,i)=>{r.rotation.x=(i%2?.05:-.17)*k;r.position.y=i%2?0:1.5*k;});
+    m.barrel.rotation.z=.24*k;
+  },
+  activeAlt(m,t) {
+    const release=span(t,0,.16), hit=Math.sin(span(t,.06,.76)*Math.PI);
+    set(m,{sq:.2*(1-release)+.06*hit,lean:-.18+.44*release-.21*span(t,.4,1),tilt:.32+.27*release,recoil:hit,charge:1-span(t,.09,.32),puff:span(t,.09,1)*.85});
+    m.roots.forEach((r,i)=>{r.rotation.x=(i%2?-.2*hit:.12*release);r.position.y=i%2?2.5*hit:0;});
+    m.barrel.rotation.z=.24-.48*release+.19*span(t,.43,1);
+  },
+  recoverAlt(m,t) {
+    const a=1-span(t,0,.9), rock=Math.sin(t*TAU*1.25)*a;
+    set(m,{sq:.11*rock,lean:.05*a+.12*rock,tilt:.6-.01*a,puff:t<.35?.85+t*.35:0});
+    m.roots.forEach((r,i)=>{r.rotation.x=(i%2?-.08:.12)*a;r.position.y=i%2?1.6*Math.max(0,rock):0;});
+    m.barrel.rotation.z=-.05*a-.12*rock;
+  },
+  telegraphAlt2(m,t) { chamber(m,span(t,0,.72),0,0); },
+  activeAlt2(m,t) {
+    const fire=span(t,.04,.28), settle=span(t,.33,.87);
+    chamber(m,1-fire,fire*(1-settle),.80*settle);
+  },
+  recoverAlt2(m,t) { chamber(m,0,0,.80*(1-span(t,0,.9))); },
 };
 
 export default {
   id: 'siltMortar',
   cell: [80, 80],
   foot: [40, 56],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land'],
+  rows: Object.keys(POSES),
   build,
   pose(m, row, t) { POSES[row](m, t); },
 };

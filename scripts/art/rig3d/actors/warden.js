@@ -2,6 +2,8 @@
 import { THREE, TAU, ball, box, ease, group, mesh, ring, span, tube } from '../core.js';
 
 const IRON = ['#171b24', '#2a3140', '#444e60', '#69768a'];
+// Barnacles sit close to the plate's value so they read as texture, not speckle noise.
+const BARNACLE = ['#2f3540', '#4f5866', '#727a84', '#8f948f'];
 
 function build() {
   const root = new THREE.Group();
@@ -17,7 +19,7 @@ function build() {
   const torso = group(hips, 0, 4, 0);
   mesh(torso, tube(15, 10, 22), ['#2c3444', '#505c74', '#7c8ca4', '#bccadc'], 0, 11, 0).scale.z = 0.76;
   mesh(torso, box(4.5, 30, 2), 'rust', 0, 11, 10.4).rotation.z = 0.7;
-  for (const [x, y, z, r] of [[-9, 17, 8, 2.4], [-6, 20, 8, 1.7], [8, 6, 8, 2], [4, 18, -10, 3], [-7, 9, -9, 2.2]]) mesh(torso, ball(r), 'bone', x, y, z);
+  for (const [x, y, z, r] of [[-9, 17, 8, 2.4], [-6, 20, 8, 1.7], [8, 6, 8, 2], [4, 18, -10, 3], [-7, 9, -9, 2.2]]) mesh(torso, ball(r), BARNACLE, x, y, z);
 
   const head = group(torso, 0, 25, 2);
   mesh(head, tube(8.6, 9.4, 9), ['#2c3444', '#505c74', '#7c8ca4', '#bccadc']);
@@ -25,13 +27,13 @@ function build() {
   mesh(head, box(2, 4, 19), IRON, 0, 10.5, 0);
   mesh(head, box(15, 5.6, 3), 'dark', 0, 1.5, 8);
   const visor = mesh(head, box(12, 2.6, 1), 'green', 0, 1.5, 9.8);
-  mesh(head, ball(2.2), 'bone', 6, 8, 4);
+  mesh(head, ball(2.2), BARNACLE, 6, 8, 4);
 
   const arm = side => {
     const shoulder = group(torso, side * 16, 18, 0);
     mesh(shoulder, ball(8.4), ['#2c3444', '#505c74', '#7c8ca4', '#bccadc'], side, 1, 0).scale.set(1, 0.85, 1.1);
     mesh(shoulder, tube(8, 9, 2.4), IRON, side, -2.6, 0);
-    mesh(shoulder, ball(2), 'bone', side * 4, 6, 3);
+    mesh(shoulder, ball(2), BARNACLE, side * 4, 6, 3);
     mesh(shoulder, tube(4, 3.6, 12), IRON, 0, -6, 0);
     const elbow = group(shoulder, 0, -11, 0);
     mesh(elbow, tube(5.6, 4.4, 10), ['#2c3444', '#505c74', '#7c8ca4', '#bccadc'], 0, -4.5, 0);
@@ -71,7 +73,9 @@ function build() {
 const REST = {
   hy: 24, lean: 0.16, twist: 0, nod: -0.06, sx: 8, sy: 3, sz: 21, srx: 0, sry: -0.2,
   a: -0.15, az: 0.2, e: -0.5, b: -0.7, bz: 0.05, f: -0.8, hipR: -0.2, hipL: -0.2, knee: 0.35, club: 0.35, sq: 0, eye: 1,
+  hz: 0, roll: 0,
 };
+const DROOP = { ...REST, hy: 21, lean: 0.44, twist: -0.28, roll: 0.25, nod: 0.47, sx: 17, sy: -3, sz: 17, sry: 0.18, a: 0, e: -0.25, hipR: -0.42, hipL: -0.18, knee: 0.6, club: 0.55 };
 const WARN = {
   ...REST, hy: 23, lean: -0.38, nod: 0.05, sx: 0, sy: 36, sz: -2, srx: -0.75, sry: 0,
   a: -2.85, az: 0.15, e: -0.25, b: -2.85, bz: -0.15, f: -0.25, hipR: -0.45, hipL: 0.15, knee: 0.4, club: -0.6, eye: 1.9,
@@ -87,8 +91,8 @@ const mix = (a, b, k) => Object.fromEntries(Object.keys(a).map(key => [key, a[ke
 function apply(m, p) {
   m.root.rotation.set(0, 0, 0);
   m.root.scale.set(1 + p.sq * 0.6, 1 - p.sq, 1 + p.sq * 0.6);
-  m.hips.position.set(0, p.hy, 0);
-  m.torso.rotation.set(p.lean, p.twist, 0);
+  m.hips.position.set(0, p.hy, p.hz);
+  m.torso.rotation.set(p.lean, p.twist, p.roll);
   m.head.rotation.set(p.nod, 0, 0);
   m.visor.visible = p.eye > 0.1;
   m.visor.scale.set(1, Math.max(0.1, p.eye), p.eye > 1.4 ? 1.5 : 1);
@@ -108,6 +112,17 @@ function apply(m, p) {
 }
 const swing = (m, x, z = 0) => m.chains.forEach((c, i) => { c.rotation.x += Math.sin(x - i) * 0.3; c.rotation.z = z; });
 
+
+const DOOR_LOAD={...REST,hy:20,lean:-.16,twist:.46,roll:.12,nod:.07,sx:25,sy:15,sz:11,srx:-.12,sry:.64,
+  a:-.55,az:.64,e:-.8,b:-1.3,bz:.72,f:-.69,hipR:.19,hipL:-.47,knee:.62,eye:1.6};
+const DOOR_HIT={...REST,hy:22,lean:.32,twist:-.26,roll:-.13,nod:-.11,sx:-6,sy:10,sz:26,srx:-.22,sry:.21,
+  a:-.66,az:1.06,e:-.5,b:-1.1,bz:-.36,f:-.3,hipR:-.38,hipL:.16,knee:.58,eye:1.55};
+const DOOR_SPENT={...DROOP,hy:21,twist:-.45,roll:-.12,sx:-9,sy:0,sz:18,srx:.21,sry:-.75,eye:1.2};
+
+// Vault the planted door, stomp its rim flat, then hook it back into guard.
+const VAULT_SET={...REST,hy:22,lean:-.08,twist:-.36,roll:.18,nod:.08,sx:2,sy:-6,sz:22,sry:.04,a:-2.23,az:-.45,e:-.62,b:-.98,bz:-.36,f:-.74,hipR:-.95,hipL:.12,knee:.64,eye:1.8};
+const VAULT_STAMP={...REST,hy:17,lean:.42,twist:.27,roll:-.22,nod:-.18,sx:4,sy:-7,sz:23,srx:1.2,sry:.08,a:-1.36,az:.36,e:-.18,b:-.66,bz:.78,f:-.40,hipR:-.38,hipL:-.23,knee:1.09,eye:2.2};
+const VAULT_HOOK={...DROOP,hy:20,lean:.12,twist:.05,sx:3,sy:-5,sz:20,srx:.81,sry:.11,hipR:-.41,hipL:-.25,knee:.88};
 const ROWS = {
   idle(m, t) {
     const s = Math.sin(t * TAU);
@@ -126,20 +141,35 @@ const ROWS = {
   },
   telegraph(m, t) {
     const k = ease(t / 0.75), p = mix(REST, WARN, k);
-    p.sz += Math.sin(k * Math.PI) * 12;
-    p.sy += span(t, 0.75, 1) * 1.5 * Math.sin(t * 40);
+    const load = Math.sin(k * Math.PI);
+    p.sz += load * 12;
+    p.sy += load * 4 + span(t, 0.75, 1) * 1.5 * Math.sin(t * 40);
+    // Legs counter-rotate so the feet stay planted while the hips sit back.
+    p.hz -= load * 3;
+    p.hipR -= load * 0.14;
+    p.hipL -= load * 0.14;
     apply(m, p);
     swing(m, k * 3);
   },
   active(m, t) {
     const k = span(t, 0.05, 0.35) * 1.12 - span(t, 0.35, 0.7) * 0.12, p = mix(WARN, STRIKE, k);
     p.sz += Math.sin(Math.min(1, k) * Math.PI) * 10;
+    // Transient impact accent: zero at both ends, so WARN and STRIKE are untouched.
+    const hit = span(t, 0.05, 0.35) - span(t, 0.35, 0.7);
+    p.twist -= hit * 0.22;
+    p.roll -= hit * 0.10;
+    p.hipL -= hit * 0.07;
+    p.hipR += hit * 0.07;
+    p.sx += hit * 3;
+    p.sz -= hit * 6;
+    p.sy += hit * 2;
+    p.sry -= hit * 0.18;
     p.eye = 1.9;
     apply(m, p);
     swing(m, t * 9);
   },
   recover(m, t) {
-    const p = mix(STRIKE, REST, span(t, 0.15, 0.95));
+    const p = mix(mix(STRIKE, DROOP, span(t, 0.15, 0.55)), REST, span(t, 0.65, 0.95));
     p.eye = 1.9 - span(t, 0, 0.5) * 0.9;
     apply(m, p);
     swing(m, t * 9, Math.sin(t * 12) * 0.2 * (1 - t));
@@ -174,13 +204,33 @@ const ROWS = {
     apply(m, mix(mix(mix(AIR, deep, span(t, 0, 0.25)), { ...REST, lean: 0, sy: 7, sq: -0.06, knee: 0.15 }, span(t, 0.4, 0.7)), REST, span(t, 0.7, 1)));
     swing(m, t * 10, Math.sin(t * 14) * 0.25 * (1 - t));
   },
+  telegraphAlt(m,t) {
+    const k=span(t,0,.74), p=mix(REST,DOOR_LOAD,k);
+    apply(m,p); swing(m,t*6,-.1*k);
+  },
+  activeAlt(m,t) {
+    const p=mix(mix(DOOR_LOAD,DOOR_HIT,span(t,0,.26)),DOOR_SPENT,span(t,.30,1));
+    apply(m,p); swing(m,t*9,.22*Math.sin(t*Math.PI));
+  },
+  telegraphAlt2(m,t) { apply(m,mix(REST,VAULT_SET,span(t,.03,.76))); swing(m,t*3); },
+  activeAlt2(m,t) {
+    apply(m,mix(mix(VAULT_SET,VAULT_STAMP,span(t,.02,.27)),VAULT_HOOK,span(t,.35,.93)));
+    swing(m,3+t*7,.17*Math.sin(t*Math.PI));
+  },
+  recoverAlt2(m,t) { apply(m,mix(VAULT_HOOK,REST,span(t,.08,.93))); swing(m,10+t*9); },
+  recoverAlt(m,t) {
+    const p=mix(DOOR_SPENT,REST,span(t,.13,.97));
+    apply(m,p); swing(m,t*7,.19*(1-t));
+  },
 };
 
 export default {
   id: 'warden',
   cell: [96, 96],
   foot: [48, 74],
-  rows: Object.keys(ROWS),
+  // Plate, barnacles and chain overlap everywhere; only big depth steps get an interior line.
+  crease: 18,
+  rows: [...Object.keys(ROWS).filter(row => !row.endsWith('Alt2')), 'telegraphAlt2', 'activeAlt2', 'recoverAlt2'],
   build,
   pose: (m, row, t) => ROWS[row](m, t),
 };

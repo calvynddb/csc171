@@ -1,5 +1,6 @@
 // Shared 3D-rig-to-pixel-sprite renderer. Actors live in ./actors/<id>.js (see README.md).
 import * as THREE from '/three.module.js';
+import { poseIntent } from './intent.js';
 export { THREE };
 
 /** Logical game pixels per art pixel: the "pixel size". The game draws sprites scaled by this. */
@@ -83,6 +84,7 @@ let renderer;
 /**
  * Renders one actor. Sheet layout: for each anim row, 8 direction rows, FRAMES columns.
  * actor = { id, cell:[w,h], foot:[x,y] (art px), rows:[names], build() -> model, pose(model, row, t) }
+ * actor.crease (default 9): depth step that draws an interior line; raise it for busy plated actors.
  * model.root is required. pose() must reset every transform it animates. It may set model.lift
  * (logical px above ground) and model.grounded (objects whose lowest point touches the ground).
  * t runs 0..1 over the row: loops (idle, walk) exclude 1, one-shots include it.
@@ -113,9 +115,9 @@ export function renderActor(actor) {
   const sx = sheet.getContext('2d');
   const bounds = new THREE.Box3();
   const clipped = [];
-  const hands = {}, point = new THREE.Vector3();
+  const hands = {}, point = new THREE.Vector3(), tip = new THREE.Vector3(), body = new THREE.Vector3();
   actor.rows.forEach((row, r) => {
-    const loop = row === 'idle' || row === 'walk';
+    const loop = row === 'idle' || row === 'walk' || row === 'sprint' || row === 'sprint_empty';
     for (let f = 0; f < FRAMES; f++) {
       model.lift = 0;
       model.grounded = null;
@@ -123,7 +125,9 @@ export function renderActor(actor) {
       // Idle holds four poses: constant sub-pixel drift makes outlines crawl.
       const t = row === 'idle' ? Math.floor(f / 3) / 4 : loop ? f / FRAMES : f / (FRAMES - 1);
       actor.pose(model, row, t);
-      const [sy, pitch, roll] = motion(row, t, actor.cell[0] >= 96 ? 0.55 : 1);
+      const [baseY, basePitch, baseRoll] = motion(row, t, actor.cell[0] >= 96 ? 0.55 : 1);
+      const [shape, intentPitch, intentRoll] = poseIntent(actor.id, row, t, actor.intentStrength ?? 1);
+      const sy = Math.max(.6, baseY + shape), pitch = basePitch + intentPitch, roll = baseRoll + intentRoll;
       squash.position.set(0, 0, 0);
       squash.scale.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy));
       squash.rotation.set(pitch, 0, roll);
@@ -137,15 +141,24 @@ export function renderActor(actor) {
         turn.rotation.y = Math.PI / 2 - d * Math.PI / 4;
         if (actor.hand) {
           turn.updateMatrixWorld(true);
-          actor.hand(model, point).project(camera);
-          ((hands[row] ??= [])[d] ??= [])[f] = [Math.round(((point.x + 1) / 2 * w - actor.foot[0]) * PIXEL), Math.round(((1 - point.y) / 2 * h - actor.foot[1]) * PIXEL)];
+          actor.hand(model, point);
+          const hasAim = actor.aim?.(model, row, point, tip);
+          point.project(camera);
+          const hand = [Math.round(((point.x + 1) / 2 * w - actor.foot[0]) * PIXEL), Math.round(((1 - point.y) / 2 * h - actor.foot[1]) * PIXEL)];
+          if (hasAim) {
+            tip.project(camera);
+            model.torso.getWorldPosition(body).add(new THREE.Vector3(0, 8, 0)).project(camera);
+            const angle = Math.atan2(-(tip.y - point.y) * h, (tip.x - point.x) * w);
+            hand.push(Math.round(angle * 1000) / 1000, (tip.z + point.z) / 2 > body.z ? 1 : 0);
+          }
+          ((hands[row] ??= [])[d] ??= [])[f] = hand;
         }
         scene.overrideMaterial = null;
         renderer.render(scene, camera);
         const colour = grab();
         scene.overrideMaterial = depthMaterial;
         renderer.render(scene, camera);
-        const image = outline(colour, grab());
+        const image = outline(colour, grab(), actor.crease ?? 9);
         if (touchesEdge(image)) clipped.push(`${row}/${dir}/${f}`);
         sx.putImageData(image, f * w, (r * DIRS.length + d) * h);
       });
@@ -179,7 +192,7 @@ function touchesEdge({ data, width, height }) {
 }
 
 /** Dark silhouette outline, plus interior lines where one part overlaps another. */
-function outline(colour, depth) {
+function outline(colour, depth, crease) {
   const { width, height, data: src } = colour;
   const z = depth.data;
   const result = new ImageData(new Uint8ClampedArray(src), width, height);
@@ -189,7 +202,7 @@ function outline(colour, depth) {
       .filter(j => j !== false && src[j + 3] > 0);
     if (src[i + 3] === 0) {
       if (near.length) result.data.set([...OUTLINE, 255], i);
-    } else if (near.some(j => z[i] - z[j] > 9)) result.data.set([src[i] * 0.4, src[i + 1] * 0.4, src[i + 2] * 0.45, 255], i);
+    } else if (near.some(j => z[i] - z[j] > crease)) result.data.set([src[i] * 0.4, src[i + 1] * 0.4, src[i + 2] * 0.45, 255], i);
   }
   return result;
 }

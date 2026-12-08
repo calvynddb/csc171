@@ -243,14 +243,45 @@ const POSES = {
   },
 };
 
+const ALT_LOAD={...IDLE, hy:24, lean:.33, twist:-.51, roll:-.19, rSx:-.48, rSz:-.82, rEx:-.72, lSx:.22, lSz:.88, ham:1.12, rKx:.73, lKx:.82, mantle:.52, eye:1.9};
+const ALT_STRIKE={...IDLE, hy:29, lean:.15, twist:.40, roll:.13, rSx:-2.08, rSz:.36, rEx:-.25, lSx:-.28, lSz:.67, ham:-.39, rKx:.57, lKx:.41, mantle:-.64, clap:-.62, eye:1.6};
+function alternate(row,t){
+  if(row==='telegraphAlt') return mix(IDLE,ALT_LOAD,span(t,.03,.76));
+  if(row==='activeAlt') return mix(ALT_LOAD,ALT_STRIKE,span(t,.015,.3));
+  return mix(ALT_STRIKE,IDLE,span(t,.16,.96));
+}
+
+// Roll the key from behind both shoulders and drive its bit forward, then unlock the wrist.
+const KEY_LOAD={...IDLE,hy:26,lean:-.24,twist:.69,roll:-.21,head:.12,rSx:-2.20,rSz:-.58,rEx:-1.14,lSx:-1.75,lSz:.50,lEx:-1.18,ham:2.20,rHx:.27,rKx:.47,lHx:-.59,lKx:.71,mantle:.48};
+const KEY_PIN={...IDLE,hy:23,lean:.46,twist:-.37,roll:.16,head:-.25,rSx:-1.42,rSz:-.06,rEx:-.08,lSx:-.45,lSz:1.04,lEx:-.70,ham:-.50,rHx:-.68,rKx:.75,lHx:.30,lKx:.60,eye:2.2,clap:.58,mantle:-.56};
+const KEY_TURN={...KEY_PIN,hy:26,lean:.31,rSx:-1.18,rSz:.27,ham:-.08,twist:-.22,clap:-.21};
+function alternate2(row,t){
+  if(row==='telegraphAlt2') return mix(IDLE,KEY_LOAD,span(t,.04,.77));
+  if(row==='activeAlt2') return mix(mix(KEY_LOAD,KEY_PIN,span(t,.03,.27)),KEY_TURN,span(t,.41,.85));
+  const p=mix(KEY_TURN,IDLE,span(t,.08,.94));
+  p.ham-=.40*Math.sin(t*Math.PI);
+  return p;
+}
+
+// Brace with the key crosswise behind the bell; drive the bit home, then lever it free.
+const BURST_BRACE={...IDLE,hy:24,lean:-.23,roll:-.08,twist:.17,head:-.13,rSx:-2.69,rSz:-.61,rEx:-.66,lSx:-2.24,lSz:.76,lEx:-.85,ham:1.48,rHx:-.23,lHx:-.29,rKx:.78,lKx:.78,clap:-.21,mantle:.33};
+const BURST_BREAK={...IDLE,hy:17,lean:.38,roll:.07,twist:-.11,head:.21,rSx:-.88,rSz:-.23,rEx:-.38,lSx:-1.04,lSz:.27,lEx:-.47,ham:-.62,rHx:-.48,lHx:-.50,rKx:1.23,lKx:1.19,clap:.33,mantle:-.49};
+const BURST_SETTLE={...BURST_BREAK,hy:21,lean:.17,twist:-.29,head:.10,rSx:-.64,lSz:.57,ham:-.17,clap:-.24,rKx:.92,lKx:.94};
+function burst(row,t) {
+  if(row==='burstBrace') return mix(IDLE,BURST_BRACE,span(t,.025,.63));
+  if(row==='burstBreak') return mix(mix(BURST_BRACE,BURST_BREAK,span(t,0,.20)),BURST_SETTLE,span(t,.26,.88));
+  const p=mix(BURST_SETTLE,IDLE,span(t,.22,.98));
+  return p;
+}
+
 export default {
   id: 'keeper',
   cell: [192, 192],
   foot: [96, 144],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death'],
+  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death','telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2','burstBrace','burstBreak','burstSettle'],
   build,
   pose(m, row, t) {
-    apply(m, POSES[row](t));
+    apply(m, row.startsWith('burst')?burst(row,t):row.endsWith('Alt2')?alternate2(row,t):row.endsWith('Alt')?alternate(row,t):POSES[row](t));
     if (row === 'death') m.grounded = [m.legR.knee, m.legL.knee, ...m.halves];
   },
 };

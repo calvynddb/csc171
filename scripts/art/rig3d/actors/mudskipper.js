@@ -69,6 +69,7 @@ function set(m, { k = 0, a = 0, bob = 0, pitch = 0, whip = 0, whipPhase = 0, ope
   m.body.rotation.set(-0.15 - k * 0.55 - a * 0.05 + pitch, 0, 0);
   m.body.scale.set(1 - a * 0.08, 1 - a * 0.08, 1 + a * 0.2);
   const gape = Math.max(open, k * 0.7, a);
+  m.head.position.set(0, 3, 9);
   m.head.rotation.set(0.1 - k * 0.15 - gape * 0.25 - pitch * 0.5, 0, 0);
   m.jaw.rotation.x = gape * 0.8;
   m.jaw.position.y = -1 - gape * 2.5;
@@ -101,8 +102,34 @@ function set(m, { k = 0, a = 0, bob = 0, pitch = 0, whip = 0, whipPhase = 0, ope
   });
 }
 
+/** Flat, wide coil with fins splayed; eyes are counter-scaled to stay readable. Call after set(). */
+function squash(m, q) {
+  m.root.scale.set(1 + q * 0.2, 1 - q * 0.28, 1 + q * 0.05);
+  m.body.position.y -= q * 1.5;
+  m.body.rotation.x += q * 0.45;
+  for (const { eye } of m.eyes) eye.scale.y /= 1 - q * 0.28;
+  for (const { s, shoulder } of m.arms) shoulder.rotation.z += s * q * 0.65;
+}
+
 // Twitchy: idle and walk are quantised into snappy holds.
 const snap = (t, n) => (Math.floor(t * n) + span((t * n) % 1, 0.5, 1)) / n;
+
+// Scorpion bait: chin down, tail hooked above the body; slap into a fin-spread tripod.
+function scorpion(m, coil, slap, sink) {
+  set(m, { pitch:.48*coil-.2*slap+.36*sink, bob:-3*coil-4*sink, open:.16*coil+.72*slap });
+  m.body.rotation.z=.12*coil-.18*slap;
+  m.head.rotation.x+=.16*coil-.33*slap;
+  for (const {s,shoulder,elbow} of m.arms) {
+    shoulder.rotation.z+=s*(.3*coil+1.02*slap+.44*sink);
+    shoulder.rotation.x-=.37*coil+.25*slap;
+    elbow.rotation.x+=.52*slap-.75*sink;
+  }
+  for (const [i, seg] of m.tail.entries()) {
+    seg.rotation.x+=coil*(i===0?.85:.55)-slap*(i===0?.52:.20);
+    seg.rotation.y*=1-.78*(coil+slap);
+  }
+  m.lift=5*slap;
+}
 
 const POSES = {
   idle(m, t) {
@@ -112,16 +139,32 @@ const POSES = {
   walk(m, t) {
     set(m, { step: snap(t, 8), bob: Math.max(0, Math.sin(t * TAU)) * 5, pitch: Math.sin(t * TAU * 2) * 0.1, whip: 0.7, whipPhase: t });
   },
-  telegraph(m, t) { set(m, { k: span(t, 0, 0.7), whip: 0.15 * span(t, 0.6, 0.8), whipPhase: t * 4 }); },
+  telegraph(m, t) {
+    const k = span(t, 0, 0.7);
+    set(m, { k, whip: 0.15 * span(t, 0.6, 0.8), whipPhase: t * 4 });
+    squash(m, k);
+  },
   active(m, t) {
     const hit = span(t, 0, 0.18), over = Math.sin(span(t, 0.1, 0.5) * Math.PI) * 0.12;
     set(m, { k: 1 - hit, a: hit + over, open: 1 });
+    squash(m, 1 - hit);
+    // Spear: level, slim, fins tucked.
+    m.body.rotation.x *= 1 - hit;
+    m.head.rotation.x *= 1 - hit;
+    m.body.scale.x *= 1 - hit * 0.12;
+    m.body.scale.y *= 1 - hit * 0.18;
+    for (const { shoulder } of m.arms) shoulder.rotation.z *= 1 - hit * 0.8;
     if (t > 0.05 && t < 0.15) m.body.scale.z *= 1.2;
     m.lift = Math.sin(t * Math.PI * 0.85) * 9;
   },
   recover(m, t) {
     const a = 1 - span(t, 0.1, 0.75);
     set(m, { a, bob: -a * 3, whip: Math.sin(span(t, 0.4, 1) * Math.PI) * 0.7, whipPhase: t * 2 });
+    // Shallow U: belly down, head and tail up, easing out with a.
+    m.body.rotation.x *= 1 - a;
+    m.head.position.y += a * 3;
+    m.head.rotation.x -= a * 0.3;
+    for (const seg of m.tail) seg.rotation.x += a * 0.16;
     m.lift = 4 * (1 - span(t, 0, 0.25));
   },
   death(m, t) {
@@ -141,13 +184,39 @@ const POSES = {
     set(m, { bob: -q * 4 + r * 3, whip: r * 0.6, whipPhase: t * 2 });
     m.root.scale.set(1 + q * 0.2, 1 - q * 0.3 + r * 0.1, 1 + q * 0.15);
   },
+  // Belly flop: coil sideways, show the belly midair, then slap flat.
+  telegraphAlt(m,t) {
+    const k=span(t,0,.76);
+    set(m,{k,pitch:-.2*k,whip:.5*k,whipPhase:.4,open:.3});
+    squash(m,k); m.root.rotation.z=-.38*k; m.body.rotation.y=.45*k;
+  },
+  activeAlt(m,t) {
+    const jump=span(t,0,.23), flat=span(t,.27,.62), hold=1-span(t,.73,1)*.25;
+    set(m,{bob:-3*flat,pitch:-.65*jump+.8*flat,whip:.8*(1-flat),whipPhase:t,open:.55});
+    m.root.rotation.z=-.38+1.1*jump-.72*flat;
+    m.root.scale.set(1+.32*flat*hold,1-.4*flat*hold,1+.22*flat);
+    for(const {s,shoulder} of m.arms) shoulder.rotation.z+=s*(.2+.8*flat);
+    m.lift=Math.sin(span(t,0,.62)*Math.PI)*10;
+  },
+  recoverAlt(m,t) {
+    const a=1-span(t,.1,.78), shake=Math.sin(t*TAU*1.8)*a;
+    set(m,{bob:-3*a,pitch:.15*a,whip:.6*a,whipPhase:2*t,open:.2});
+    m.root.scale.set(1+.24*a,1-.3*a,1+.17*a); m.root.rotation.z=.11*shake;
+    for(const {s,shoulder} of m.arms) shoulder.rotation.z+=s*.8*a;
+  },
+  telegraphAlt2(m,t) { scorpion(m,span(t,0,.77),0,0); },
+  activeAlt2(m,t) {
+    const slap=span(t,.06,.28), sink=span(t,.31,.76);
+    scorpion(m,1-slap,slap*(1-sink),.8*sink);
+  },
+  recoverAlt2(m,t) { scorpion(m,0,0,.8*(1-span(t,0,.84))); },
 };
 
 export default {
   id: 'mudskipper',
   cell: [72, 72],
   foot: [36, 50],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land'],
+  rows: Object.keys(POSES),
   build,
   pose(m, row, t) { POSES[row](m, t); },
 };

@@ -112,6 +112,12 @@ function apply(m, p, wave = 0) {
   m.grounded = [m.footR, m.footL];
 }
 
+const OFFER_GATHER = { ...REST, hy: 12.5, lean: .61, twist: .08, nod: .27, a: -.65, b: -.58, az: .13, bz: .12, e: -1.3, f: -1.28, heat: .95 };
+const OFFER_OPEN = { ...REST, hy: 20, lean: -.13, twist: -.22, nod: -.3, a: -1.56, b: -1.42, az: 1.02, bz: 1.04, e: -.2, f: -.14, heat: 1.42 };
+// Deep censer bow: pull it behind the body, then rise and thrust upward with one arm.
+const BOW = { ...REST, hy: 10.5, lean: .92, twist: -.38, nod: .31, a: .77, az: .72, e: -.3, b: .4, bz: .66, f: -.15, cx: .72, heat: .85 };
+const THRUST = { ...REST, hy: 20, lean: -.22, twist: .16, nod: -.38, a: -2.86, az: .35, e: -.36, b: -1.08, bz: .98, f: -.45, cx: .72, heat: 1.36 };
+const BOW_CATCH = { ...THRUST, hy: 18.5, lean: -.04, nod: -.24, a: -2.62, cx: -.28 };
 const ROWS = {
   idle(m, t) {
     const w = t * TAU, s = Math.sin(w);
@@ -142,6 +148,30 @@ const ROWS = {
     const p = mix(STRIKE, REST, span(t, 0.1, 0.9));
     p.cx += Math.sin(t * 11) * 0.7 * (1 - t);
     apply(m, p, t * TAU * 2);
+  },
+  telegraphAlt(m, t) { apply(m, mix(REST, OFFER_GATHER, span(t, .03, .74)), t * 3); },
+  activeAlt(m, t) {
+    const open = span(t, .025, .32);
+    apply(m, mix(OFFER_GATHER, OFFER_OPEN, open), t * 5);
+    m.burst.visible = t > .29 && t < .85;
+    m.burst.scale.set(.24 + open * .39, .6, .24 + open * .39);
+  },
+  recoverAlt(m, t) { apply(m, mix(OFFER_OPEN, REST, span(t, .1, .94)), t * 3); },
+  telegraphAlt2(m, t) {
+    const k = span(t, .02, .75);
+    apply(m, mix(REST, BOW, k), t * 4);
+    m.footL.position.set(4.8, 0, 3 + 7 * k);
+  },
+  activeAlt2(m, t) {
+    const rise = span(t, .01, .28), hold = span(t, .45, .9);
+    apply(m, mix(mix(BOW, THRUST, rise), BOW_CATCH, hold), 4 + t * 4);
+    m.footL.position.z = 10;
+    m.burst.visible = t >= .28 && t < .64;
+    m.burst.scale.set(.43, .72, .43);
+  },
+  recoverAlt2(m, t) {
+    apply(m, mix(BOW_CATCH, REST, span(t, .08, .8)), 8 + t * 4);
+    m.footL.position.z = 10 - 7 * span(t, .22, .95);
   },
   death(m, t) {
     const jolt = span(t, 0, 0.18) * (1 - span(t, 0.2, 0.4)), knees = span(t, 0.2, 0.55), fall = span(t, 0.55, 0.85);
@@ -180,7 +210,7 @@ export default {
   id: 'acolyte',
   cell: [80, 80],
   foot: [40, 62],
-  rows: Object.keys(ROWS),
+  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land', 'telegraphAlt', 'activeAlt', 'recoverAlt', 'telegraphAlt2', 'activeAlt2', 'recoverAlt2'],
   build,
   pose: (m, row, t) => ROWS[row](m, t),
 };

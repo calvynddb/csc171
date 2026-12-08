@@ -105,6 +105,16 @@ function apply(m, p, sway = 0, amp = 1) {
   m.grounded = [m.legR.knee, m.legL.knee];
 }
 
+// Lift the gun vertically, level it from an open stance, then take the kick diagonally.
+const HOIST = { ...REST, hy: 15, lean: -.16, twist: .26, nod: -.32,
+  gx: -4, gy: 20, gz: 4, grx: -.95, gry: -.1,
+  a: -2.05, az: .59, e: -.69, b: -1.86, bz: -.46, f: -.24, hr: -.94, kr: .58, hl: .39, kl: .73 };
+const LEVEL = { ...REST, hy: 20, twist: -.22, nod: .06,
+  gx: -4, gy: 15, gz: 15, grx: -.09, gry: -.05,
+  a: -1.56, az: .29, e: -.51, b: -1.62, bz: -.43, f: -.39, hr: -.39, kr: .25, hl: .18, kl: .32, eye: 1.55 };
+const KICK = { ...LEVEL, hy: 16, lean: -.27, twist: -.34, nod: -.24,
+  gx: -7, gy: 14, gz: 10, grx: -.35, gry: .28,
+  a: -1.21, e: -.84, b: -.92, f: -.27, hr: .28, kr: .84, hl: -.96, kl: 1.01, loaded: 0 };
 const ROWS = {
   idle(m, t) {
     const w = t * TAU, s = Math.sin(w);
@@ -163,13 +173,42 @@ const ROWS = {
     const deep = { ...CROUCH, hy: 10.5, sq: 0.18, lean: 0.55, nod: 0.2, gy: -2, kr: 1.7, kl: 1.7, hr: -1, hl: -1 };
     apply(m, mix(mix(mix(AIR, deep, span(t, 0, 0.25)), { ...REST, lean: -0.05, sq: -0.06, gy: 5, kr: 0.1, kl: 0.1 }, span(t, 0.4, 0.7)), REST, span(t, 0.7, 1)), t * 11, 2 * (1 - t) + 0.2);
   },
+  // Low spear sweep transfers weight from deep rear knee to the braced forward foot.
+  telegraphAlt(m,t) {
+    const k=span(t,0,.8);
+    apply(m,mix(REST,{...CROUCH,twist:-.51,gx:-13,gy:6,gz:6,gry:-.7,b:-1.55,f:-.3,a:-.7,e:-.7,hr:-.25,kr:1.45,hl:-1.35,kl:1.35},k),t*4);
+  },
+  activeAlt(m,t) {
+    const k=span(t,0,.36), a=span(t,.27,.55);
+    apply(m,{...CROUCH,twist:-.51+1.06*k,nod:-.15*a,gx:-13+16*k,gy:6-2*a,gz:6+4*k,gry:-.7+1.25*k,loaded:1-span(t,.12,.3),
+      b:-1.55+.48*k,f:-.3-.75*k,a:-.7-.55*k,e:-.7+.32*k,hr:-.25-.85*k,kr:1.45-.25*k,hl:-1.35+.9*k,kl:1.35+.13*k},t*7,1.5);
+    m.torso.rotation.z=.14-.32*k;
+  },
+  telegraphAlt2(m, t) {
+    apply(m, mix(REST, HOIST, span(t, .01, .76)), t * 4);
+  },
+  activeAlt2(m, t) {
+    const p = mix(mix(HOIST, LEVEL, span(t, 0, .25)), KICK, span(t, .29, .64));
+    p.loaded = t < .28 ? 1 : 0;
+    apply(m, p, 4 + t * 5, 1 + .2 * span(t, 0, .23));
+  },
+  recoverAlt2(m, t) {
+    const p = mix(KICK, REST, span(t, .08, .9));
+    p.loaded = t > .63 ? 1 : 0;
+    apply(m, p, 9 + t * 4, 1.2 - .2 * t);
+  },
+  recoverAlt(m,t) {
+    const k=span(t,.12,.86);
+    apply(m,mix({...CROUCH,twist:.55,nod:-.15,gx:3,gy:4,gz:10,gry:.55,a:-1.25,e:-.38,b:-1.07,f:-1.05,hr:-1.1,kr:1.2,hl:-.45,kl:1.48,loaded:t>.57?1:0},REST,k),t*7,1.5-k);
+    m.torso.rotation.z=-.18*(1-k);
+  },
 };
 
 export default {
   id: 'diver',
   cell: [80, 80],
   foot: [40, 62],
-  rows: Object.keys(ROWS),
+  rows: [...Object.keys(ROWS).filter(row => !row.endsWith('Alt2')), 'telegraphAlt2', 'activeAlt2', 'recoverAlt2'],
   build,
   pose: (m, row, t) => ROWS[row](m, t),
 };

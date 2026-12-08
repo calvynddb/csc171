@@ -121,6 +121,53 @@ function set(m, { k = 0, a = 0, bob = 0, sway = 0, gait = null, open = 0.2, curl
   }
 }
 
+
+// The near claw cuts across the target while the off hand holds the guard.
+// Both are redrawn as linked sections; the shell and planted legs bank into the rake.
+function scissor(m,load,cut,reset) {
+  const a=load*(1-reset), b=cut*(1-reset);
+  set(m,{bob:-5*a,sway:-3*a+7*b,open:.2+.75*a-.65*b});
+  m.body.rotation.set(-.07*a,.21*a-.45*b,.17*a-.31*b);
+  m.shell.rotation.z=.14*a-.26*b;
+  const y=m.body.position.y, drift=m.body.position.x;
+  for(const c of m.claws) {
+    const s=c.s, big=s<0, shoulder=v(s*12+drift,y,9);
+    const elbow=v(s*(28+(big?6:2)*a-13*b)+drift,y+4+5*a-2*b,12+5*b);
+    const hand=v(s*(28+(big?11:5)*a-(big?48:33)*b)+drift,y+15+(big?2:4)*a-9*b,14+(big?9:6)*a+9*b);
+    c.arm.userData.set(shoulder,elbow); c.fore.userData.set(elbow,hand); c.elbow.position.copy(elbow);
+    c.hand.position.copy(hand);
+    c.hand.rotation.set(-.8+.53*b,-s*.2+s*(.67*a-1.28*b),s*.1*a);
+    const jaw=.2+.82*a-.70*b;
+    c.upper.rotation.x=-jaw;
+    c.lower.rotation.x=jaw*.7;
+  }
+}
+
+// Shield-flower: mate the pincers over the face, then peel them apart to thrust the eyes through.
+function flower(m, gather, open) {
+  set(m, { bob: 4*gather-6*open, open: .2 });
+  const y=m.body.position.y;
+  m.body.rotation.x=-.26*gather+.3*open;
+  m.shell.rotation.x=-.16*gather+.16*open;
+  for (const l of m.legs) {
+    const { s, i }=l, z=(1-i)*9;
+    const hip=v(s*13,y-1,z*.7), foot=v(s*(28+8*gather+3*open),0,z*1.45+(i===0?6*open:-3*gather));
+    const knee=v((hip.x+foot.x)/2+s*5, y+5, (hip.z+foot.z)/2);
+    l.upper.userData.set(hip,knee); l.lower.userData.set(knee,foot); l.joint.position.copy(knee);
+  }
+  for (const c of m.claws) {
+    const s=c.s, shoulder=v(s*12,y,9);
+    const elbow=v(s*(28-7*gather+4*open),y+4+12*gather+2*open,12+8*open);
+    const hand=v(s*(28-22*gather+4*open),y+15+13*gather-9*open,14+1*gather+9*open);
+    c.arm.userData.set(shoulder,elbow); c.fore.userData.set(elbow,hand); c.elbow.position.copy(elbow);
+    c.hand.position.copy(hand);
+    c.hand.rotation.set(-.8-.35*gather+.32*open,-s*(.2+.67*gather-.53*open),s*(.65*gather-.58*open));
+    c.upper.rotation.x=-.2+.08*gather-.72*open;
+    c.lower.rotation.x=.14-.06*gather+.5*open;
+  }
+  for (const { stalk } of m.eyes) stalk.rotation.x-=.4*open;
+}
+
 const POSES = {
   idle(m, t) {
     set(m, { bob: Math.sin(t * TAU) * 0.8, open: 0.2 + (t > 0.5 && t < 0.7 ? 0.3 : 0) });
@@ -166,13 +213,22 @@ const POSES = {
     set(m, { bob: -q * 7 + r * 3, open: 0.2 + q * 0.4 });
     m.root.scale.set(1 + q * 0.1, 1 - q * 0.15 + r * 0.06, 1 + q * 0.1);
   },
+  telegraphAlt(m,t) { const q=span(t,0,.72); scissor(m,q,0,0); },
+  activeAlt(m,t) { scissor(m,1,span(t,0,.24),span(t,.29,1)*.18); },
+  recoverAlt(m,t) { scissor(m,1,1,.18+.82*span(t,.04,.93)); },
+  telegraphAlt2(m,t) { flower(m,span(t,0,.72),0); },
+  activeAlt2(m,t) {
+    const a=span(t,.04,.28), settle=span(t,.45,.92);
+    flower(m,1-a,a*(1-.44*settle));
+  },
+  recoverAlt2(m,t) { flower(m,0,.56*(1-span(t,0,.85))); },
 };
 
 export default {
   id: 'mirrorCrab',
   cell: [96, 96],
   foot: [48, 66],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land'],
+  rows: Object.keys(POSES),
   build,
   pose(m, row, t) { POSES[row](m, t); },
 };

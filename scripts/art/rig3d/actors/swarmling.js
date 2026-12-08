@@ -59,6 +59,22 @@ function set(m, { wig = 0, phase = 0, curl = 0, stretch = 0, open = 0.25, bob = 
   }
 }
 
+// Back-burr: curl upside-down, burst into a four-point fin star, then skid rump-high.
+function burr(m, roll, star, skid) {
+  set(m,{curl:.72*roll, open:.25+.8*star+.14*skid, bright:roll+star>.54});
+  m.root.rotation.z=2.58*roll;
+  m.body.rotation.x+=-.26*roll+.56*star+.28*skid;
+  for (const {s,g} of m.fins) {
+    g.rotation.z=s*(.72*roll-.92*star-.44*skid);
+    g.rotation.y=s*(-.88*roll+.37*star-.24*skid);
+  }
+  for (const [i,seg] of m.tail.entries()) {
+    seg.rotation.x+=roll*(.43+.09*i)-star*(.45-i*.07)+skid*(.35+i*.13);
+    seg.rotation.y+=.28*skid;
+  }
+  m.lift=3*roll+4*star;
+}
+
 const POSES = {
   idle(m, t) { set(m, { wig: 0.45, phase: t * 2, bob: Math.sin(t * TAU * 2) * 0.7, open: t > 0.5 && t < 0.67 ? 0.6 : 0.25 }); },
   walk(m, t) { set(m, { wig: 0.8, phase: t, step: t, bob: Math.abs(Math.sin(t * TAU)) * 2 }); },
@@ -91,13 +107,40 @@ const POSES = {
     set(m, { bob: r * 3, wig: r * 0.8, phase: t * 2 });
     m.root.scale.set(1 + q * 0.3, 1 - q * 0.4 + r * 0.15, 1 + q * 0.2);
   },
+  // Pinball kick: wind the tail under, unroll into a side kick, bounce back to all fins.
+  telegraphAlt(m,t) {
+    const k=span(t,0,.73);
+    set(m,{curl:1.25*k,bob:-1.5*k,open:.25,bright:k>.6});
+    m.body.rotation.z=-.55*k;
+    for(const {s,g} of m.fins) g.rotation.z=s*.55*k;
+  },
+  activeAlt(m,t) {
+    const k=span(t,0,.25), bounce=span(t,.48,.85);
+    set(m,{curl:1.25*(1-k),stretch:.72*k*(1-bounce),open:.3,bright:true});
+    m.body.rotation.z=-.55+1.45*k-1.18*bounce; m.body.rotation.y=-.2+.7*k;
+    m.tail.forEach((s,i)=>s.rotation.y=(.66+.16*i)*k*(1-bounce));
+    for(const {s,g} of m.fins) g.rotation.z=s*(s>0?.88:.22)*k;
+    m.lift=Math.sin(span(t,0,.76)*Math.PI)*5;
+  },
+  recoverAlt(m,t) {
+    const a=1-span(t,.08,.78);
+    set(m,{bob:Math.sin(t*TAU)*a,wig:.8*a,phase:t*2});
+    m.body.rotation.z=(-.28+.27*Math.sin(t*TAU*1.5))*a;
+    for(const {s,g} of m.fins) g.rotation.z=s*.56*a;
+  },
+  telegraphAlt2(m,t) { burr(m,span(t,0,.76),0,0); },
+  activeAlt2(m,t) {
+    const burst=span(t,.02,.27), skid=span(t,.30,.79);
+    burr(m,1-burst,burst*(1-skid),.7*skid);
+  },
+  recoverAlt2(m,t) { burr(m,0,0,.7*(1-span(t,0,.79))); },
 };
 
 export default {
   id: 'swarmling',
   cell: [40, 40],
   foot: [20, 28],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land'],
+  rows: Object.keys(POSES),
   build,
   pose(m, row, t) { POSES[row](m, t); },
 };

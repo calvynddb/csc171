@@ -84,6 +84,7 @@ function apply(m, p, wave = 0) {
   m.eyes.forEach(e => { e.visible = true; e.scale.set(1 + p.orb * 0.35, 1 + p.orb * 0.35, 1); });
   m.armR.shoulder.rotation.set(p.a, 0, -p.az);
   m.armR.elbow.rotation.set(p.e, 0, 0);
+  m.armR.hand.rotation.set(0, 0, 0);
   m.armL.shoulder.rotation.set(p.b, 0, p.bz);
   m.armL.elbow.rotation.set(p.f, 0, 0);
   m.armR.spark.visible = true;
@@ -105,6 +106,14 @@ function orbAt(m, size, out = 0, spin = 0) {
   m.orb.visible = size > 0.1;
 }
 
+
+// Two-hand bow cast: obscured spark -> off-hand sights -> shoulders draw apart.
+const DRAW = { ...REST, h: .8, lean: .39, twist: -.62, nod: -.14,
+  a: .68, az: .41, e: -.8, b: -1.46, bz: .27, f: -.15, trail: -.32, flare: .2 };
+const SNAP = { ...REST, h: 7, lean: -.13, twist: .39, nod: -.15,
+  a: -1.82, az: .3, e: -.18, b: .58, bz: .96, f: -.28, trail: .43, flare: -.13 };
+const BANK = { ...SNAP, h: 5, lean: .13, twist: .52,
+  a: -2.16, az: .26, e: -1.12, b: .12, bz: .7, flare: .07 };
 const ROWS = {
   idle(m, t) {
     const w = t * TAU, s = Math.sin(w);
@@ -161,13 +170,53 @@ const ROWS = {
     if (t < 0.4) p.h = 0;
     apply(m, p, t * 9);
   },
+  // Draw a wand-like figure eight with the glowing hand, letting robe and free arm counter the arc.
+  telegraphAlt(m, t) {
+    const g=span(t, .04, .75), turn=Math.sin(g*TAU), loop=Math.sin(g*TAU*2);
+    const p={...REST,h:3+g*2,lean:.08-.21*g,twist:.37*turn-.35*g,nod:.1*g,
+      a:-1-1.4*g+.57*loop, az:.45+.72*g+.42*turn,e:-1.15+.43*g+.35*loop,
+      b:-.3-.65*g,bz:.4+.56*g,f:-.5-.22*g,trail:.08-.26*turn,flare:.09*g};
+    apply(m,p,t*4);
+    m.armR.hand.rotation.z=.65*turn-.25*g;
+    orbAt(m,.16+.6*g,0,t*6);
+  },
+  activeAlt(m, t) {
+    const q=span(t,0,.24), follow=span(t,.26,1);
+    const p={...REST,h:5-3*q,lean:-.13+.37*q,twist:-.35+1.07*q-.21*follow,nod:.10-.34*q,
+      a:-2.4+.63*q,az:1.17-1.03*q,e:-.72+.61*q,b:-.95+1.22*q,bz:.96-.2*q,
+      f:-.72+.46*q,trail:.08+.51*q,flare:.09+.14*q};
+    apply(m,p,t*5);
+    m.armR.hand.rotation.z=-.25+1.08*q-.38*follow;
+    // The gem remains at the wrist; the real projectile is the only flying spell.
+    orbAt(m,.76*(1-span(t,.18,.42)),0,t*6);
+  },
+  telegraphAlt2(m, t) {
+    const k = span(t, 0, .68);
+    apply(m, mix(REST, DRAW, k), t * 7);
+    orbAt(m, .13 + .41 * k, 0, t * 4);
+  },
+  activeAlt2(m, t) {
+    const draw = span(t, .01, .27), bank = span(t, .31, .87);
+    apply(m, mix(mix(DRAW, SNAP, draw), BANK, bank), 7 + t * 5);
+    orbAt(m, .54 * (1 - span(t, .25, .47)), 0, 4 + t * 6);
+  },
+  recoverAlt2(m, t) {
+    apply(m, mix(BANK, REST, span(t, .08, .91)), 12 + t * 4);
+  },
+  recoverAlt(m, t) {
+    const k=1-span(t,.05,1);
+    apply(m,{...REST,h:3.5-1.5*k,lean:.06+.18*k,twist:.51*k,nod:-.24*k,
+      a:-1-.77*k,az:.45-.31*k,e:-1.15+1.04*k,b:-.3+.57*k,bz:.4+.36*k,
+      f:-.5+.24*k,trail:.08+.51*k,flare:.23*k},t*5);
+    m.armR.hand.rotation.z=.45*k;
+  },
 };
 
 export default {
   id: 'caster',
   cell: [80, 80],
   foot: [40, 62],
-  rows: Object.keys(ROWS),
+  rows: [...Object.keys(ROWS).filter(row => !row.endsWith('Alt2')), 'telegraphAlt2', 'activeAlt2', 'recoverAlt2'],
   build,
   pose: (m, row, t) => ROWS[row](m, t),
 };

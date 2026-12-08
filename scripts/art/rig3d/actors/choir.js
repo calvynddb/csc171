@@ -179,15 +179,88 @@ export default {
   id: 'choir',
   cell: [160, 160],
   foot: [80, 128],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death'],
+  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'telegraphAlt', 'activeAlt', 'recoverAlt', 'telegraphAlt2','activeAlt2','recoverAlt2','burstBrace','burstBreak','burstSettle'],
   build,
   pose(m, row, t) {
+    if(row.startsWith('burst')) {
+      // Unlike the call-response spell, all three sing together after the posts lock.
+      const time=(row==='burstBrace'?0:row==='burstBreak'?1:2)+t;
+      const brace=span(time,.04,.65)*(1-span(time,1,1.19));
+      const blow=span(time,1,1.19)*(1-span(time,1.24,1.79));
+      const spent=span(time,1.24,1.80)*(1-span(time,2.18,2.96));
+      const singers=SINGERS.map((_,i)=>{
+        const p=singerPose('idle',0), side=i-1;
+        p.sx+=.52*brace-.71*blow+.42*spent;
+        p.sz+=side*(-.54*brace+.51*blow+.18*spent);
+        p.head+=(side?.44:-.41)*brace-.68*blow+.15*spent;
+        p.mouth=Math.max(.07,1-.89*brace+1.6*blow-.74*spent);
+        p.chest+=-.14*brace+.27*blow-.12*spent;
+        p.flare+=.37*blow;
+        p.hem+=.50*blow;
+        if(row==='burstSettle') p.sz+=side*.16*Math.sin(t*Math.PI)*Math.sin(t*8+i);
+        return p;
+      });
+      apply(m,{...rig('idle',0),by:-5*brace+4*blow-4*spent,kelp:-.38*brace+.65*blow,ptilt:.06*brace},singers);
+      return;
+    }
+    if(row.endsWith('Alt2')) {
+      // The beam takes the strain: tuck into a single stack, fan into a three-pronged chord.
+      const time = (row === 'telegraphAlt2' ? 0 : row === 'activeAlt2' ? 1 : 2) + t;
+      const fold = span(time,.06,.77) * (1 - span(time,1.02,1.26));
+      const split = span(time,1.02,1.28) * (1 - span(time,1.66,2.87));
+      const tilt = .08 * fold - .12 * split;
+      const singers = SINGERS.map((_,i) => {
+        const side = i - 1;
+        const open = span(time,1.05+i*.10,1.19+i*.10) * (1-span(time,1.73+i*.10,2.46+i*.10));
+        const p = singerPose('idle',0);
+        p.sx += (i === 1 ? .74 : .33) * fold - (i === 1 ? .81 : .44)*split;
+        p.sz += -side*.68*fold + side*.59*split;
+        p.head += .53*fold - .57*open;
+        p.mouth = Math.max(.03,1-.94*fold+1.55*open);
+        p.chest += -.19*fold + .22*open;
+        p.flare += -.12*fold + .29*split;
+        return p;
+      });
+      apply(m,{...rig('idle',0), by:-4*fold+7*split, tilt, ptilt:.08*fold-.10*split, kelp:-.25*fold+.61*split},singers);
+      return;
+    }
+    if(row.endsWith('Alt')) {
+      // A visual call-and-response across the three figures, with the gateposts firmly grounded.
+      const phase = row === 'telegraphAlt' ? 0 : row === 'activeAlt' ? 1 : 2;
+      const time = phase + t;
+      const charge = span(time,.04,.86) * (1 - span(time,1.05,1.84));
+      const release = span(time,1,1.17) * (1 - span(time,1.72,2.85));
+      const singers = SINGERS.map((_, i) => {
+        const delay = i * .21, response = span(time,1+delay,1.16+delay) * (1 - span(time,1.29+delay,2.05+delay));
+        const pose = singerPose('idle',0);
+        pose.sx += .35 * charge - .7 * response;
+        pose.sz += (i - 1) * (.23 * charge + .4 * response);
+        pose.head += .42 * charge - .83 * response;
+        pose.chest += .08 * charge + .32 * response;
+        pose.mouth = Math.max(.08, 1 - .76 * charge + 1.6 * response);
+        pose.hem += .65 * response;
+        pose.flare += .24 * response;
+        return pose;
+      });
+      apply(m, {...rig('idle',0), by: 2.5 * charge - 2.7 * release, tilt: .09 * (release-charge), kelp: .53 * release}, singers);
+      return;
+    }
     const loop = row === 'idle' || row === 'walk';
     // Left leads, middle one frame later, right two frames later.
     const ss = SINGERS.map(([, , , , d]) => {
       const u = t - d / 12;
       return singerPose(row, loop ? u - Math.floor(u) : Math.max(0, u));
     });
+    // The yoke stays planted while the singers swing along three distinct planes.
+    // The stagger makes the note read as a wave even when the beam is seen edge-on.
+    if (row === 'telegraph' || row === 'active' || row === 'recover') {
+      const breath = row === 'telegraph' ? span(t, .05, .75) : row === 'active' ? 1 - 1.8 * span(t, 0, .25) : -.8 * (1 - span(t, 0, .82));
+      ss.forEach((p, i) => {
+        p.sx += (i - 1) * .32 * breath;
+        p.sz += (i - 1) * .24 * breath;
+        p.flare += Math.abs(breath) * (i===1 ? .03 : .12);
+      });
+    }
     apply(m, rig(row, t), ss);
   },
 };

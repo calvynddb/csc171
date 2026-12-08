@@ -95,6 +95,23 @@ function stance(m) {
 
 const arms = (m, x, z, elbow) => { for (const [a, s] of [[m.armR, -1], [m.armL, 1]]) { a.shoulder.rotation.set(x, 0, s * z); a.elbow.rotation.x = elbow; } };
 const sway = (m, v) => m.cloak.forEach((c, i) => { c.rotation.x += v * (i ? 0.08 : 0.05); });
+export function bracePike(m, distanceAlongShaft = 13) {
+  const { shoulder, elbow } = m.armL, upper = 9, lower = 9.6;
+  const glove = m.armR.elbow.localToWorld(new THREE.Vector3(0, -9.6, .4));
+  const shaft = m.grip.clone().transformDirection(m.root.matrixWorld);
+  const target = m.torso.worldToLocal(glove.addScaledVector(shaft, distanceAlongShaft));
+  const toward = target.sub(shoulder.position);
+  const distance = Math.min(upper + lower - .05, Math.max(2, toward.length()));
+  toward.normalize();
+  const bend = new THREE.Vector3(.8, -1, -.25);
+  bend.addScaledVector(toward, -bend.dot(toward)).normalize();
+  const along = (upper ** 2 - lower ** 2 + distance ** 2) / (2 * distance);
+  const upperVector = toward.clone().multiplyScalar(along).addScaledVector(bend, Math.sqrt(upper ** 2 - along ** 2));
+  const lowerVector = toward.clone().multiplyScalar(distance).sub(upperVector);
+  const down = new THREE.Vector3(0, -1, 0);
+  shoulder.quaternion.setFromUnitVectors(down, upperVector.normalize());
+  elbow.quaternion.setFromUnitVectors(down, lowerVector.normalize().applyQuaternion(shoulder.quaternion.clone().invert()));
+}
 const WEAPONS = {
   // Echo horn: raise to the face, swell, blast and rock back.
   fire_echo(m, t) {
@@ -145,8 +162,107 @@ const WEAPONS = {
   },
 };
 
+const ATTACKS = {
+  attack_echo(m, t) {
+    const release = 8 / 11, turn = span(t, 0, release), settle = span(t, release, 1);
+    const load = Math.sin(Math.PI * turn), extension = span(t, 0, .23) * (1 - settle);
+    m.root.rotation.y = TAU * turn;
+    m.hips.position.y -= 3 * load;
+    m.torso.rotation.set(.14 + .22 * extension, -.48 * load, -.27 * load);
+    m.head.rotation.y = .42 * load;
+    m.armR.shoulder.rotation.set(lerp(-.15, -1.48, extension), 0, -.28 - .95 * load);
+    m.armR.elbow.rotation.x = lerp(-.75, -.16, extension);
+    m.armL.shoulder.rotation.set(.48 * load, 0, .28 + .8 * load);
+    // Keep the pivot boot in place while the other leg swings around it.
+    const boot = m.legR.knee.localToWorld(new THREE.Vector3(0, -10, 1.4));
+    m.root.position.x -= boot.x + 4.6;
+    m.root.position.z -= boot.z;
+    m.legL.hip.rotation.x -= .8 * load;
+    m.legL.knee.rotation.x += .95 * load;
+    m.cloak.forEach((panel, i) => {
+      const drag = span(t, (i + 1) * .04, .38) * (1 - span(t, release + i * .045, 1));
+      panel.rotation.set(.17 + .66 * drag, -.58 * drag, -.23 * drag);
+    });
+    m.grip.set(-.98 * load, -.10, 1 - .7 * load);
+  },
+  attack_reed(m, t) {
+    const release = 6 / 11, up = span(t, 0, .23), puff = span(t, .4, release) * (1 - span(t, release, .78));
+    arms(m, lerp(-.15, -.95, up), lerp(.28, -.48, up), lerp(-.75, -1.53, up));
+    const brace = up * (1 - span(t, .72, 1));
+    const plant = span(t, .34, release) * (1 - span(t, release, .88));
+    m.hips.position.y -= 2.2 * brace + 1.1 * plant;
+    m.legL.hip.rotation.x -= .35 * brace + .2 * plant;
+    m.legL.knee.rotation.x += .31 * brace;
+    m.legR.hip.rotation.x += .18 * plant;
+    m.torso.position.y += 2.8 * up * (1 - puff);
+    m.torso.rotation.x += .22 * puff + .12 * plant;
+    m.head.rotation.x -= .12 * up - .25 * puff;
+    sway(m, 1.4 * puff);
+    m.grip.set(0, -.025, 1);
+  },
+  attack_fan(m, t) {
+    const release = 6 / 11, coil = span(t, 0, .28) * (1 - span(t, .28, release));
+    const rake = span(t, .29, release) * (1 - span(t, .64, 1));
+    m.torso.rotation.set(.14 + .25 * rake, .72 * coil - .66 * rake, -.27 * rake);
+    m.head.rotation.y = -.4 * coil + .4 * rake;
+    m.armR.shoulder.rotation.set(-.15 - .35 * coil - 1.15 * rake, 0, -.28 + .85 * coil - .92 * rake);
+    m.armR.elbow.rotation.x = -.75 - .65 * coil + .58 * rake;
+    m.armL.shoulder.rotation.z += .64 * rake;
+    m.legL.hip.rotation.x -= .48 * rake;
+    sway(m, 2.4 * rake);
+    m.grip.set(.95 * coil - 1.18 * rake, -.12, 1);
+  },
+  attack_lance(m, t) {
+    const release = 7 / 11, draw = span(t, 0, .43) * (1 - span(t, .45, release));
+    const thrust = span(t, .45, release) * (1 - span(t, .71, 1));
+    m.hips.position.y -= 4 * thrust + 1.6 * draw;
+    m.torso.rotation.set(.14 - .27 * draw + .53 * thrust, -.5 * draw + .36 * thrust, 0);
+    m.armR.shoulder.rotation.set(-.15 + .86 * draw - 1.24 * thrust, 0, -.28);
+    m.armR.elbow.rotation.x = -.75 - 1.03 * draw + .67 * thrust;
+    m.legL.hip.rotation.x -= .95 * thrust;
+    m.legL.knee.rotation.x += .55 * thrust;
+    m.legR.hip.rotation.x += .82 * thrust;
+    m.grip.set(-.23 * draw, .10 * draw - .08 * thrust, 1);
+    bracePike(m);
+  },
+  attack_mortar(m, t) {
+    const release = 7 / 11, scoop = span(t, 0, .25) * (1 - span(t, .3, .53));
+    const lift = span(t, .24, .49) * (1 - span(t, .55, .86));
+    const cast = span(t, .48, release) * (1 - span(t, .69, 1));
+    m.hips.position.y += -7 * scoop + 1.6 * lift - 3 * cast;
+    m.torso.rotation.x += .55 * scoop - .33 * lift + .64 * cast;
+    arms(m, -.15 - .12 * scoop - 2.05 * lift - .7 * cast, .28 - .6 * lift - .58 * scoop, -.75 - .55 * scoop - .28 * lift + .55 * cast);
+    m.legL.hip.rotation.x -= .5 * scoop + .78 * cast;
+    m.legL.knee.rotation.x += 1.1 * scoop + .65 * cast;
+    m.legR.hip.rotation.x += .32 * cast;
+    sway(m, 1.6 * cast);
+    m.grip.set(0, .12, 1);
+  },
+  attack_chakram(m, t) {
+    const release = 6 / 11, cross = span(t, 0, .26) * (1 - span(t, .27, release));
+    const whip = span(t, .28, release) * (1 - span(t, .66, 1));
+    m.torso.rotation.set(.14 + .28 * whip, .78 * cross - .73 * whip, -.28 * whip);
+    m.head.rotation.y = -.48 * cross + .46 * whip;
+    m.armR.shoulder.rotation.set(-.15 - .94 * cross - 1.4 * whip, 0, -.28 + .88 * cross - 1.0 * whip);
+    m.armR.elbow.rotation.x = -.75 - .95 * cross + .7 * whip;
+    m.armL.shoulder.rotation.z += .67 * whip;
+    m.legL.hip.rotation.x -= .56 * whip;
+    sway(m, 2 * whip);
+    m.grip.set(.9 * cross - .8 * whip, .18 * cross, 1);
+  },
+  catch_chakram(m, t) {
+    const reach = 1 - span(t, .21, 1), recoil = Math.sin(Math.PI * span(t, 0, .55));
+    m.armR.shoulder.rotation.set(-.15 - 1.43 * reach + .37 * recoil, 0, -.28 - .60 * reach);
+    m.armR.elbow.rotation.x = -.75 + .55 * reach - .74 * recoil;
+    m.torso.rotation.y += .30 * reach + .35 * recoil;
+    m.legL.hip.rotation.x -= .36 * reach;
+    m.grip.set(-.7 * reach, .16 * reach, 1);
+  },
+};
+
 const POSES = {
   ...WEAPONS,
+  ...ATTACKS,
   idle(m, t) {
     const s = Math.sin(t * TAU);
     m.torso.position.y = 3 + s * 0.8;
@@ -172,6 +288,32 @@ const POSES = {
     m.flap.rotation.x = -0.4 + Math.sin(p * 2) * 0.2;
     m.cloak.forEach((c, i) => { c.rotation.x = (i ? 0.05 : 0.3) + Math.sin(p * 2 - i * 0.6) * 0.07; });
     m.lift = Math.max(0, -Math.cos(p * 2)) * 1.8;
+  },
+  sprint(m, t) {
+    // Contact → deep load → toe drive → heel recovery → knee lead. Each side runs half a cycle apart.
+    const hip = [-1.00,-.68,-.31,.18,.72,.98,.76,.41,-.10,-.77,-1.17,-1.12];
+    const knee = [.28,.62,.62,.34,.18,.30,1.29,1.92,1.82,1.48,.80,.39];
+    const armSwing = [.94,.71,.39,-.18,-.70,-1.04,-1.12,-.81,-.31,.30,.72,1.01];
+    const h=t*12, i=Math.floor(h)%12, j=(i+1)%12, alpha=h-Math.floor(h);
+    const sample=(values,offset=0)=>lerp(values[(i+offset)%12],values[(j+offset)%12],alpha);
+    const p=t*TAU, beat=(t*2)%1;
+    const load=Math.sin(span(beat,.015,.48)*Math.PI);
+    const drive=Math.sin(span(beat,.46,1)*Math.PI);
+    m.hips.position.set(.8*Math.sin(p),22-1.7*load,2);
+    m.hips.rotation.set(.12,-.20*Math.sin(p+.5),-.09*Math.sin(p));
+    m.torso.rotation.set(.61+.10*load-.08*drive,.34*Math.sin(p+.5),.12*Math.sin(p));
+    m.head.rotation.set(-.43-.10*load,-.15*Math.sin(p+.5),-.06*Math.sin(p));
+    for (const [leg,arm,offset,s] of [[m.legL,m.armL,0,1],[m.legR,m.armR,6,-1]]) {
+      leg.hip.rotation.set(sample(hip,offset),s*.03,s*.12);
+      leg.knee.rotation.x=sample(knee,offset);
+      const counter=sample(armSwing,offset);
+      arm.shoulder.rotation.set(counter-.16,s*.1,s*.25);
+      arm.elbow.rotation.x=-1.23+counter*.34;
+    }
+    m.bell.rotation.x=-.58+.32*Math.sin(p*2-.75);
+    m.flap.rotation.x=.4+.17*Math.sin(p*2-.65);
+    m.cloak.forEach((c,k)=>c.rotation.set((k ? .17 : .78)+.13*Math.sin(2*p-k*.68),.1*Math.sin(p-k*.43),.07*Math.sin(p-k*.66)));
+    m.lift=3.7*drive;
   },
   dodge(m, t) {
     const tuck = t < 0.25 ? ease(t / 0.25) : t > 0.75 ? ease((1 - t) / 0.25) : 1;
@@ -228,12 +370,17 @@ export default {
   id: 'player',
   cell: [64, 64],
   foot: [32, 52],
-  rows: ['idle', 'walk', 'dodge', 'fire', ...Object.keys(WEAPONS), 'hit', 'death'],
+  rows: ['idle', 'walk', 'dodge', 'fire', ...Object.keys(WEAPONS), 'hit', 'death', ...Object.keys(ATTACKS), 'sprint'],
   build,
   // Weapon hand (right glove), so the held weapon follows the pose.
   hand(m, out) { return m.armR.elbow.localToWorld(out.set(0, -9.6, 0.4)); },
+  aim(m, row, hand, out) {
+    if (!(row in ATTACKS)) return;
+    return out.copy(m.grip).transformDirection(m.root.matrixWorld).multiplyScalar(10).add(hand);
+  },
   pose(m, row, t) {
     stance(m);
+    m.grip ??= new THREE.Vector3();
     POSES[row](m, t);
   },
 };

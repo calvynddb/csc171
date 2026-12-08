@@ -10,7 +10,9 @@ const DIR = 'scripts/art/rig3d';
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const install = process.argv.includes('--install');
 let ids = process.argv.slice(2).filter(a => !a.startsWith('--'));
-if (ids[0] === 'all') ids = readdirSync(`${DIR}/actors`).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
+const equipped = ['echo','reed','fan','lance','mortar','chakram'].map(weapon => `player-${weapon}`);
+if (ids[0] === 'all') ids = [...readdirSync(`${DIR}/actors`).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)), ...equipped];
+ids = ids.flatMap(id => id === 'equipped' ? equipped : [id]);
 if (!ids.length) throw new Error('usage: build.mjs <id...|all> [--install]');
 
 mkdirSync(OUT, { recursive: true });
@@ -19,17 +21,19 @@ const page = await browser.newPage();
 page.on('pageerror', e => console.error('page error:', e.message));
 await page.route('http://rig.local/**', route => {
   const path = new URL(route.request().url()).pathname;
-  const file = path.startsWith('/three.') ? `node_modules/three/build${path}` : `${DIR}${path}`;
+  const file = path.startsWith('/three.') ? `node_modules/three/build${path}` :
+    path === '/renewed-3d/weapons.js' ? 'scripts/art/renewed-3d/weapons.js' : `${DIR}${path}`;
   return path !== '/' && existsSync(file)
     ? route.fulfill({ contentType: 'text/javascript', body: readFileSync(file) })
     : route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset=utf-8>' });
 });
 await page.goto('http://rig.local/');
+await page.addScriptTag({type:'importmap',content:JSON.stringify({imports:{three:'/three.module.js'}})});
 
 for (const id of ids) {
   const result = await page.evaluate(async id => {
     const core = await import('/core.js');
-    const actor = (await import(`/actors/${id}.js`)).default;
+    const actor = id.startsWith('player-') ? (await import('/equipped.js')).equipped(id) : (await import(`/actors/${id}.js`)).default;
     const out = core.renderActor(actor);
     // Review image: every row facing south-east, then idle in all 8 directions, 4x.
     const sheet = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = out.url; });

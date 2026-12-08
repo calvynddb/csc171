@@ -1,5 +1,5 @@
 // The Snapjaw: low river predator, long toothed snout.
-import { THREE, TAU, ball, box, cone, group, mesh, tube } from '../core.js';
+import { THREE, TAU, ball, box, cone, group, mesh, lerp, span, tube } from '../core.js';
 import { ROWS, frame, timeline } from './barbel.js';
 
 const HIDE = ['#36261a', '#6b4f30', '#9d7b48', '#c8a76a'];
@@ -87,10 +87,13 @@ export default {
   id: 'snapjaw',
   cell: [112, 112],
   foot: [56, 72],
-  rows: ROWS,
+  rows: [...ROWS,'telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2'],
   build,
   pose(m, row, t) {
-    const p = timeline(SPEC, row, t);
+    const alt2=row.endsWith('Alt2');
+    const alt=row.endsWith('Alt');
+    if(alt) row=row.slice(0,-3);
+    const p = timeline(SPEC, alt2 ? '' : row, t);
     frame(m, p);
     m.root.scale.multiplyScalar(1.25);
     m.root.position.z *= 0.8;
@@ -112,6 +115,32 @@ export default {
       );
       g.position.y = -1 + (front ? 0 : Math.max(0, p.coil) * 2);
     });
+    if(alt){
+      const a=span(t,0,.75),f=span(t,.04,.34);
+      const side=row==='telegraph'?-.62*a:row==='active'?lerp(-.62,.70,f):.70*(1-span(t,.12,.92));
+      m.head.rotation.y=side;m.body.rotation.y=side*.31;m.body.rotation.z=side*.23;
+      m.tail.forEach((g,i)=>g.rotation.y-=side*(.27+i*.10));
+      const gape=row==='telegraph'?a:row==='active'?1-f:0;
+      m.upper.rotation.x-=gape*.43;m.lower.rotation.x+=gape*.25;
+    }
+    // Lid-trap: raise the upper snout and forefeet together, then clap down
+    // onto the lower jaw. The head shake is a recovery, not a second strike.
+    if(alt2){
+      const close=span(t,.03,.27), plant=span(t,.30,.60);
+      const gather=row==='telegraphAlt2'?span(t,0,.74):row==='activeAlt2'?1-close:0;
+      const hit=row==='activeAlt2'?close*(1-.55*plant):row==='recoverAlt2'?.45*(1-span(t,0,.72)):0;
+      const shake=row==='recoverAlt2'?Math.sin(t*TAU*2)*(1-span(t,0,.7)):0;
+      m.body.position.y+=3*gather-2*hit;
+      m.body.rotation.x=-.26*gather+.17*hit;
+      m.head.rotation.set(-.26*gather+.12*hit,.32*shake,.12*shake);
+      m.upper.rotation.x=-.16-.96*gather+.31*hit;
+      m.lower.rotation.x=.09+.36*gather-.09*hit;
+      m.legs.forEach((leg,i)=>{
+        if(i<2){ leg.rotation.x=-.82*gather+.42*hit; leg.position.y=-1+6*gather-2*hit; }
+        else leg.rotation.x=.24*gather;
+      });
+      m.tail.forEach((seg,i)=>{ seg.rotation.x+=.24*gather-.12*hit; seg.rotation.y-=shake*(.2+.05*i); });
+    }
     if (row !== 'death') m.grounded = m.legs;
   },
 };

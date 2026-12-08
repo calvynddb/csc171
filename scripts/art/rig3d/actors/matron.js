@@ -257,14 +257,49 @@ const POSES = {
   },
 };
 
+const ALT_LOAD={...IDLE, lift:8, lean:-.18, twist:-.49, roll:.12, aSx:-1.65, aSz:-.95, bSx:-.62, bSz:.72, cSz:-.82, dSz:.36, stf:1.88, stfZ:-.73, g1:.18, gz:.16, flare:.13, orb:1.2, eye:2.2};
+const ALT_STRIKE={...IDLE, lift:5, lean:.25, twist:.28, roll:-.12, aSx:-.85, aSz:.18, bSx:-1.65, bSz:.94, cSz:-.85, dSz:.56, stf:2.24, stfZ:.55, g1:-.12, gz:-.19, flare:.18, orb:1.45, eye:2.1};
+function alternate(row,t){
+  if(row==='telegraphAlt') return mix(IDLE,ALT_LOAD,span(t,.03,.76));
+  if(row==='activeAlt') return mix(ALT_LOAD,ALT_STRIKE,span(t,.015,.3));
+  return mix(ALT_STRIKE,IDLE,span(t,.16,.96));
+}
+
+// Four hands close a swaddle, then spread its folds like an opening bell.
+const FOLD={...IDLE,lift:3,wy:38,lean:.49,head:.36,flare:-.22,g0:.16,g1:.22,g2:.30,veil:.43,
+  aSx:-1.02,aSz:.27,aEx:-1.23,bSx:-.91,bSz:-.28,bEx:-1.41,cSx:-.74,cSz:.33,cEx:-1.06,dSx:-.79,dSz:-.33,dEx:-.95,stf:.92,stfZ:.36,orb:.76};
+const BLOOM={...IDLE,lift:8,wy:47,lean:-.22,head:-.34,flare:.34,g0:-.22,g1:-.18,g2:-.34,veil:-.46,
+  aSx:-1.26,aSz:-1.25,aEx:-.18,bSx:-1.33,bSz:1.22,bEx:-.13,cSx:-.63,cSz:-1.12,cEx:-.24,dSx:-.65,dSz:1.11,dEx:-.34,stf:1.18,stfZ:-.40,eye:2,orb:1.56};
+const PETALS={...BLOOM,lift:6,wy:43,lean:.02,head:-.11,flare:.19,g1:-.10,g2:-.14};
+function alternate2(row,t){
+  if(row==='telegraphAlt2') return mix(IDLE,FOLD,span(t,.04,.74));
+  if(row==='activeAlt2') return mix(mix(FOLD,BLOOM,span(t,.015,.27)),PETALS,span(t,.38,.92));
+  const p=mix(PETALS,IDLE,span(t,.05,.94));
+  p.g2+=.17*Math.sin(t*Math.PI*2);
+  return p;
+}
+
+// Knot all four arms over the breast; bloom as an X, then gather the pairs one at a time.
+const BURST_BRACE={...IDLE,wy:43,lift:0,lean:.20,head:-.16,twist:.10,flare:-.17,g1:.2,g2:.29,aSx:-1.46,aSz:.43,aEx:-1.61,bSx:-1.34,bSz:-.54,bEx:-1.51,cSx:-.89,cSz:.38,cEx:-1.27,dSx:-.95,dSz:-.47,dEx:-1.26,stf:.72,stfZ:.40,orb:.92};
+const BURST_BREAK={...IDLE,wy:47,lift:1,lean:-.26,head:-.38,flare:.44,g0:-.32,g1:-.42,g2:-.33,veil:-.55,aSx:-2.22,aSz:-1.09,aEx:-.10,bSx:-2.13,bSz:1.14,bEx:-.13,cSx:-.62,cSz:-1.24,cEx:-.09,dSx:-.63,dSz:1.2,dEx:-.11,stf:1.41,stfZ:-.29,orb:1.15};
+const BURST_SETTLE={...BURST_BREAK,wy:40,lean:.24,head:.14,aSx:-1.43,bSx:-1.23,aSz:-.79,bSz:.72,cSz:-.60,dSz:.68,flare:.22,g1:-.17,g2:-.13};
+function burst(row,t) {
+  if(row==='burstBrace') return mix(IDLE,BURST_BRACE,span(t,.025,.63));
+  if(row==='burstBreak') return mix(mix(BURST_BRACE,BURST_BREAK,span(t,0,.20)),BURST_SETTLE,span(t,.26,.88));
+  const p=mix(BURST_SETTLE,IDLE,span(t,.22,.98));
+  for(const k of ['c','d']) for(const suffix of ['Sx','Sz','Ex'])
+    p[k+suffix]=lerp(BURST_SETTLE[k+suffix],IDLE[k+suffix],span(t,.36,1));
+  return p;
+}
+
 export default {
   id: 'matron',
   cell: [160, 160],
   foot: [80, 128],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death'],
+  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death','telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2','burstBrace','burstBreak','burstSettle'],
   build,
   pose(m, row, t) {
-    apply(m, POSES[row](t));
+    apply(m, row.startsWith('burst')?burst(row,t):row.endsWith('Alt2')?alternate2(row,t):row.endsWith('Alt')?alternate(row,t):POSES[row](t));
     if (row === 'death') m.grounded = null;
   },
 };

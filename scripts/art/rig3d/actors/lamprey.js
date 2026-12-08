@@ -10,6 +10,9 @@ const SHAPES = {
   idle: [[-4, 2, 9], [-11, 2.5, -3], [0, 3.5, -12], [8, 4.5, -2], [0, 7, 3], [0, 15, -5], [0, 24, -3], [0, 29, 6]],
   coil: [[-4, 2, 10], [-13, 2.5, -2], [0, 3.5, -13], [12, 5, -2], [-2, 8, 5], [-3, 12, -9], [0, 19, -11], [0, 22, -6]],
   strike: [[0, 3, -24], [3, 4, -17], [-3, 6, -10], [2, 9, -4], [0, 12, 2], [0, 14, 8], [0, 15, 13], [0, 15, 19]],
+  cork: [[-3, 2, 11], [-9, 2.5, 0], [4, 4, -11], [12, 7, -5], [10, 11, 3], [2, 20, 5], [-7, 22, 2], [-11, 18, -4]],
+  knot: [[5, 2, 9], [-5, 3, 0], [-8, 8, -11], [-4, 20, -12], [5, 25, -6], [7, 21, 6], [4, 11, 8], [0, 11, 13]],
+  snap: [[5, 3, -22], [-6, 5, -15], [3, 9, -9], [-4, 8, -2], [2, 6, 4], [0, 8, 11], [0, 11, 17], [0, 12, 21]],
   limp: [[-3, 2, 3], [4, 2.5, 5], [8, 2.5, -3], [0, 3, -11], [-12, 3.5, -4], [-11, 3.5, 10], [2, 4, 15], [12, 4, 9]],
 };
 
@@ -42,7 +45,7 @@ function build() {
 const X = new THREE.Vector3(1, 0, 0), UP = new THREE.Vector3(0, 1, 0), FWD = new THREE.Vector3(0, 0, 1);
 
 /** weights: blend of SHAPES; wave: travelling S-wave amplitude, phase in turns. */
-function set(m, weights, { wave = 0, phase = 0, bob = 0, open = 0.8, flare = false, dead = false, stretch = 1 } = {}) {
+function set(m, weights, { wave = 0, phase = 0, bob = 0, open = 0.8, flare = false, dead = false, stretch = 1, twist = 0 } = {}) {
   m.root.rotation.set(0, 0, 0);
   m.root.scale.set(1, 1, 1);
   const points = SHAPES.idle.map((base, i) => {
@@ -57,6 +60,11 @@ function set(m, weights, { wave = 0, phase = 0, bob = 0, open = 0.8, flare = fal
     p.x += Math.sin(phase * TAU - (7 - i) * 0.9) * wave * (i === 7 ? 0.6 : 1);
     if (i >= 5) p.y += bob * (i - 4) / 3;
     p.z *= stretch;
+    // A travelling spiral runs through the flesh; the jaw still leads roughly forward.
+    const u = i / 7, angle = twist * Math.sin(Math.PI * u);
+    const x = p.x, y = p.y - 8;
+    p.x = x * Math.cos(angle) - y * Math.sin(angle);
+    p.y = 8 + y * Math.cos(angle) + x * Math.sin(angle);
     return p;
   });
   const curve = new THREE.CatmullRomCurve3(points);
@@ -107,6 +115,35 @@ const POSES = {
     const a = 1 - span(t, 0.1, 0.9);
     set(m, { strike: a }, { open: lerp(0.8, 1.35, a), wave: Math.sin(span(t, 0.4, 1) * Math.PI) * 3, phase: t * 2 });
   },
+  telegraphAlt(m, t) {
+    const hold = span(t, .02, .71);
+    set(m, { cork: hold }, { open: .8 + hold * .42, flare: hold > .55 });
+  },
+  activeAlt(m, t) {
+    const whip = span(t, .025, .32), coil = 1 - whip;
+    set(m, { cork: coil, strike: whip }, { open: 1.22, flare: true,
+      wave: 4.8 * Math.sin(whip * Math.PI), phase: t * 1.7, twist: Math.sin(whip * Math.PI) * 1.35 });
+  },
+  recoverAlt(m, t) {
+    const fade = 1 - span(t, .06, .94);
+    set(m, { strike: fade }, { open: .8 + fade * .42, wave: 3 * Math.sin(t * Math.PI),
+      phase: .2 + t * 2, twist: -.55 * Math.sin(t * Math.PI) });
+  },
+  // Fold the head through an upright loop; then send the kink down the body.
+  telegraphAlt2(m, t) {
+    const k = span(t, .02, .78);
+    set(m, { knot: k }, { open: .8 - .26 * k, flare: k > .78 });
+  },
+  activeAlt2(m, t) {
+    const u = span(t, .01, .29), recoil = span(t, .34, .91);
+    set(m, { knot: 1 - u, snap: u * (1 - .22 * recoil) },
+      { open: .54 + .83 * u - .53 * recoil, flare: true, wave: 2.8 * Math.sin(u * Math.PI), phase: t * 2 });
+  },
+  recoverAlt2(m, t) {
+    const fade = 1 - span(t, .07, .9);
+    set(m, { snap: .78 * fade },
+      { open: .8 + .04 * fade - Math.sin(t * TAU * 2) * fade * .16, flare: t < .14, wave: Math.sin(t * Math.PI) * fade * 3.3, phase: t * 2.3 });
+  },
   death(m, t) {
     const jolt = Math.sin(span(t, 0, 0.35) * Math.PI), fall = span(t, 0.3, 0.85);
     set(m, { coil: jolt * 0.7, limp: fall }, { open: lerp(1.3, 0.7, fall), wave: jolt * 5, phase: t * 3, dead: t > 0.5 });
@@ -127,7 +164,7 @@ export default {
   id: 'lamprey',
   cell: [56, 56],
   foot: [28, 40],
-  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land'],
+  rows: ['idle', 'walk', 'telegraph', 'active', 'recover', 'death', 'hop', 'land', 'telegraphAlt', 'activeAlt', 'recoverAlt', 'telegraphAlt2', 'activeAlt2', 'recoverAlt2'],
   build,
   pose(m, row, t) { POSES[row](m, t); },
 };

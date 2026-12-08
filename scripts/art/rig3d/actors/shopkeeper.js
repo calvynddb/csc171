@@ -98,11 +98,12 @@ const ROWS = {
   },
   talk(m, w) {
     const s = Math.sin(w);
-    m.hips.position.y = 15 + Math.sin(w * 2) * 0.5;
-    m.torso.rotation.set(0.2, s * 0.14, 0);
+    const offer = Math.max(0, Math.sin(w - .45));
+    m.hips.position.y = 15 + 2.3 * offer;
+    m.torso.rotation.set(.25 + .32 * offer, -.22 * offer + s * .14, .14 * offer);
     m.head.rotation.set(-0.15 + Math.sin(w * 3) * 0.12, -s * 0.12, s * 0.06);
     m.beard.rotation.x = -0.15 - Math.max(0, Math.sin(w * 3)) * 0.35;
-    m.armL.shoulder.rotation.set(-1.15 + Math.sin(w * 2) * 0.2, 0, 0.5 + s * 0.2);
+    m.armL.shoulder.rotation.set(-.8 - .83 * offer + Math.sin(w * 2) * .16, 0, .43 + .58 * offer);
     m.armL.elbow.rotation.x = -0.85 + Math.sin(w * 2 - 1) * 0.45;
     hang(m, w - 1.6);
   },

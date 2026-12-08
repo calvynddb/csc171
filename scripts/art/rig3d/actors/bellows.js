@@ -1,5 +1,5 @@
 // The Bellows: hulking toad with a leather-and-brass bellows for a back and a ringed nozzle snout.
-import { THREE, TAU, ball, box, glow, group, mesh, ring, tube } from '../core.js';
+import { THREE, TAU, ball, box, glow, group, mesh, ring, span, tube } from '../core.js';
 import { ROWS, frame, timeline } from './barbel.js';
 
 const SKIN = ['#1a2a20', '#33503a', '#517052', '#7d9a6c'];
@@ -86,10 +86,13 @@ export default {
   id: 'bellows',
   cell: [96, 96],
   foot: [48, 68],
-  rows: ROWS,
+  rows: [...ROWS,'telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2'],
   build,
   pose(m, row, t) {
-    const p = timeline(SPEC, row, t);
+    const second = row.endsWith('Alt2');
+    const alt=row.endsWith('Alt');
+    if(alt) row=row.slice(0,-3);
+    const p = timeline(SPEC, second ? 'idle' : row, second ? 0 : t);
     frame(m, p);
     const sway = Math.sin(p.phase) * p.step;
     m.body.position.y = 11 + p.bob + (p.blow - 1) * 1.5;
@@ -107,6 +110,34 @@ export default {
       g.rotation.set(-Math.sin(q) * 0.55 * p.step + (front ? -p.air * 0.7 : p.air * 1.1), 0, s * p.air * 0.2);
       g.position.y = (front ? 12 : 8) + Math.max(0, Math.cos(q)) * 4 * p.step;
     });
+    if(alt){
+      const a=span(t,0,.77),f=span(t,.10,.45),r=1-span(t,.08,.91);
+      const pressure=row==='telegraph'?a:row==='active'?1-f:-.3*r;
+      const collapse=row==='telegraph'?0:row==='active'?f:r;
+      m.sack.scale.x*=1+pressure*.48;m.sack.scale.z*=1+pressure*.39;m.sack.scale.y*=1+pressure*.30-collapse*.28;
+      m.belly.scale.x*=1+pressure*.29;m.body.position.y-=collapse*5;m.body.rotation.x-=collapse*.37;
+      for(const [i,leg] of [...m.front,...m.back].entries())leg.rotation.z+=(i%2?1:-1)*(Math.max(0,pressure)*.44+collapse*.22);
+    }
+    // Clamp burst: forelegs hook into the accordion and punch a short staccato pulse.
+    if (second) {
+      const fold = row === 'telegraphAlt2' ? span(t, 0, .69) : row === 'activeAlt2' ? 1 - span(t, 0, .29) : 0;
+      const squeeze = row === 'activeAlt2' ? span(t, .04, .29) * (1 - .31 * span(t, .38, 1))
+        : row === 'recoverAlt2' ? .69 * (1 - span(t, 0, .79)) : 0;
+      const aftershock = row === 'recoverAlt2' ? Math.sin(t * TAU * 2) * .09 * (1 - t) : 0;
+      m.sack.scale.set(1 + .19 * fold + .10 * squeeze, 1 + .55 * fold - .57 * squeeze + aftershock, 1 + .17 * fold);
+      m.cap.rotation.x = -.35 * fold + .37 * squeeze;
+      m.body.position.y += -2 * fold - 3.7 * squeeze;
+      m.body.rotation.x = -.12 * fold + .21 * squeeze;
+      m.nozzle.rotation.x = -.28 * fold + .10 * squeeze;
+      m.front.forEach((leg, i) => {
+        leg.rotation.x = -.87 * fold + .6 * squeeze;
+        leg.rotation.z = (i ? 1 : -1) * (.47 * fold - .21 * squeeze);
+      });
+      m.back.forEach((leg, i) => { leg.rotation.x = .28 * squeeze; leg.rotation.z = (i ? 1 : -1) * .19 * squeeze; });
+      const puff = row === 'activeAlt2' ? span(t, .19, .29) * (1 - span(t, .38, .73)) : 0;
+      m.puff.visible = puff > .1;
+      m.puff.scale.set(.88 * puff, .65 * puff, .72 * puff);
+    }
     if (row !== 'death') m.grounded = m.back;
   },
 };

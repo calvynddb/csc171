@@ -136,10 +136,11 @@ export default {
   id: 'barbel',
   cell: [72, 72],
   foot: [36, 50],
-  rows: ROWS,
+  rows: [...ROWS,'telegraphAlt','activeAlt','recoverAlt','telegraphAlt2','activeAlt2','recoverAlt2'],
   build,
   pose(m, row, t) {
-    const p = timeline(SPEC, row, t);
+    const second = row.endsWith('Alt2');
+    const p = timeline(SPEC, second || row.endsWith('Alt') ? 'idle' : row, second ? 0 : t);
     frame(m, p);
     m.body.position.y = 11 + p.bob;
     m.body.rotation.set(-p.pitch, p.sway * 0.7, -p.sway * 0.8);
@@ -161,5 +162,39 @@ export default {
       g.position.y = (front ? -0.5 : 10.5) + Math.max(0, Math.cos(q)) * 3.5 * p.step;
     });
     if (row !== 'death') m.grounded = [m.legs[2], m.legs[3]];
+    // Whisker snap: tuck the chin and gather the roots; the tips crack outward last.
+    if (second) {
+      const gather = row === 'telegraphAlt2' ? span(t, 0, .74) : row === 'activeAlt2' ? 1 - span(t, 0, .24) : 0;
+      const strike = row === 'activeAlt2' ? span(t, .03, .29) * (1 - .32 * span(t, .43, 1))
+        : row === 'recoverAlt2' ? .68 * (1 - span(t, .07, .84)) : 0;
+      const lash = row === 'activeAlt2' ? span(t, .12, .30) * (1 - .26 * span(t, .48, 1))
+        : row === 'recoverAlt2' ? .74 * (1 - span(t, .13, .95)) : 0;
+      m.body.position.y = 11 - 3.4 * gather + .7 * strike;
+      m.body.rotation.x = .23 * gather - .34 * strike;
+      m.head.rotation.x = .34 * gather - .39 * strike;
+      m.jaw.rotation.x = .06 + .7 * strike;
+      m.mouth.scale.y = .145 + .41 * strike;
+      m.tail.rotation.x = -.83 * gather + .3 * strike;
+      m.legs.forEach((g, i) => {
+        g.rotation.x += (i < 2 ? .41 : -.28) * gather - .18 * strike;
+        g.rotation.z += (i % 2 ? -1 : 1) * (.13 * gather + .22 * strike);
+      });
+      for (const { segs, s, out } of m.whiskers) segs.forEach((g, i) => {
+        g.rotation.x += (i ? .53 : .1) * gather - (.7 + .18 * i) * lash;
+        g.rotation.z += s * out * (.32 * gather + (.23 + i * .18) * lash);
+        g.rotation.y = -s * out * (.22 * gather + .34 * lash);
+      });
+    }
+    // Tail slap: the front legs brace while the hindquarter and whiskers counterrotate.
+    if(row.endsWith('Alt')) {
+      const k=row==='telegraphAlt'? -span(t,0,.8) : row==='activeAlt'? -1+2.1*span(t,0,.34)-.23*span(t,.62,1) : .87*(1-span(t,0,.85));
+      const brace=row==='recoverAlt'?1-span(t,0,.76):row==='telegraphAlt'?span(t,0,.8):1;
+      m.body.rotation.set(.16*brace,-.51*k,-.19*k);
+      m.body.position.y=11-2*brace;
+      m.head.rotation.y=.28*k;
+      m.tail.rotation.set(-.15*brace,1.08*k,.29*k);
+      m.legs.forEach((g,i)=>{g.rotation.x=(i<2?-.22:.3)*brace;g.rotation.z=(i%2?-1:1)*(.12+.24*brace);});
+      for(const {segs} of m.whiskers) segs.forEach((g,i)=>g.rotation.y=-k*(.15+i*.16));
+    }
   },
 };
