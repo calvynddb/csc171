@@ -1,14 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { sliceCount } from '../src/crawler/stack.ts';
 import { ENTRY, EXIT, HEIGHT, WIDTH, layout, legalRoom, predictorFeatures, stageStripWaves } from '../src/crawler/planner.ts';
 import type { Planner, Rect, RoomPlan, Shell } from '../src/crawler/planner.ts';
 import { CHAMBER_WALLS, SHRINE_POINTS } from '../src/crawler/simulation.ts';
 import { BELL_ORIGIN, LEGACY_OPTIONS, STRIP_WALL, stripHash, roomPoint } from '../src/crawler/strip.ts';
-import { generateStripLayout, measureStripLayout, validateStripLayout } from '../src/crawler/stripLayouts.ts';
+import { generateStripLayout, measureStripLayout, stripRoutes, validateStripLayout } from '../src/crawler/stripLayouts.ts';
 import { createStripController, planInWorker } from '../src/crawler/stripPlanning.ts';
 import type { PlanWorker } from '../src/crawler/stripPlanning.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
 import { stripFightDepth } from '../src/crawler/difficulty.ts';
+import { roomTheme } from '../src/crawler/rooms.ts';
 
 const options = {...LEGACY_OPTIONS,gated:true};
 const seed = 171;
@@ -28,6 +31,20 @@ test('fixed-shell fallbacks connect both open gates and all usable sockets', () 
     const room:RoomPlan = {shell,cover,walls,waves:[{trigger:'entry',at:0,spawns:[],altPads:pads}],budget:1,target:0,
       opportunity:'',counters:[],predictedLoss:0,score:0,fallback:false};
     assert.ok(validateStripLayout(room),`${shell}/${cover}`);
+  }
+});
+
+test('live room themes produce deterministic, distinct navigable wall layouts', () => {
+  const source=createStripController(seed).initial[0].plan, build=createStripController(seed).run.game.player.build!;
+  const themes=['market','archive','cistern','foundry','crypt','boiler'] as const;
+  assert.ok(themes.includes(roomTheme(seed,2)));
+  const layouts=themes.map(theme=>generateStripLayout({...source,theme,walls:[],waves:[]},seed,build));
+  for(const room of layouts) assert.ok(validateStripLayout(room),room.theme);
+  assert.equal(new Set(layouts.map(room=>JSON.stringify(room.walls))).size,themes.length);
+  for(const theme of themes) {
+    const fixed=generateStripLayout({...source,theme,walls:[],waves:[]},seed,build,false);
+    assert.ok(fixed.walls.length>0,theme);
+    assert.ok(validateStripLayout(fixed),theme);
   }
 });
 
@@ -87,7 +104,7 @@ test('gated lookahead commits the worker-generated geometry and restamps predict
 
   const job = jobs[0], reply = planInWorker(job), commit = reply.commit!;
   const base = reply.plan.rooms[0];
-  assert.deepEqual(authored(commit.plan).walls,generateStripLayout(base,parseInt(reply.key,16)^3,job.req.build).walls);
+  assert.deepEqual(authored(commit.plan).walls,generateStripLayout({...base,theme:commit.plan.theme},parseInt(reply.key,16)^3,job.req.build).walls);
   assert.deepEqual(commit.plan.features,predictorFeatures(authored(commit.plan),job.req));
   assert.ok(validateStripLayout(commit.plan));
   mock.onmessage!({data:reply});
@@ -103,4 +120,71 @@ test('gated lookahead commits the worker-generated geometry and restamps predict
   assert.equal(boss.landmark,'bell');
   assert.deepEqual(boss.plan.walls,CHAMBER_WALLS);
   assert.ok(validateStripLayout(boss.plan,[BELL_ORIGIN]));
+});
+
+test('live motifs keep a west and an east way round a blocked centre line', () => {
+  const controller=createStripController(seed), source=controller.initial[0].plan, build=controller.run.game.player.build!;
+  for(const theme of ['market','archive','cistern','foundry','crypt','boiler'] as const) {
+    const room=generateStripLayout({...source,theme,walls:[],waves:[]},seed,build);
+    assert.deepEqual(stripRoutes(room.walls),{west:true,east:true},theme);
+    assert.ok(room.walls.some(wall=>wall.x<WIDTH/2+40 && wall.x+wall.w>WIDTH/2-40),theme);
+  }
+  assert.deepEqual(stripRoutes([{x:STRIP_WALL,y:200,w:WIDTH/2,h:24}]),{west:false,east:true});
+});
+
+test('live motifs survive real encounter spawn pads on development seeds', () => {
+  for(const devSeed of [1001,1002,1003]) {
+    const controller=createStripController(devSeed,undefined,undefined,options), source=controller.initial[0].plan;
+    for(const theme of ['market','archive','cistern','foundry','crypt','boiler'] as const) {
+      const room=generateStripLayout({...authored(source),theme},devSeed,controller.run.game.player.build!);
+      assert.ok(room.walls.some(wall=>wall.x<WIDTH/2+40 && wall.x+wall.w>WIDTH/2-40),`${devSeed} ${theme}`);
+      assert.deepEqual(stripRoutes(room.walls),{west:true,east:true},`${devSeed} ${theme}`);
+      assert.ok(validateStripLayout(room),`${devSeed} ${theme}`);
+    }
+  }
+});
+
+test('roomier free play adds real fight floor without changing landmarks, experiment, or replay', () => {
+  const seed=1002, baseline=createStripController(seed,undefined,undefined,options);
+  const wideOptions={...options,roomier:true as const};
+  const opened=createStripController(seed,undefined,undefined,wideOptions);
+  assert.equal(opened.initial[0].plan.h,560);
+  assert.equal(baseline.initial[0].plan.h,undefined);
+  for(const [index,entry] of opened.initial.entries()) {
+    const room=entry.plan, base=baseline.initial[index].plan;
+    if(entry.landmark) { assert.deepEqual(entry,baseline.initial[index]); continue; }
+    assert.equal(room.h,Math.min(896,(base.h??HEIGHT)+112));
+    assert.deepEqual(authored(room).waves,authored(base).waves);
+    assert.ok(validateStripLayout(room));
+  }
+  const experiment={...options,experiment:true as const};
+  const control=createStripController(seed,undefined,undefined,experiment);
+  assert.deepEqual(createStripController(seed,undefined,undefined,{...wideOptions,experiment:true}).initial,control.initial);
+  let commitRequest:Parameters<PlanWorker['postMessage']>[0]|undefined;
+  const worker:PlanWorker={onmessage:null,onerror:null,postMessage:job=>{commitRequest=job;},terminate() {}};
+  const tracked=createStripController(seed,()=>worker,undefined,wideOptions);
+  const first=tracked.run.chunks[0];
+  first.cursors=first.plan.waves.map(wave=>wave.spawns.length);
+  tracked.run.game.enemies.forEach(enemy=>enemy.hp=0);
+  tracked.step({});
+  assert.equal(commitRequest?.strip?.roomier,true);
+  const job=commitRequest!;
+  const regular=planInWorker({...job,strip:{...job.strip!,roomier:undefined}}).commit!;
+  const bigger=planInWorker(job).commit!;
+  assert.equal(bigger.plan.h,Math.min(896,(regular.plan.h??HEIGHT)+112));
+  assert.ok(validateStripLayout(bigger.plan));
+  for(const index of [5,9]) {
+    const landmark=planInWorker({...job,strip:{...job.strip!,index}}).commit!;
+    assert.ok(landmark.landmark);
+    assert.equal(landmark.plan.h,undefined);
+  }
+  for(let i=0;i<60;i++) opened.step({});
+  const replay=JSON.parse(JSON.stringify(recordStrip(opened)));
+  assert.equal(stripHash(replayStrip(replay)),replay.hash);
+});
+
+test('shrine stack strips must hold whole square slices', () => {
+  const png=readFileSync(new URL('../public/sprites/renewed/shrine-stack.png',import.meta.url));
+  assert.equal(sliceCount(png.readUInt32BE(16),png.readUInt32BE(20)),20);
+  assert.equal(sliceCount(481,24),0);
 });

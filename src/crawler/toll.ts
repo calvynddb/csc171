@@ -1,5 +1,5 @@
 // The Toll: synthesised bell (design/art/direction.md). Web Audio only, no files.
-import { isSoundMuted } from '../game/audio/soundFx.ts';
+import { getSfxVolume, isSoundMuted } from '../game/audio/soundFx.ts';
 
 export type TollHabit = 'close'|'far'|'dodge'|'sustain';
 export interface TollVoice { partials:{freq:number;gain:number}[]; seconds:number; drone:boolean }
@@ -29,11 +29,12 @@ export function armToll() {
 
 /** Ring the bell. No-op before a gesture, when muted, or when audio is unavailable. */
 export function playToll(habit:TollHabit) {
-  if(!ctx||isSoundMuted()) return;
+  const volume=getSfxVolume();
+  if(!ctx||isSoundMuted()||volume<=0) return;
   try {
     if(ctx.state==='suspended') void ctx.resume();
     const {partials,seconds}=tollVoice(habit), t=ctx.currentTime, master=ctx.createGain();
-    master.gain.setValueAtTime(0,t); master.gain.linearRampToValueAtTime(TOLL_MASTER,t+0.02);
+    master.gain.setValueAtTime(0,t); master.gain.linearRampToValueAtTime(Math.max(.0001,TOLL_MASTER*volume),t+0.02);
     master.gain.exponentialRampToValueAtTime(0.0001,t+seconds); master.connect(ctx.destination);
     for(const {freq,gain} of partials) {
       const osc=ctx.createOscillator(), g=ctx.createGain();

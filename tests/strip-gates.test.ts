@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStrip, stepStrip, stripHash, toWorld, chunkAt, roomPoint } from '../src/crawler/strip.ts';
+import { createStrip, stepStrip, stripHash, toWorld, chunkAt, roomPoint, chosenOffering } from '../src/crawler/strip.ts';
 import type { StripOptions } from '../src/crawler/strip.ts';
 import { createStripController } from '../src/crawler/stripPlanning.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
@@ -8,6 +8,8 @@ import { requestKey } from '../src/crawler/planner.ts';
 import type { Planner, RoomPlan, Wave } from '../src/crawler/planner.ts';
 import type { Reward } from '../src/crawler/content.ts';
 import { spawnEnemy, SHRINE_POINTS } from '../src/crawler/simulation.ts';
+import { offeringFragment } from '../src/crawler/vfx/shrineOffer.ts';
+import { STRIP_SETTINGS } from '../src/crawler/difficulty.ts';
 
 const options:StripOptions = {tide:false,living:false,memory:null,gated:true};
 const spawn = {x:400,y:100,kind:'siltMortar' as const,affix:null};
@@ -18,6 +20,15 @@ const plan = (waves:Wave[]=[]):RoomPlan => ({shell:'court',cover:1,walls:[],wave
 const fake:Planner = req => ({key:requestKey(req),depth:1,revision:req.revision,
   rooms:[plan([entry]),plan([entry]),plan([entry])],offers:OFFERS,
   energy:0,proposals:0,legalProposals:0,fallback:false});
+test('unchosen offering tiles peel off and fall away without sim randomness', () => {
+  assert.deepEqual(offeringFragment(3,5,0,0),{x:-0,y:0,alpha:1});
+  const fleck=offeringFragment(3,5,0,410);
+  assert.ok(fleck.alpha>0&&fleck.alpha<1);
+  assert.ok(fleck.y>0);
+  assert.notDeepEqual(fleck,offeringFragment(3,5,2,410));
+  assert.equal(offeringFragment(3,5,0,760).alpha,0);
+});
+
 const strip = (waves:Wave[]=[entry], extra:Partial<StripOptions>={}) => createStrip(171,
   [0,1,2].map(index => ({index,key:'k'+index,plan:plan(index===0 ? waves : [])})),{...options,...extra});
 
@@ -61,11 +72,15 @@ test('a wave exceeding the living cap keeps the gate locked while spawns are pen
   const wave:Wave={...entry,spawns:Array.from({length:10},(_,i)=>({...spawn,x:110+i*60,y:80})),
     altPads:Array.from({length:10},(_,i)=>({x:110+i*60,y:140}))};
   const run=strip([wave]);
-  assert.equal(run.chunks[0].cursors[0],9);
-  run.game.enemies.forEach(enemy=>{enemy.hp=0;});
-  stepStrip(run,{});
-  assert.equal(run.chunks[0].cursors[0],10);
-  assert.equal(run.chunks[0].gateOpen,false);
+  const cap=STRIP_SETTINGS.tactical.bodies[0];
+  for(let admitted=cap;admitted<wave.spawns.length+cap;admitted+=cap) {
+    assert.equal(run.chunks[0].cursors[0],Math.min(admitted,wave.spawns.length));
+    assert.ok(run.game.enemies.filter(enemy=>enemy.hp>0).length<=cap);
+    assert.equal(run.chunks[0].gateOpen,false);
+    if(admitted>=wave.spawns.length) break;
+    run.game.enemies.forEach(enemy=>{enemy.hp=0;});
+    stepStrip(run,{});
+  }
   run.game.enemies.forEach(enemy=>{enemy.hp=0;});
   stepStrip(run,{});
   assert.equal(run.chunks[0].gateOpen,true);
@@ -90,9 +105,12 @@ test('controller repeats two fights and an empty shrine offering around inserted
       assert.deepEqual(chunk.offers!.slice(0,2),OFFERS.slice(0,2));
     }
     if(index===2) {
+      assert.equal(chosenOffering(chunk),undefined);
       Object.assign(run.game.player,roomPoint(chunkAt(run,2)!,SHRINE_POINTS[1]));
       controller.step({interact:true});
       assert.equal(run.game.player.build!.perks.undertow,1);
+      assert.equal(chosenOffering(chunk),1);
+      assert.equal(chosenOffering(structuredClone(chunk)),undefined,'visual selection does not enter recorded state');
       controller.step({}); controller.step({interact:true});
       assert.equal(run.game.player.build!.perks.undertow,1);
     }

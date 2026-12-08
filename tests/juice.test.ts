@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { JUICE, createHitStop, createShake, damageNumbersAt, recoilOffset, soundReady, vignetteAlpha } from '../src/crawler/juice.ts';
+import { JUICE, createHitStop, createShake, damageNumbersAt, recoilOffset, soundReady, vignetteAlpha, playerDamageCue, hurtPose } from '../src/crawler/juice.ts';
 import type { DamageNumber } from '../src/crawler/juice.ts';
 import { TOLL_MASTER, tollVoice } from '../src/crawler/toll.ts';
 import { createGame, spawnEnemy, stateHash } from '../src/crawler/simulation.ts';
@@ -18,6 +18,17 @@ test('shake decays linearly, caps at 8px, ignores retriggers within 80ms', () =>
   assert.equal(s.trigger(JUICE.shakeBig,1050),false);
   assert.ok(s.trigger({px:50,ms:100},1100));
   assert.equal(s.amplitude(1100),JUICE.shakeMax);
+});
+
+test('damage edge cue fades without pulsing and flinch leans away from impact', () => {
+  assert.equal(playerDamageCue(-1,false),0);
+  assert.ok(playerDamageCue(0,false)>playerDamageCue(100,false));
+  assert.ok(playerDamageCue(75,true)>0 && playerDamageCue(75,true)<playerDamageCue(75,false));
+  assert.equal(playerDamageCue(240,false),0);
+  assert.equal(hurtPose({x:0,y:0}).squash,1);
+  assert.ok(hurtPose({x:8,y:0}).shear<0);
+  assert.ok(hurtPose({x:-8,y:0}).shear>0);
+  assert.ok(hurtPose({x:8,y:0}).squash<1);
 });
 
 test('hit-stop lasts 50ms and fires at most once per 400ms', () => {

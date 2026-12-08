@@ -1,6 +1,6 @@
 // Render-only juice logic (design/art/direction.md "Juice rules"). Pure: time is passed in, no sim state touched.
 export const JUICE = {
-  shakeMax: 8, shakeCooldownMs: 80, shakeHit: {px: 4, ms: 150}, shakeBig: {px: 6, ms: 250},
+  shakeMax: 8, shakeCooldownMs: 80, shakeHit: {px: 4, ms: 150}, playerImpact: {px: 7, ms: 180}, shakeBig: {px: 6, ms: 250},
   hitStopMs: 50, hitStopGapMs: 400,
   vignette: {below: 0.35, max: 0.45, pulseHz: 1.2, pulseAmp: 0.08, color: '#3a0f14'},
   liveCap: 40, ambientCap: 60,
@@ -9,6 +9,18 @@ export const JUICE = {
 
 /** Render-only effect sizing/offsets (world units / effect size multipliers). */
 export const FX_SCALE={hitSpark:1.5,gateOpen:1.5,toll:2,sparkle:10,shield:30,impactElite:1.2,bodyY:-20,bossBodyY:-40};
+
+/** One brief, non-pulsing edge cue per actual hit, even with camera shake off. */
+export function playerDamageCue(ageMs:number,calm:boolean):number {
+  if(ageMs<0||ageMs>=240) return 0;
+  return (calm?.38:.68)*(1-ageMs/240)**1.6;
+}
+
+/** Shear the shoulders away while compressing the body about its ground anchor. */
+export function hurtPose(recoil:{x:number;y:number}) {
+  const strength=Math.min(1,Math.hypot(recoil.x,recoil.y)/8);
+  return {shear:-Math.max(-.2,Math.min(.2,recoil.x*.024)),squash:1-.14*strength};
+}
 
 export interface Recoil { dx:number; dy:number; born:number }
 export interface DamageNumber { x:number; y:number; text:string; born:number; crit:boolean }

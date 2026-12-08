@@ -2,13 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { spriteFrameIndex, spriteRow, spritePlacement, spriteAvailable, spriteFrame, drawSprite,
-  loadSpriteManifest, SPRITE_ROWS, GLYPH_SPRITES, PROJECTILE_ROWS, WEAPON_FRAMES } from '../src/crawler/art.ts';
+  loadSpriteManifest, playerFacingAngle, spriteDirection, SPRITE_ROWS, GLYPH_SPRITES, PROJECTILE_ROWS, WEAPON_FRAMES } from '../src/crawler/art.ts';
 import type { SpriteManifest, SpriteSheet } from '../src/crawler/art.ts';
 import { WEAPONS, PERKS, ITEMS } from '../src/crawler/content.ts';
 
 const manifest=JSON.parse(readFileSync(new URL('../public/sprites/manifest.json',import.meta.url),'utf8')) as SpriteManifest;
 const sheet:SpriteSheet={file:'test.png',cell:[64,64],anchor:[12,58],facing:'right',
   rows:['idle','walk','empty'],frames:{idle:12,walk:8,empty:0},baked:true};
+
+test('player travel, fire and dodge select the matching atlas direction without changing aim',()=>{
+  for(let dir=0;dir<8;dir++) {
+    const angle=dir*Math.PI/4,aim=angle+Math.PI;
+    const vx=Math.cos(angle)*100,vy=Math.sin(angle)*100;
+    assert.equal(spriteDirection(playerFacingAngle(vx,vy,aim,false)),dir);
+    assert.equal(spriteDirection(playerFacingAngle(vx,vy,aim,true)),(dir+4)%8);
+    assert.equal(spriteDirection(playerFacingAngle(0,0,aim,true,angle)),dir,'a blocked dodge keeps its chosen direction');
+    assert.equal(playerFacingAngle(0,0,aim,false),aim,'first idle pose still has a default');
+    assert.equal(spriteDirection(playerFacingAngle(0,0,aim,false,undefined,angle)),dir,'release holds the last facing even with the cursor behind');
+    assert.equal(spriteDirection(playerFacingAngle(0,0,aim,true,undefined,angle)),(dir+4)%8,'stationary fire still aims at the cursor');
+  }
+});
 
 test('animation uses fixed 60 Hz ticks at 12 fps, with loop and one-shot bounds',()=>{
   assert.deepEqual([0,4,5,54,55,59,60,65].map(tick=>spriteFrameIndex(tick,12)),[0,0,1,10,11,11,0,1]);

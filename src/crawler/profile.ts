@@ -1,9 +1,10 @@
 import { WEAPONS } from './content.ts';
-import type { Build, Item, Tactic } from './content.ts';
+import type { Build, Item, Kind, Tactic } from './content.ts';
 import type { DamageSource } from './combat.ts';
 import type { Reply } from './champion.ts';
 import type { Point } from './planner.ts';
 import { modPrior } from './mods.ts';
+import { floodpotArmingRange } from './arsenal.ts';
 import type { Game, Input } from './simulation.ts';
 import { distance, lineOfSight, unit } from './geometry.ts';
 import type { OnlineFit } from './onlineFit.ts';
@@ -19,6 +20,10 @@ export interface LiveStats {
   ticks:number; firing:number; range:{close:number;mid:number;far:number}; rangeTotal:number; rangeSamples:number;
   coverShots:number; coverOpportunities:number; shots:number; hitShots:Set<number>; damage:number; bouncedDamage:number;
   expiredHitShots?:number;
+  enemyAttacks?:Partial<Record<Kind,number>>;
+  steadyTriggers?:number;
+  peakActiveEnemies?:number;
+  impactDamage?:number; impactContacts?:number; poolDamage?:number; insideArmingTicks?:number;
   dodges:number; dodgeDir:{toward:number;lateral:number;away:number}; reactive:number; orbit:number; orbitSamples:number;
   still:number; damageTakenBy:Partial<Record<DamageSource,number>>; damageTaken:number; kills:number; rangedFirst:number;
   itemUses:Partial<Record<Item,number>>; previousDodge:number; bossReplies:Partial<Record<Reply,number>>; bossDecisions:number;
@@ -60,6 +65,12 @@ export function recordTick(game:Game, input:Input): void {
   const targets = [...game.enemies.filter(e => e.hp > 0), ...(game.boss && game.boss.hp > 0 ? [game.boss] : [])];
   targets.sort((a,b) => distance(player,a) - distance(player,b));
   const target = targets[0];
+  if (game.renewedKit) {
+    const active = game.enemies.filter(enemy => enemy.hp>0 && !enemy.entry && enemy.phase!=='reveal').length;
+    live.peakActiveEnemies = Math.max(live.peakActiveEnemies ?? 0,active);
+    if (player.build?.weapon==='mortar' && target && distance(player,target)<floodpotArmingRange(game))
+      live.insideArmingTicks = (live.insideArmingTicks ?? 0)+1;
+  }
   const shooting = !!input.fire || game.events.some(event => event.type === 'shot' && event.tag === 'player');
   if (shooting && target) {
     const range = distance(player,target);
@@ -79,6 +90,7 @@ export function recordTick(game:Game, input:Input): void {
   live.shots += playerShots.length;
   if (live.expiredHitShots !== undefined && live.hitShots.size) {
     const activeShots = new Set(game.projectiles.map(shot => shot.id));
+    if (game.hookDisc) activeShots.add(game.hookDisc.id);
     for (const id of live.hitShots) {
       if (activeShots.has(id)) continue;
       live.hitShots.delete(id);

@@ -2,8 +2,10 @@ import type { Point, Trap } from './planner.ts';
 import { roomPoint } from './strip.ts';
 import { STRIP_SETTINGS } from './difficulty.ts';
 import type { StripRun } from './strip.ts';
-import { emit } from './combat.ts';
-import { PLAYER_RADIUS, DT } from './simulation.ts';
+import { borrowedTrapCycle } from './roomRelics.ts';
+import { ENEMIES } from './content.ts';
+import { damageEnemy, emit } from './combat.ts';
+import { PLAYER_RADIUS, DT, enemyAirborne } from './simulation.ts';
 
 export type { Trap } from './planner.ts';
 export type TrapState = 'idle'|'warn'|'active';
@@ -31,21 +33,21 @@ function segmentDistance(point:Point,a:Point,b:Point):number {
 }
 
 /** Geometry-only contact test; tick and crumble start determine whether the hazard is live. */
-export function trapHit(trap:Trap,point:Point,tick:number,startedAt?:number):boolean {
+export function trapHit(trap:Trap,point:Point,tick:number,startedAt?:number,radius=PLAYER_RADIUS):boolean {
   if (trapState(trap,tick,startedAt)!=='active') return false;
-  if (trap.kind==='spikes') return Math.abs(point.x-trap.x)<=STRIP_SETTINGS.traps.spikes.size/2+PLAYER_RADIUS && Math.abs(point.y-trap.y)<=STRIP_SETTINGS.traps.spikes.size/2+PLAYER_RADIUS;
-  if (trap.kind==='steam') return Math.hypot(point.x-trap.x,point.y-trap.y)<=STRIP_SETTINGS.traps.steam.radius+PLAYER_RADIUS;
+  if (trap.kind==='spikes') return Math.abs(point.x-trap.x)<=STRIP_SETTINGS.traps.spikes.size/2+radius && Math.abs(point.y-trap.y)<=STRIP_SETTINGS.traps.spikes.size/2+radius;
+  if (trap.kind==='steam') return Math.hypot(point.x-trap.x,point.y-trap.y)<=STRIP_SETTINGS.traps.steam.radius+radius;
   if (trap.kind==='jet') {
     const settings=STRIP_SETTINGS.traps.jet,edge=trap.side==='west' ? trap.x+settings.length : trap.x-settings.length;
-    return point.y>=trap.y-settings.width/2-PLAYER_RADIUS && point.y<=trap.y+settings.width/2+PLAYER_RADIUS &&
-      (trap.side==='west' ? point.x>=trap.x-PLAYER_RADIUS && point.x<=edge+PLAYER_RADIUS : point.x<=trap.x+PLAYER_RADIUS && point.x>=edge-PLAYER_RADIUS);
+    return point.y>=trap.y-settings.width/2-radius && point.y<=trap.y+settings.width/2+radius &&
+      (trap.side==='west' ? point.x>=trap.x-radius && point.x<=edge+radius : point.x<=trap.x+radius && point.x>=edge-radius);
   }
   if (trap.kind==='clapper') {
     const angle=trap.phase+tick*DT*STRIP_SETTINGS.traps.clapper.speed;
     return segmentDistance(point,trap,{x:trap.x+Math.cos(angle)*STRIP_SETTINGS.traps.clapper.arm,
       y:trap.y+Math.sin(angle)*STRIP_SETTINGS.traps.clapper.arm})<=PLAYER_RADIUS+STRIP_SETTINGS.traps.clapper.width/2;
   }
-  return Math.abs(point.x-trap.x)<=STRIP_SETTINGS.traps.crumble.size/2+PLAYER_RADIUS && Math.abs(point.y-trap.y)<=STRIP_SETTINGS.traps.crumble.size/2+PLAYER_RADIUS;
+  return Math.abs(point.x-trap.x)<=STRIP_SETTINGS.traps.crumble.size/2+radius && Math.abs(point.y-trap.y)<=STRIP_SETTINGS.traps.crumble.size/2+radius;
 }
 
 function damage(run:StripRun,amount:number,continuous=false,protectedAtStepStart=false):boolean {
@@ -83,6 +85,18 @@ export function stepTraps(run:StripRun,protectedAtStepStart=false):void {
         startedAt=chunk.trapTicks[index]<0 ? undefined : chunk.trapTicks[index]-1;
       }
       const worldTrap={...trap,...roomPoint(chunk,trap)} as Trap;
+      const borrowed=borrowedTrapCycle(run,chunk,index,trap);
+      if (borrowed && (trap.kind==='spikes'||trap.kind==='steam'||trap.kind==='jet')) {
+        for (const enemy of game.enemies) {
+          if (enemy.hp<=0||enemyAirborne(enemy)||enemy.phase==='submerged'||borrowed.hitIds.includes(enemy.id)||
+              !trapHit(worldTrap,enemy,tick,undefined,ENEMIES[enemy.kind].radius)) continue;
+          borrowed.hitIds.push(enemy.id);
+          const amount=trap.kind==='steam'?16:STRIP_SETTINGS.traps[trap.kind].damage*2;
+          damageEnemy(game,enemy,amount,null);
+          enemy.stun=Math.max(enemy.stun,0.24);
+        }
+        continue;
+      }
       const hit=trapHit(worldTrap,game.player,tick,startedAt);
       if (trap.kind==='crumble') {
         const settings=STRIP_SETTINGS.traps.crumble;

@@ -5,7 +5,7 @@ import { STRIP_SETTINGS } from './difficulty.ts';
 export type Weapon = 'echo'|'reed'|'fan'|'lance'|'mortar'|'chakram';
 export type Perk = 'secondEcho'|'quickRecovery'|'wakeStep'|'piercing'|'heavyShell'|'lanternHeart'|'undertow'|'riptide'|'brineSkin'|'echoMark'|'bellToll'|'stillWater'|'runningTide'|'shoalBite'|'ebbPact'|'backwash'|'heldBreath'|'pressureShell'|'huntersTally'|'skippingStone'|'bellDebt'|'saltCrust'|'secondTide'|'barnaclePlate'|'undercurrent'|'lodestone';
 export type Item = 'smokeLantern'|'tideWard'|'anchorMine'|'blinkShell'|'drowningBell'|'tideDraught'|'barnaclePair'|'lanternFish'|'cursedPearl'|'pearlMagnet';
-export type Kind = 'mudskipper'|'warden'|'caster'|'lamprey'|'acolyte'|'diver'|'siltMortar'|'mirrorCrab'|'netWeaver'|'swarmling'|'barbel'|'harrier'|'snapjaw'|'bellows'|'shellDrake';
+export type Kind = 'mudskipper'|'warden'|'caster'|'lamprey'|'acolyte'|'diver'|'siltMortar'|'mirrorCrab'|'netWeaver'|'swarmling'|'barbel'|'harrier'|'snapjaw'|'bellows'|'shellDrake'|'mender';
 export type Affix = 'armored'|'swift'|'deflecting'|'anchored'|'vengeful'|'splitting'|'tidebound'|'ripple'|'shellback';
 export type Hunter = 'tidebound'|'ripple'|'shellback';
 export type BossId = 'keeper'|'matron'|'choir';
@@ -16,7 +16,9 @@ export interface WeaponDef { name:string; description:string; cooldown:number; s
 export interface PerkDef { name:string; description:string; maxStacks:number; counteredBy:(Kind|Affix)[] }
 export interface ItemDef { name:string; description:string; cooldown:number; counteredBy:(Kind|Affix)[] }
 export type Reward = { type:'perk'; perk:Perk } | { type:'item'; item:Item } | { type:'heart' };
-export interface Build { weapon:Weapon; perks:Partial<Record<Perk,number>>; item:Item|null; maxHp:number; power?:number; /** Live strip only. */ mods?:WeaponMod[] }
+import type { ForgeFormId, ForgeTuneId, RelicId, SimpleRelicId } from './relicCatalog.ts';
+import type { ForgePath } from './forgePath.ts';
+export interface Build { forgePath?:ForgePath; weapon:Weapon; perks:Partial<Record<Perk,number>>; item:Item|null; maxHp:number; power?:number; /** Live strip only. */ mods?:WeaponMod[]; renewed?:true; relics?:RelicId[]; simpleRelics?:SimpleRelicId[]; forgeForm?:ForgeFormId; forgeTune?:ForgeTuneId }
 
 export const ENEMIES: Record<Kind,EnemyDef> = {
   mudskipper: { cost:1, hp:34, speed:95, radius:15, telegraph:0.55, active:0.42, recover:0.8, damage:14, counters:['strafe','far'], weakTo:['fan','mortar','wakeStep'], ranged:false },
@@ -34,6 +36,7 @@ export const ENEMIES: Record<Kind,EnemyDef> = {
   snapjaw: { ...STRIP_SETTINGS.live.snapjaw, counters:['dodge'], weakTo:['fan','mortar','wakeStep'], ranged:false },
   bellows: { ...STRIP_SETTINGS.live.bellows, counters:['sustain'], weakTo:['mortar','chakram','wakeStep'], ranged:true },
   shellDrake: { ...STRIP_SETTINGS.live.shellDrake, counters:['cover','static'], weakTo:['reed','lance','chakram'], ranged:true },
+  mender: { cost:3, hp:42, speed:88, radius:14, telegraph:0.85, active:0.22, recover:0.9, damage:7, counters:['sustain'], weakTo:['echo','reed','lance'], ranged:true },
 };
 
 export const AFFIXES: Record<Affix,{cost:number;counters:Tactic[];weakTo:Tool[]}> = {
@@ -73,7 +76,28 @@ export const LIVE_WEAPONS: Record<Weapon,WeaponDef> = {
   mortar:{...WEAPONS.mortar,damage:48,cooldown:1.1,description:'Lobs a mud shell that bursts into a burning brine puddle.'},
   chakram:{...WEAPONS.chakram,damage:22,cooldown:0.9,description:'A spinning ring that hits going out and coming back (harder). Catching it resets your cooldown.'},
 };
-export const weaponTable = (live?:boolean): Record<Weapon,WeaponDef> => live ? LIVE_WEAPONS : WEAPONS;
+/** Stable weapon IDs keep earlier replays and existing save slots readable. */
+export const RENEWED_WEAPONS:Record<Weapon,WeaponDef> = {
+  echo:{...LIVE_WEAPONS.echo,name:'Bell Sling',
+    description:'Sling a bronze clapper. It gains speed and force on the first stone rebound.',
+    damage:27,cooldown:0.7,speed:340,prior:{bank:0.8,cover:0.5,far:0.4}},
+  reed:{...LIVE_WEAPONS.reed,name:'Bamboo Dart Pipe',
+    description:'Fire deliberate darts. Hold briefly to steady your breath and strengthen the next shot.',
+    damage:26,cooldown:0.56,speed:540,prior:{burst:0.55,far:0.65,sustain:0.3}},
+  fan:{...LIVE_WEAPONS.fan,name:'Shell Rake',
+    description:'Rake a short lane with three heavy shells. Moving widens the sweep.',
+    damage:17,cooldown:0.68,spread:[-0.21,0,0.21],life:0.38,prior:{close:0.8,burst:0.7,strafe:0.45}},
+  lance:{...LIVE_WEAPONS.lance,name:'Sluice Pike',
+    description:'Tap and release for a short jab. Hold and release for a long piercing surge.',
+    damage:56,cooldown:0.88,speed:780,prior:{burst:0.75,far:0.55,close:0.35}},
+  mortar:{...LIVE_WEAPONS.mortar,name:'Clay Floodpot',
+    description:'Pitch clay over cover. The burst leaves a shallow pool and needs room to land.',
+    damage:39,cooldown:1.12,life:0.56,prior:{cover:0.8,far:0.55,burst:0.45}},
+  chakram:{...LIVE_WEAPONS.chakram,name:'Hook Disc',
+    description:'Hook around a target, then move to draw the disc back through it. A catch readies the next throw.',
+    damage:28,cooldown:1.6,speed:375,prior:{strafe:0.8,dodge:0.4,close:0.35}},
+};
+export const weaponTable = (live?:boolean,renewed?:boolean):Record<Weapon,WeaponDef> => renewed ? RENEWED_WEAPONS : live ? LIVE_WEAPONS : WEAPONS;
 
 export const PERKS: Record<Perk,PerkDef> = {
   secondEcho: { name:'Second Echo', description:'Each shot gets one additional wall rebound.', maxStacks:1, counteredBy:['deflecting'] },
