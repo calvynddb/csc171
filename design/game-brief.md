@@ -60,8 +60,40 @@ Get as deep as you can, beating a boss at set intervals. HP at 0 ends the run.
 - [x] Enemies hop out of side water and land
 - [x] Seamless is the only mode
 - [x] Proper game frontend with animations and 2D assets
-- [ ] Lance, Mortar and Chakram near difficulty targets
+- [x] Replace the six live weapons and give each a distinct upgrade pool
+- [ ] Confirm difficulty targets for the replacement weapons with human playtests
 - [ ] Prove the dungeon adapts: it learns the player's habit, punishes it, adapts when it changes and stays fair (design/research/adaptation-study.md)
+
+## Combat considerations from the Mortar playtest
+
+Adaptive director, seed 171, content version `strip-20+btb-1`. The export contains six fight windows and omits landmarks. All six fights cleared in 89.3 seconds of logged combat. Four were hitless. The two fights that dealt damage took 16 and 14 HP from 130 HP entries. HP was back to 130 at the next entry after the 16 HP loss. The live game heals on fight clear and at shrine offerings, so track damage before recovery and log recovery separately before deciding whether sustain needs tuning.
+
+| Fight | Clear time | Damage taken | Predicted loss | Planned approaches |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 10.0 s | 0 HP | 100% | 4 chase |
+| 2 | 13.6 s | 0 HP | 89% | 4 chase |
+| 3 | 15.4 s | 0 HP | 24% | 3 chase, 2 ambush |
+| 4 | 13.0 s | 16 HP | 59% | 7 chase, 1 ambush |
+| 5 | 15.9 s | 0 HP | 78% | 12 chase |
+| 6 | 21.5 s | 14 HP | 90% | 6 chase, 4 flank, 1 hold |
+
+### Player combat
+
+- Use the run as a scenario for the weapon revamp. Once the planner had a profile, it recorded mostly mid-range play, roughly 52–63% accuracy, and 13–14% firing time. That is consistent with selective shots doing enough work to clear rooms. The export cannot show whether splash, puddles, landing shots, or a particular upgrade did most of that work.
+- Give the replacement for the lobbed area-control role a clear payoff against grouped targets and a readable close-range weakness. Benchmark grouped chasers, spaced targets, and a mixed group in matched rooms. Record impact and lingering damage separately, enemies hit per shot, time spent inside the arming range, firing uptime, and incoming damage before healing. Compare base gear and upgrades separately.
+- The quick seed-1001 bot benchmark cleared two of three fixtures with Mortar and three of three with Echo. Mortar timed out in the open room and took damage there and in cover. This makes encounter and player interaction a stronger starting hypothesis than a blanket Mortar nerf.
+
+### Enemy combat and director
+
+- Keep the first fights gentle. After that, prioritize attacks that make the player move, change targets, or give up a safe firing line. Fight 5 was hitless with twelve planned chasers and the highest counter share (59%). The run had 36 chase approaches across 44 planned spawns. Counters and approaches in the export describe the plan. Test whether the enemies actually carry them out.
+- Keep algorithmic enemy selection. When compatible enemies are present, let shared positioning and timing behaviors emerge from their roles. A ranged enemy can use a nearby shield for cover while a flanker displaces the player. Against area attacks, keep enough spacing that shielding does not make the pair an easy splash target. Keep telegraphs, a dodge lane, and a punish window. Compare independent enemies with the same enemies, budget, and layout using coordinated behavior.
+- The exported loss prediction averaged 73%, versus 4% observed. The first two fights were planned before any clear was in their planner profiles. Later snapshots show the fitted scale reaching its 0.2 floor while large misses persisted. Check whether committed wave timing, simultaneous engagement, effective counters, and room geometry explain the residuals before changing coefficients. Record plan-time versus encounter-time profile, active enemies, attacks with a viable line, and damage by source for future runs.
+
+### Live redesign checks
+
+- The first fights introduce enemy roles in smaller groups. Later live fights preserve the algorithm's individual enemy choices and use role-based movement when compatible enemies meet. The coordination comparison holds the roster and arena fixed. A Warden increased the Harrier's protected approach from 0 to 3.35 seconds in the 12-second fixture. Harrier shots stayed at seven and peak attack weight stayed at one.
+- In four development seeds across three room fixtures, the renewed weapons cleared all 72 trials with a scripted player. The Clay Floodpot took 16.5 to 26.9 seconds on average by room, while the Bamboo Dart Pipe took 3.0 to 3.1 seconds. The bot mostly moves toward its targets, which often puts it inside the Floodpot's arming distance. A controlled throw hit three grouped targets, one spaced target and two mixed targets. Hard Kiln increased impact damage from 39 to 51 per target and reduced pool damage from 8.0 to 3.2 per stationary target.
+- Market, archive, cistern, foundry, crypt and boiler themes now use interior obstacles with distinct footprints. Both live director modes share these motifs. Adaptive rooms can search around the motif. Gate paths and landing positions are checked before the layout is accepted.
 
 ## Keep
 - The tide that slowly catches up to you. *(you said)*

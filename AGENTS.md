@@ -13,6 +13,7 @@ research project: a director that learns the player's habits and builds rooms ag
 - Do not spend paid credits (SpriteCook, Sprite Fusion) or sign in to services without approval.
 - Keep the user's name and email out of anything sent to outside services.
 - Never use an "astra" model.
+- Start with focused checks and concise tool output. Run the full suite when requested or needed for integration coverage, after focused failures are resolved.
 - Say what you did not run or did not look at.
 - A visible change is not done until you have looked at it, unless the user says to skip checks to save credits.
 
@@ -32,7 +33,7 @@ research project: a director that learns the player's habits and builds rooms ag
 ## Commands
 
 ```
-npm run dev -- --configLoader runner      # play, http://localhost:3000
+npm run dev                               # play, http://localhost:3000
 npm run lint                              # type check
 npm test                                  # node test runner, serial, slow
 npm run build                             # chunk-size warning is expected
@@ -41,7 +42,7 @@ node scripts/art/env/review-cistern.mjs   # fight-room still: production/qa/evid
 node scripts/art/rig3d/build.mjs <id...|all> --install   # rebuild character sprites
 ```
 
-The default URL starts a study session (`?mode=strip&player=test&session=1`). `?gallery` shows every sprite.
+The default URL starts free play. Start a study session from the menu or use `?mode=strip&player=test&session=1`. `?gallery` shows every sprite.
 
 ## Code map (`src/crawler/`)
 

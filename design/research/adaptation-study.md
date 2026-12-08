@@ -77,3 +77,11 @@ Each row is one run: `{ arm, weapon, bot, seed, trueHabit, detectedHabit, loss4t
 - `switchRoom`: the fight-room index at which the `switch` bot changes habit, else `null`.
 - `adaptRooms`: rooms after the switch until the counter share reaches 0.5 and stays, or `null` if it never does.
 - `plannerP95Ms`: p95 planning time per room.
+
+## Exploratory coordination test for the renewed live kit
+
+The existing study arms above retain their original content. In the renewed live kit, the search chooses individual enemies and their approaches. At runtime, compatible roles can share positions. A shield can move into the line between a ranged ally and the player. Multiple melee enemies spread wider around the player when facing an area weapon. The live attack budget still limits simultaneous attack commitments.
+
+For the exploratory comparison, hold seed, roster, arena, attack budget and player inputs constant and switch coordination on or off. Measure time ranged enemies spend screened, viable attacks by role, spacing and peak attack weight. A second paired comparison can vary the player's weapon or observed habit while holding the fixture constant to isolate specificity. Report the resulting movement and attack effects separately from the original learning measures.
+
+In the development seed 1001 fixture, the same Warden and Harrier screened the Harrier for 3.35 seconds of a 12-second approach with coordination and zero seconds without it. Harrier projectiles stayed at seven and peak attack weight stayed at one. In the lateral fixture, screening rose from 0.42 to 1.57 seconds with twelve projectiles and the same peak weight. In the Clay Floodpot spacing fixture, coordinated melee were 339 pixels apart after two seconds, compared with 229 pixels in the independent run. These are controlled observations from one seed and an invulnerable scripted player. The results measure behavior, with human difficulty and perceived fairness still unmeasured.
