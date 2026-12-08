@@ -1,7 +1,7 @@
 import { HEIGHT, WIDTH } from './planner.ts';
 import type { Planner, Point, Rect } from './planner.ts';
 import type { Weapon } from './content.ts';
-import { WEAPONS } from './content.ts';
+import { RENEWED_WEAPONS } from './content.ts';
 import { distance, move, unit } from './geometry.ts';
 import { createGame, DT, PLAYER_RADIUS, RACKS } from './simulation.ts';
 import type { Game, Input } from './simulation.ts';
@@ -9,7 +9,7 @@ import { buy, carryProfile, saveMeta, upgradedBuild } from './meta.ts';
 import type { Meta, MetaStorage, Upgrade } from './meta.ts';
 import { STRIP_SETTINGS } from './difficulty.ts';
 import { createStripController } from './stripPlanning.ts';
-import type { PlanWorker, StripController } from './stripPlanning.ts';
+import type { PlanWorker, StripController, PreparedOpening } from './stripPlanning.ts';
 import type { StripOptions, StripRun } from './strip.ts';
 
 // R6 authored lobby, in the chunk immediately south of passage zero.
@@ -25,6 +25,7 @@ export type DescentTarget = (Point & {type:'shop'}) | (Point & {type:'weapon';we
 
 export function createDescent(seed:number, meta:Meta):Descent {
   const game = createGame(seed), wall = 24;
+  game.renewedKit = true;
   Object.assign(game.player,DESCENT_ENTRY);
   const perimeter:Rect[] = [
     {x:0,y:HEIGHT-wall,w:WIDTH,h:wall*2},
@@ -51,7 +52,7 @@ export function equipDescent(descent:Descent, weapon:Weapon):boolean {
   const player = descent.game.player;
   player.build = upgradedBuild(weapon,descent.meta.upgrades);
   player.hp = player.maxHp = player.build.maxHp;
-  descent.game.message = WEAPONS[weapon].name+' equipped. Approach the north gate.';
+  descent.game.message = RENEWED_WEAPONS[weapon].name+' equipped. Approach the north gate.';
   return true;
 }
 
@@ -90,11 +91,11 @@ export function stepDescent(descent:Descent, input:Input):void {
 }
 
 /** The sole handoff to combat snapshots the purchased levels and chosen weapon. */
-export function startDescent(descent:Descent, options:StripOptions, makeWorker?:()=>PlanWorker|null, planner?:Planner):StripController|null {
+export function startDescent(descent:Descent, options:StripOptions, makeWorker?:()=>PlanWorker|null, planner?:Planner, prepared?:PreparedOpening):StripController|null {
   const {game} = descent;
   if (descent.gateOpen || descent.shopOpen || game.paused || !game.player.build || distance(game.player,DESCENT_GATE) > DESCENT_GATE_REACH) return null;
   const controller = createStripController(game.seed,makeWorker,planner,{...options,
-    weapon:game.player.build.weapon,upgrades:{...descent.meta.upgrades},entrance:{x:game.player.x,y:game.player.y}});
+    weapon:game.player.build.weapon,upgrades:{...descent.meta.upgrades},entrance:{x:game.player.x,y:game.player.y}},undefined,prepared);
   descent.gateOpen = true;
   return controller;
 }
