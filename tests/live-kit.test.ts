@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createStrip, stepStrip } from '../src/crawler/strip.ts';
 import type { StripOptions } from '../src/crawler/strip.ts';
 import type { RoomPlan } from '../src/crawler/planner.ts';
+import { ATTACK_CLIPS } from '../src/crawler/weaponMotion.ts';
 
 const room:RoomPlan = {shell:'court',cover:1,walls:[],waves:[],budget:6,target:0.1,opportunity:'',counters:[],predictedLoss:0.2,score:0,fallback:false};
 const commits = [0,1,2].map(index => ({index,key:'k'+index,plan:room}));
@@ -16,10 +17,10 @@ test('liveKit is set only for gated, non-experiment strips', () => {
   assert.equal(make('echo',{gated:false}).game.liveKit,undefined);
 });
 
-test('live echo shot is 34 damage, experiment stays 22', () => {
-  for (const [extra,damage] of [[{},34],[{experiment:true},22]] as const) {
+test('Bell Sling starts at 27 damage, experimental Echo stays at 22', () => {
+  for (const [extra,damage] of [[{},27],[{experiment:true},22]] as const) {
     const run = make('echo',extra as never);
-    fireTicks(run,2);
+    fireTicks(run,run.game.choreographedKit ? ATTACK_CLIPS.echo.windup+1 : 1);
     const shot = run.game.projectiles.find(p => p.owner === 'player');
     assert.equal(shot?.damage,damage);
   }

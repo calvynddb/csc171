@@ -6,12 +6,15 @@ import { MODS, modsFor } from '../src/crawler/mods.ts';
 import type { WeaponMod } from '../src/crawler/mods.ts';
 import { WEAPONS } from '../src/crawler/content.ts';
 import type { Weapon } from '../src/crawler/content.ts';
+import { RENEWED_WEAPONS } from '../src/crawler/content.ts';
+import { ATTACK_CLIPS } from '../src/crawler/weaponMotion.ts';
+import { DT } from '../src/crawler/simulation.ts';
 import type { RoomPlan } from '../src/crawler/planner.ts';
 
 const room:RoomPlan = {shell:'court',cover:1,walls:[],waves:[],budget:6,target:0.1,opportunity:'',counters:[],predictedLoss:0.2,score:0,fallback:false};
 const commits = [0,1,2].map(index => ({index,key:'k'+index,plan:room}));
-const make = (weapon:Weapon,mods:WeaponMod[]=[]) => {
-  const run = createStrip(11,commits as never,{tide:false,living:false,memory:null,gated:true,weapon});
+const make = (weapon:Weapon,mods:WeaponMod[]=[],renewed=false) => {
+  const run = createStrip(11,commits as never,{tide:false,living:false,memory:null,gated:true,weapon},false,renewed);
   if (mods.length) run.game.player.build!.mods = [...mods];
   return run;
 };
@@ -83,4 +86,56 @@ test('needleBurst makes every eighth dart a five-needle burst; lungBurst spits s
   const before = own(lung).length;
   stepStrip(lung,{aimX:400,aimY:0});
   assert.equal(own(lung).length-before,6);
+});
+
+test('renewed weapon offers contain three distinct current mods and accept the third choice', () => {
+  for (const weapon of Object.keys(WEAPONS) as Weapon[]) {
+    const run = make(weapon,[],true), build = run.game.player.build!;
+    const choices = drawModOffer(build,5,3,true);
+    assert.equal(new Set(choices).size,3);
+    assert.equal(modsFor(weapon,true).length,5);
+    assert.ok(choices.every(mod => MODS[mod].weapon===weapon));
+    run.modChoice = {index:0,choices};
+    stepStrip(run,{pick:2});
+    assert.deepEqual(build.mods,[choices[2]]);
+  }
+});
+
+test('Dart Pipe held fire strengthens the next shot and remains deliberate', () => {
+  const run = make('reed',[],true);
+  fire(run,47);
+  assert.equal(run.game.player.shots,2);
+  assert.equal(run.game.live.steadyTriggers,1);
+  assert.ok(own(run).some(shot => shot.damage===32.5));
+});
+
+test('a Bell Sling click commits one full wind-up; dodging cancels it', () => {
+  const run = make('echo',[],true), aim = {aimX:400,aimY:0}, windup = ATTACK_CLIPS.echo.windup;
+  stepStrip(run,{...aim,fire:true});
+  for (let i=1;i<windup;i++) stepStrip(run,aim);
+  assert.equal(run.game.player.shots,0);
+  stepStrip(run,aim);
+  assert.equal(run.game.player.shots,1);
+  assert.equal(own(run).length,1);
+
+  const canceled = make('echo',[],true);
+  stepStrip(canceled,{...aim,fire:true});
+  stepStrip(canceled,{...aim,dodge:true});
+  for (let i=0;i<=windup;i++) stepStrip(canceled,aim);
+  assert.equal(canceled.game.player.shots,0);
+  assert.equal(canceled.game.player.attackReleaseTick,undefined);
+});
+
+test('holding Bell Sling preserves the interval between releases', () => {
+  const run = make('echo',[],true), ticks:number[] = [];
+  for (let i=0;i<210;i++) {
+    const shots=run.game.player.shots;
+    fire(run,1);
+    if(run.game.player.shots>shots) ticks.push(run.game.tick);
+  }
+  assert.ok(ticks.length>=4);
+  assert.equal(ticks[0],1+ATTACK_CLIPS.echo.windup);
+  for (let i=1;i<ticks.length;i++) {
+    assert.equal(ticks[i]-ticks[i-1],Math.ceil(RENEWED_WEAPONS.echo.cooldown/DT));
+  }
 });

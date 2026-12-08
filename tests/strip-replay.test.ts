@@ -4,12 +4,12 @@ import { createStripController } from '../src/crawler/stripPlanning.ts';
 import type { StripController } from '../src/crawler/stripPlanning.ts';
 import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
 import type { StripReplay } from '../src/crawler/stripReplay.ts';
-import { stripHash } from '../src/crawler/strip.ts';
+import { createStrip, stepStrip, stripHash } from '../src/crawler/strip.ts';
 import type { StripRun } from '../src/crawler/strip.ts';
 import type { Input } from '../src/crawler/simulation.ts';
 import { waypoint } from '../src/crawler/geometry.ts';
 import { SETTINGS } from '../src/crawler/difficulty.ts';
-import { liveBosses } from '../src/crawler/bosses.ts';
+import { liveBosses, markLegacyStripBosses, markLegacyStripGeometry } from '../src/crawler/bosses.ts';
 
 /** Inputs only, so playback can reproduce them: steer north (or south) and shoot ahead. */
 function drive(controller:StripController, direction:1|-1): Input {
@@ -116,22 +116,57 @@ test('options round-trip through the replay record and an edited option fails th
   assert.throws(() => replayStrip(data),/hash/);
 });
 
-test('strip-14 live replays retain legacy boss actions', () => {
+function bossReplay(version:'strip-14'|'strip-15'):StripReplay {
   const controller=createStripController(171,undefined,undefined,{gated:true,tide:false,living:false,memory:null});
-  controller.step({moveY:-1});
-  const data=recordStrip(controller);
-  data.contentVersion='strip-14+'+SETTINGS.contentVersion;
+  const {seed,initial,options}=controller, inputs=[{moveY:-1}];
+  const legacy=createStrip(seed,initial,options,true);
+  if(version==='strip-14') markLegacyStripBosses(legacy.game);
+  else markLegacyStripGeometry(legacy.game);
+  stepStrip(legacy,inputs[0]);
+  controller.dispose();
+  return {version:1,mode:'strip',contentVersion:version+'+'+SETTINGS.contentVersion,
+    seed,initial,options,inputs,commits:[],hash:stripHash(legacy)};
+}
+
+test('strip-14 live replays retain legacy boss actions', () => {
+  const data=bossReplay('strip-14');
   const run=replayStrip(data);
   assert.equal(stripHash(run),data.hash);
   assert.equal(liveBosses(run.game),false);
 });
 
 test('strip-15 live replays retain live boss actions with their recorded geometry mode', () => {
-  const controller=createStripController(171,undefined,undefined,{gated:true,tide:false,living:false,memory:null});
-  controller.step({moveY:-1});
-  const data=recordStrip(controller);
-  data.contentVersion='strip-15+'+SETTINGS.contentVersion;
+  const data=bossReplay('strip-15');
   const run=replayStrip(data);
   assert.equal(stripHash(run),data.hash);
   assert.equal(liveBosses(run.game),true);
+});
+
+test('strip-20 live replays keep tactical combat and the prior weapon kit', () => {
+  const controller=createStripController(171,undefined,undefined,{gated:true,tide:false,living:false,memory:null,weapon:'fan'});
+  const {seed,initial,options}=controller;
+  const inputs=Array.from({length:20},()=>({fire:true,aimX:400,aimY:0}));
+  const previous=createStrip(seed,initial,options,false,false);
+  for (const input of inputs) stepStrip(previous,input);
+  controller.dispose();
+  const data:StripReplay={version:1,mode:'strip',contentVersion:'strip-20+'+SETTINGS.contentVersion,
+    seed,initial,options,inputs,commits:[],hash:stripHash(previous)};
+  const run=replayStrip(data);
+  assert.equal(stripHash(run),data.hash);
+  assert.equal(run.game.tacticalKit,true);
+  assert.equal(run.game.renewedKit,undefined);
+});
+
+test('strip-21 recordings keep their original instant release', () => {
+  const controller=createStripController(171,undefined,undefined,{gated:true,tide:false,living:false,memory:null,weapon:'echo'});
+  const {seed,initial,options}=controller;
+  const inputs=[{fire:true,aimX:400,aimY:0}];
+  const previous=createStrip(seed,initial,options,false,true,false);
+  stepStrip(previous,inputs[0]);
+  controller.dispose();
+  const data:StripReplay={version:1,mode:'strip',contentVersion:'strip-21+'+SETTINGS.contentVersion,
+    seed,initial,options,inputs,commits:[],hash:stripHash(previous)};
+  const run=replayStrip(data);
+  assert.equal(stripHash(run),data.hash);
+  assert.equal(run.game.player.shots,1);
 });
