@@ -4,14 +4,14 @@ import type { Point, Rect } from './planner.ts';
 import { BOUNDARY, circleHit, collides, distance, lineOfSight, unit, wallHit } from './geometry.ts';
 import { MIN_RECOVER, STRIP_SETTINGS, scaleFor } from './difficulty.ts';
 import { chordHits, floodGeometry, pulseHits, quakeHits, spitGeometry } from './bosses.ts';
-export type BossAction = 'pulse'|'shield'|'charge'|'hold'|'toll'|'sweep'|'summon'|'flood'|'volley'|'quake'|'ringIn'|'spit'|'riptide'|'canon'|'chord';
+export type BossAction = 'pulse'|'shield'|'charge'|'hold'|'toll'|'sweep'|'summon'|'flood'|'volley'|'quake'|'ringIn'|'spit'|'riptide'|'canon'|'chord'|'slam';
 export type Reply = 'stand'|'strafeL'|'strafeR'|'dodgeL'|'dodgeR'|'dodgeThrough'|'retreat'|'cover'|'close';
 export interface BossSnapshot { id:BossId; depth:number; phase2:boolean; boss:Point; bodies:Point[]; hpFraction:number;
   player:Point&{hp:number;maxHp:number;dodgeCooldown:number;vx:number;vy:number}; walls:Rect[];
-  incoming:number; cooldowns:Partial<Record<BossAction,number>>; lastActions:BossAction[]; legal:BossAction[]; preferred?:BossAction[]; stripOffset?:number }
+  incoming:number; cooldowns:Partial<Record<BossAction,number>>; lastActions:BossAction[]; legal:BossAction[]; preferred?:BossAction[]; stripOffset?:number; perimeter?:Rect[]; misses?:number; leadSeconds?:number }
 export interface Decision { action:BossAction; aimOffset:number; replies:Reply[]; table:Record<string,Record<string,number>>; plies:1|2; ms?:never }
 
-const ACTION_ORDER = ['pulse','shield','charge','toll','sweep','volley','flood','summon','hold','quake','ringIn','spit','riptide','canon','chord'] as const;
+const ACTION_ORDER = ['pulse','shield','charge','toll','sweep','volley','flood','summon','hold','quake','ringIn','spit','riptide','canon','chord','slam'] as const;
 const REPLY_ORDER = ['stand','strafeL','strafeR','dodgeL','dodgeR','dodgeThrough','retreat','cover','close'] as const;
 const DT = 1/30;
 const MAX_HORIZON = 1.6;
@@ -34,6 +34,7 @@ export const ACTIONS:Record<BossAction,ActionSpec> = {
   summon: {telegraph:1.00,active:0.35,recover:0.50,cooldown:6.50,damage:0,speed:0,range:0},
   quake:STRIP_SETTINGS.live.boss.quake,ringIn:STRIP_SETTINGS.live.boss.ringIn,spit:STRIP_SETTINGS.live.boss.spit,
   riptide:STRIP_SETTINGS.live.boss.riptide,canon:STRIP_SETTINGS.live.boss.canon,chord:STRIP_SETTINGS.live.boss.chord,
+  slam:   {telegraph:0.74,active:0.58,recover:0.82,cooldown:3.8,damage:25,speed:0,range:64},
 };
 const MOVING_ACTIONS:readonly BossAction[] = ['hold','shield','charge'];
 
@@ -44,6 +45,13 @@ export const PULSE_GAP = Math.PI/9;
 export const PULSE_BAND = 18;
 export const CHARGE_RADIUS = 39;
 export function aimAngle(origin:Point,target:Point):number { return Math.atan2(target.y-origin.y,target.x-origin.x); }
+export function slamTarget(origin:Point, target:Point, walls:Rect[]):Point {
+  const dir = toward(origin,target);
+  const length = clippedDistance(origin,dir,Math.min(245,distance(origin,target)),25,walls);
+  return {x:origin.x+dir.x*length,y:origin.y+dir.y*length};
+}
+export const SLAM_TRAVEL = 0.4;
+
 export function angleDelta(from:number,to:number):number { return Math.atan2(Math.sin(from-to),Math.cos(from-to)); }
 
 export function bossTiming(action:BossAction,depth:number):ActionSpec {
@@ -191,7 +199,9 @@ function wallOverlap(x:number,y:number,walls:Rect[]):boolean {
 
 function prepare(s:BossSnapshot, action:BossAction, walls:Rect[], lead:number) {
   const timing = bossTiming(action,s.depth);
-  const angle = aimAngle(s.boss,s.player)+(action === 'charge' ? lead : 0);
+  const target = {x:s.player.x+s.player.vx*(s.leadSeconds ?? 0),y:s.player.y+s.player.vy*(s.leadSeconds ?? 0)};
+  const angle = aimAngle(s.boss,action === 'charge' ? target : s.player)+(action === 'charge' && s.leadSeconds === undefined ? lead : 0);
+  const landing = action === 'slam' ? slamTarget(s.boss,target,walls) : s.boss;
   const dir = {x:Math.cos(angle),y:Math.sin(angle)};
   const moving = MOVING_ACTIONS.includes(action);
   const stride = moving ? clippedDistance(s.boss,dir,timing.speed*timing.active,25,walls) : 0;
@@ -207,7 +217,7 @@ function prepare(s:BossSnapshot, action:BossAction, walls:Rect[], lead:number) {
   })) : [];
   const lanes = action === 'flood' ? floodGeometry(s.boss,s.player,s.walls,s.stripOffset).filter(lane => !lane.safe) : [];
   const repeats = s.lastActions.slice(-2).filter(previous => previous === action).length;
-  return {action,timing,angle,dir,stride,rings,rays,lanes,repeats};
+  return {action,timing,angle,dir,stride,rings,rays,lanes,repeats,landing};
 }
 
 export const ROLLOUTS = {count:0};
@@ -243,7 +253,7 @@ function localRolloutWalls(s:BossSnapshot, walls:Rect[]):RolloutWalls {
 
 function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, cover:Point|null, walls:RolloutWalls) {
   ROLLOUTS.count++;
-  const {action,timing,angle,dir,stride,rings,rays,lanes,repeats} = model;
+  const {action,timing,angle,dir,stride,rings,rays,lanes,repeats,landing} = model;
   const player = {...s.player}, boss = {x:s.boss.x,y:s.boss.y};
   const moving = replyVector(reply,player,boss,cover);
   const dodges = reply.startsWith('dodge');
@@ -269,7 +279,13 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
     if (active >= 0) {
       const previousX = boss.x, previousY = boss.y;
       const progress = Math.min(stride,timing.speed*active);
-      boss.x = s.boss.x+dir.x*progress; boss.y = s.boss.y+dir.y*progress;
+      if (action === 'slam') {
+        const fraction = Math.min(1,active/SLAM_TRAVEL);
+        boss.x = s.boss.x+(landing.x-s.boss.x)*fraction;
+        boss.y = s.boss.y+(landing.y-s.boss.y)*fraction;
+      } else {
+        boss.x = s.boss.x+dir.x*progress; boss.y = s.boss.y+dir.y*progress;
+      }
       if (!dodging && time-lastHit >= 0.40-1e-8) {
         let hit = false;
         switch (action) {
@@ -286,6 +302,7 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
             }
             break;
           }
+          case 'slam': hit = dealt === 0 && active >= SLAM_TRAVEL && distance(player,landing) <= timing.range+PLAYER_RADIUS && lineOfSight(landing,player,walls.sight); break;
           case 'charge': hit = dealt === 0 && circleHit({x:previousX,y:previousY},boss.x-previousX,boss.y-previousY,player,CHARGE_RADIUS) !== null; break;
           case 'sweep': hit = dealt === 0 && distance(boss,player) <= timing.range && Math.abs(angleDelta(aimAngle(boss,player),angle)) <= Math.PI/3; break;
           case 'volley': {
@@ -348,7 +365,12 @@ function rollout(s:BossSnapshot, model:ReturnType<typeof prepare>, reply:Reply, 
   const taken = (exposed*(guarded ? 0.42 : 1)+recoverExposure)*0.075 + Math.min(6,s.incoming)*(guarded ? 0.002 : 0.012);
   const desiredRange = s.id === 'matron' ? 175 : 95;
   const position = 1-Math.min(2,Math.abs(distance(boss,player)-desiredRange)/120)+(action === 'summon' ? 0.6 : 0);
-  const value = 10*dealt/s.player.maxHp-2*taken-0.5*recoverExposure+0.3*position-0.6*repeats+
+  const closesGap = action === 'charge' || action === 'slam';
+  const gap = distance(s.boss,player);
+  const closure = Math.max(0,Math.min(1,(gap-distance(boss,player))/150));
+  const pressure = action === 'slam' ? 0.38 : 0.16+0.2*Math.min(1,gap/150);
+  const adjustment = closesGap && s.misses ? Math.min(1,s.misses/3)*(pressure+0.62*closure)*(repeats ? 0.35 : 1) : 0;
+  const value = adjustment+10*dealt/s.player.maxHp-2*taken-0.5*recoverExposure+0.3*position-0.6*repeats+
     (s.preferred?.includes(action) ? STRIP_SETTINGS.live.boss.habitBonus : 0);
   player.hp = Math.max(0,player.hp-dealt);
   const elapsed = horizon+timing.recover;
@@ -397,7 +419,7 @@ export function scriptedBossAction(s:BossSnapshot):Decision {
 
 /** Deterministic minimax. Disable wall culling to compare against the full-geometry search. */
 export function chooseBossAction(s:BossSnapshot, profile:Profile, cull=true):Decision {
-  const walls = [...BOUNDARY,...s.walls];
+  const walls = [...(s.perimeter ?? BOUNDARY),...s.walls];
   const rolloutWalls = cull ? localRolloutWalls(s,walls) : {movement:walls,sight:s.walls};
   const lead = Math.abs(profile.strafeCW) > 0.4 ? 0.25*Math.sign(profile.strafeCW) : 0;
   const {replies,cover} = repliesFor(s,profile,walls);

@@ -50,13 +50,15 @@ function kick(e: Env, x: number, y: number, n: number, spread: number) {
 }
 function dash(e: Env): Kit {
   const { o, C, R, ps } = e;
-  const DX0 = o.x ?? e.feet()[0], F = o.facing ?? 1, DIST = o.distance ?? 400;
-  const D0 = 0.12, D1 = D0 + (o.time ?? 0.2), DX1 = DX0 + F * DIST;
-  const G = e.groundAt(DX0), gy = G / PX;
-  const dashX = (t: number) => (t < D0 ? DX0 : t < D1 ? DX0 + F * DIST * (1 - (1 - (t - D0) / (D1 - D0)) ** 1.6) : DX1);
+  const DX0 = o.x ?? e.feet()[0], DY0 = o.y ?? e.feet()[1], F = o.facing ?? 1, DIST = o.distance ?? 400;
+  const DX1 = DX0 + Math.cos(F) * DIST, DY1 = DY0 + Math.sin(F) * DIST;
+  const D0 = 0.015, D1 = D0 + (o.time ?? 0.2);
+  const gy = DY0 / PX;
+  const progress = (t: number) => t < D0 ? 0 : t < D1 ? 1 - (1 - (t - D0) / (D1 - D0)) ** 1.6 : 1;
+  const dashX = (t: number) => DX0 + (DX1 - DX0) * progress(t), dashY = (t: number) => DY0 + (DY1 - DY0) * progress(t);
   const ghosts: { x0: number; y0: number; w: number; h: number; m: Uint8Array; t: number }[] = [];
   const lines: { x: number; y: number; l: number; t: number }[] = [];
-  const capture = (x: number, t: number) => {
+  const capture = (x: number, y: number, t: number) => {
     const s = o.actor?.silhouette?.();
     if (s) {
       const m = new Uint8Array(s.w * s.h);
@@ -64,46 +66,33 @@ function dash(e: Env): Kit {
       ghosts.push({ x0: s.x, y0: s.y, w: s.w, h: s.h, m, t });
       return;
     }
-    const w = 12, h = 30, m = new Uint8Array(w * h);
-    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) m[y * w + xx] = Math.abs(xx + 0.5 - w / 2) < 3.2 * Math.sin((Math.PI * (y + 0.5)) / h) ? 2 : 0;
-    ghosts.push({ x0: Math.round(x / PX - w / 2), y0: Math.round(gy - h), w, h, m, t });
+    const w = 8, h = 18, m = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) m[y * w + xx] = Math.abs(xx + 0.5 - w / 2) < 2.4 * Math.sin((Math.PI * (y + 0.5)) / h) ? 2 : 0;
+    ghosts.push({ x0: Math.round(x / PX - w / 2), y0: Math.round(y / PX - h), w, h, m, t });
   };
-  let lastX = NaN, started = false, stopped = false, stopX = DX1, skidV = 0, skidX = DX1;
+  let lastX = NaN, lastY = NaN, started = false;
   return {
     done: (t) => t > D1 + 1.2,
-    update(t, dt) {
-      const fy = o.actor ? e.feet()[1] : G;
+    update(t) {
       if (t >= D0 && t < D1) {
-        const x = dashX(t);
-        o.cue?.("move", { x, vx: F * 1600 });
-        if (Number.isNaN(lastX) || (Math.abs(x - lastX) > 44 && t > D0 + 0.06)) (lastX = x), capture(x, t);
-        for (let k = 0; k < 4; k++) lines.push({ x: x / PX - F * R.range(4, 16), y: fy / PX - R.range(2, 44), l: R.range(16, 64), t });
+        const x = dashX(t), y = dashY(t), vx = Math.cos(F), vy = Math.sin(F);
+        o.cue?.("move", { x, y, vx: vx * 1600, vy: vy * 1600 });
+        if (Number.isNaN(lastX) || Math.hypot(x - lastX, y - lastY) > 18) { lastX = x; lastY = y; capture(x, y, t); }
+        for (let k = 0; k < 2; k++) {
+          const trail = R.range(3, 8);
+          lines.push({ x: x / PX - vx * trail, y: y / PX - vy * trail, l: R.range(5, 12), t });
+        }
       }
       if (!started && t >= D0) {
         started = true;
-        kick(e, DX0, G, 14, 1.6);
-        for (let i = 0; i < 8; i++) ps.spawn(K.SMOKE, DX0 + R.range(-6, 6), G - R.range(2, 12), -F * R.range(80, 260), -R.range(10, 50), R.range(0.6, 1.1), DUST, R.range(3, 6));
-        o.ripple?.(DX0, G - 40, 10, 160, 0.3, 0.1, 18);
-      }
-      if (!stopped && t >= D1) { stopped = true; skidV = 700; o.cue?.("move", { vx: F * skidV }); o.shake?.(0.25); }
-      if (stopped && skidV > 60) {
-        skidV = Math.max(0, skidV - 4600 * dt);
-        skidX += F * skidV * dt;
-        const x = o.actor ? e.feet()[0] : skidX;
-        stopX = x;
-        ps.spawn(K.DUST, x + F * 8, G - 2, F * R.range(60, 260), -R.range(20, 90), R.range(0.4, 0.8), DUST, R.range(1.5, 3));
-        if (R.chance(0.6)) ps.spawn(K.SPARK, x + F * 6, G - 1, F * R.range(200, 600), -R.range(40, 200), R.range(0.1, 0.25));
-        if (R.chance(0.4)) ps.spawn(K.SMOKE, x, G - 4, F * R.range(40, 140), -R.range(10, 40), R.range(0.6, 1), DUST, R.range(3, 5));
+        kick(e, DX0, DY0, 8, 0.5);
+        for (let i = 0; i < 4; i++) ps.spawn(K.SMOKE, DX0 + R.range(-4, 4), DY0 + R.range(-4, 4), -Math.cos(F) * R.range(40, 130), -Math.sin(F) * R.range(40, 130), R.range(0.3, 0.6), DUST, R.range(1.5, 3));
       }
       for (let i = lines.length - 1; i >= 0; i--) if (t - lines[i]!.t > 0.2) lines.splice(i, 1);
       for (let i = ghosts.length - 1; i >= 0; i--) if (t - ghosts[i]!.t > 0.4) ghosts.splice(i, 1);
     },
     draw(buf, light, layer, t) {
       if (layer === "back") {
-        if (t >= D1) {
-          const a = 0.8 * (1 - smooth(0.6, 1.4, t - D1)), x0 = (DX1 - F * 70) / PX, x1 = stopX / PX;
-          for (let x = Math.floor(Math.min(x0, x1)); x <= Math.max(x0, x1); x++) dot(buf, x, gy, SKID, a * Math.min(1, Math.abs(x - x0) / 12));
-        }
         for (const gh of ghosts) {
           const k = (t - gh.t) / 0.4, i = Math.min(C.length - 3, 1 + Math.floor(k * (C.length - 3))), a = k < 0.45 ? 1 : (1 - k) / 0.55;
           for (let y = 0; y < gh.h; y++)
@@ -111,16 +100,17 @@ function dash(e: Env): Kit {
         }
         for (const l of lines) {
           const k = (t - l.t) / 0.2;
-          for (let d = 0; d < l.l * (1 - k * 0.6); d++) dot(buf, l.x - F * d, l.y, d < 3 ? C[0]! : d < l.l * 0.4 ? C[1]! : C[3]!, (1 - d / l.l) * (1 - k));
+          const len=l.l*(1-k*0.6);
+          for (let d = 0; d < len; d++) dot(buf, l.x - Math.cos(F)*d, l.y - Math.sin(F)*d, d < 3 ? C[0]! : d < l.l * 0.4 ? C[1]! : C[3]!, (1 - d / l.l) * (1 - k));
         }
         return;
       }
       if (t >= D0 && t < D0 + 0.08) {
         const k = (t - D0) / 0.08;
-        ellipse(buf, DX0 / PX, gy, 10 * (0.5 + k), 2.5, C[0]!, 1 - k);
-        ringE(buf, DX0 / PX, gy, 6 + 18 * k, 2 + 3 * k, 1.5, C[2]!, 1 - k);
+        ellipse(buf, DX0 / PX, gy, 5 * (0.5 + k), 1.5, C[0]!, 1 - k);
+        ringE(buf, DX0 / PX, gy, 3 + 8 * k, 1 + 2 * k, 1, C[2]!, 1 - k);
       }
-      if (t >= D0 && t < D1 + 0.1) { const [x, y] = o.actor ? e.feet() : [dashX(t), G]; light.glow(x / PX, y / PX - 20, 40, C[3]!, 0.35); }
+      if (t >= D0 && t < D1 + 0.1) { const [x, y] = o.actor ? e.feet() : [dashX(t), dashY(t)]; light.glow(x / PX, y / PX - 12, 18, C[3]!, 0.24); }
     },
   };
 }

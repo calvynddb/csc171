@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planStretch, requestKey, relevantTactics, stretchEnergy, stretchProblem } from '../src/crawler/planner.ts';
+import { planningSeed, planStretch, requestKey, relevantTactics, stretchEnergy, stretchProblem } from '../src/crawler/planner.ts';
 import type { Planner, PlanRequest, RoomPlan, StretchPlan } from '../src/crawler/planner.ts';
 import { createStripController, shapeStripCommit } from '../src/crawler/stripPlanning.ts';
 import type { PlanWorker, StripController } from '../src/crawler/stripPlanning.ts';
@@ -82,16 +82,55 @@ test('cleared-room performance and habits reach the first uncommitted room witho
     controller.step({});
     assert.deepEqual(controller.run.chunks.slice(0,3).map(chunk => chunk.plan),opening);
     assert.deepEqual(controller.run.chunks[3].plan,shapeStripCommit(3,plan,req,true,null,false).plan);
-    return {req,plan};
+    // The third teaching fight has a constrained roster. Check budget and counter selection
+    // on the worker's first request for a fight after the tutorial.
+    clear(controller);
+    const laterReq=remote.sent[1];
+    assert.equal(laterReq.revision,4);
+    assert.equal(laterReq.profile.rooms,2);
+    const laterPlan=planStretch(laterReq);
+    controller.dispose();
+    return {req:laterReq,room:laterPlan.rooms[laterReq.revision%3]};
   }
   const easy=next(0,'close'), struggling=next(60,'far');
   assert.ok(easy.req.budgetBias>struggling.req.budgetBias);
-  assert.notEqual(easy.plan.rooms[0].budget,struggling.plan.rooms[0].budget);
-  assert.notDeepEqual(easy.plan.rooms[0],struggling.plan.rooms[0]);
+  assert.notEqual(easy.room.budget,struggling.room.budget);
+  assert.notDeepEqual(easy.room,struggling.room);
   const close=next(20,'close'), far=next(20,'far');
   assert.equal(close.req.budgetBias,far.req.budgetBias);
   assert.notDeepEqual(relevantTactics(close.req),relevantTactics(far.req));
-  assert.notDeepEqual(close.plan.rooms[0].counters,far.plan.rooms[0].counters);
+  assert.notDeepEqual(close.room.counters,far.room.counters);
+});
+
+test('live search learns from repeated warnings and direct damage on the equipped weapon', () => {
+  const remote=worker();
+  const controller=createStripController(171,()=>remote.value,fake,{...options,counterLearning:true,weapon:'fan'});
+  const {run}=controller;
+  for (let index=0;index<2;index++) {
+    Object.assign(run.game.live,{enemyAttacks:{netWeaver:2,siltMortar:2},damageTakenBy:{siltMortar:10}});
+    clear(controller);
+    if (index===0) {
+      assert.equal(remote.sent[0].counterEvidence,undefined);
+      Object.assign(run.game.player,roomPoint(chunkAt(run,1)!,{x:400,y:380}));
+      controller.step({});
+    }
+  }
+  const req=remote.sent[1];
+  assert.deepEqual(req.counterEvidence,{netWeaver:{attacks:4,loss:0},siltMortar:{attacks:4,loss:0.2}});
+  const baseline={...req,counterEvidence:undefined};
+  assert.notEqual(requestKey(req),requestKey(baseline));
+  assert.equal(planningSeed(req,requestKey(req)),planningSeed(baseline,requestKey(baseline)));
+  controller.dispose();
+});
+
+test('repeated misses raise a live plan’s cost and landed attacks lower it', () => {
+  const req:PlanRequest={seed:171,runId:1,revision:10,depth:3,build:{weapon:'fan',perks:{},item:null,maxHp:100},
+    profile:{...structuredClone(EMPTY_PROFILE),rooms:6},frozen:[null,null,null],adaptiveBudget:true,budgetBias:0,difficulty:2,liveStrip:true};
+  const problem=stretchProblem(req), plan=problem.initial;
+  const kind=plan.rooms[1].waves[0].spawns[0].kind;
+  const baseline=stretchEnergy(plan,req,problem.counters)!;
+  assert.ok(stretchEnergy(plan,{...req,counterEvidence:{[kind]:{attacks:4,loss:0}}},problem.counters)!>baseline);
+  assert.ok(stretchEnergy(plan,{...req,counterEvidence:{[kind]:{attacks:4,loss:0.2}}},problem.counters)!<baseline);
 });
 
 test('late worker replies never run search in a play step and preserve queued room snapshots', () => {

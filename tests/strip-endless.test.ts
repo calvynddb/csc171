@@ -6,7 +6,7 @@ import { recordStrip, replayStrip } from '../src/crawler/stripReplay.ts';
 import { STRIP_SETTINGS } from '../src/crawler/difficulty.ts';
 import { requestKey } from '../src/crawler/planner.ts';
 import type { Planner, RoomPlan } from '../src/crawler/planner.ts';
-import { dodgy } from '../src/crawler/bots.ts';
+import { dodgy, stripBot } from '../src/crawler/bots.ts';
 import { PLAYER_RADIUS } from '../src/crawler/simulation.ts';
 
 const options = {tide:true,living:false,memory:null,gated:true};
@@ -16,7 +16,7 @@ const fake:Planner = req => ({key:requestKey(req),depth:req.depth,revision:req.r
   rooms:[room(),room(),room()],offers:[{type:'heart'},{type:'heart'},{type:'heart'}],
   energy:0,proposals:0,legalProposals:0,fallback:false});
 
-test('endless rooms keep a bounded suffix and a harder locked Keeper every configured interval', () => {
+test('endless rooms keep a bounded suffix and rotates locked bosses at the configured interval', () => {
   const controller=createStripController(171,undefined,fake,options), {run}=controller;
   run.game.cheats.invulnerable=true;
   const bosses:number[]=[], shrines:number[]=[], health:number[]=[];
@@ -28,7 +28,9 @@ test('endless rooms keep a bounded suffix and a harder locked Keeper every confi
     assert.ok(chunk,'committed room '+index);
     if(chunk.landmark==='bell') {
       bosses.push(index); health.push(run.game.boss!.maxHp);
-      assert.equal(run.game.boss!.id,'keeper');
+      const variant = [undefined,'sluiceRegent','floodSmith'][(bosses.length-1)%3];
+      assert.equal(run.game.boss!.variant,variant);
+      assert.equal(run.game.boss!.id,variant==='floodSmith'?'matron':'keeper');
       assert.equal(run.game.bossPolicy,undefined);
       assert.equal(chunk.gateOpen,false);
       assert.equal(run.windowsClosed,index);
@@ -44,7 +46,7 @@ test('endless rooms keep a bounded suffix and a harder locked Keeper every confi
     assert.equal(nextChunkIndex(run),index+3);
   }
   assert.deepEqual(bosses,Array.from({length:rooms/STRIP_SETTINGS.rooms.bossEvery},(_,i)=>(i+1)*STRIP_SETTINGS.rooms.bossEvery-1));
-  assert.ok(health.every((hp,i)=>i===0||hp>health[i-1]));
+  assert.ok(health.every((hp,i)=>i<3||hp>health[i-3]),'each returning boss scales with depth');
   assert.deepEqual(shrines.slice(0,6),[2,5,8,12,15,18]);
   assert.ok(run.chunks[0].index>200);
   assert.equal(controller.replayAvailable,false,'passing the commit recording limit keeps the run playing');
@@ -95,9 +97,10 @@ test('endless replay retains deterministic hashes with a discarded dungeon prefi
 
 test('an actual first strip boss kill opens its gate once and replays deterministically', () => {
   const controller=createStripController(171,undefined,fake,{...options,tide:false,upgrades:{vigor:20,edge:10,stride:0,mending:0}}), {run}=controller; // strip bosses carry 2.5x hp: the scripted bot needs vigor and edge to finish the longer fight
+  const traverse = stripBot(dodgy);
   for(let tick=0;tick<10000 && run.game.status==='playing';tick++) {
     const boss=run.game.boss;
-    controller.step(boss && boss.hp>0 ? dodgy(run.game) : {moveY:-1});
+    controller.step(boss && boss.hp>0 ? dodgy(run.game) : traverse(run.game));
     if(run.game.boss && run.game.boss.hp<=0) break;
   }
   assert.equal(run.game.status,'playing');

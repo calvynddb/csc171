@@ -49,10 +49,13 @@ export const STRIP_SETTINGS = deepFreeze({
         riptide:{telegraph:0.8,active:2,recover:0.7,cooldown:4.5,damage:8,speed:0,range:80,pull:90},
         canon:{telegraph:0.6,active:0.75,recover:0.65,cooldown:3,damage:12,speed:420,range:0,shots:3,interval:0.25,lead:0.45},
         chord:{telegraph:0.7,active:0.35,recover:0.7,cooldown:3.5,damage:20,speed:0,range:0,width:16}}},
-  coldStart:{budgetScale:1.8,targetScale:1.0},
+  coldStart:{budgetScale:1,targetScale:1.0},
+  tactical:{bodies:[4,5,6],attacks:[1,1,2],
+    warden:{shoveRange:72,chargeRange:155,shoveReach:72,chargeReach:42,chargeSeconds:0.4,shoveRecover:1.05,chargeRecover:1.25},
+    harrier:{aimedTelegraph:0.75,spreadTelegraph:0.9,recover:1.4,spread:[-0.22,0,0.22],spreadSpeed:300}},
   director:{modBudget:1,fit:{scaleClamp:[0.2,3] as const,logGain:0.5,ratioFloor:0.05},readoutMs:4000,
-    secondWave:{fromFight:3,share:0.4,messageSeconds:2},
-    rampPerDepth:0.09,target:{base:0.35,perDepth:0.05,cap:0.7},
+    secondWave:{fromFight:2,share:0.4,messageSeconds:2},
+    rampPerDepth:0.09,target:{base:0.14,perDepth:0.035,cap:0.45},
     bias:{errorClamp:[-1.5,1] as const,gain:4,depthEvery:3,firstMultiplier:2,clamp:[-4,24] as const},
     legacy:{spendLow:0.5},
     /** Live strip only: multipliers on the counter-share and habit-coverage terms, so the director answers habits harder. */
@@ -74,7 +77,9 @@ export const STRIP_SETTINGS = deepFreeze({
   // Fixed proposal counts keep layout results independent of machine speed.
   layout:{proposals:24,pitch:16,placementStep:16,maxWalls:6,maxCoverDistance:128,
     targetExposure:0.55,targetAttackLanes:0.6,weights:{exposure:0.5,attackLanes:0.3,coverDistance:0.2},
-    routeXs:[200,400,600],routeYs:[100,180,260,340],laneXs:[80,240,400,560,720],laneNorth:48,laneSouth:400},
+    routeXs:[200,400,600],routeYs:[100,180,260,340],laneXs:[80,240,400,560,720],laneNorth:48,laneSouth:400,
+    // Live themed rooms: both sides of the centre line must stay walkable, and should not be equally exposed.
+    routes:{band:112,xs:[200,600],contrast:0.35,weight:0.3}},
   /** Live strip: each missed attack speeds that attacker's next cast by `step` (max `max`); 1 in `instantOneIn` casts uses `quick`. */
   rush:{step:0.25,max:0.5,instantOneIn:15,floor:0.35,quick:0.4},
   version:'p2-2', biasCap:0.05, spend:{low:0.8,high:1.5}, engage:320,

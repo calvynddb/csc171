@@ -91,6 +91,7 @@ test('controller records planned profiles, pre-heal health, fight indices and fi
   assert.equal(entries[0].room,1);
   assert.deepEqual(entries[0].profileBefore,EMPTY_PROFILE);
   assert.equal(entries[0].observedLoss,0.2);
+  assert.equal(entries[0].predictionError,entries[0].predictedLoss-entries[0].observedLoss);
   assert.equal(entries[0].hpAfter,80);
   assert.ok(run.game.player.hp>entries[0].hpAfter!,'log captures health before clear healing');
   assert.deepEqual(entries[0].approaches,{hold:1});
