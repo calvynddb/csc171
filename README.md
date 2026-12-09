@@ -1,5 +1,7 @@
 # Below the Bell
 
+**Documentation:** [Player guide](docs/game/README.md) | [Game systems](docs/game/systems.md) | [Study and reproduction](docs/game/research-reproduction.md)
+
 Run `npm run dev` and open the local URL shown by Vite. Move with WASD, aim with the mouse, hold the left mouse button to fire, press Space to dodge, E to interact, and Esc to pause. Q uses the held item. In the seamless descent, clear every wave to open the north gate. A shrine follows every two regular fights, and a stronger Bell Keeper guards every tenth room. The descent continues until you die.
 
 In Room descent, walk up to a rack to preview its firing pattern. Equip a weapon, try it on the practice bell, then cross the north arch. The opening uses seed `171`. To try a different layout, add `?seed=172` to the URL.
