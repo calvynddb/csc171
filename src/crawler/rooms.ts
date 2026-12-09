@@ -1,4 +1,4 @@
-import type { RoomPlan, Trap } from './planner.ts';
+import type { Rect, RoomPlan, Trap } from './planner.ts';
 import { makeRng } from './planner.ts';
 import { STRIP_SETTINGS } from './difficulty.ts';
 import { HEIGHT, WIDTH } from './planner.ts';
@@ -7,6 +7,11 @@ import { validateStripLayout } from './stripLayouts.ts';
 
 export type RoomTheme = 'market'|'archive'|'cistern'|'foundry'|'crypt'|'boiler';
 const THEMES:RoomTheme[]=['market','archive','cistern','foundry','crypt','boiler'];
+
+export function roomTheme(seed:number,index:number):RoomTheme {
+  const themeRng=makeRng(seed^index,'room-dress');
+  return THEMES[Math.floor(themeRng()*THEMES.length)];
+}
 
 /** Inserts an empty middle band after planning; invalid stretched layouts retain the authored room. */
 export function stretchRoom(plan:RoomPlan,h:number):RoomPlan {
@@ -23,10 +28,9 @@ function landmark(index:number):boolean {
 }
 
 /** Gives live strip fight rooms deterministic visual dressing without changing their layout. */
-export function dressRoom(plan:RoomPlan,index:number,seed:number):RoomPlan {
+export function dressRoom(plan:RoomPlan,index:number,seed:number,themed=false):RoomPlan {
   if(index<2 || landmark(index)) return plan;
-  const themeRng=makeRng(seed^index,'room-dress');
-  const theme=THEMES[Math.floor(themeRng()*THEMES.length)];
+  const theme=plan.theme??roomTheme(seed,index);
   const quirkRng=makeRng(seed^index,'room-quirk');
   const trapRng=makeRng(seed^index,'room-traps');
   const traps:Trap[]=[];
@@ -34,6 +38,10 @@ export function dressRoom(plan:RoomPlan,index:number,seed:number):RoomPlan {
   if (quirkRng()<STRIP_SETTINGS.traps.quirkChance) {
     const quirks=['dark','lowTide','echo'] as const;
     quirk=quirks[Math.floor(quirkRng()*quirks.length)];
+  }
+  if (themed) {
+    const placed=placeThemedTraps(plan,theme,index,seed);
+    return {...plan,theme,...(quirk ? {quirk} : {}),...(placed.length ? {traps:placed} : {})};
   }
   const placement=STRIP_SETTINGS.traps,count=placement.count.min+Math.floor(trapRng()*(placement.count.max-placement.count.min+1));
   const h=plan.h??HEIGHT;
@@ -61,6 +69,79 @@ export function dressRoom(plan:RoomPlan,index:number,seed:number):RoomPlan {
     }
   }
   return {...plan,theme,...(quirk ? {quirk} : {}),...(traps.length ? {traps} : {})};
+}
+
+/** Theme props have different jobs; the ordered palette doubles as the fallback order. */
+export const THEME_TRAPS:Record<RoomTheme,readonly Trap['kind'][]>={
+  market:['crumble','spikes','jet'],
+  archive:['spikes','clapper'],
+  cistern:['jet','crumble'],
+  foundry:['steam','clapper','spikes'],
+  crypt:['clapper','spikes','crumble'],
+  boiler:['steam','jet'],
+};
+
+function spacing(a:Rect,b:Rect):number {
+  return Math.hypot(Math.max(a.x-b.x-b.w,b.x-a.x-a.w,0),Math.max(a.y-b.y-b.h,b.y-a.y-a.h,0));
+}
+
+/** Treat complete attack footprints as closed even between activations. */
+export function hasDryTrapRoute(plan:RoomPlan,traps:readonly Trap[]):boolean {
+  return validateStripLayout({...plan,walls:[...plan.walls,...traps.map(trapBounds)]});
+}
+
+/** Select floor fittings around actual cover flanks/open lanes, with jet nozzles mounted on a side bank. */
+export function placeThemedTraps(plan:RoomPlan,theme:RoomTheme,index:number,seed:number):Trap[] {
+  const rng=makeRng(seed^index,'themed-room-traps'), h=plan.h??HEIGHT, placed:Trap[]=[];
+  const count=STRIP_SETTINGS.traps.count, limit=count.min+Math.floor(rng()*(count.max-count.min+1));
+  const palette=THEME_TRAPS[theme];
+  const doors=[{x:400,y:42},{x:400,y:h-62},... [0,h].flatMap(y=>[352,400,448].map(x=>({x,y})))];
+  const reserved=plan.waves.flatMap(wave=>[...wave.spawns,...wave.altPads]);
+  const walls=[...plan.walls,{x:0,y:0,w:24,h},{x:WIDTH-24,y:0,w:24,h}];
+  const phase=(kind:Trap['kind'])=>kind==='clapper'?rng()*Math.PI*2:
+    kind==='crumble'?0:Math.floor(rng()*STRIP_SETTINGS.traps[kind].period/DT);
+  const candidates=new Map<Trap['kind'],{trap:Trap;bounds:Rect;score:number}[]>();
+  for(const kind of palette) {
+    const possibilities:Trap[]=[];
+    if(kind==='jet') {
+      for(let y=112;y<=h-112;y+=24) for(const side of ['west','east'] as const) {
+        possibilities.push({kind,x:side==='west'?32:WIDTH-32,y,phase:phase(kind),side});
+      }
+    } else {
+      const pitch=24;
+      for(let y=104;y<=h-104;y+=pitch) for(let x=104;x<=WIDTH-104;x+=pitch) {
+        possibilities.push({kind,x,y,phase:phase(kind)});
+      }
+    }
+    candidates.set(kind,possibilities.flatMap(trap=>{
+      const bounds=trapBounds(trap), edge=trap.kind==='jet'?trap.side==='west'?{x:trap.x+100,y:trap.y}:{x:trap.x-100,y:trap.y}:trap;
+      if(bounds.y<70 || bounds.y+bounds.h>h-70 || walls.some(wall=>trapOverlapsWall(trap,bounds,wall)) ||
+         doors.some(p=>pointRectDistance(p,bounds)<72) || reserved.some(p=>pointRectDistance(p,bounds)<28)) return [];
+      const flank=Math.min(156,...plan.walls.map(wall=>spacing(bounds,wall)));
+      const depth=Math.abs(edge.y-h*0.53)/h;
+      const lateral=Math.abs(Math.abs(edge.x-WIDTH/2)-130);
+      // Cover-adjacent flanks feel designed; do not set a hazard in a center-mouth funnel or far dead pocket.
+      const score=1-flank/156-depth*0.95-lateral/470+rng()*0.38;
+      return [{trap,bounds,score}];
+    }).sort((a,b)=>b.score-a.score));
+  }
+  for(let n=0;n<limit;n++) {
+    const offset=n===0?(rng()<0.72?0:Math.floor(rng()*palette.length)):Math.floor(rng()*palette.length);
+    const ranked=[...palette.slice(offset),...palette.slice(0,offset)].sort((a,b)=>Number(placed.some(t=>t.kind===a))-Number(placed.some(t=>t.kind===b)));
+    let selected:Trap|undefined;
+    for(const kind of ranked) {
+      for(const {trap,bounds} of candidates.get(kind)!.slice(0,32)) {
+        if(placed.some(other=>spacing(bounds,trapBounds(other))<52)) continue;
+        if(!hasDryTrapRoute(plan,[...placed,trap])) continue;
+        selected=trap;
+        break;
+      }
+      if(selected) break;
+    }
+    if(!selected) break; // Too congested: never manufacture an unsafe placement to meet the quota.
+    placed.push(selected);
+  }
+  return placed;
 }
 
 function pointRectDistance(point:{x:number;y:number},rect:{x:number;y:number;w:number;h:number}):number {
