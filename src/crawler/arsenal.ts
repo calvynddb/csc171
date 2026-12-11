@@ -1,13 +1,17 @@
+import { attackOrigin, startAttackEvidence, tagAttack } from './attackEvidence.ts';
 import { weaponTable, ENEMIES } from './content.ts';
 import { hasMod } from './mods.ts';
 import type { Item, Weapon } from './content.ts';
-import type { Game, Enemy } from './simulation.ts';
+import type { Game, Enemy, Input } from './simulation.ts';
 import { DT, PLAYER_RADIUS, enemyAirborne } from './simulation.ts';
 import type { Boss } from './bosses.ts';
 import type { Projectile, Zone } from './combat.ts';
-import { addZone, damageEnemy, inZone, spawnProjectile } from './combat.ts';
+import { addZone, damageEnemy, inZone, recallPinnedHook, releaseHookDisc, resolveForgeObject, spawnProjectile, turnHookDisc } from './combat.ts';
 import { hasAcolyteAura } from './enemies.ts';
-import { BOUNDARY, distance, move, wallHit } from './geometry.ts';
+import { BOUNDARY, collides, distance, move, wallHit } from './geometry.ts';
+import { fillRunningReservoir, inputCountertine, pullHarborVault, shapeLineVolley } from './forgeLine.ts';
+import { forgeRecovery, forgeWindup } from './forgePath.ts';
+import { ATTACK_CLIPS, pikeChargeSeconds } from './weaponMotion.ts';
 
 const bellShots = new WeakSet<Projectile>();
 const breathShots = new WeakSet<Projectile>();
@@ -16,55 +20,170 @@ const spentBrineSkin = new WeakSet<Game['live']>();
 const bossMarks = new WeakMap<Boss,number>();
 const MORTAR_RANGE = 260;
 const MORTAR_ARMING_RANGE = 90;
+export const floodpotArmingRange = (game:Game):number => game.renewedKit ? hasMod(game,'lowArch') ? 88 : 108 : MORTAR_ARMING_RANGE;
 
-function fire(game:Game, weapon:Weapon, held:boolean, released:boolean): void {
+type Aim = Pick<Input,'aimX'|'aimY'>;
+
+function throwHook(game:Game,held:boolean) {
+  const p=game.player, build=p.build;
+  if(!build) return;
+  const disc=game.hookDisc;
+  if(disc) {
+    if(!held) disc.recallArmed=true;
+    else if(disc.recallArmed && disc.forgePhase==='pinned') recallPinnedHook(game,disc);
+    else if(disc.phase==='outbound' && disc.recallArmed && hasMod(game,'recall')) turnHookDisc(game,disc);
+    return;
+  }
+  if(p.dodgeTime>0) { delete p.attackReleaseTick; return; }
+  if(p.attackReleaseTick===undefined) {
+    if(held && p.shotCooldown<=1e-8) p.attackReleaseTick=game.tick+Math.max(1,Math.ceil(ATTACK_CLIPS.chakram.windup*forgeWindup(build)*forgeRecovery(build)));
+    return;
+  }
+  if(game.tick<p.attackReleaseTick) return;
+  delete p.attackReleaseTick;
+  const def=weaponTable(game.liveKit,game.renewedKit).chakram;
+  const perks=build.perks;
+  const damage=def.damage*(perks.heavyShell ? 1.15 : 1);
+  p.shots++;
+  p.shotCooldown=def.cooldown*.72**(perks.quickRecovery??0)*forgeRecovery(build);
+  const attack=startAttackEvidence(game);
+  const thrown=tagAttack(releaseHookDisc(game,damage,held),attack);
+  if(perks.bellToll && p.shots%6===0) bellShots.add(thrown);
+  if(perks.heldBreath) {
+    if(game.time-(p.lastShot??-Infinity)>=1) breathShots.add(thrown);
+    p.lastShot=game.time;
+  }
+}
+
+function fire(game:Game, weapon:Weapon, held:boolean, released:boolean, aim?:Aim): void {
   const player = game.player, build = player.build;
   if (!build) return;
-  if (weapon === 'reed' && game.liveKit) {
+  if (weapon==='chakram' && game.hookDiskKit) { throwHook(game,held); return; }
+  const forgeForm=game.relicKit?build.forgeForm:undefined, forgeTune=game.relicKit?build.forgeTune:undefined;
+  const wallringer=weapon==='echo'&&forgeForm==='wallringer';
+  const pendulum=weapon==='echo'&&forgeForm==='pendulum';
+  const bankKiln=weapon==='mortar'&&forgeForm==='bankKiln';
+  const coldKiln=weapon==='mortar'&&forgeForm==='coldKiln';
+  const longClapper=weapon==='echo'&&forgeTune==='longClapper';
+  const quickClapper=weapon==='echo'&&forgeTune==='quickClapper';
+  const hardClay=weapon==='mortar'&&forgeTune==='hardClay';
+  const wideClay=weapon==='mortar'&&forgeTune==='wideClay';
+  if(wallringer || coldKiln) {
+    const prop=game.projectiles.find(shot=>shot.life>0&&shot.owner==='player'&&shot.forgeForm===forgeForm);
+    if(prop) {
+      if(!prop.forgePhase) return;
+      if(player.dodgeTime>0) { delete player.attackReleaseTick; return; }
+      if(!held) prop.forgeArmed=true;
+      if(player.attackReleaseTick!==undefined) {
+        if(game.tick>=player.attackReleaseTick) {
+          delete player.attackReleaseTick; resolveForgeObject(game,prop); player.shotCooldown=(quickClapper?.13:.24)*forgeRecovery(build);
+        }
+      } else if(held&&prop.forgeArmed) {
+        prop.forgeArmed=false;
+        player.attackReleaseTick=game.tick+Math.ceil((quickClapper?6:10)*forgeWindup(build));
+      }
+      return;
+    }
+  }
+  let swing=0, pendulumPower=1;
+  if(pendulum) {
+    if(player.dodgeTime>0) { player.charge=0; return; }
+    if(held) { player.charge+=DT*(quickClapper?1.28:1)/forgeWindup(build); return; }
+    if(!released || player.charge<=0) return;
+    const age=player.charge;
+    player.charge=0;
+    swing=Math.sin(age*10)*(longClapper?.65:.48)*Math.min(1,age/.20);
+    pendulumPower=.80+.42*Math.min(1,age/.75);
+  }
+  const renewed = game.renewedKit;
+  const windup = game.choreographedKit&&!pendulum ? Math.ceil(ATTACK_CLIPS[weapon].windup*(quickClapper?.72:1)*forgeWindup(build)) : 0;
+  const releaseTick = player.attackReleaseTick;
+  if (windup && player.dodgeTime > 0) {
+    delete player.attackReleaseTick;
+    return;
+  }
+  if (releaseTick !== undefined) {
+    if (game.tick < releaseTick) return;
+    delete player.attackReleaseTick;
+  }
+  const moving = Math.hypot(player.vx,player.vy)>45;
+  if(weapon==='reed') fillRunningReservoir(game,held);
+  if(weapon==='lance'&&inputCountertine(game,held,released)) return;
+  let steady = false;
+  if (weapon === 'reed' && renewed) {
+    const breath = hasMod(game,'breathNotch') ? 0.27 : 0.44;
+    player.spin = held ? Math.min(1,(player.spin ?? 0)+DT/breath) : 0;
+    steady = player.spin >= 1-1e-8;
+  } else if (weapon === 'reed' && game.liveKit) {
     const was = player.spin ?? 0;
     player.spin = held ? Math.min(1,was+DT) : 0;
     if (!held && was >= 1-1e-8 && hasMod(game,'lungBurst')) lungBurst(game);
   }
   let charged = false;
   if (weapon === 'lance') {
-    const need = hasMod(game,'channelBeam') ? 0.4 : 0.75;
+    const need = pikeChargeSeconds(hasMod(game,'channelBeam'),renewed);
     if (held) player.charge = Math.min(need,player.charge+DT);
     if (!released) return;
     charged = player.charge >= need-1e-8;
     player.charge = 0;
-    if (!charged && need < 0.75) return;
-  } else if (!held) return;
-  if (player.shotCooldown > 1e-8) return;
+    if (!charged && hasMod(game,'channelBeam')) return;
+  } else if (!held && releaseTick === undefined && !pendulum) return;
+  const arming = windup && releaseTick === undefined;
+  if (player.shotCooldown > (arming ? windup*DT : 0)+1e-8) return;
   if (weapon === 'chakram' && game.projectiles.some(shot => shot.owner === 'player' && shot.source === 'chakram' && shot.life > 0)) {
-    if (hasMod(game,'recall')) for (const ring of game.projectiles) {
+    if (player.shotCooldown <= 1e-8 && hasMod(game,'recall')) for (const ring of game.projectiles) {
       if (ring.owner === 'player' && ring.source === 'chakram' && ring.life > 0 && (ring.t ?? 0) < (ring.flight ?? 0)) { ring.t = ring.flight; ring.hitIds = []; }
     }
     return;
   }
 
   let tx:number|undefined, ty:number|undefined;
-  if (weapon === 'mortar') {
-    // The simulation supplies an angle. Stop the fixed-range lob at the arena edge.
-    const dx = Math.cos(player.angle)*MORTAR_RANGE, dy = Math.sin(player.angle)*MORTAR_RANGE;
+  if (weapon === 'mortar' && !bankKiln) {
+    const armingRange = floodpotArmingRange(game);
+    // Live aim sets the landing distance. Older modes have a fixed throw distance.
+    const target = game.tacticalKit && aim?.aimX !== undefined && aim.aimY !== undefined
+      ? {x:aim.aimX-player.x,y:aim.aimY-player.y} : undefined;
+    const aimedDistance = target ? Math.hypot(target.x,target.y) : 0;
+    const angle = target && aimedDistance > 0 ? Math.atan2(target.y,target.x) : player.angle;
+    const range = target ? Math.min(MORTAR_RANGE,Math.max(armingRange,aimedDistance)) : MORTAR_RANGE;
+    const dx = Math.cos(angle)*range, dy = Math.sin(angle)*range;
     let fraction = 1;
     for (const wall of game.arena?.perimeter ?? BOUNDARY) {
       const hit = wallHit(player,dx,dy,wall,3);
       if (hit) fraction = Math.min(fraction,hit.t);
     }
-    if (fraction*MORTAR_RANGE < MORTAR_ARMING_RANGE) return;
+    if (fraction*range+(renewed ? 1e-8 : 0) < armingRange) return;
     tx = player.x+dx*fraction;
     ty = player.y+dy*fraction;
+    if(coldKiln && collides({x:tx,y:ty},8,game.walls,game.arena)) {
+      let placed=false;
+      const landingX=tx,landingY=ty;
+      // Lob over cover, but settle the prop on visible ground rather than inside a column.
+      for(let step=12;step<=140 && !placed;step+=12) for(const [ax,ay] of [[-Math.cos(angle),-Math.sin(angle)],
+        [Math.sin(angle),-Math.cos(angle)],[-Math.sin(angle),Math.cos(angle)]]) {
+        const at={x:landingX+step*ax,y:landingY+step*ay};
+        if(!collides(at,8,game.walls,game.arena)) { tx=at.x; ty=at.y; placed=true; break; }
+      }
+      if(!placed) return;
+    }
   }
 
-  const definition = weaponTable(game.liveKit)[weapon], perks = build.perks;
+  if (arming) {
+    player.attackReleaseTick = game.tick+windup;
+    return;
+  }
+
+  const definition = weaponTable(game.liveKit,renewed)[weapon], perks = build.perks;
   let spread = weapon === 'fan' && perks.heavyShell ? [-0.45,...definition.spread,0.45] : definition.spread;
-  const motion = weapon === 'lance' && !charged ? 'shot' : definition.motion;
+  const motion = wallringer ? 'pierce' : bankKiln || weapon === 'lance' && !charged ? 'shot' : definition.motion;
   const baseDamage = weapon === 'lance' && !charged ? 12 : definition.damage;
   let damage = baseDamage*(perks.heavyShell && weapon !== 'fan' ? 1.15 : 1);
   const spinFloor = hasMod(game,'gatling') ? 0.06 : 0.1;
-  player.shotCooldown = (weapon === 'reed' && game.liveKit ? 0.2-(0.2-spinFloor)*(player.spin ?? 0) : definition.cooldown)*0.72**(perks.quickRecovery ?? 0);
+  // Returning rings already prevent a second throw. The longer cooldown matters when the ring is lost.
+  let cooldown = weapon === 'reed' && game.liveKit && !renewed ? 0.2-(0.2-spinFloor)*(player.spin ?? 0)
+    : weapon === 'chakram' && game.tacticalKit ? 1.6 : definition.cooldown;
   player.shots++;
-  let life = definition.life, bounces = definition.bounces, pierce = 0, jitter = 0;
+  let life = definition.life, speed = definition.speed, bounces = definition.bounces, pierce = 0, jitter = 0;
   if (game.liveKit) {
     if (weapon === 'echo') {
       if (hasMod(game,'twinBells')) { spread = [-0.12,0.12]; damage *= 0.6; }
@@ -82,38 +201,93 @@ function fire(game:Game, weapon:Weapon, held:boolean, released:boolean): void {
       if (hasMod(game,'tidalSlam')) damage *= 0.8;
     }
   }
+  if (renewed) {
+    switch (weapon) {
+      case 'echo':
+        if (hasMod(game,'heavyClapper')) { damage += 8; speed *= 0.84; }
+        if (hasMod(game,'bankRunner')) bounces++;
+        break;
+      case 'reed':
+        if (steady) {
+          game.live.steadyTriggers = (game.live.steadyTriggers ?? 0)+1;
+          damage *= 1.25;
+          if (hasMod(game,'splitBamboo')) pierce++;
+        }
+        if (hasMod(game,'featherFletch')) speed *= 1.2;
+        if (hasMod(game,'ironDart')) { damage += 6; cooldown += 0.10; }
+        if (hasMod(game,'longTube')) life += 0.22;
+        player.spin = 0;
+        break;
+      case 'fan':
+        if (moving && hasMod(game,'shuckShot')) spread = [-0.55,...spread,0.55];
+        spread = spread.map(offset => offset*(moving ? 1.25 : 0.77)*(hasMod(game,'chokeRake') ? 0.7 : 1));
+        break;
+      case 'lance':
+        if (!charged) {
+          damage *= hasMod(game,'pikeCollar') ? 2.5 : 1.8;
+          life = hasMod(game,'pikeCollar') ? 0.23 : 0.15;
+          cooldown = 0.34;
+        } else if (hasMod(game,'deepSluice')) {
+          damage *= 1.2;
+          life *= 1.3;
+          cooldown += 0.14;
+        }
+        break;
+      case 'mortar':
+        if (hasMod(game,'lowArch')) life *= 0.75;
+        if (hasMod(game,'hardKiln')) damage += 12;
+        break;
+    }
+  }
+  if(longClapper) life*=1.24;
+  if(quickClapper) cooldown*=.78;
+  if(wallringer) spread=[0];
+  if(pendulum) { spread=[0]; speed*=pendulumPower; damage*=pendulumPower; }
+  if(hardClay) damage*=1.22;
+  if(bankKiln) { speed=440; life=1.62; }
+  const line=game.relicKit&&build.forgeForm ? shapeLineVolley(game,weapon,spread,damage,life,charged) : undefined;
+  if(line) { spread=line.spread; damage=line.damage; life=line.life; }
+  player.shotCooldown = cooldown*0.72**(perks.quickRecovery ?? 0)*forgeRecovery(build);
+  const attack=startAttackEvidence(game,weapon==='lance'?speed*life:undefined);
   const breath = !!perks.heldBreath && game.time-(player.lastShot ?? -Infinity) >= 1;
   if (perks.heldBreath) player.lastShot = game.time;
   for (const offset of spread) {
-    const angle = player.angle+offset+jitter;
+    const angle = player.angle+offset+jitter+swing;
     const shot = spawnProjectile(game,{
-      x:player.x,y:player.y,vx:Math.cos(angle)*definition.speed,vy:Math.sin(angle)*definition.speed,
-      life,bounces:motion === 'shot' ? bounces+(perks.secondEcho ?? 0)+(game.liveKit && perks.skippingStone ? 1 : 0) : 0,
+      x:player.x,y:player.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      life,bounces:bankKiln?1:motion === 'shot' ? bounces+(perks.secondEcho ?? 0)+(game.liveKit && perks.skippingStone ? 1 : 0) : 0,
       damage,owner:'player',source:weapon,motion,pierce:motion === 'shot' ? pierce+(perks.piercing ? 1 : 0) : 0,
-      ...(weapon === 'mortar' ? {tx,ty,flight:definition.life,radius:game.liveKit && hasMod(game,'tidalSlam') ? 72 : 48} : {}),
-      ...(weapon === 'chakram' ? {flight:260/definition.speed+DT/2} : {}),
+      ...(weapon === 'mortar' ? {tx,ty,flight:life,radius:(game.liveKit && hasMod(game,'tidalSlam') ? 72 : renewed ? 53 : 48)*(wideClay?1.24:1)} : {}),
+      ...(line?.marker?{lineForge:{...line.marker}}:{}),
+      ...(wallringer?{forgeForm:'wallringer' as const,radius:longClapper?108:82}:pendulum?{forgeForm:'pendulum' as const}:{}),
+      ...(bankKiln?{forgeForm:'bankKiln' as const,forgePhase:'rolling' as const}:coldKiln?{forgeForm:'coldKiln' as const}:{}),
+      ...(weapon === 'chakram' ? {flight:(renewed && hasMod(game,'shortHook') ? 185 : 260)/speed+DT/2,
+        ...(renewed ? {curve:(offset<0 || offset===0 && player.vy<0 ? -1 : 1)*(hasMod(game,'hookWeight') ? 1.85 : 1.1)} : {})} : {}),
     });
+    tagAttack(shot,attack);
     if (perks.bellToll && player.shots%6 === 0) bellShots.add(shot);
     if (breath) breathShots.add(shot);
   }
+  if(weapon==='lance'&&charged) pullHarborVault(game);
 }
 
 /** Lung Burst: a spun-up reed released all at once. */
 function lungBurst(game:Game): void {
   const player = game.player, def = weaponTable(true).reed;
+  const attack=startAttackEvidence(game);
   for (const offset of [-0.25,-0.15,-0.05,0.05,0.15,0.25]) {
     const angle = player.angle+offset;
-    spawnProjectile(game,{x:player.x,y:player.y,vx:Math.cos(angle)*def.speed,vy:Math.sin(angle)*def.speed,life:def.life,bounces:0,
-      damage:8,owner:'player',source:'reed',motion:'shot',pierce:0});
+    tagAttack(spawnProjectile(game,{x:player.x,y:player.y,vx:Math.cos(angle)*def.speed,vy:Math.sin(angle)*def.speed,life:def.life,bounces:0,
+      damage:8,owner:'player',source:'reed',motion:'shot',pierce:0}),attack);
   }
 }
 
-export const WEAPON_FIRE: Record<Weapon,(game:Game, held:boolean, released:boolean)=>void> = {
+export const WEAPON_FIRE: Record<Weapon,(game:Game, held:boolean, released:boolean, aim?:Aim)=>void> = {
   echo:(game,held,released) => fire(game,'echo',held,released),
   reed:(game,held,released) => fire(game,'reed',held,released),
   fan:(game,held,released) => fire(game,'fan',held,released),
   lance:(game,held,released) => fire(game,'lance',held,released),
-  mortar:(game,held,released) => fire(game,'mortar',held,released),
+  mortar:(game,held,released,aim) => fire(game,'mortar',held,released,aim),
   chakram:(game,held,released) => fire(game,'chakram',held,released),
 };
 
@@ -207,7 +381,7 @@ export function onDodgeEnd(game:Game): void {
 
 export function damageMultiplier(game:Game, target:Enemy|Boss, shot:Projectile): number {
   const enemy = 'kind' in target ? target : null;
-  if (enemy?.phase === 'submerged' || (enemy?.affix === 'deflecting' && shot.bounced)) return 0;
+  if (enemy?.phase === 'submerged' || (!game.simpleKit && enemy?.affix === 'deflecting' && shot.bounced)) return 0;
   if (shot.source === 'mortar' && shot.motion === 'lob' && shot.tx !== undefined && shot.ty !== undefined && shot.flight !== undefined) {
     const origin = {x:shot.tx-shot.vx*shot.flight,y:shot.ty-shot.vy*shot.flight};
     if (distance(origin,enemy ?? shot) < MORTAR_ARMING_RANGE) return 0;
@@ -237,7 +411,11 @@ export function damageMultiplier(game:Game, target:Enemy|Boss, shot:Projectile):
   }
   if (game.liveKit) {
     if (shot.source === 'echo' && shot.bounced) multiplier *= 1.5;
-    if (shot.source === 'chakram' && (shot.t ?? 0) >= (shot.flight ?? Infinity)) multiplier *= 1.3;
+    if (shot.source === 'chakram') {
+      if (shot===game.hookDisc) {
+        if (game.hookDisc.phase==='return') multiplier *= hasMod(game,'twinRings')?1.65:1.3;
+      } else if ((shot.t ?? 0) >= (shot.flight ?? Infinity)) multiplier *= 1.3;
+    }
   }
   if ('kind' in target) {
     const enemy = target;
@@ -256,7 +434,7 @@ export function damageMultiplier(game:Game, target:Enemy|Boss, shot:Projectile):
       if (shot.source === 'echo' && shot.bounced && hasMod(game,'tollWave') && !tolled.has(shot)) {
         tolled.add(shot);
         game.effects.push({kind:'bell',x:enemy.x,y:enemy.y,radius:60,life:0.4,maxLife:0.4});
-        for (const other of [...game.enemies]) if (other !== enemy && other.phase !== 'submerged' && distance(other,enemy) <= 60) damageEnemy(game,other,12,null);
+        for (const other of [...game.enemies]) if (other !== enemy && other.phase !== 'submerged' && distance(other,enemy) <= 60) damageEnemy(game,other,12,null,false,shot);
       }
     }
   } else {
