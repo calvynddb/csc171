@@ -1,0 +1,1378 @@
+{
+  "scope": "development-only, Reed sustain, 9000 input cap",
+  "controls": [
+    {
+      "paced": {
+        "tier": 4,
+        "budget": 30,
+        "unboostedBias": 5
+      },
+      "label": "clear",
+      "habit": "sustain",
+      "pressure": false,
+      "tier": 4,
+      "budget": 30,
+      "boosted": {
+        "bias": 3,
+        "skill": 1
+      },
+      "baseline": {
+        "bias": 8,
+        "skill": 0.223606797749979
+      }
+    },
+    {
+      "paced": {
+        "tier": 4,
+        "budget": 30,
+        "unboostedBias": 5
+      },
+      "label": "small",
+      "habit": "sustain",
+      "pressure": false,
+      "tier": 4,
+      "budget": 30,
+      "boosted": {
+        "bias": 3,
+        "skill": 1
+      },
+      "baseline": {
+        "bias": 6,
+        "skill": 0.6324555320336759
+      }
+    },
+    {
+      "paced": {
+        "tier": 2,
+        "budget": 18,
+        "unboostedBias": 5
+      },
+      "label": "threshold-crossing",
+      "habit": "sustain",
+      "pressure": false,
+      "tier": 0,
+      "budget": 12,
+      "boosted": {
+        "bias": 3,
+        "skill": 1
+      },
+      "baseline": {
+        "bias": 5,
+        "skill": 0.8563488385776753
+      }
+    },
+    {
+      "paced": {
+        "tier": 0,
+        "budget": 12,
+        "unboostedBias": -2
+      },
+      "label": "sustained",
+      "habit": "sustain",
+      "pressure": true,
+      "tier": 0,
+      "budget": 12,
+      "boosted": {
+        "bias": 3,
+        "skill": 1
+      },
+      "baseline": {
+        "bias": -2,
+        "skill": 1.505545305418162
+      }
+    },
+    {
+      "paced": {
+        "tier": 0,
+        "budget": 12,
+        "unboostedBias": 0
+      },
+      "label": "low-health",
+      "habit": "sustain",
+      "pressure": true,
+      "tier": 4,
+      "budget": 30,
+      "boosted": {
+        "bias": 3,
+        "skill": 1
+      },
+      "baseline": {
+        "bias": 8,
+        "skill": 0.223606797749979
+      }
+    }
+  ],
+  "runs": [
+    {
+      "seed": 1001,
+      "version": "strip-54+btb-1",
+      "hash": "d4e2ebe1",
+      "tick": 9000,
+      "status": "playing",
+      "decisions": [
+        {
+          "chunk": 0,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 277,
+              "fallbackEnabled": true,
+              "readyTick": 338,
+              "startedTick": 338,
+              "windupTick": 361,
+              "reachedTick": 361,
+              "releaseTick": 395,
+              "abortTick": 494,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 1,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 820,
+              "fallbackEnabled": true,
+              "readyTick": 881,
+              "startedTick": 881,
+              "abortTick": 1056,
+              "reason": "expired"
+            }
+          ]
+        },
+        {
+          "chunk": 3,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper",
+            "caster",
+            "warden"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 1873,
+              "fallbackEnabled": true,
+              "readyTick": 1934,
+              "startedTick": 1934,
+              "windupTick": 2028,
+              "reachedTick": 2028,
+              "releaseTick": 2062,
+              "abortTick": 2153,
+              "reason": "interrupted"
+            },
+            {
+              "kind": "flankFar",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 1873,
+              "fallbackEnabled": true,
+              "waitForId": 52,
+              "abortTick": 2113,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 4,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.8,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "lamprey",
+            "caster",
+            "shellDrake"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 2906,
+              "fallbackEnabled": true,
+              "readyTick": 2967,
+              "startedTick": 2967,
+              "abortTick": 3037,
+              "reason": "interrupted"
+            },
+            {
+              "kind": "flankFar",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 2906,
+              "fallbackEnabled": true,
+              "waitForId": 94,
+              "abortTick": 3038,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 6,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.56,
+            "recentLossFraction": 0
+          },
+          "reason": "squad-response",
+          "family": "crossfire",
+          "births": [
+            "harrier",
+            "caster",
+            "netWeaver"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "nativeRole": true,
+              "squad": "reangle",
+              "stage": "aborted",
+              "since": 3762,
+              "fallbackEnabled": true,
+              "readyTick": 3823,
+              "startedTick": 3832,
+              "reachedTick": 3858,
+              "abortTick": 3894,
+              "reason": "expired"
+            },
+            {
+              "kind": "shiftAngle",
+              "nativeRole": true,
+              "squad": "native",
+              "stage": "recovered",
+              "since": 3762,
+              "fallbackEnabled": true,
+              "readyTick": 3823,
+              "startedTick": 3823,
+              "windupTick": 3883,
+              "reachedTick": 3883,
+              "releaseTick": 3931,
+              "recoveryStart": 3944,
+              "recoveryFirstId": 156,
+              "recoverTick": 3998
+            }
+          ]
+        },
+        {
+          "chunk": 7,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.62,
+            "recentLossFraction": 0
+          },
+          "reason": "formation-fallback",
+          "family": "crossfire",
+          "births": [
+            "lamprey",
+            "lamprey",
+            "swarmling",
+            "mudskipper",
+            "caster",
+            "caster"
+          ]
+        },
+        {
+          "chunk": 10,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 1,
+            "high": true,
+            "hpFraction": 0.15699999999999975,
+            "recentLossFraction": 0
+          },
+          "reason": "pressure-delay",
+          "births": []
+        }
+      ],
+      "rooms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1001,
+      "version": "strip-55+btb-1",
+      "hash": "eec935fa",
+      "tick": 9000,
+      "status": "playing",
+      "pacing": {
+        "0": {
+          "base": 4,
+          "staged": 4,
+          "tier": 0,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": 0,
+            "requested": 8,
+            "applied": 2
+          }
+        },
+        "1": {
+          "base": 6,
+          "staged": 8,
+          "tier": 1,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 2
+          },
+          "bias": {
+            "before": 2,
+            "requested": 2,
+            "applied": 2
+          }
+        },
+        "3": {
+          "base": 7,
+          "staged": 11,
+          "tier": 2,
+          "clear": {
+            "high": false,
+            "qualified": false,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": 2,
+            "requested": 2,
+            "applied": 2
+          }
+        },
+        "4": {
+          "base": 12,
+          "staged": 15,
+          "tier": 1,
+          "clear": {
+            "high": false,
+            "qualified": false,
+            "tierAfter": 0
+          },
+          "bias": {
+            "before": 2,
+            "requested": 2,
+            "applied": 2
+          }
+        },
+        "6": {
+          "base": 15,
+          "staged": 15,
+          "tier": 0,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": 2,
+            "requested": 5,
+            "applied": 4
+          }
+        },
+        "7": {
+          "base": 18,
+          "staged": 23,
+          "tier": 1,
+          "reserve": {
+            "firstTick": 4456,
+            "deadline": 4651,
+            "cost": 11,
+            "initial": {
+              "fromTick": 4276,
+              "toTick": 4456,
+              "counts": {
+                "ticks": 180,
+                "shots": 5,
+                "firing": 180,
+                "samples": 180,
+                "close": 88,
+                "far": 0,
+                "still": 0,
+                "dodges": 2,
+                "cover": 0,
+                "coverOpportunities": 4,
+                "recentDamage": 16,
+                "fireOpportunities": 180,
+                "opportunityFiring": 180,
+                "closeFinishes": 1,
+                "quickDenials": 0,
+                "closeTicksToFinish": 94,
+                "finishes": 2,
+                "quickTurnDenials": 0,
+                "releasedTurns": 3,
+                "dealtDamage": 87.64999999999999,
+                "bouncedDamage": 0,
+                "strafeSamples": 180
+              },
+              "signals": {
+                "sustain": 1,
+                "strafe": 1
+              },
+              "habit": "sustain",
+              "pressure": {
+                "severity": 0.6722222222222273,
+                "high": true,
+                "hpFraction": 0.3483333333333319,
+                "recentLossFraction": 0.20824295010846028
+              },
+              "closeControl": {
+                "closeFinishes": 1,
+                "quickDenials": 0,
+                "closeTicksToFinish": 94,
+                "denialShare": 0,
+                "lossFraction": 0.20824295010846028,
+                "suppressing": false
+              },
+              "tacticControl": {
+                "finishes": 2,
+                "quickTurnDenials": 0,
+                "releasedTurns": 3,
+                "damageDealt": 87.64999999999999,
+                "lossFraction": 0.20824295010846028,
+                "denialShare": 0,
+                "denied": false,
+                "safeLoop": false,
+                "dominant": false,
+                "attributedHabit": null
+              }
+            },
+            "decisionTick": 4531,
+            "outcome": "revalidated"
+          },
+          "clear": {
+            "high": true,
+            "qualified": false,
+            "tierAfter": 0
+          },
+          "bias": {
+            "before": 4,
+            "requested": 4,
+            "applied": 0
+          }
+        },
+        "10": {
+          "base": 20,
+          "staged": 20,
+          "tier": 0,
+          "reserve": {
+            "firstTick": 7420,
+            "deadline": 7615,
+            "cost": 8,
+            "initial": {
+              "fromTick": 7255,
+              "toTick": 7420,
+              "counts": {
+                "ticks": 165,
+                "shots": 5,
+                "firing": 151,
+                "samples": 151,
+                "close": 1,
+                "far": 1,
+                "still": 0,
+                "dodges": 1,
+                "cover": 0,
+                "coverOpportunities": 3,
+                "recentDamage": 0,
+                "fireOpportunities": 106,
+                "opportunityFiring": 92,
+                "closeFinishes": 0,
+                "quickDenials": 0,
+                "closeTicksToFinish": 0,
+                "finishes": 1,
+                "quickTurnDenials": 0,
+                "releasedTurns": 1,
+                "dealtDamage": 90.51600000000002,
+                "bouncedDamage": 0,
+                "strafeSamples": 151
+              },
+              "signals": {
+                "sustain": 0.6226415094339623,
+                "strafe": 1
+              },
+              "habit": "strafe",
+              "pressure": {
+                "severity": 1,
+                "high": true,
+                "hpFraction": 0.24833333333333185,
+                "recentLossFraction": 0
+              },
+              "closeControl": {
+                "closeFinishes": 0,
+                "quickDenials": 0,
+                "closeTicksToFinish": 0,
+                "denialShare": 0,
+                "lossFraction": 0,
+                "suppressing": false
+              },
+              "tacticControl": {
+                "finishes": 1,
+                "quickTurnDenials": 0,
+                "releasedTurns": 1,
+                "damageDealt": 90.51600000000002,
+                "lossFraction": 0,
+                "denialShare": 0,
+                "denied": false,
+                "safeLoop": false,
+                "dominant": false,
+                "attributedHabit": null
+              }
+            },
+            "decisionTick": 7557,
+            "outcome": "relief"
+          },
+          "clear": {
+            "high": true,
+            "qualified": true,
+            "tierAfter": 0
+          },
+          "bias": {
+            "before": 0,
+            "requested": 6,
+            "applied": 0
+          }
+        },
+        "11": {
+          "base": 23,
+          "staged": 23,
+          "tier": 0,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": 0,
+            "requested": 6,
+            "applied": 2
+          }
+        },
+        "13": {
+          "base": 21,
+          "staged": 26,
+          "tier": 1
+        }
+      },
+      "decisions": [
+        {
+          "chunk": 0,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 277,
+              "fallbackEnabled": true,
+              "readyTick": 338,
+              "startedTick": 338,
+              "windupTick": 361,
+              "reachedTick": 361,
+              "releaseTick": 395,
+              "abortTick": 494,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 1,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 820,
+              "fallbackEnabled": true,
+              "readyTick": 881,
+              "startedTick": 881,
+              "abortTick": 1056,
+              "reason": "expired"
+            }
+          ]
+        },
+        {
+          "chunk": 3,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "caster",
+            "harrier"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 1974,
+              "fallbackEnabled": true,
+              "readyTick": 2035,
+              "startedTick": 2035,
+              "windupTick": 2145,
+              "reachedTick": 2145,
+              "releaseTick": 2193,
+              "abortTick": 2220,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 4,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0.5319148936170213,
+            "high": false,
+            "hpFraction": 0.78,
+            "recentLossFraction": 0.1702127659574468
+          },
+          "reason": "squad-response",
+          "family": "crossfire",
+          "births": [
+            "harrier",
+            "caster",
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "nativeRole": true,
+              "reacquire": true,
+              "squad": "reangle",
+              "stage": "recovered",
+              "since": 2578,
+              "fallbackEnabled": true,
+              "readyTick": 2639,
+              "startedTick": 2648,
+              "reachedTick": 2674,
+              "windupTick": 2748,
+              "releaseTick": 2802,
+              "recoveryStart": 2821,
+              "recoveryFirstId": 100,
+              "recoverTick": 2905
+            },
+            {
+              "kind": "shiftAngle",
+              "nativeRole": true,
+              "squad": "native",
+              "stage": "recovered",
+              "since": 2578,
+              "fallbackEnabled": true,
+              "readyTick": 2639,
+              "startedTick": 2639,
+              "windupTick": 2666,
+              "reachedTick": 2666,
+              "releaseTick": 2714,
+              "recoveryStart": 2727,
+              "recoveryFirstId": 94,
+              "recoverTick": 2781
+            }
+          ]
+        },
+        {
+          "chunk": 6,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0.2976190476190476,
+            "high": false,
+            "hpFraction": 0.7083333333333318,
+            "recentLossFraction": 0.09523809523809523
+          },
+          "reason": "formation-fallback",
+          "family": "crossfire",
+          "births": [
+            "mudskipper",
+            "caster",
+            "lamprey"
+          ]
+        },
+        {
+          "chunk": 7,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0.6722222222222273,
+            "high": false,
+            "hpFraction": 0.3483333333333319,
+            "recentLossFraction": 0
+          },
+          "reason": "formation-fallback",
+          "family": "crossfire",
+          "births": [
+            "siltMortar",
+            "swarmling",
+            "netWeaver",
+            "caster",
+            "mudskipper"
+          ]
+        },
+        {
+          "chunk": 10,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 1,
+            "high": true,
+            "hpFraction": 0.24833333333333185,
+            "recentLossFraction": 0
+          },
+          "reason": "pressure-relief",
+          "family": "open-gate",
+          "births": [
+            "lamprey",
+            "caster",
+            "diver"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 7593,
+              "fallbackEnabled": true,
+              "abortTick": 7654,
+              "reason": "interrupted"
+            },
+            {
+              "kind": "flankFar",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 7593,
+              "fallbackEnabled": true,
+              "waitForId": 283,
+              "abortTick": 7654,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 11,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0.8055555555555607,
+            "high": false,
+            "hpFraction": 0.30833333333333185,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "caster",
+            "diver",
+            "harrier"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 8263,
+              "fallbackEnabled": true,
+              "readyTick": 8324,
+              "startedTick": 8324,
+              "windupTick": 8463,
+              "reachedTick": 8463,
+              "abortTick": 8502,
+              "reason": "interrupted"
+            }
+          ]
+        }
+      ],
+      "rooms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1002,
+      "version": "strip-54+btb-1",
+      "hash": "aaa77630",
+      "tick": 3684,
+      "status": "dead",
+      "decisions": [
+        {
+          "chunk": 0,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 324,
+              "fallbackEnabled": true,
+              "readyTick": 385,
+              "startedTick": 385,
+              "windupTick": 428,
+              "reachedTick": 428,
+              "abortTick": 460,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 1,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "formation-fallback",
+          "family": "split",
+          "births": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ]
+        },
+        {
+          "chunk": 3,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.78,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "caster"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 1682,
+              "fallbackEnabled": true,
+              "readyTick": 1743,
+              "startedTick": 1743,
+              "windupTick": 1783,
+              "reachedTick": 1783,
+              "releaseTick": 1831,
+              "abortTick": 1878,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 4,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.7,
+            "recentLossFraction": 0
+          },
+          "reason": "formation-fallback",
+          "family": "crossfire",
+          "births": [
+            "siltMortar",
+            "mudskipper",
+            "bellows",
+            "caster",
+            "caster"
+          ]
+        }
+      ],
+      "rooms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1002,
+      "version": "strip-55+btb-1",
+      "hash": "6fa21667",
+      "tick": 8074,
+      "status": "dead",
+      "pacing": {
+        "0": {
+          "base": 5,
+          "staged": 5,
+          "tier": 0,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": 0,
+            "requested": 8,
+            "applied": 2
+          }
+        },
+        "1": {
+          "base": 6,
+          "staged": 8,
+          "tier": 1,
+          "clear": {
+            "high": false,
+            "qualified": false,
+            "tierAfter": 0
+          },
+          "bias": {
+            "before": 2,
+            "requested": 2,
+            "applied": 2
+          }
+        },
+        "3": {
+          "base": 7,
+          "staged": 7,
+          "tier": 0,
+          "clear": {
+            "high": true,
+            "qualified": false,
+            "tierAfter": 0
+          },
+          "bias": {
+            "before": 2,
+            "requested": -4,
+            "applied": -4
+          }
+        },
+        "4": {
+          "base": 12,
+          "staged": 12,
+          "tier": 0,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": -4,
+            "requested": 1,
+            "applied": -2
+          }
+        },
+        "6": {
+          "base": 3,
+          "staged": 4,
+          "tier": 1,
+          "clear": {
+            "high": false,
+            "qualified": true,
+            "tierAfter": 2
+          },
+          "bias": {
+            "before": -2,
+            "requested": -2,
+            "applied": -2
+          }
+        },
+        "7": {
+          "base": 7,
+          "staged": 11,
+          "tier": 2,
+          "clear": {
+            "high": false,
+            "qualified": false,
+            "tierAfter": 1
+          },
+          "bias": {
+            "before": -2,
+            "requested": -2,
+            "applied": -2
+          }
+        },
+        "10": {
+          "base": 15,
+          "staged": 15,
+          "tier": 0,
+          "reserve": {
+            "firstTick": 7092,
+            "deadline": 7287,
+            "cost": 6,
+            "initial": {
+              "fromTick": 6927,
+              "toTick": 7092,
+              "counts": {
+                "ticks": 165,
+                "shots": 5,
+                "firing": 165,
+                "samples": 165,
+                "close": 0,
+                "far": 111,
+                "still": 0,
+                "dodges": 1,
+                "cover": 0,
+                "coverOpportunities": 2,
+                "recentDamage": 0,
+                "fireOpportunities": 69,
+                "opportunityFiring": 69,
+                "closeFinishes": 0,
+                "quickDenials": 0,
+                "closeTicksToFinish": 0,
+                "finishes": 1,
+                "quickTurnDenials": 1,
+                "releasedTurns": 1,
+                "dealtDamage": 82.66,
+                "bouncedDamage": 0,
+                "strafeSamples": 165
+              },
+              "signals": {
+                "far": 0.27083165614236043,
+                "sustain": 0.7666666666666667,
+                "strafe": 1
+              },
+              "habit": "strafe",
+              "pressure": {
+                "severity": 1,
+                "high": true,
+                "hpFraction": 0.04966666666666655,
+                "recentLossFraction": 0
+              },
+              "closeControl": {
+                "closeFinishes": 0,
+                "quickDenials": 0,
+                "closeTicksToFinish": 0,
+                "denialShare": 0,
+                "lossFraction": 0,
+                "suppressing": false
+              },
+              "tacticControl": {
+                "finishes": 1,
+                "quickTurnDenials": 1,
+                "releasedTurns": 1,
+                "damageDealt": 82.66,
+                "lossFraction": 0,
+                "denialShare": 1,
+                "denied": false,
+                "safeLoop": false,
+                "dominant": false,
+                "attributedHabit": null
+              }
+            },
+            "expiredTick": 7287,
+            "decisionTick": 7321,
+            "outcome": "relief"
+          },
+          "clear": {
+            "high": true,
+            "qualified": true,
+            "tierAfter": 0
+          },
+          "bias": {
+            "before": -2,
+            "requested": 4,
+            "applied": -2
+          }
+        },
+        "11": {
+          "base": 15,
+          "staged": 15,
+          "tier": 0
+        }
+      },
+      "decisions": [
+        {
+          "chunk": 0,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 324,
+              "fallbackEnabled": true,
+              "readyTick": 385,
+              "startedTick": 385,
+              "windupTick": 428,
+              "reachedTick": 428,
+              "abortTick": 460,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 1,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 1,
+            "recentLossFraction": 0
+          },
+          "reason": "formation-fallback",
+          "family": "split",
+          "births": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ]
+        },
+        {
+          "chunk": 3,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.78,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper",
+            "warden"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "recovered",
+              "since": 1704,
+              "fallbackEnabled": true,
+              "readyTick": 1765,
+              "startedTick": 1765,
+              "windupTick": 1790,
+              "reachedTick": 1790,
+              "releaseTick": 1824,
+              "recoverTick": 1898
+            }
+          ]
+        },
+        {
+          "chunk": 4,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0.10000000000000009,
+            "high": false,
+            "hpFraction": 0.52,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "aborted",
+              "since": 2403,
+              "fallbackEnabled": true,
+              "readyTick": 2464,
+              "startedTick": 2464,
+              "windupTick": 2473,
+              "reachedTick": 2473,
+              "releaseTick": 2507,
+              "abortTick": 2592,
+              "reason": "interrupted"
+            }
+          ]
+        },
+        {
+          "chunk": 6,
+          "habit": "strafe",
+          "pressure": {
+            "severity": 0.0011111111111117289,
+            "high": false,
+            "hpFraction": 0.5496666666666665,
+            "recentLossFraction": 0
+          },
+          "reason": "formation-fallback",
+          "family": "open-gate",
+          "births": [
+            "mudskipper",
+            "mudskipper"
+          ]
+        },
+        {
+          "chunk": 7,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 0,
+            "high": false,
+            "hpFraction": 0.6096666666666666,
+            "recentLossFraction": 0
+          },
+          "reason": "baseline-candidate",
+          "family": "open-gate",
+          "births": [
+            "caster",
+            "shellDrake"
+          ],
+          "actions": [
+            {
+              "kind": "shiftAngle",
+              "squad": "native",
+              "stage": "recovered",
+              "since": 4304,
+              "fallbackEnabled": true,
+              "readyTick": 4365,
+              "startedTick": 4365,
+              "windupTick": 4502,
+              "reachedTick": 4502,
+              "releaseTick": 4550,
+              "recoverTick": 4617
+            }
+          ]
+        },
+        {
+          "chunk": 10,
+          "habit": "sustain",
+          "pressure": {
+            "severity": 1,
+            "high": true,
+            "hpFraction": 0.04966666666666655,
+            "recentLossFraction": 0
+          },
+          "reason": "pressure-delay",
+          "births": [
+            "swarmling",
+            "swarmling",
+            "warden"
+          ]
+        }
+      ],
+      "rooms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

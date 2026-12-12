@@ -1,0 +1,45 @@
+# Proposed methods and claim corrections
+
+Development only. No freeze or confirmation. The December 11 drafts describe older evidence. Suggested title: *A Two-Timescale Encounter Director Using Seeded Hill Climbing and Behavior-Triggered Reinforcement Selection*.
+
+## Optimizer check
+
+Run `node scripts/paired-decision-qualification.ts --optimizer` in a clean output directory. The v2 command writes a separate optimizer-provenance-v2-dev-1001-1005.json file. The original [development artifact](../../production/qa/evidence/paired-decision-qualification/optimizer-dev-1001-1005.json) is write-once. Use a separate checkout or move your own regenerated output aside before repeating. Ignore wall time in deterministic comparisons. Seeds 1001 and 1005, six starters, scripted mobile input, skipped rewards, depth first. Only adaptive requests for entered ordinary slots 3, 4, 6 and 7 count. Opening rooms share the reference. The benchmark predates episode logging and its cases are abbreviated examples, unsuitable for episode analysis.
+
+For each request, reconstruct the same initialized three-room problem, reference budgets and seeded proposal stream. Reject invalid or unequal-budget proposals. Hill climbing accepts ties and improvements. The offline walk accepts every legal neighbor and retains its best separately. No restarts. Count repeated legal scores and no-ops, exclude initialization. First cap both at 900 attempts, then rerun each to the smaller valid count for that request. Compare best scores at this common count. This data-dependent budget is an offline diagnostic. The walk explores a different trajectory. Strict and tie counts compare proposals with the current state. Search-loop timings exclude construction, finishing and staging.
+
+| Metric | Hill climbing | Walk |
+| --- | ---: | ---: |
+| Attempts | 33,300 | 33,300 |
+| Valid scores | 23,886 | 24,182 |
+| Matched valid scores | 23,804 | 23,804 |
+| Median / p95 ms at 900 attempts | 109.2 / 122.1 | 117.2 / 135.1 |
+| Lower matched best score | 35 | 2 |
+
+All 37 reached requests reproduced live optimized rooms and legal counts. All improved whole-stretch energy and reduced the selected slot's absolute predicted-loss error against initialization before staging. No observed staging substitution changed a shaped plan. All 37 reconstructed worker rosters differed in kind counts from their same-request depth projections. Six of 37 matched all observed birth kinds. The other 31 combine possible omissions, reserve changes and descendants. This is not a fallback count. Both matched losses were Chakram's only reached requests. Mortar contributed three requests and the other four starters eight each. These observations cannot isolate the optimizer's causal effect on play. The selected-slot diagnostic measures one objective term. Timing is machine-specific. A synthetic flat-score test covers no gain.
+
+The [v2 provenance rerun](../../production/qa/evidence/paired-decision-qualification/optimizer-provenance-v2-dev-1001-1005.json) preserves both matched minima for 37/37 requests. All 37 actual controller plan hashes equal the reconstructed worker hashes. No per-wave kind multiset changed between commitment and room staging. Across these rooms, 169 native births and 70 descendants were recorded. Of 37 reserve waves, 24 recorded material revision, nine geometry fallback, three default match and one no decision. These are trace dispositions, not player outcomes. Request and initialized-state hashes support rerun checks. Timings from the concurrent QA rerun should not replace the original measurements.
+
+## Episode extraction under [approved protocol v1](study-protocol.md)
+
+Run `node scripts/paired-episodes.mjs pair.json`. Content stays strip-50+btb-pair-director-18. Trace 1 now carries episodeVersion 2. Classifier 3 emits a SHA-256 fingerprint of the loaded play catalog and geometry function. Keep content, episode version, classifier and fingerprint together. Never pool different fingerprints. Older records remain playable but cannot enter this extractor. A missing arm is flagged. Missing or corrupt files require an external assignment log.
+
+Fresh samples every 15 monitored ticks plus lock retain detector window start, strengths, Split evidence and high pressure. Tactic flags use the unboosted .24 screen on detector outputs for inspection. Family flags use the existing build-adjusted gate with pressure removed at the family step. Earlier detector pressure effects remain. These are distinct observations. Simultaneous signals, negative samples, gaps, timing readiness, vetoes, lock, first admission and native birth coordinates remain available. Samples end at lock or lost observation. Gaps break continuity. An onset is first observed evidence, not a precise behavioral start.
+
+Candidate rows report activity at lock. The first compatible subset of native births through observation end uses lock geometry. Separate landing candidates use same-tick births and player position at birth. Solo candidates and overlapping enemy IDs require review. Neither field awards success. Keep original exports for alternative mappings, cutoffs, descendants, late evidence and answers. No Open Gate credit from labels or movement.
+
+Classifier 3 keeps classifier 2's `soloCandidate` as an alias for `lockSoloCandidate`. Use each landing's own `soloCandidate` with its matched IDs. An empty match is neither a pair nor a solo. Reed 1001 room 7 illustrates the distinction. Bait matched 109 and 110 at lock (tick 3260), then only 109 at birth (3296). The angle cosine changed from 0.742 to 0.796 across the 0.76 boundary. Archived outputs remain unchanged.
+
+**Approved episode rules.** Start with tactic episodes active at lock, include same-tick qualification and use the first admitted wave before exit. This loses expired episodes, so report them separately. Preserve simultaneous tactics but show shared birth IDs and a one-credit-per-wave sensitivity analysis. Prefer landing geometry and separate solos to reduce accidental matches at the cost of coverage. Retain every assignment. Report terminal events and truncated follow-up separately. Predeclare technical reruns and keep originals. Allow documented technical replacements only, never replacements for defeats or unfavorable outcomes.
+
+**Approved outcome rules.** Use actual native births and landing geometry in both arms, including chance matches. Require the full mapped roles for the main measure and report solo matches separately. A qualifying birth is landed. A fully observed eligible opportunity without one is an observed non-landing, including an incompatible fallback or substitution. A pressure or geometry veto that prevents any eligible lock is no opportunity. A delay followed by a lock uses the eventual observation. Lost evidence or interrupted follow-up before resolution is missing or censored. Retain resolved births even in unfinished rooms. With zero eligible episodes the conditional rate is undefined, never zero. Report assigned-mode reach for all assignments and the number of pairs with defined contrasts. Landed-only summaries are diagnostic and must never filter the assigned-mode comparison.
+
+Production Chrome QA used Fan 1001, slot 1, normal movement and mouse fire, manual stops and reload between arms. [Downloaded pair](../../production/qa/evidence/paired-decision-qualification/chrome-dev-episode-1797051051425.json) has depth decision 165, warden 16 at 201, end 830. Adaptive default match locked at 168, warden 13 at 204, end 851. This verifies the download path only. No injected records or forced clears. The separate episode-download script is synthetic.
+
+## Approved design and open analysis details
+
+The approved design uses 48 single-player pairs, eight per starter, four per order, 24 reused seed blocks with opposite orders and different starters. Approve the slot manifest, practice, breaks and repeat spacing first. First-arm reward choices constrain second-arm paths. Show order, unmatched rewards, reloads and divergent milestones. Stop at six ordinary clears, 12 active minutes, defeat or manual stop. Retain unfinished exposures. Include every assignment and prespecify technical reruns. Analyze adaptive minus depth per pair with uncertainty grouped by reused seed. Rooms and attacks are nested. No population fairness claim. Keep any separately authorized post-freeze confirmation independent.
+
+Depth compares the package, including live revision and teammate behavior. Equal staged budgets permit different spending. Split landing remains unverified in scripted play. Procession lies beyond the cap. Simulated annealing belongs to archival comparisons. Keep the frozen Fan pair separate from the bot diagnostic. For each firing policy and arm, 28/36 had an ally warning **by** first kill, eight lacked one, zero changed paired classification. Preserve the originals.
+
+See [protocol v1](study-protocol.md) for outstanding implementation decisions. Player benefit and readability require separate human evidence.
