@@ -112,17 +112,20 @@ test('landing is vulnerable and non-damaging before enemies begin normal actions
 test('pending admissions, airborne arrivals and landed survivors each hold the room gate', () => {
   const wave=entry(...Array.from({length:10},(_,i)=>({...spawn,x:80+i*65,y:80})));
   const run=strip([wave]);
-  assert.equal(run.chunks[0].cursors[0],9);
+  assert.equal(run.chunks[0].cursors[0],STRIP_SETTINGS.tactical.bodies[0]);
   assert.equal(run.chunks[0].gateOpen,false);
   for (let tick=0;tick<totalTicks;tick++) stepStrip(run,{});
   assert.ok(run.game.enemies.every(enemy=>!enemy.entry));
   assert.equal(run.chunks[0].gateOpen,false);
   run.game.enemies.forEach(enemy=>{enemy.hp=0;});
   stepStrip(run,{});
-  assert.equal(run.chunks[0].cursors[0],10);
+  assert.equal(run.chunks[0].cursors[0],STRIP_SETTINGS.tactical.bodies[0]*2);
   assert.equal(run.chunks[0].gateOpen,false);
+  run.game.enemies.forEach(enemy=>{enemy.hp=0;});
+  stepStrip(run,{});
+  assert.equal(run.chunks[0].cursors[0],10);
   for (let tick=0;tick<airborneTicks;tick++) stepStrip(run,{});
-  damageEnemy(run.game,run.game.enemies[0],10000,null);
+  run.game.enemies.forEach(enemy=>damageEnemy(run.game,enemy,10000,null));
   stepStrip(run,{});
   assert.equal(run.chunks[0].gateOpen,true);
 });
@@ -160,7 +163,7 @@ test('R7 records side metadata and entry clocks and rejects earlier gated replay
   for (let tick=0;tick<30;tick++) controller.step({});
   const record=JSON.parse(JSON.stringify(recordStrip(controller)));
   assert.equal(record.contentVersion,STRIP_CONTENT);
-  assert.match(STRIP_CONTENT,/^strip-18\+/);
+  assert.match(STRIP_CONTENT,/^strip-51\+/);
   assert.equal(record.initial[0].plan.waves[0].spawns[0].side,'right');
   const played=replayStrip(record);
   assert.deepEqual(played.game.enemies[0].entry,{side:'right',tick:30});

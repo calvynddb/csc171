@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Below the Bell · Shield practice</title>
+<style>
+body{background:#0d1920;color:#f3edda;font:17px/1.45 system-ui;max-width:800px;margin:4vh auto;padding:0 12px}
+canvas{width:100%;border:1px solid #476269}strong,output{color:#75eee8}
+</style>
+<h1>Shield practice</h1>
+<p>Development only · Reed · Auto-aim at the caster · No study or save</p>
+<p>Hold <strong>Space</strong> to fire straight ahead. Press <strong>R</strong> to reset. Fire again and hold <strong>S</strong> when the turquoise shield appears. Watch the next dart.</p>
+<canvas width="800" height="448"></canvas>
+<output></output>
+<script type="module">
+if(import.meta.env.DEV && location.hostname==='127.0.0.1'){
+  const {practice}=await import('./scripts/shield-practice.mjs');
+  const {makeRenderer}=await import('./src/crawler/render.ts');
+  const draw=makeRenderer(document.querySelector('canvas'),{flash:true,motion:false});
+  const output=document.querySelector('output'),keys=new Set();
+  let f=practice();
+  onkeydown=e=>{
+    if(e.code==='Space')e.preventDefault();
+    if(e.code==='KeyR')f=practice();
+    keys.add(e.code);
+  };
+  onkeyup=e=>keys.delete(e.code);
+  onblur=()=>keys.clear();
+  setInterval(()=>{
+    const {game,guard,ally}=f;
+    const running=keys.has('Space')&&game.tick<80;
+    if(running)f.advance(keys.has('KeyS')?1:0);
+    draw(game,game.player,1,running?game.events:[],running?1/60:0);
+    const s=guard.reinforcementScreen;
+    output.textContent='Tick '+game.tick+' · Block '+(s.blockTick??'—')+' · Release '+(s.releaseTick??'—')+
+      ' · Interrupted '+(s.interruptionTick??'—')+' · Caster HP '+ally.hp;
+  },1000/60);
+}
+</script>

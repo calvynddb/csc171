@@ -114,7 +114,7 @@ test('a non-Echo descent replay snapshots purchases and reproduces its hash', ()
   assert.ok(controller.run.game.time < TIDE_DELAY);
   for (let tick=0;tick<240;tick++) controller.step({aimX:120,aimY:100,fire:true});
   const data = JSON.parse(JSON.stringify(recordStrip(controller)));
-  assert.match(STRIP_CONTENT,/^strip-18\+/);
+  assert.match(STRIP_CONTENT,/^strip-51\+/);
   assert.equal(data.options.weapon,'chakram');
   assert.deepEqual(data.options.upgrades,{vigor:2,edge:1,stride:1,mending:1});
   assert.equal(stripHash(replayStrip(data)),data.hash);
