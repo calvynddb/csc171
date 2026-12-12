@@ -83,10 +83,16 @@ test('mcts respects its rollout budget and is deterministic', () => {
   assert.equal(mctsBossAction(snapshot!,game.profile).plies,chooseBossAction(snapshot!,game.profile).plies);
 });
 
-test('shipping code does not import search.ts', () => {
+test('only paired planning calls research search and uses hill climbing', () => {
   const dir = new URL('../src/crawler/',import.meta.url);
   for (const name of readdirSync(dir).filter(name => /\.tsx?$/.test(name))) {
-    assert.ok(!readFileSync(new URL(name,dir),'utf8').includes("'./search.ts'"),name);
+    const source=readFileSync(new URL(name,dir),'utf8');
+    if(name!=='stripPlanning.ts') assert.doesNotMatch(source,/['"]\.\/search\.ts['"]/,name);
+    else {
+      const paired=source.slice(source.indexOf('function planPaired('),source.indexOf('function shapePairedCommit('));
+      assert.match(paired,/researchSearch\('hill',/);
+      assert.equal(source.match(/researchSearch\(/g)?.length,1);
+    }
   }
   assert.ok(readFileSync(new URL('stripPlanning.ts',dir),'utf8').includes('planner:Planner=planStretch'));
 });
