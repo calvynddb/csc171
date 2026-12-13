@@ -1,7 +1,12 @@
 import { WIDTH, HEIGHT, makeRng } from './planner.ts';
 import type { Point, Rect } from './planner.ts';
 import type { Affix, BossId, Item, Kind, Weapon, Perk } from './content.ts';
+import type { BossVariant } from './bosses.ts';
+import { modsFor } from './mods.ts';
+import type { WeaponMod } from './mods.ts';
 import { MAX_BACKING_SCALE } from './viewport.ts';
+import { paintedRoom } from './roomScenography.ts';
+import { art11, art10Image, art10Index, paintArt10Base, paintArt10Keeper } from './art10.ts';
 
 type Ink = CanvasRenderingContext2D;
 const dark = '#20242b', shadow = '#444849', brass = '#c89051', gold = '#f2c77a', tide = '#7ad1bf';
@@ -19,21 +24,25 @@ export const SPRITE_FPS=12, SPRITE_TICK_RATE=60;
 export const WEAPON_FRAMES:Record<Weapon,number>={echo:0,reed:1,fan:2,lance:3,mortar:4,chakram:5};
 export const PROJECTILE_ROWS:Record<Weapon,string>={echo:'echoShot',reed:'reedBolt',fan:'fanPellet',lance:'brineLance',mortar:'mortarShell',chakram:'chakram'};
 const actorRows=['idle','walk','telegraph','active','recover','death','hop','land'];
+const equippedRows=['idle','walk','dodge','hit','death'];
 const bossRows=['idle','walk','telegraph','active','recover','death'];
 /** Every row used by the renderer, also checked against the authored manifest. */
 export const SPRITE_ROWS:Record<string,readonly string[]>={
-  player:['idle','walk','dodge','fire','hit','death'],
+  player:['idle','walk','dodge','fire','hit','death','sprint'],
+  ...Object.fromEntries(Object.keys(WEAPON_FRAMES).map(weapon=>['player-'+weapon,[...equippedRows,'attack_'+weapon,
+    ...(weapon==='chakram'?['catch_chakram','idle_empty','walk_empty','dodge_empty','hit_empty']:[]),
+    'sprint',...(weapon==='chakram'?['sprint_empty']:[])]])),
   mudskipper:actorRows,warden:actorRows,caster:actorRows,lamprey:actorRows,acolyte:actorRows,diver:actorRows,
   siltMortar:actorRows,mirrorCrab:actorRows,netWeaver:actorRows,swarmling:actorRows,
-  barbel:actorRows,harrier:actorRows,snapjaw:actorRows,bellows:actorRows,shellDrake:actorRows,
-  keeper:bossRows,matron:bossRows,choir:bossRows,shopkeeper:['idle','talk'],rack:['unselected','selected'],
+  mender:[...actorRows,'telegraphAlt','activeAlt','recoverAlt'],barbel:actorRows,harrier:actorRows,snapjaw:actorRows,bellows:actorRows,shellDrake:actorRows,
+  keeper:bossRows,matron:bossRows,choir:bossRows,sluiceRegent:bossRows,floodSmith:[...bossRows,'aim','shoot'],shopkeeper:['idle','talk'],rack:['unselected','selected'],
   'lobby-bell':['sway'],'lobby-boat':['static'],weapons:['held','icon'],projectiles:[...Object.values(PROJECTILE_ROWS),'enemyBolt','enemyLob','casterBolt'],
   perks:['tier1','tier2','tier3'],items:['idle','active'],pickups:['heart','shard','smallShard','largeShard','bellToken'],
   'pedestal-glow':['pulse'],'tiles-dungeon':['floorVariants','puddlesAndWalls','wallFaces'],'tiles-water':['deep','shallow','edgeLeft','edgeRight'],
   gate:['states'],props:['row1','row2'],'fx-splash':['play'],'fx-hop-shadow':['play'],'fx-landing-dust':['play'],
   'fx-hit-spark':['play'],'fx-hit-player':['play'],'fx-muzzle':['echo','reed','fan','lance','mortar','chakram'],
   'fx-tide-front':['loop'],'fx-dissolve':['play'],'fx-pickup':['play'],'fx-gate-open':['play'],'fx-bell-toll':['play'],
-  'boss-portrait-keeper':['portrait'],'boss-portrait-matron':['portrait'],'boss-portrait-choir':['portrait'],'title-scene':['plate'],
+  'boss-portrait-keeper':['portrait'],'boss-portrait-matron':['portrait'],'boss-portrait-choir':['portrait'],'boss-portrait-sluiceRegent':['portrait'],'boss-portrait-floodSmith':['portrait'],'title-scene':['plate'],
 };
 export function spriteRow(sheet:SpriteSheet|undefined,row:string) {
   return sheet && sheet.frames[row]>0 ? sheet.rows.indexOf(row) : -1;
@@ -43,9 +52,15 @@ export function spriteFrameIndex(tick:number,count:number,fps=SPRITE_FPS,loop=tr
   const index=Math.floor(Math.max(0,tick)*fps/SPRITE_TICK_RATE);
   return loop ? index%count : Math.min(count-1,index);
 }
-export interface SpriteOptions { flip?:boolean; scale?:number; alpha?:number; rim?:boolean; angle?:number; flash?:boolean }
+export interface SpriteOptions { flip?:boolean; scale?:number; alpha?:number; rim?:boolean; angle?:number; flash?:boolean|'hurt'; accent?:number }
 /** Facing row for a screen angle (0 = right, clockwise). */
 export function spriteDirection(angle:number) { return ((Math.round(angle/(Math.PI/4))%8)+8)%8; }
+/** Dodge leads, combat follows aim, and idle holds the last displayed direction. */
+export function playerFacingAngle(vx:number,vy:number,aim:number,firing:boolean,dodgeAngle?:number,lastFacing?:number) {
+  if(dodgeAngle!==undefined) return dodgeAngle;
+  if(firing) return aim;
+  return Math.hypot(vx,vy)>8 ? Math.atan2(vy,vx) : lastFacing ?? aim;
+}
 /** Bounds after flipping about the authored foot/hand anchor. */
 export function spritePlacement(sheet:SpriteSheet,x:number,y:number,options:SpriteOptions={}) {
   const scale=options.scale??1, flip=sheet.facing!=='front' && !sheet.dirs && !!options.flip;
@@ -56,35 +71,82 @@ export function spritePlacement(sheet:SpriteSheet,x:number,y:number,options:Spri
 export function spriteAvailable(sheet:SpriteSheet|undefined,row:string,image:{complete:boolean;naturalWidth:number}|undefined) {
   return spriteRow(sheet,row)>=0 && !!image?.complete && image.naturalWidth>0;
 }
-interface SpriteFrame { image:HTMLImageElement; sheet:SpriteSheet; sx:number; sy:number; index:number; rim?:HTMLCanvasElement[]; flash?:HTMLCanvasElement[] }
+interface SpriteFrame { image:HTMLImageElement; sheet:SpriteSheet; sx:number; sy:number; index:number; rim?:HTMLCanvasElement[]; edge?:HTMLCanvasElement[]; flash?:HTMLCanvasElement[]; hurtFlash?:HTMLCanvasElement[]; inlays?:Map<number,HTMLCanvasElement> }
 let spriteManifest:SpriteManifest|undefined, manifestRequest:Promise<SpriteManifest|undefined>|undefined;
 const sheetFrames=new Map<string,Record<string,SpriteFrame[]>>();
+let artPreview:{manifest:SpriteManifest; images:Map<string,HTMLImageElement>}|undefined;
+
+export async function prepareArtPreview(manifest:SpriteManifest,sources:Record<string,string>,signal:AbortSignal) {
+  if(!import.meta.env.DEV) throw new Error('Art preview is development-only');
+  if(!await loadSpriteManifest()&&!await loadSpriteManifest()) throw new Error('Stock sprite manifest unavailable');
+  const images=new Map(await Promise.all(Object.entries(sources).map(async ([path,url])=>{
+    const image=new Image();
+    image.src=url;
+    await image.decode().catch(cause=>{ throw new Error(`Could not decode ${path}`,{cause}); });
+    return [path,image] as const;
+  })));
+  if(signal.aborted) return;
+  const preview={manifest,images};
+  function invalidate() {
+    for(const name of Object.keys(manifest)) sheetFrames.delete(name);
+    loadedTiles++;
+  }
+  artPreview=preview;
+  invalidate();
+  signal.addEventListener('abort',()=>{
+    if(artPreview!==preview) return;
+    artPreview=undefined;
+    invalidate();
+  },{once:true});
+}
+
+export function hasArtPreviewSprite(name:string) { return !!(artPreview?.manifest[name]??art10Index()?.sprites[name]); }
 /** Authored presentation height and hand anchors, independent of collision geometry. */
-export function spriteSheet(name:string) { return spriteManifest?.[name]; }
+export function spriteSheet(name:string) { return artPreview?.manifest[name]??art10Index()?.sprites[name]??spriteManifest?.[name]; }
 export function loadSpriteManifest():Promise<SpriteManifest|undefined> {
   if(!manifestRequest) manifestRequest=fetch((import.meta.env?.BASE_URL??'/')+'sprites/manifest.json')
     .then(response=>response.ok?response.json():undefined)
     .then((manifest:SpriteManifest|undefined)=>{ spriteManifest=manifest; if(manifest) loadedTiles++; return manifest; })
-    .catch(()=>undefined);
+    .catch(()=>undefined)
+    .then(manifest=>{
+      if(!manifest) manifestRequest=undefined;
+      return manifest;
+    });
   return manifestRequest;
 }
+const art10RowFrames=new WeakMap<HTMLImageElement,SpriteFrame[]>();
 function spriteFrames(name:string,row:string) {
-  const cached=sheetFrames.get(name)?.[row];
-  if(cached) return cached;
   if(typeof Image==='undefined') return;
   if(!spriteManifest) { void loadSpriteManifest(); return; }
-  const sheet=spriteManifest[name];
-  if(spriteRow(sheet,row)<0) return;
+  const staged=art10Index()?.sprites[name];
+  const rowIndex=staged?spriteRow(staged,row):-1;
+  const segmented=!!staged?.file.startsWith('cast/sheets/');
+  const stagedImage=staged&&rowIndex>=0 ? art10Image(segmented?`rows/${name}/${rowIndex}.png`:staged.file) : undefined;
+  if(stagedImage&&segmented) {
+    let frames=art10RowFrames.get(stagedImage);
+    if(!frames) {
+      frames=Array.from({length:staged!.frames[row]},(_,index)=>({
+        image:stagedImage,sheet:staged!,sx:index*staged!.cell[0],sy:0,index,
+      }));
+      art10RowFrames.set(stagedImage,frames);
+    }
+    return frames;
+  }
+  const cacheKey=stagedImage?'art10:'+name:name;
+  const cached=sheetFrames.get(cacheKey)?.[row];
+  if(cached) return cached;
+  const sheet=(stagedImage?staged:artPreview?.manifest[name]??spriteManifest[name]);
+  if(!sheet||spriteRow(sheet,row)<0) return;
   const key='sprites/'+sheet.file;
-  let img=tiles.get(key);
+  let img=stagedImage??artPreview?.images.get(key)??tiles.get(key);
   if(!img) {
     img=new Image(); tiles.set(key,img);
     img.onload=()=>{ loadedTiles++; };
     img.src=(import.meta.env?.BASE_URL??'/')+key;
   }
   if(!spriteAvailable(sheet,row,img)) return;
-  let rows=sheetFrames.get(name);
-  if(!rows) { rows={}; sheetFrames.set(name,rows); }
+  let rows=sheetFrames.get(cacheKey);
+  if(!rows) { rows={}; sheetFrames.set(cacheKey,rows); }
   if(!rows[row]) {
     const sy=sheet.rows.indexOf(row)*sheet.cell[1]*(sheet.dirs??1);
     rows[row]=Array.from({length:sheet.frames[row]},(_,index)=>({image:img!,sheet,sx:index*sheet.cell[0],sy,index}));
@@ -95,37 +157,75 @@ export function spriteFrame(name:string,row:string,tick:number) {
   const frames=spriteFrames(name,row);
   return frames?.[spriteFrameIndex(tick,frames.length)];
 }
+/** Player rim treatment. 'material' (default) is a restrained top-lit edge in the sprite's own colours;
+ * 'contrast' is the pale full rim, kept as an accessibility option. Stable per frame: no temporal variation. */
+export type RimStyle='material'|'contrast';
+let rimStyle:RimStyle='material';
+export function setRimStyle(style:RimStyle) { rimStyle=style; }
+export function getRimStyle():RimStyle { return rimStyle; }
+// The fitting is baked with body occlusion. Only its reserved stock brass colour changes.
+import { relitFrame, spriteLight } from './spriteLighting.ts';
+
+const inlayColors=[[104,185,166],[195,205,180],[212,152,112],[158,170,214],[231,196,130]];
 export function drawSprite(c:Ink,name:string,row:string,frameIndex:number,x:number,y:number,options?:SpriteOptions):boolean {
   const frames=spriteFrames(name,row);
   if(!frames) return false;
   const frame=frames[Math.max(0,Math.min(frames.length-1,Math.floor(frameIndex)))], sheet=frame.sheet;
+  const sample=options?.flash?undefined:spriteLight(c);
   const scale=(options?.scale??1)*(sheet.scale??1), flip=sheet.facing!=='front' && !sheet.dirs && !!options?.flip;
   const dir=sheet.dirs?spriteDirection(options?.angle??(options?.flip?Math.PI:0)):0, sy=frame.sy+dir*sheet.cell[1];
   c.save(); c.imageSmoothingEnabled=false; c.globalAlpha*=options?.alpha??1;
   c.translate(Math.round(x),Math.round(y)); if(flip) c.scale(-1,1);
+  if(art11&&(name==='snapjaw'||name==='choir'))c.scale(.84,.84);
   if(options?.rim) {
-    let edge=(frame.rim??=[])[dir];
+    const contrast=rimStyle==='contrast', cache=contrast?(frame.rim??=[]):(frame.edge??=[]);
+    let edge=cache[dir];
     if(!edge) {
-      edge=frame.rim[dir]=document.createElement('canvas'); [edge.width,edge.height]=sheet.cell;
+      edge=cache[dir]=document.createElement('canvas'); [edge.width,edge.height]=sheet.cell;
       const rim=edge.getContext('2d')!;
       rim.drawImage(frame.image,frame.sx,sy,...sheet.cell,0,0,...sheet.cell);
-      rim.globalCompositeOperation='source-in'; rim.fillStyle='#a8b9b1'; rim.fillRect(0,0,...sheet.cell);
+      // Contrast: flat pale silhouette. Material: the sprite's own colours lifted toward warm light,
+      // so the edge belongs to cloth, steel or brass instead of reading as a sticker outline.
+      rim.globalCompositeOperation='source-atop'; rim.fillStyle=contrast?'#a8b9b1':'#f1dcb466'; rim.fillRect(0,0,...sheet.cell);
     }
-    const dx=-Math.round(sheet.anchor[0]*scale),dy=-Math.round(sheet.anchor[1]*scale);
-    c.drawImage(edge,dx-1,dy,Math.round(sheet.cell[0]*scale),Math.round(sheet.cell[1]*scale));
-    c.drawImage(edge,dx,dy-1,Math.round(sheet.cell[0]*scale),Math.round(sheet.cell[1]*scale));
+    const dx=-Math.round(sheet.anchor[0]*scale),dy=-Math.round(sheet.anchor[1]*scale),w=Math.round(sheet.cell[0]*scale),h=Math.round(sheet.cell[1]*scale);
+    if(contrast) c.drawImage(edge,dx-1,dy,w,h);
+    else { c.save(); c.globalAlpha*=0.8; }
+    // Material mode lights only the top edge (the room key light is overhead), so thin weapons are not fully outlined.
+    c.drawImage(edge,dx+(!contrast&&sample?Math.round(sample.x*2):0),dy-1,w,h);
+    if(!contrast) c.restore();
   }
   let image:CanvasImageSource=frame.image,sx=frame.sx,top=sy;
-  if(options?.flash) {
-    let white=(frame.flash??=[])[dir];
-    if(!white) {
-      white=frame.flash[dir]=document.createElement('canvas'); [white.width,white.height]=sheet.cell;
-      const tint=white.getContext('2d')!;
-      tint.drawImage(frame.image,frame.sx,sy,...sheet.cell,0,0,...sheet.cell);
-      tint.globalCompositeOperation='source-atop'; tint.fillStyle='#fff1cdd0'; tint.fillRect(0,0,...sheet.cell);
+  const accent=options?.accent;
+  const inlay=accent===undefined?undefined:inlayColors[accent];
+  if(inlay && accent!==undefined) {
+    const key=dir*inlayColors.length+accent, cache=frame.inlays??=new Map();
+    let recolored=cache.get(key);
+    if(!recolored) {
+      recolored=document.createElement('canvas'); [recolored.width,recolored.height]=sheet.cell;
+      const context=recolored.getContext('2d')!;
+      context.drawImage(frame.image,frame.sx,sy,...sheet.cell,0,0,...sheet.cell);
+      const pixels=context.getImageData(0,0,...sheet.cell);
+      for(let i=0;i<pixels.data.length;i+=4) {
+        if(pixels.data[i]===187&&pixels.data[i+1]===137&&pixels.data[i+2]===87) pixels.data.set(inlay,i);
+      }
+      context.putImageData(pixels,0,0);
+      cache.set(key,recolored);
     }
-    image=white; sx=0; top=0;
+    image=recolored; sx=0; top=0;
   }
+  if(options?.flash) {
+    const cache=options.flash==='hurt' ? (frame.hurtFlash??=[]) : (frame.flash??=[]);
+    let overlay=cache[dir];
+    if(!overlay) {
+      overlay=cache[dir]=document.createElement('canvas'); [overlay.width,overlay.height]=sheet.cell;
+      const tint=overlay.getContext('2d')!;
+      tint.drawImage(frame.image,frame.sx,sy,...sheet.cell,0,0,...sheet.cell);
+      tint.globalCompositeOperation='source-atop'; tint.fillStyle=options.flash==='hurt'?'#f24b47bb':'#fff1cdd0'; tint.fillRect(0,0,...sheet.cell);
+    }
+    image=overlay; sx=0; top=0;
+  }
+  if(sample) {image=relitFrame(image,sx,top,sheet.cell[0],sheet.cell[1],sample,flip);sx=0;top=0;}
   c.drawImage(image,sx,top,sheet.cell[0],sheet.cell[1],-Math.round(sheet.anchor[0]*scale),
     -Math.round(sheet.anchor[1]*scale),Math.round(sheet.cell[0]*scale),Math.round(sheet.cell[1]*scale));
   c.restore(); return true;
@@ -161,6 +261,103 @@ function box(c: Ink, color: string, x: number, y: number, w: number, h: number) 
 function pixels(c: Ink, parts: [string,number,number,number,number][]) {
   for (const [color,x,y,w,h] of parts) box(c,color,x,y,w,h);
 }
+const wood='#8f6546', shell='#e5d5aa', clay='#bc6b45', bamboo='#a1ad65';
+const renewedModels:Record<Weapon,[string,number,number,number,number][]> = {
+  reed:[[dark,-7,-3,27,6],[wood,-6,-2,8,4],[bamboo,1,-2,18,3],[gold,5,-2,2,4],[gold,12,-2,2,4],[shadow,18,-2,2,3]],
+  echo:[[dark,-6,-3,23,6],[wood,-5,-2,15,4],[dark,9,-6,12,12],[brass,10,-5,10,10],[gold,12,-6,6,2],[dark,17,-3,4,6],[tide,12,-1,4,2]],
+  fan:[[dark,-6,-3,13,6],[wood,-5,-2,11,4],[dark,5,-8,15,16],[shell,8,-7,8,14],[shell,16,-5,3,10],[brass,6,-4,8,8],[wood,13,-3,6,1],[wood,12,2,7,1]],
+  lance:[[dark,-9,-2,34,4],[wood,-8,-1,24,2],[dark,14,-4,8,8],[tide,15,-3,6,6],[shell,21,-2,6,4],[gold,11,-2,2,4]],
+  mortar:[[dark,-5,-3,14,7],[wood,-4,-2,12,4],[dark,6,-7,13,14],[clay,7,-6,11,12],[gold,8,-5,9,2],[gold,8,3,9,2],[dark,16,-3,5,6]],
+  chakram:[[dark,-7,-3,14,6],[wood,-6,-2,11,4],[dark,6,-8,13,16],[tide,7,-7,10,14],[dark,10,-4,4,8],[shell,15,-6,3,4],[shell,16,2,4,4],[shell,17,-2,5,3]],
+};
+const fittingColors=[gold,tide,'#d98e6d',shell,'#9fb1cb'];
+
+function renewedImage(name:string) {
+  if(typeof Image==='undefined') return;
+  const staged=art10Index()?.renewed[name];
+  if(staged) { const image=art10Image(staged); if(image) return image; }
+  const key=`renewed:${name}`;
+  let img=artPreview?.images.get(`sprites/renewed/${name}.png`)??tiles.get(key);
+  if(!img) {
+    img=new Image(); tiles.set(key,img);
+    img.onload=()=>{ loadedTiles++; };
+    img.src=(import.meta.env?.BASE_URL??'/')+`sprites/renewed/${name}.png`;
+  }
+  return img;
+}
+
+export function preloadRenewedWeapon(weapon:Weapon,mods:readonly WeaponMod[]=[]):Promise<void> {
+  return Promise.all([weapon,...weapon==='echo'?['echo-bell']:[],...mods].map(name=>{
+    const image=renewedImage(name);
+    if(!image||image.complete) return Promise.resolve();
+    return new Promise<void>(resolve=>{
+      image.addEventListener('load',()=>resolve(),{once:true});
+      image.addEventListener('error',()=>resolve(),{once:true});
+    });
+  })).then(()=>{});
+}
+
+// Matches the hand pivots in scripts/art/renewed-3d/build.mjs.
+const renewedGripX:Record<Weapon,number>={echo:12,reed:19,fan:21,lance:21,mortar:15,chakram:16};
+
+const SLING_PITCH=Math.sin(32*Math.PI/180); // rig3d's camera elevation
+export type SlingPart='loaded'|'empty'|'bell';
+/** Which of the eight baked headings best matches a screen-space angle. */
+export function slingDirection(angle:number) { return spriteDirection(Math.atan2(Math.sin(angle)/SLING_PITCH,Math.cos(angle))); }
+/** Screen offset in logical px from the grip to the loaded bell for one heading. */
+export function slingBell(dir:number):[number,number] {
+  return [21*Math.cos(dir*Math.PI/4),21*Math.sin(dir*Math.PI/4)*SLING_PITCH];
+}
+/** Bell Sling layers: the frame stays in the hand, the bell and its fittings are what flies. */
+export function slingLayers(part:SlingPart,mods:readonly WeaponMod[]=[]):string[] {
+  const frame=part==='bell'?[]:['echo',...mods.filter(mod=>mod==='bankRunner')];
+  const bell=part==='empty'?[]:['echo-bell',...mods.filter(mod=>mod!=='bankRunner'&&(part!=='bell'||mod!=='twinBells'))];
+  return [...frame,...bell];
+}
+
+/** `x,y` is the grip. Only the Bell Sling has headings and parts; other weapons are rotated by the caller. */
+export function drawRenewedWeapon(c:Ink,weapon:Weapon,x:number,y:number,scale=1,mods:readonly WeaponMod[]=[],
+  dir=0,part:SlingPart='loaded') {
+  if(weapon==='echo') {
+    const frame=renewedImage('echo');
+    if(frame?.complete&&frame.naturalWidth) {
+      c.save();
+      c.translate(Math.round(x),Math.round(y));
+      c.scale(scale,scale);
+      c.imageSmoothingEnabled=false;
+      for(const name of slingLayers(part,mods)) {
+        const image=renewedImage(name);
+        if(image?.complete&&image.naturalWidth) c.drawImage(image,dir*48,0,48,48,-36,-36,72,72);
+      }
+      c.restore();
+      return;
+    }
+  }
+  c.save();
+  c.translate(Math.round(x),Math.round(y));
+  c.scale(scale,scale);
+  c.imageSmoothingEnabled=false;
+  const anchor=renewedGripX[weapon],base=renewedImage(weapon);
+  if(base?.complete&&base.naturalWidth) c.drawImage(base,-anchor,-24,48,48);
+  else pixels(c,renewedModels[weapon]);
+  if(base?.complete&&base.naturalWidth) {
+    for(const mod of mods) {
+      const part=renewedImage(mod);
+      if(part?.complete&&part.naturalWidth) c.drawImage(part,-anchor,-24,48,48);
+    }
+  } else if (mods.length) {
+    const pool=modsFor(weapon,true);
+    for (const mod of mods) {
+      const slot=pool.indexOf(mod);
+      if (slot<0) continue;
+      const at=-5+slot*5, color=fittingColors[slot];
+      const above=slot===0||slot===3, y=above ? -7 : 4;
+      pixels(c,[[wood,at+1,above ? y+2 : 0,1,4],[dark,at-1,y-1,5,4],[color,at,y,3,2]]);
+    }
+  }
+  c.restore();
+}
+
 function polygon(c: Ink, color: string, points: number[][]) {
   c.fillStyle=color; c.beginPath();
   points.forEach(([x,y],i) => i ? c.lineTo(x,y) : c.moveTo(x,y));
@@ -212,6 +409,11 @@ function iconImage(c:Ink,id:string,x:number,y:number,scale:number) {
   return true;
 }
 export function glyph(c: Ink, id: Glyph, x: number, y: number, scale=1) {
+  const staged=art10Index()?.sprites;
+  if(staged) {
+    const sheet=['perk-all','item-all','relic-new','relic','status','affix'].find(name=>staged[name]?.rows.includes(id));
+    if(sheet && drawSprite(c,sheet,id,0,x,y,{scale})) return;
+  }
   if(iconImage(c,id,x,y,scale)) return;
   id=GLYPH_FALLBACKS[id]??id;
   const packed=GLYPH_SPRITES[id];
@@ -283,6 +485,9 @@ export type SpriteId = Kind|BossId|'player';
 export type SpriteState = 'idle'|'walk'|'dodge'|'fire'|'hit'|'telegraph'|'active'|'recover'|'death'|'hop'|'land';
 const FRAMES: Record<SpriteState,number> = { idle:3, walk:4, dodge:4, fire:3, hit:3, telegraph:3, active:4, recover:3, death:4, hop:4, land:3 };
 const GRIDS: Record<SpriteId,string[]> = {
+  mender: ['....kkk......kk.','...kyykk....kTmk','..kyyyykk...kTmk','kkkkkkkkkk...kb.','...kwkwk.....kb.',
+    '..okyyykko...kb.','..okyjykjo..kkb.','..okjyjkkjkkjkb.','...kjyjkkk..kb..','...kjyjjk...kb..',
+    '...kkyykk...kb..','...kk..kk...ko..','..kkk...kk..kk..'],
   mudskipper: ['................','................','................','................','.....kkkkk......','...kkbbbbbkk....','..kbwkbbbwkbk...',
     '.kbbbbbbbbbbbk..','kbbbbbbbbbbbbbk.','kbbbbbbbbbbbbbk.','.kbbbbbbbbbbbk..','.kkbbkkkkkkbbk..','..kk........kk..'],
   warden: ['.....kkkkk......','...kksssssskk...','..ksSSSSSSSSsk..','.ksSSSkkkkSSSsk.','.ksSSkwwwwkSSsk.',
@@ -351,7 +556,7 @@ const POSES: Record<SpriteState, readonly number[][]> = {
   hop:[[1,1,1],[2,-1,0],[1,-1,-1],[0,1,0]],
   land:[[0,1,4],[0,1,2],[0,0,0]],
 };
-function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean) {
+function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean|'hurt') {
   const key = `${id}|${state}|${frame}|${flash}`;
   const cached = frames.get(key);
   if (cached) return cached;
@@ -373,7 +578,7 @@ function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean) {
       if ((x*73+y*151)%97 < frame*15) return;
       dy=Math.round(y*(1-frame*0.20))+bob;
     }
-    g.fillStyle = flash && ch!=='k' && ch!=='K' ? '#fff1cd' : color;
+    g.fillStyle = flash && ch!=='k' && ch!=='K' ? flash==='hurt'?'#ef615b':'#fff1cd' : color;
     g.fillRect(dx,dy,1,1);
   }));
   if (state==='fire') {
@@ -389,18 +594,54 @@ function frameOf(id:SpriteId, state:SpriteState, frame:number, flash:boolean) {
   frames.set(key,img);
   return img;
 }
+/** Opaque silhouette of the rendered frame, not the padded sprite sheet cell. */
+export interface SpriteFootprint { width:number; bottom:number }
+const opaqueFrames=new WeakMap<CanvasImageSource,Map<string,SpriteFootprint>>();
+let footprintContext:CanvasRenderingContext2D|undefined;
+function opaqueFootprint(source:CanvasImageSource,sx:number,sy:number,w:number,h:number):SpriteFootprint {
+  let frames=opaqueFrames.get(source);
+  if(!frames) opaqueFrames.set(source,frames=new Map());
+  const key=sx+':'+sy, cached=frames.get(key);
+  if(cached) return cached;
+  const ctx=footprintContext??=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!;
+  if(ctx.canvas.width<w)ctx.canvas.width=w;
+  if(ctx.canvas.height<h)ctx.canvas.height=h;
+  ctx.clearRect(0,0,w,h); ctx.drawImage(source,sx,sy,w,h,0,0,w,h);
+  const {data}=ctx.getImageData(0,0,w,h);
+  let left=w,right=-1,bottom=-1;
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(data[(y*w+x)*4+3]>0) {
+    left=Math.min(left,x); right=Math.max(right,x); bottom=y;
+  }
+  const measured={width:Math.max(0,right-left+1),bottom:bottom+1};
+  frames.set(key,measured);
+  return measured;
+}
 const actorOptions:SpriteOptions={scale:1,flip:false};
-export function sprite(c:Ink, id:SpriteId, state:SpriteState, frame:number, x:number, y:number, scale:number, flash=false, flip=false,tick?:number,angle?:number,phase?:number) {
+export function sprite(c:Ink, id:SpriteId, state:SpriteState, frame:number, x:number, y:number, scale:number, flash:boolean|'hurt'=false, flip=false,tick?:number,angle?:number,phase?:number,sheetId:SpriteId|BossVariant=id,sheetRow?:string,measure=false):SpriteFootprint|undefined {
   // Pack art is authored at twice the old grid scale; its anchor is the ground contact.
-  const row=id==='siltMortar' && state==='walk'?'idle':state;
-  const packed=spriteFrame(id,row,tick??frame*SPRITE_TICK_RATE/SPRITE_FPS);
+  const row=sheetRow??(id==='siltMortar' && state==='walk'?'idle':state);
+  const packed=spriteFrame(sheetId,row,tick??frame*SPRITE_TICK_RATE/SPRITE_FPS);
   actorOptions.scale=scale/(id==='keeper'||id==='matron'||id==='choir'?3:2); actorOptions.flip=flip; actorOptions.angle=angle; actorOptions.flash=flash;
   const deathFrame=tick===0 && frame===FRAMES.death-1?11:spriteFrameIndex(tick??frame*55/3,12,SPRITE_FPS,false);
-  if(packed && drawSprite(c,id,row,phase!==undefined&&spriteSheet(id)?.dirs?Math.floor(Math.max(0,Math.min(.999,phase))*spriteSheet(id)!.frames[row]):state==='death'?deathFrame:packed.index,x,y+10,
-    actorOptions)) return;
+  if(packed) {
+    const sheet=packed.sheet,count=sheet.frames[row];
+    const index=phase!==undefined&&sheet.dirs?Math.floor(Math.max(0,Math.min(.999,phase))*count):state==='death'?deathFrame:packed.index;
+    if(drawSprite(c,sheetId,row,index,x,y+10,actorOptions)) {
+      if(!measure) return;
+      const [w,h]=sheet.cell, dir=sheet.dirs?spriteDirection(angle??(flip?Math.PI:0)):0;
+      const ink=opaqueFootprint(packed.image,Math.min(count-1,index)*w,packed.sy+dir*h,w,h);
+      const size=actorOptions.scale!*(sheet.scale??1);
+      return {width:ink.width*Math.round(w*size)/w,bottom:Math.round(y+10)-Math.round(sheet.anchor[1]*size)+ink.bottom*Math.round(h*size)/h};
+    }
+  }
+  const image=frameOf(id,state,frame%FRAMES[state],flash);
   c.save(); c.imageSmoothingEnabled=false; c.translate(Math.round(x),Math.round(y)); if (flip) c.scale(-1,1);
-  c.drawImage(frameOf(id,state,frame%FRAMES[state],flash),-8*scale,-8*scale,16*scale,16*scale);
+  c.drawImage(image,-8*scale,-8*scale,16*scale,16*scale);
   c.restore();
+  if(measure) {
+    const ink=opaqueFootprint(image,0,0,16,16);
+    return {width:ink.width*scale,bottom:Math.round(y)+(ink.bottom-8)*scale};
+  }
 }
 /** Inner edge of each side channel, measured in from the nearest wall. */
 export const STRIP_BANK_X = 95;
@@ -461,7 +702,7 @@ export function affixMark(c:Ink, x:number, y:number, affix:Affix) {
 }
 // Gallery of every sprite, state and frame for visual review at ?gallery.
 export const GALLERY_IDS: SpriteId[] = ['mudskipper','warden','caster','lamprey','acolyte','diver','siltMortar','mirrorCrab',
-  'netWeaver','swarmling','barbel','harrier','snapjaw','bellows','shellDrake','keeper','matron','choir','player'];
+  'netWeaver','swarmling','mender','barbel','harrier','snapjaw','bellows','shellDrake','keeper','matron','choir','player'];
 const GALLERY_CELLS: [SpriteState,number][] = [['idle',0],['idle',1],['walk',0],['walk',1],
   ['walk',2],['walk',3],['telegraph',0],['telegraph',1],['active',0],['active',2],['recover',0],
   ['recover',2],['death',0],['death',2],['death',3]];
@@ -478,13 +719,13 @@ export function drawGallery(c:Ink) {
 }
 
 function pavement(c:Ink,tile:string[],rand:()=>number,paintedAlpha=1,theme?:StripTheme,h=HEIGHT) {
-  box(c,'#15212b',0,0,WIDTH,h);
+  box(c,theme?tile[0]:'#15212b',0,0,WIDTH,h);
   const [tw,th]=theme==='market'?[96,16]:theme==='archive'?[64,64]:theme==='cistern'?[16,16]:
     theme==='foundry'?[96,72]:theme==='crypt'?[80,80]:theme==='boiler'?[80,32]:[46,24];
   for(let row=0;row<h/th;row++) for(let col=-1;col<WIDTH/tw;col++) {
     const x=col*tw+(row%2)*(theme&&theme!=='market'?0:tw/2),y=row*th;
     box(c,tile[Math.floor(rand()*tile.length)],x+1,y+1,tw-2,th-2);
-    box(c,'#a7c5c619',x+2,y+1,tw-4,1); box(c,'#09161e66',x+3,y+th-2,tw-4,1);
+    box(c,'#a7c5c619',x+2,y+1,tw-4,1); box(c,theme?'#111b253a':'#09161e66',x+3,y+th-2,tw-4,1);
     if(rand()<0.35) {
       const sx=x+6+rand()*24,sy=y+5+rand()*12;
       box(c,'#15242a60',sx,sy,6,1); box(c,'#15242a60',sx+4,sy+1,4,1);
@@ -630,19 +871,23 @@ export function label(c:Ink,x:number,y:number,text:string,active=false) {
   box(c,active?'#efc37c':'#92947b',x-w/2,y-7,w,1);
   c.fillStyle=active?'#ffe3a5':'#eee9d6'; c.fillText(text,x,y+1);
 }
-export function rack(c:Ink,p:Point,weapon:Weapon,selected:boolean,tick=0) {
+export function rack(c:Ink,p:Point,weapon:Weapon,selected:boolean,tick=0,renewed=false) {
   const {x,y}=p;
-  if(animatedSprite(c,'rack',selected?'selected':'unselected',tick,x,y+7)) {
-    glyph(c,weapon,x,y-14,0.65); return;
+  // Selection changes the whole display silhouette instead of only tinting its frame.
+  const slotY=y-(selected?20:14);
+  const show=(scale:number) => paintArt10Base(c,weapon,x,slotY) || (renewed ? drawRenewedWeapon(c,weapon,x-8,slotY) : glyph(c,weapon,x,slotY,scale));
+  if(!art10Index()&&animatedSprite(c,'rack',selected?'selected':'unselected',tick,x,y+7)) {
+    show(0.65); return;
   }
   ellipse(c,x+3,y+4,29,7,'#3036357f');
   for (const side of [-20,16]) pixels(c,[['#473b32',x+side,y-25,5,28],[brass,x+side+1,y-24,1,25]]);
   pixels(c,[['#3c3531',x-24,y-28,48,7],['#987555',x-24,y-28,48,3],['#745a42',x-22,y-13,44,5]]);
   if(selected) glow(c,x,y-13,29,'#f5cc7466');
-  glyph(c,weapon,x,y-14,0.93);
+  show(0.93);
 }
 export function shopkeeper(c:Ink, p:Point, nearby:boolean,tick=0) {
   const {x,y}=p;
+  if(nearby&&paintArt10Keeper(c,x,y+7,tick))return;
   if(animatedSprite(c,'shopkeeper',nearby?'talk':'idle',tick,x,y+7)) return;
   ellipse(c,x,y+7,33,9,'#1a202775');
   if(nearby) glow(c,x,y-6,45,'#f5cc7450');
@@ -682,7 +927,7 @@ export const THEMES:Record<StripTheme,{floor:string[];water:string;accent:string
 
 function themeFloor(c:Ink,theme:StripTheme,h=HEIGHT) {
   const style=THEMES[theme];
-  c.save(); c.strokeStyle=style.accent+'38'; c.lineWidth=1;
+  c.save(); c.strokeStyle=style.accent+'21'; c.lineWidth=1;
   if(theme==='market') {
     for(let y=0;y<h;y+=16) { box(c,'#2c231f50',0,y,WIDTH,2); for(let x=(y%32)*4;x<WIDTH;x+=128) box(c,style.accent+'30',x,y+2,2,12); }
   } else if(theme==='archive') {
@@ -692,80 +937,201 @@ function themeFloor(c:Ink,theme:StripTheme,h=HEIGHT) {
   } else if(theme==='foundry') {
     for(let y=0;y<h;y+=72) for(let x=0;x<WIDTH;x+=96) {
       c.strokeRect(x+2,y+2,92,68);
-      for(const dx of [8,86]) for(const dy of [8,62]) box(c,style.accent+'65',x+dx,y+dy,2,2);
+      for(const dx of [8,86]) for(const dy of [8,62]) box(c,style.accent+'3e',x+dx,y+dy,2,2);
     }
   } else if(theme==='crypt') {
     for(let y=0;y<h;y+=80) for(let x=0;x<WIDTH;x+=80) {
       c.beginPath(); c.ellipse(x+40,y+40,31,23,0,0,Math.PI*2); c.stroke();
-      box(c,style.accent+'26',x+37,y+25,6,30); box(c,style.accent+'26',x+27,y+34,26,5);
+      box(c,style.accent+'15',x+37,y+25,6,30); box(c,style.accent+'15',x+27,y+34,26,5);
     }
   } else {
     for(let x=14;x<WIDTH;x+=80) {
-      box(c,'#202e3d70',x,0,18,h); box(c,style.accent+'42',x+2,0,2,h);
+      box(c,'#202e3d42',x,0,18,h); box(c,style.accent+'28',x+2,0,2,h);
       for(let y=12;y<h;y+=24) box(c,style.accent+'38',x+6,y,8,2);
     }
   }
   c.restore();
 }
 
-/** Flat inlays stay on dry floor and outside solid cover. */
-function themeDecor(c:Ink,theme:StripTheme,rand:()=>number,cover:Rect[],h=HEIGHT) {
-  c.save(); c.beginPath(); c.rect(112,38,576,h-80);
-  c.clip(); c.beginPath(); c.rect(112,38,576,h-80);
-  for(const wall of cover) c.rect(wall.x-5,wall.y-5,wall.w+10,wall.h+10);
-  c.clip('evenodd');
-  for(const x of [158,642]) for(let y=112;y<h-90;y+=214) {
-    if(theme==='market') {
-      box(c,'#2b2427',x-38,y-25,76,50); box(c,'#9b6a4c',x-35,y-22,70,44);
-      for(let k=-29;k<34;k+=12) box(c,k%3?'#b89365':'#72514a',x+k,y-20,6,40);
-      for(const yy of [-18,16]) box(c,'#cfaf7b',x-33,y+yy,66,2);
-    } else if(theme==='archive') {
-      for(let i=0;i<5;i++) {
-        const px=x-30+(i%3)*19,py=y-22+Math.floor(i/3)*22+rand()*5;
-        box(c,'#272234',px-2,py-2,19,22); box(c,i%2?'#b4a48c':'#d0bca0',px,py,15,18);
-        for(let line=0;line<4;line++) box(c,'#665875',px+3,py+4+line*3,8-(line%2)*2,1);
-      }
-    } else if(theme==='cistern') {
-      ellipse(c,x,y,38,26,'#173b44'); ellipse(c,x,y,34,23,'#608d8e'); ellipse(c,x,y,29,19,'#1b3c49');
-      for(let k=-22;k<=22;k+=8) box(c,'#6c9a9a',x+k,y-17,3,34);
-      box(c,'#90b9b1',x-22,y-18,45,2);
-    } else if(theme==='foundry') {
-      box(c,'#27292d',x-40,y-25,80,50); box(c,'#745c4c',x-37,y-22,74,44);
-      for(let k=-30;k<32;k+=12) { box(c,'#302c2d',x+k,y-18,5,36); box(c,'#ad845d',x+k+5,y-18,2,36); }
-      for(const dx of [-33,31]) for(const dy of [-18,16]) box(c,'#bca17c',x+dx,y+dy,3,3);
-    } else if(theme==='crypt') {
-      c.strokeStyle='#9aa98b'; c.lineWidth=3; c.strokeRect(x-30,y-29,60,58);
-      box(c,'#68765a',x-26,y-25,52,50); box(c,'#aab394',x-4,y-18,8,36); box(c,'#aab394',x-16,y-8,32,7);
-      for(let i=0;i<4;i++) box(c,'#354c40',x-20+i*13,y+19,6,2);
-    } else {
-      box(c,'#243342',x-40,y-25,80,50); c.strokeStyle='#a7a17a'; c.lineWidth=3; c.strokeRect(x-36,y-21,72,42);
-      for(let k=-28;k<30;k+=12) { box(c,'#6e7e87',x+k,y-17,6,34); box(c,'#bbc4bf',x+k,y-17,2,34); }
-      for(const dx of [-33,30]) for(const dy of [-18,16]) box(c,'#d0bb7f',x+dx,y+dy,3,3);
+type FixtureTheme=Exclude<StripTheme,'cistern'>;
+const fixtureLight:Record<FixtureTheme,string>={
+  market:'#efb875', archive:'#bdabc5', foundry:'#e28b50', crypt:'#d4cc99', boiler:'#a4c4cb',
+};
+
+/** Wall fixtures stay over the channels, outside the playable floor. */
+function eachFixture(h:number,visit:(x:number,y:number,side:number)=>void) {
+  for(const side of [-1,1]) for(let y=side<0?98:164;y<h-60;y+=242) {
+    visit(side<0?55:WIDTH-55,y,side);
+  }
+}
+
+function themeDecor(c:Ink,theme:FixtureTheme,h:number) {
+  const accent=fixtureLight[theme];
+  eachFixture(h,(x,y,side)=>{
+    c.save(); c.translate(x,y); c.scale(-side,1);
+    // Break the water reflection into short strokes below each mounted fixture.
+    for(let i=0;i<6;i++) {
+      const width=19-i*2, shift=[0,-5,3,-2,4,-3][i];
+      box(c,accent+(i<2?'29':'18'),shift-width/2,23+i*4,width,i%2+1);
     }
+    // The mounting bar connects the footing to the perimeter wall.
+    pixels(c,[['#101c24',-34,-3,18,9],['#637275',-33,-4,18,2],['#13212a',-25,14,50,6]]);
+    if(theme==='market') {
+      glow(c,16,9,45,accent+'42');
+      pixels(c,[['#31252a',-23,-6,44,24],['#80604a',-22,0,42,3],['#664835',-19,3,36,12],
+        ['#ae855c',-15,6,12,7],['#90704e',0,5,11,8],['#d2a46a',-15,6,12,1],
+        ['#33272a',-24,-21,48,16],['#805146',-22,-20,44,11],['#ac7455',-21,-20,42,2],
+        ['#967260',-18,-18,8,12],['#967260',1,-18,8,12],['#653f3c',-25,-9,50,5]]);
+      lantern(c,18,8);
+    } else if(theme==='archive') {
+      glow(c,13,9,38,accent+'35');
+      pixels(c,[['#201c2b',-22,-25,44,44],['#6e5965',-21,-24,42,2],
+        ['#554551',-20,-23,3,40],['#554551',17,-23,3,40],['#493943',-17,14,34,3]]);
+      for(const row of [-19,-5]) {
+        for(let col=0;col<6;col++) {
+          const spine=col%3===0?'#a69279':col%2?'#75687c':'#886255';
+          const height=7+col%3*2;
+          box(c,spine,-15+col*5,row+11-height,4,height);
+          box(c,'#c0a485',-14+col*5,row+8,2,1);
+        }
+        box(c,'#80665e',-17,row+11,34,2);
+      }
+      pixels(c,[['#39303e',9,9,13,5],['#d1b798',11,9,9,2],['#bda38b',13,8,5,1]]);
+    } else if(theme==='foundry') {
+      glow(c,4,4,53,accent+'48');
+      // Shallow stacked mold with hot metal visible beneath the rim.
+      for(let z=0;z<8;z++) {
+        const radius=24-Math.max(0,z-2)*2;
+        ellipse(c,0,11-z*2,radius,8,z%2?'#59443d':'#3a3031');
+      }
+      ellipse(c,0,-3,14,6,'#946148'); ellipse(c,0,-3,11,4,'#402724');
+      box(c,'#ca7750',-8,-2,16,2); box(c,'#f4ad69',-5,-3,10,1);
+      pixels(c,[['#5b4943',-15,-23,4,14],['#5b4943',11,-23,4,14],['#ae8061',-17,-24,34,3],
+        ['#27252a',-8,-22,16,3],['#382b2d',-1,-21,2,12]]);
+    } else if(theme==='crypt') {
+      glow(c,12,12,39,accent+'40');
+      pixels(c,[['#424e49',-20,-20,40,38],['#6f7864',-14,-25,28,8],['#818871',-10,-26,20,2],
+        ['#252f32',-14,-17,28,28],['#252f32',-10,-21,20,9],['#535d52',-13,-6,26,14],
+        ['#7b8069',-11,-6,23,2],['#363b38',-19,10,38,5],['#8b8c6d',-20,10,40,2]]);
+      for(const dx of [-12,11,15]) {
+        box(c,'#b0a884',dx,5,2,5); box(c,'#e1c58b',dx,2+dx%2,1,2);
+      }
+    } else {
+      glow(c,13,-1,42,accent+'36');
+      pixels(c,[['#25353e',-20,-20,41,34],['#617682',-21,-20,43,3],['#283b43',-5,-12,38,9],
+        ['#758b8f',-5,-13,38,2],['#4e626b',-13,-25,9,37],['#92a0a0',-13,-25,2,36],
+        ['#334650',14,-13,5,25],['#5b707b',13,-3,7,3],['#7e8b89',16,5,5,3]]);
+      ellipse(c,4,-18,8,8,'#2c383d'); ellipse(c,4,-18,6,6,'#969377');
+      box(c,'#493d3a',4,-21,1,4); box(c,'#493d3a',4,-18,3,1);
+    }
+    c.restore();
+  });
+}
+
+/** Low-contrast motion shares the baked fixture positions and never enters the arena. */
+export function stripFixtureMotion(c:Ink,theme:StripTheme,top:number,h:number,time:number,cameraY:number) {
+  if(theme==='cistern') return;
+  c.save();
+  c.fillStyle=fixtureLight[theme];
+  eachFixture(h,(x,y,side)=>{
+    const worldY=top+y;
+    if(worldY<cameraY-34||worldY>cameraY+HEIGHT+34) return;
+    for(let i=0;i<3;i++) {
+      const phase=(time*(theme==='boiler'?0.43:0.29)+i/3+y*0.013)%1;
+      const spread=Math.sin(phase*5+i*2)*5;
+      const dx=theme==='market'?17:theme==='crypt'?10:theme==='boiler'?14:1;
+      const dy=theme==='crypt'?phase*17+5:9-phase*(theme==='foundry'?36:26);
+      c.globalAlpha=Math.sin(phase*Math.PI)*(theme==='foundry'?0.47:0.28);
+      c.fillRect(Math.round(x-side*(dx+spread)),Math.round(worldY+dy),theme==='boiler'?3:2,theme==='boiler'?2:1);
+    }
+  });
+  c.restore();
+}
+
+/** Wear, joints and plates mark the actual opening without extending into the water. */
+function stripThreshold(c:Ink,y:number,facing:number,tint:string) {
+  c.save(); c.translate(WIDTH/2,y); c.scale(1,facing);
+  box(c,'#18232a',-48,0,96,15);
+  box(c,tint,-47,0,94,11);
+  box(c,'#22283080',-42,3,84,5);
+  box(c,'#151e24',-46,11,92,1);
+  for(const x of [-39,-21,0,21,39]) box(c,'#242b33',x,0,1,11);
+  for(const x of [-41,33]) {
+    box(c,'#353e42',x,12,8,5);
+    box(c,'#b39b72',x+1,12,6,1);
   }
   c.restore();
 }
 
-export function stripScenery(seed:number, index:number, first:number, last:number, cover:Rect[], landmark?:'shrine'|'bell'|'descent', scale=1, theme?:StripTheme,h=HEIGHT) {
+export function stripWaterVents(h:number) {
+  return [
+    {bankX:STRIP_BANK_X-68,x:STRIP_BANK_X-34,y:Math.round(h*0.34)},
+    {bankX:WIDTH-STRIP_BANK_X,x:WIDTH-STRIP_BANK_X+34,y:Math.round(h*0.68)},
+  ];
+}
+
+/** Bottom-to-top pixel slices baked into the room's existing scenery layer. */
+function waterVentStack(c:Ink,x:number,y:number) {
+  const slices = [
+    {w:20,h:13,color:'#10252e'}, {w:18,h:12,color:'#243d45'},
+    {w:16,h:11,color:'#324b51'}, {w:16,h:11,color:'#40565b'},
+    {w:14,h:10,color:'#4c5754'}, {w:14,h:10,color:'#687371'},
+  ];
+  for(const [z,slice] of slices.entries()) {
+    const top=y-z-Math.floor(slice.h*0.75/2);
+    box(c,slice.color,x-slice.w/2,top,slice.w-2,Math.round(slice.h*0.75));
+    box(c,slice.color,x-slice.w/2-1,top+2,slice.w,Math.round(slice.h*0.75)-4);
+  }
+  for(const dx of [-4,0,4]) box(c,'#182f39',x+dx-1,y-9,2,5);
+  box(c,'#a38a60',x-5,y-10,9,1);
+}
+
+export function stripCoverSilhouette(wall:Rect):Rect {
+  return {...wall,y:wall.y-8,h:wall.h+8};
+}
+
+import type {LayoutContext} from './roomSetpieces.ts';
+
+export function stripScenery(seed:number, index:number, first:number, last:number, cover:Rect[], landmark?:'shrine'|'bell'|'descent', scale=1, theme?:StripTheme,h=HEIGHT,depth=false,stage=false,dimensional=false,quietLabels=false,artContext?:LayoutContext) {
   const layer=sceneryLayer(scale,h);
   const c=layer.getContext('2d')!, rand=makeRng(seed,'strip-masonry-'+index);
-  if(theme==='cistern') { cisternScenery(c,index===last,index===first,cover,h,seed+index*31); return layer; }
-  const floor = theme ? THEMES[theme].floor : landmark==='bell' ? ['#3a343e','#3c3947','#403846','#3c414c'] :
+  if(stage) {
+    paintedRoom(c,landmark??theme??'cistern',WIDTH,h,STRIP_BANK_X,cover,seed+index*31,dimensional,artContext);
+    if(index!==last) stripThreshold(c,0,1,'#75827b');
+    if(index!==first) stripThreshold(c,h,-1,'#75827b');
+    if(landmark==='shrine'&&!quietLabels) label(c,WIDTH/2,111,'Tide Shrine',true);
+    return layer;
+  }
+  if(theme==='cistern'&&!landmark) {
+    cisternScenery(c,index===last,index===first,cover,h,seed+index*31,depth);
+    if(index!==last) stripThreshold(c,0,1,'#626e70');
+    if(index!==first) stripThreshold(c,h,-1,'#626e70');
+    return layer;
+  }
+  const material=landmark?undefined:theme;
+  const floor = landmark==='bell' ? ['#3a343e','#3c3947','#403846','#3c414c'] :
     landmark==='shrine' ? ['#294b48','#345752','#304d49','#395851'] :
     landmark==='descent' ? ['#403e41','#454548','#474548','#3d4045'] :
-    ['#30434e','#354954','#2e414d','#3a4e58'];
-  pavement(c,floor,rand,theme?0.16:1,theme,h);
-  if(theme && !landmark) { themeFloor(c,theme,h); themeDecor(c,theme,makeRng(seed,'strip-theme-'+index),cover,h); }
-  if(landmark!=='descent') for(const x of [STRIP_BANK_X-68,WIDTH-STRIP_BANK_X]) {
-    box(c,'#152e3e',x,0,68,h);
-    water(c,{x,y:0,w:68,h},rand,theme?THEMES[theme].water:undefined,!!theme);
+    material ? THEMES[material].floor : ['#30434e','#354954','#2e414d','#3a4e58'];
+  pavement(c,floor,rand,landmark?0.24:0.12,material,h);
+  if(material) themeFloor(c,material,h);
+  if(landmark!=='descent') for(const vent of stripWaterVents(h)) {
+    box(c,'#152e3e',vent.bankX,0,68,h);
+    water(c,{x:vent.bankX,y:0,w:68,h},rand,material?THEMES[material].water:landmark==='shrine'?'#30584f':'#363f4f',true);
+    waterVentStack(c,vent.x,vent.y);
+    const bank=vent.bankX<WIDTH/2?STRIP_BANK_X-4:WIDTH-STRIP_BANK_X;
+    box(c,'#172831',bank,0,4,h);
+    for(let y=0;y<h;y+=24) {
+      box(c,material?THEMES[material].seam+'60':'#768583',bank+1,y,2,21);
+      box(c,'#203541',bank-1,y+21,6,2);
+    }
   }
-  for(const x of [105,WIDTH-107]) {
-    box(c,theme?THEMES[theme].seam+'88':'#778c7e56',x,0,2,h);
+  if(landmark==='descent') for(const x of [105,WIDTH-107]) {
+    box(c,'#778c7e56',x,0,2,h);
     for(let y=15;y<h;y+=32) box(c,'#b1a77e62',x-2,y,6,2);
   }
-  for(const x of [350,448]) {
-    box(c,theme?THEMES[theme].seam+'55':'#86978837',x,0,2,h);
+  if(landmark==='descent') for(const x of [350,448]) {
+    box(c,'#86978837',x,0,2,h);
     for(let y=24;y<h;y+=40) box(c,'#a0afa03c',x-4,y,10,2);
   }
   if(landmark==='shrine'||landmark==='bell') {
@@ -783,24 +1149,48 @@ export function stripScenery(seed:number, index:number, first:number, last:numbe
     if(end) block(c,{x:0,y,w:WIDTH,h:24},wallTint);
     else {
       block(c,{x:0,y,w:352,h:24},wallTint); block(c,{x:448,y,w:WIDTH-448,h:24},wallTint);
-      for(const x of [353,429]) box(c,'#b38a5c',x,y,17,3);
-      for(const x of [359,423]) tile(c,'dungeon-grate',x,y+5,18,0.8);
+      stripThreshold(c,y===0?0:h,y===0?1:-1,material?THEMES[material].seam:'#8b806a');
     }
   }
-  for(const wall of cover) {
-    box(c,'#101d268c',wall.x+5,wall.y+7,wall.w,wall.h); block(c,wall,wallTint);
-    if(wall.w>32 && wall.h>28) tile(c,'town-clay-jar',wall.x+wall.w-26,wall.y+7,20,0.75);
+  for(const footprint of cover) {
+    const wall=depth?stripCoverSilhouette(footprint):footprint;
+    box(c,'#101d268c',footprint.x+5,footprint.y+7,footprint.w,footprint.h); block(c,wall,wallTint);
+    box(c,wallTint?wallTint+'b0':'#817b74',wall.x+1,wall.y+1,wall.w-2,2);
+    box(c,'#161b25c0',wall.x,wall.y+wall.h-4,wall.w,3);
+    if(footprint.w>32 && footprint.h>28) tile(c,'town-clay-jar',wall.x+wall.w-26,wall.y+7,20,0.75);
   }
-  for(const x of [52,WIDTH-52]) for(let y=90;y<h-90;y+=250) {
+  if(material&&material!=='cistern') themeDecor(c,material,h);
+  else if(!landmark&&(index===0||index===1)) themeDecor(c,index===0?'boiler':'archive',h);
+  else for(const x of [52,WIDTH-52]) for(let y=90;y<h-90;y+=250) {
     if(landmark==='descent') lantern(c,x,y);
     else {
       tile(c,landmark==='shrine'?'dungeon-brazier':'dungeon-rune',x-16,y-16,32,0.9);
       glow(c,x,y,52,landmark==='shrine'?'#80e9c848':'#66bbd832');
     }
   }
-  if(landmark==='shrine') label(c,400,118,'Tide Shrine',true);
+  if(landmark==='shrine') {
+    for(const x of [260,400,540]) {
+      ellipse(c,x,235,43,21,'#244044'); ellipse(c,x,234,41,19,'#638e7b'); ellipse(c,x,233,38,17,'#315353');
+      for(const dx of [-34,34]) diamond(c,x+dx,234,3,'#b0966d');
+    }
+    for(const x of [184,616]) {
+      tile(c,'dungeon-brazier',x-13,104,26,0.85); glow(c,x,115,48,'#7ac4a13f');
+    }
+    if(!quietLabels) label(c,400,118,'Tide Shrine',true);
+  }
   if(landmark==='bell') {
-    tile(c,'town-chain',353,31,30,0.8); tile(c,'town-chain',417,31,30,0.8);
+    for(const x of [300,500]) {
+      box(c,'#262733',x-13,25,26,60); box(c,'#635344',x-11,26,22,5);
+      for(let y=33;y<75;y+=9) tile(c,'town-chain',x-7,y,14,0.85);
+      box(c,'#96724f',x-12,78,24,4);
+    }
+    for(const x of [236,564]) glow(c,x,63,70,'#ddaa7134');
+  }
+  else if(landmark==='descent') {
+    for(const x of [264,536]) {
+      box(c,'#282a34',x-6,25,12,64); box(c,'#8d6c4f',x-4,25,2,61);
+      lantern(c,x,73);
+    }
   }
   else if(index===last) {
     glow(c,400,42,60,'#f4bd6355'); diamond(c,400,42,18,gold); diamond(c,400,42,11,dark); diamond(c,400,42,5,tide);
@@ -823,17 +1213,17 @@ function cisternHash(x:number,y:number,seed=0) {
   let n=(x*374761393+y*668265263+seed*1442695041)|0;
   n=Math.imul(n^(n>>>13),1274126177); return ((n^(n>>>16))>>>0)/4294967296;
 }
-function cisternWall(c:Ink,wall:Rect,north=false) {
+function cisternWall(c:Ink,wall:Rect,north=false,quiet=false) {
   const {x,y,w,h}=wall,face=north?28:Math.min(24,h-8),foot=y+h;
   box(c,'#00000059',x,foot,w,3); box(c,'#0000002e',x,foot+3,w,3);
   box(c,north?'#1c1f2b':'#5a6255',x,y,w,h-face);
   box(c,north?'#333940':'#858a76',x+1,y,w-2,1);
   c.save(); c.beginPath(); c.rect(x,foot-face,w,face); c.clip();
-  const torches=north?CISTERN_TORCH_X.filter(tx=>tx>=x&&tx<x+w):cisternCoverTorchX(wall);
+  const torches=north?CISTERN_TORCH_X.filter(tx=>tx>=x&&tx<x+w):quiet?[]:cisternCoverTorchX(wall);
   for(let xx=x;xx<x+w;xx+=4) {
     const near=Math.min(...torches.map(tx=>Math.abs(xx+2-tx)));
     // Neutral face values L*28 between sconces, L*45 at a sconce before room lighting.
-    const light=Math.max(0,1-near/80),v=Math.round((north?62:47)+light*(north?40:18));
+    const light=Math.max(0,1-near/80),v=Math.round((north?62:47)+light*(north?(quiet?18:40):18));
     box(c,`rgb(${v+3},${v+5},${v})`,xx,foot-face,4,face);
   }
   for(let yy=foot-face;yy<foot;yy+=10) {
@@ -845,7 +1235,7 @@ function cisternWall(c:Ink,wall:Rect,north=false) {
   c.restore();
   box(c,north?'#92947b':'#83866e',x,foot-face,w,1); box(c,'#263b3c',x,foot-2,w,2);
 }
-function cisternScenery(c:Ink,northClosed:boolean,southClosed:boolean,cover:Rect[],h:number,seed:number) {
+function cisternScenery(c:Ink,northClosed:boolean,southClosed:boolean,cover:Rect[],h:number,seed:number,depth:boolean) {
   box(c,'#3a4544',0,0,WIDTH,h);
   for(let y=0;y<h;y+=32) for(let x=0;x<WIDTH;x+=32) {
     const variation=cisternHash(x/32,y/32,seed);
@@ -863,8 +1253,8 @@ function cisternScenery(c:Ink,northClosed:boolean,southClosed:boolean,cover:Rect
   for(let row=1;row<h/32-1;row++) for(let col=3+Math.floor(cisternHash(row,0,seed+4)*3);col<21;col+=3+Math.floor(cisternHash(col,row,seed+8)*3)) {
     const x=col*32+5,y=row*32+19,w=13+Math.floor(cisternHash(col,row,seed)*10);
     pixels(c,[['#2e4848',x+3,y,w-4,1],['#324c4b',x,y+1,w,3],['#5d7570',x+2,y+4,w-4,1]]);
-    const near=Math.min(...CISTERN_TORCH_X.map(tx=>Math.hypot(x-tx,y-24)),...cover.map(wall=>Math.hypot(x-wall.x-wall.w/2,y-wall.y-wall.h)));
-    if(near<112) pixels(c,[['#b59060',x+3,y+1,Math.max(3,w-8),1],['#806d4e',x+6,y+3,4,1]]);
+    const near=Math.min(...CISTERN_TORCH_X.map(tx=>Math.hypot(x-tx,y-24)),...(!depth?cover.map(wall=>Math.hypot(x-wall.x-wall.w/2,y-wall.y-wall.h)):[]));
+    if(near<112) pixels(c,[[depth?'#816d54':'#b59060',x+3,y+1,Math.max(3,w-8),1],['#806d4e',x+6,y+3,4,1]]);
   }
   for(const x of [24,WIDTH-STRIP_BANK_X]) {
     box(c,'#071a20',x,0,STRIP_BANK_X-24,h);
@@ -878,10 +1268,17 @@ function cisternScenery(c:Ink,northClosed:boolean,southClosed:boolean,cover:Rect
   // Side walls expose their caps only, with an inner edge catching cool light.
   for(const x of [0,WIDTH-24]) { box(c,'#1c1f2b',x,0,24,h); box(c,'#565c6b',x===0?23:x,0,1,h); }
   for(const [y,closed] of [[0,northClosed],[h-32,southClosed]] as const) {
-    if(closed) cisternWall(c,{x:24,y,w:WIDTH-48,h:y===0?36:32},y===0);
-    else for(const [x,w] of [[24,328],[448,328]]) cisternWall(c,{x,y,w,h:y===0?36:32},y===0);
+    if(closed) cisternWall(c,{x:24,y,w:WIDTH-48,h:y===0?36:32},y===0,depth);
+    else for(const [x,w] of [[24,328],[448,328]]) cisternWall(c,{x,y,w,h:y===0?36:32},y===0,depth);
   }
-  for(const wall of cover) cisternWall(c,wall);
+  for(const footprint of cover) {
+    const wall=depth?stripCoverSilhouette(footprint):footprint;
+    cisternWall(c,wall,false,depth);
+    if(depth) {
+      box(c,'#a4aba0',wall.x+1,wall.y+1,wall.w-2,2);
+      box(c,'#7b8980',wall.x+1,wall.y+3,2,wall.h-5);
+    }
+  }
   // Wall-side groups: drain, bucket and chain. Keep the central route quiet.
   for(const [x,y] of [[122,55],[WIDTH-154,h-56]]) {
     if(cover.some(w=>x+44>w.x&&x-16<w.x+w.w&&y+18>w.y&&y-18<w.y+w.h)) continue;
@@ -902,14 +1299,15 @@ function cisternCoverTorchX(wall:Rect) {
   for(let x=wall.x+Math.min(80,wall.w/2);x<wall.x+wall.w;x+=160) points.push(Math.round(x));
   return points;
 }
-function cisternTorches(room:CisternRoom,paint:(x:number,y:number)=>void) {
+function cisternTorches(room:CisternRoom,paint:(x:number,y:number)=>void,quiet=false) {
   // The central 96 pixels are the open north doorway.
   for(const x of CISTERN_TORCH_X) paint(x,room.top+26);
+  if(quiet) return;
   for(const wall of room.walls) if(wall.w>=32&&wall.h>=24)
     for(const x of cisternCoverTorchX(wall)) paint(x,room.top+wall.y+wall.h-8);
 }
 /** Channel motion is render-clock only, held on one frame when motion is reduced. */
-export function cisternWater(c:Ink,rooms:CisternRoom[],time:number) {
+export function cisternWater(c:Ink,rooms:CisternRoom[],time:number,quiet=false) {
   const drift=Math.floor(time*6);
   for(const room of rooms) for(const x of [24,WIDTH-STRIP_BANK_X+8]) {
     const w=STRIP_BANK_X-32;
@@ -926,10 +1324,10 @@ export function cisternWater(c:Ink,rooms:CisternRoom[],time:number) {
     cisternTorches(room,(tx,ty)=>{
       if(Math.abs(tx-(x+w/2))>112) return;
       for(let i=0;i<9;i++) {
-        const xx=x+12+((i+Math.floor(drift/3))%3)*4,yy=ty+12+i*7;
-        box(c,i%3?'#a98755':'#d6b174',xx,yy,11-i%3*3,1);
+        const xx=x+12+((i+Math.floor(drift/(quiet?12:3)))%3)*4,yy=ty+12+i*7;
+        box(c,quiet?(i%3?'#70614e':'#998058'):(i%3?'#a98755':'#d6b174'),xx,yy,11-i%3*3,1);
       }
-    });
+    },quiet);
     c.restore();
   }
 }
@@ -937,19 +1335,27 @@ const cisternPools=new Map<string,HTMLCanvasElement>();
 let cisternVignette:HTMLCanvasElement|undefined;
 let cisternFloorMinimum:HTMLCanvasElement|undefined;
 const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-function cisternPool(step:number) {
-  const key=String(step),scale=[0.96,1,1.04][step],radius=Math.ceil(112*scale+2);
+function cisternPool(step:number,quiet:boolean) {
+  const key=quiet?'soft':String(step),scale=quiet?0.85:[0.96,1,1.04][step],radius=Math.ceil(112*scale+2);
   let layer=cisternPools.get(key); if(layer) return layer;
   layer=document.createElement('canvas'); layer.width=layer.height=radius*2;
   const c=layer.getContext('2d')!,data=c.createImageData(radius*2,radius*2);
   for(let y=0;y<radius*2;y++) for(let x=0;x<radius*2;x++) {
     const d=Math.hypot(x-radius,y-radius)/scale,threshold=BAYER[(Math.floor(y/2)%4)*4+Math.floor(x/2)%4]/16;
-    let band=0;
-    for(const edge of [112,72,36]) if(d<edge-2+threshold*4) band++;
-    if(!band) continue;
+    let alpha:number;
+    if(quiet) {
+      const falloff=Math.max(0,1-d/112);
+      alpha=Math.floor(33*falloff*falloff+threshold);
+    } else {
+      let band=0;
+      for(const edge of [112,72,36]) if(d<edge-2+threshold*4) band++;
+      // Pull the floor-light bands below actor rims and attack warnings.
+      alpha=Math.round([0,0.055,0.125,0.21][band]*255);
+    }
+    if(!alpha) continue;
     const i=(y*radius*2+x)*4;
     data.data[i]=255; data.data[i+1]=160; data.data[i+2]=74;
-    data.data[i+3]=Math.round([0,0.08,0.18,0.30][band]*255);
+    data.data[i+3]=alpha;
   }
   c.putImageData(data,0,0); cisternPools.set(key,layer); return layer;
 }
@@ -965,13 +1371,13 @@ export function cisternLightMask(layer:HTMLCanvasElement,rooms:CisternRoom[],cam
   }
   return layer;
 }
-/** Warm light is additive over the ambient floor; its three radius steps change at most eight times a second. */
-export function cisternLighting(c:Ink,rooms:CisternRoom[],time:number) {
+/** Live Cistern pools stay still while the flame tips move. */
+export function cisternLighting(c:Ink,rooms:CisternRoom[],time:number,quiet=false) {
   c.save(); c.globalCompositeOperation='lighter';
-  const step=[0,1,2,1,0,2][Math.floor(time*8)%6],pool=cisternPool(step),radius=pool.width/2;
+  const step=quiet?0:[0,1,2,1,0,2][Math.floor(time*8)%6],pool=cisternPool(step,quiet),radius=pool.width/2;
   for(const room of rooms) {
     c.save(); c.beginPath(); c.rect(24,room.top,WIDTH-48,room.h); c.clip();
-    cisternTorches(room,(x,y)=>c.drawImage(pool,Math.round(x-radius),Math.round(y-radius)));
+    cisternTorches(room,(x,y)=>c.drawImage(pool,Math.round(x-radius),Math.round(y-radius)),quiet);
     for(const edge of [STRIP_BANK_X,WIDTH-STRIP_BANK_X]) {
       const near=edge<WIDTH/2?edge:edge-20,far=edge<WIDTH/2?edge+20:edge-40;
       box(c,'#5fd0c01f',near,room.top+36,20,room.h-68);
@@ -1028,14 +1434,15 @@ export function cisternRoomVignette(c:Ink,rooms:CisternRoom[],camera:Point,shake
     c.restore();
   }
 }
-export function cisternFlames(c:Ink,rooms:CisternRoom[],time:number) {
-  const frame=Math.floor(time*10)%6,lean=[-1,0,1,0,-1,1][frame],tip=[0,1,0,2,1,0][frame];
+export function cisternFlames(c:Ink,rooms:CisternRoom[],time:number,quiet=false) {
   for(const room of rooms) cisternTorches(room,(x,y)=>{
+    const frame=quiet?Math.floor(time*1.55+cisternHash(x,y)*6)%6:Math.floor(time*10)%6;
+    const lean=[-1,0,1,0,-1,1][frame],tip=(quiet?[0,0,0,1,1,0]:[0,1,0,2,1,0])[frame];
     pixels(c,[['#151c23',x-5,y-12,10,20],['#6c5136',x-4,y-11,2,16],['#b38249',x-3,y-11,1,15],
       ['#3e302a',x+2,y-9,2,13],['#aa7743',x-3,y+5,6,2],['#d49c59',x-5,y-1,10,2],
       ['#ffa04a',x-3,y-9,6,7],['#ffa04a',x-1+lean,y-10+tip,2,2],
-      ['#f2c77a',x-2,y-8,4,6],['#fff1c4',x-1,y-6,2,4]]);
-  });
+      ['#f2c77a',x-2,y-8,4,6],[quiet?'#ffe0a1':'#fff1c4',x-1,y-6,2,4]]);
+  },quiet);
 }
 
 const waterRipples: {color:string;path:Path2D}[][]=[];

@@ -1,0 +1,205 @@
+
+.crawler.strip-title.title-cistern {
+  --title-cream:#fae8bc;
+  --title-muted:#c5d0c1;
+  --title-bronze:#dca859;
+  isolation:isolate;
+  display:flex;
+  position:fixed;
+  inset:0;
+  min-width:0;
+  min-height:0;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:auto;
+  text-align:left;
+  font-family:var(--btb-ui,'Courier New',monospace);
+  background:#081417;
+}
+.title-cistern-scene,.title-cistern-shade {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.title-cistern-motion {position:absolute;inset:0}
+@media (prefers-reduced-motion:reduce) {.title-cistern-scene .title-cistern-motion {display:none}}
+.title-cistern-scene img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:68% 50%;
+  image-rendering:pixelated;
+}
+.title-cistern-shade {
+  background:
+    linear-gradient(90deg,#071113 0%,#071113ef 14%,#071113cf 30%,#0711133b 53%,transparent 67%),
+    linear-gradient(0deg,#071113eb 0%,transparent 24%,transparent 82%,#071113cf 100%);
+}
+.title-cistern-header,.title-cistern-inner {position:relative;z-index:1}
+.title-cistern-header {
+  margin:clamp(18px,3.25vh,34px) clamp(22px,5vw,86px) 0 clamp(22px,10.5vw,164px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:44px;
+}
+.title-cistern-header p {
+  color:var(--title-cream);
+  font-size:clamp(10px,1.1vw,12px);
+  letter-spacing:.2em;
+}
+.strip-title.title-cistern .title-sound {
+  position:static;
+  flex:none;
+  min-height:44px;
+  padding:0 14px;
+  color:var(--title-cream);
+  background:#09181bea;
+  border:1px solid #9b8453;
+  font-size:16px;
+  text-transform:none;
+}
+.title-cistern-inner {
+  width:min(52%,660px);
+  margin:auto 0;
+  padding:clamp(20px,6vh,72px) 0 clamp(35px,8vh,90px);
+  margin-left:clamp(22px,10.5vw,164px);
+}
+.strip-title.title-cistern h1 {
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  column-gap:.14em;
+  color:var(--title-cream);
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:800;
+  font-size:clamp(60px,9.5vw,152px);
+  letter-spacing:-.078em;
+  line-height:.77;
+  text-shadow:0 2px #573b22,0 4px #17150f,3px 7px #061012;
+}
+.title-cistern h1 span:first-child { flex-basis:100%; margin-bottom:.08em }
+.title-cistern-the { font-size:.3em;letter-spacing:.09em;color:#edbc78 }
+.title-cistern-tagline {
+  margin:clamp(20px,3.4vh,42px) 0 0;
+  color:var(--title-muted);
+  font:italic clamp(16px,1.7vw,22px)/1.4 Georgia,'Times New Roman',serif;
+  text-shadow:1px 2px #081416;
+}
+.title-cistern-actions {margin-top:clamp(22px,4.5vh,46px)}
+.title-cistern-start {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:36px;
+  width:min(100%,252px);
+  min-height:56px;
+  padding:10px 17px;
+  background:#ebc37d;
+  color:#20160e;
+  border:2px solid #ffe8a4;
+  box-shadow:inset 0 -6px #a77338,0 4px 0 #261913;
+  font:700 18px/1.1 var(--btb-ui,'Courier New',monospace);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+.title-cistern-start span {font-size:20px}
+.title-cistern-start:hover {background:#ffe0a1}
+.title-cistern-start:active {transform:translateY(2px)}
+.title-cistern-keyhint,.title-cistern-help {
+  color:var(--title-muted);
+  font-size:16px;
+  line-height:1.45;
+}
+.title-cistern-keyhint {margin-top:14px}
+.title-cistern kbd {color:var(--title-cream);font-size:inherit}
+.title-cistern-help {margin-top:14px;width:fit-content}
+.title-cistern-help summary {
+  padding:9px 8px 9px 0;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.title-cistern-help ul {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px 18px;
+  background:#0a1b1df2;
+  border:1px solid #746146;
+  border-left:3px solid #c48b52;
+  margin:3px 0 0;
+  padding:11px 14px;
+  list-style:none;
+}
+@media(max-width:720px) and (orientation:portrait) {
+  .title-cistern-scene {
+    height:min(560px,69dvh);
+  }
+  .title-cistern-motion {position:absolute;inset:0}
+@media (prefers-reduced-motion:reduce) {.title-cistern-scene .title-cistern-motion {display:none}}
+.title-cistern-scene img {object-position:74% 45%}
+  .title-cistern-shade {
+    background:linear-gradient(0deg,#081417 0%,#081417 27%,#081417f0 32%,#08141728 64%,#08141700 82%,#081417ad 100%);
+  }
+  .title-cistern-header {
+    margin:max(12px,env(safe-area-inset-top)) 18px 0;
+  }
+  .title-cistern-inner {
+    width:auto;
+    margin:0;
+    padding:clamp(125px,39dvh,330px) 24px max(28px,env(safe-area-inset-bottom));
+  }
+  .strip-title.title-cistern h1 {font-size:clamp(49px,12vw,86px); letter-spacing:-.06em}
+  .title-cistern h1 span:first-child {margin-bottom:0}
+  .title-cistern-tagline {margin-top:14px}
+  .title-cistern-actions {margin-top:22px}
+  .title-cistern-keyhint {display:none}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .title-cistern-header {margin-top:4px}
+  .title-cistern-inner {padding:10px 0 22px}
+  .strip-title.title-cistern h1 {font-size:clamp(42px,7vw,70px)}
+  .title-cistern-tagline {margin-top:14px}
+  .title-cistern-actions {margin-top:15px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .title-cistern-start:active {transform:none}
+}
+.title-cistern[data-reduced='true'] .title-cistern-start:active {transform:none}
+
+.title-cistern-buttons {display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.title-cistern-settings {
+  min-height:44px;
+  border:1px solid #9b8453;
+  background:#09181bf5;
+  padding:0 15px;
+  color:var(--title-cream);
+  font-size:16px;
+}
+.title-cistern-settings:hover,.strip-title.title-cistern .title-sound:hover {background:#1e302e}
+@media (max-width:480px) {
+  .title-cistern-start {width:auto;flex:1 0 146px;min-width:0}
+}
+
+.title-cistern-scene .title-art10-motion {
+  inset:auto;
+  left:50%;
+  top:50%;
+  width:max(100vw,177.7778vh);
+  height:max(100vh,56.25vw);
+  transform:translate(-50%,-50%);
+  background-size:800% 100%;
+  background-repeat:no-repeat;
+  image-rendering:pixelated;
+  animation:title-art10-motion 2.4s steps(8,end) infinite;
+}
+@keyframes title-art10-motion {
+  from {background-position:0 0}
+  to {background-position:114.285714% 0}
+}
+@media (prefers-reduced-motion:reduce) {
+  .title-cistern-scene .title-art10-motion {display:none}
+}
