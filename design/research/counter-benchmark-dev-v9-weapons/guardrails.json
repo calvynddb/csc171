@@ -1,0 +1,146 @@
+{
+  "echo": {
+    "pairedSharedRooms": 541,
+    "pairedSharedRewardMilestones": 235,
+    "unsharedRewardMilestones": 24,
+    "reseats": 67,
+    "placementFallbacks": 23,
+    "nativeSelectedAdmissions": 98,
+    "pairedResourceDifferences": [],
+    "violations": [],
+    "selections": {
+      "aware": {
+        "evaluated": 547,
+        "runsWithSelection": 76,
+        "bait": 47,
+        "crossfire": 74
+      },
+      "blind": {
+        "evaluated": 543,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      }
+    }
+  },
+  "reed": {
+    "pairedSharedRooms": 711,
+    "pairedSharedRewardMilestones": 280,
+    "unsharedRewardMilestones": 3,
+    "reseats": 127,
+    "placementFallbacks": 20,
+    "nativeSelectedAdmissions": 201,
+    "pairedResourceDifferences": [],
+    "violations": [],
+    "selections": {
+      "aware": {
+        "evaluated": 712,
+        "runsWithSelection": 92,
+        "bait": 24,
+        "crossfire": 197
+      },
+      "blind": {
+        "evaluated": 698,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      }
+    }
+  },
+  "fan": {
+    "pairedSharedRooms": 387,
+    "pairedSharedRewardMilestones": 139,
+    "unsharedRewardMilestones": 7,
+    "reseats": 57,
+    "placementFallbacks": 16,
+    "nativeSelectedAdmissions": 89,
+    "pairedResourceDifferences": [],
+    "violations": [],
+    "selections": {
+      "aware": {
+        "evaluated": 387,
+        "runsWithSelection": 45,
+        "bait": 56,
+        "crossfire": 49
+      },
+      "blind": {
+        "evaluated": 386,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      }
+    }
+  },
+  "lance": {
+    "pairedSharedRooms": 98,
+    "pairedSharedRewardMilestones": 1,
+    "unsharedRewardMilestones": 0,
+    "reseats": 0,
+    "placementFallbacks": 0,
+    "nativeSelectedAdmissions": 0,
+    "pairedResourceDifferences": [],
+    "violations": [],
+    "selections": {
+      "aware": {
+        "evaluated": 98,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      },
+      "blind": {
+        "evaluated": 98,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      }
+    }
+  },
+  "mortar": {
+    "pairedSharedRooms": 537,
+    "pairedSharedRewardMilestones": 217,
+    "unsharedRewardMilestones": 16,
+    "reseats": 27,
+    "placementFallbacks": 13,
+    "nativeSelectedAdmissions": 53,
+    "pairedResourceDifferences": [],
+    "violations": [],
+    "selections": {
+      "aware": {
+        "evaluated": 538,
+        "runsWithSelection": 50,
+        "bait": 37,
+        "crossfire": 29
+      },
+      "blind": {
+        "evaluated": 528,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      }
+    }
+  },
+  "chakram": {
+    "pairedSharedRooms": 414,
+    "pairedSharedRewardMilestones": 156,
+    "unsharedRewardMilestones": 9,
+    "reseats": 69,
+    "placementFallbacks": 15,
+    "nativeSelectedAdmissions": 94,
+    "pairedResourceDifferences": [],
+    "violations": [],
+    "selections": {
+      "aware": {
+        "evaluated": 426,
+        "runsWithSelection": 49,
+        "bait": 89,
+        "crossfire": 21
+      },
+      "blind": {
+        "evaluated": 410,
+        "runsWithSelection": 0,
+        "bait": 0,
+        "crossfire": 0
+      }
+    }
+  }
+}

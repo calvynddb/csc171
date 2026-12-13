@@ -1,0 +1,806 @@
+{
+  "planned": 96,
+  "completed": 96,
+  "clones": {
+    "snapshots": 773,
+    "withBoth": 56,
+    "neither": 549,
+    "pressure": 15,
+    "maskedInvariant": 773,
+    "equalEvaluations": 773,
+    "switchedChoice": 224,
+    "fitByVector": {
+      "sustain": {
+        "legal": 132,
+        "choseFit": 132
+      },
+      "close": {
+        "legal": 138,
+        "choseFit": 138
+      }
+    }
+  },
+  "behavior": {
+    "close": {
+      "ticks": 328460,
+      "meanRange": 134.42972255637738,
+      "nearFraction": 0.6072642026426354,
+      "shots": 7976
+    },
+    "sustain": {
+      "ticks": 3203242,
+      "meanRange": 225.97944429445695,
+      "nearFraction": 0.007637262498431277,
+      "shots": 78390
+    }
+  },
+  "budgetOverruns": 0,
+  "bodyCapViolations": 0,
+  "all": {
+    "pairs": 96,
+    "aware": {
+      "assigned": 96,
+      "success": 8,
+      "deaths": 50,
+      "earlyDeath": 3,
+      "reachedSix": 47,
+      "reachedEight": 0,
+      "technical": 0,
+      "zeroEligible": 63,
+      "anchorNotReached": 0,
+      "windows": {
+        "evaluation": 342,
+        "settling": 45
+      },
+      "families": {
+        "bait": {
+          "fitting": 155,
+          "eligible": 46,
+          "selected": 56,
+          "warned": 56,
+          "spawned": 56,
+          "completed": 8,
+          "completedFromEligible": 8,
+          "perEligible": 0.17391304347826086,
+          "actualNatural": 8,
+          "statuses": {
+            "interrupted": 40,
+            "verified": 8
+          },
+          "decisionToReleaseTicks": [
+            299,
+            223,
+            347,
+            345,
+            364,
+            242,
+            309,
+            268
+          ],
+          "anchorToReleaseTicks": [
+            1957,
+            4130,
+            1989,
+            2204,
+            1985,
+            1942,
+            1885,
+            4279
+          ]
+        },
+        "crossfire": {
+          "fitting": 60,
+          "eligible": 0,
+          "selected": 49,
+          "warned": 49,
+          "spawned": 49,
+          "completed": 0,
+          "completedFromEligible": 0,
+          "perEligible": null,
+          "actualNatural": 6,
+          "statuses": {
+            "missing-directed-projectile": 4,
+            "interrupted": 24,
+            "verified": 6,
+            "no-separated-releases": 7
+          },
+          "decisionToReleaseTicks": [],
+          "anchorToReleaseTicks": []
+        }
+      }
+    },
+    "blind": {
+      "assigned": 96,
+      "success": 0,
+      "deaths": 50,
+      "earlyDeath": 8,
+      "reachedSix": 42,
+      "reachedEight": 0,
+      "technical": 0,
+      "zeroEligible": 63,
+      "anchorNotReached": 0,
+      "windows": {
+        "evaluation": 341,
+        "settling": 45,
+        "no-opportunity": 1
+      },
+      "families": {
+        "bait": {
+          "fitting": 154,
+          "eligible": 43,
+          "selected": 0,
+          "warned": 0,
+          "spawned": 0,
+          "completed": 0,
+          "completedFromEligible": 0,
+          "perEligible": 0,
+          "actualNatural": 0,
+          "statuses": {},
+          "decisionToReleaseTicks": [],
+          "anchorToReleaseTicks": []
+        },
+        "crossfire": {
+          "fitting": 60,
+          "eligible": 0,
+          "selected": 0,
+          "warned": 0,
+          "spawned": 0,
+          "completed": 0,
+          "completedFromEligible": 0,
+          "perEligible": null,
+          "actualNatural": 0,
+          "statuses": {},
+          "decisionToReleaseTicks": [],
+          "anchorToReleaseTicks": []
+        }
+      }
+    },
+    "difference": 0.08333333333333333,
+    "interval": [
+      0.03125,
+      0.14583333333333334
+    ]
+  },
+  "switches": {
+    "pairs": 48,
+    "aware": {
+      "assigned": 48,
+      "success": 3,
+      "deaths": 25,
+      "earlyDeath": 1,
+      "reachedSix": 24,
+      "reachedEight": 0,
+      "technical": 0,
+      "zeroEligible": 31,
+      "anchorNotReached": 0,
+      "windows": {
+        "evaluation": 171,
+        "settling": 21
+      },
+      "families": {
+        "bait": {
+          "fitting": 83,
+          "eligible": 25,
+          "selected": 29,
+          "warned": 29,
+          "spawned": 29,
+          "completed": 3,
+          "completedFromEligible": 3,
+          "perEligible": 0.12,
+          "actualNatural": 3,
+          "statuses": {
+            "interrupted": 21,
+            "verified": 3
+          },
+          "decisionToReleaseTicks": [
+            345,
+            242,
+            268
+          ],
+          "anchorToReleaseTicks": [
+            2204,
+            1942,
+            4279
+          ]
+        },
+        "crossfire": {
+          "fitting": 23,
+          "eligible": 0,
+          "selected": 26,
+          "warned": 26,
+          "spawned": 26,
+          "completed": 0,
+          "completedFromEligible": 0,
+          "perEligible": null,
+          "actualNatural": 3,
+          "statuses": {
+            "missing-directed-projectile": 2,
+            "interrupted": 12,
+            "verified": 3,
+            "no-separated-releases": 4
+          },
+          "decisionToReleaseTicks": [],
+          "anchorToReleaseTicks": []
+        }
+      }
+    },
+    "blind": {
+      "assigned": 48,
+      "success": 0,
+      "deaths": 25,
+      "earlyDeath": 4,
+      "reachedSix": 21,
+      "reachedEight": 0,
+      "technical": 0,
+      "zeroEligible": 31,
+      "anchorNotReached": 0,
+      "windows": {
+        "evaluation": 170,
+        "settling": 21,
+        "no-opportunity": 1
+      },
+      "families": {
+        "bait": {
+          "fitting": 86,
+          "eligible": 23,
+          "selected": 0,
+          "warned": 0,
+          "spawned": 0,
+          "completed": 0,
+          "completedFromEligible": 0,
+          "perEligible": 0,
+          "actualNatural": 0,
+          "statuses": {},
+          "decisionToReleaseTicks": [],
+          "anchorToReleaseTicks": []
+        },
+        "crossfire": {
+          "fitting": 23,
+          "eligible": 0,
+          "selected": 0,
+          "warned": 0,
+          "spawned": 0,
+          "completed": 0,
+          "completedFromEligible": 0,
+          "perEligible": null,
+          "actualNatural": 0,
+          "statuses": {},
+          "decisionToReleaseTicks": [],
+          "anchorToReleaseTicks": []
+        }
+      }
+    },
+    "difference": 0.0625,
+    "interval": [
+      0,
+      0.14583333333333334
+    ]
+  },
+  "byScript": {
+    "sustain-stay": {
+      "pairs": 24,
+      "aware": {
+        "assigned": 24,
+        "success": 0,
+        "deaths": 1,
+        "earlyDeath": 1,
+        "reachedSix": 0,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 24,
+        "anchorNotReached": 0,
+        "windows": {
+          "evaluation": 49,
+          "settling": 2
+        },
+        "families": {
+          "bait": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          },
+          "crossfire": {
+            "fitting": 37,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "blind": {
+        "assigned": 24,
+        "success": 0,
+        "deaths": 1,
+        "earlyDeath": 1,
+        "reachedSix": 0,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 24,
+        "anchorNotReached": 0,
+        "windows": {
+          "evaluation": 49,
+          "settling": 2
+        },
+        "families": {
+          "bait": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          },
+          "crossfire": {
+            "fitting": 37,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "close-stay": {
+      "pairs": 24,
+      "aware": {
+        "assigned": 24,
+        "success": 5,
+        "deaths": 24,
+        "earlyDeath": 1,
+        "reachedSix": 23,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 8,
+        "anchorNotReached": 0,
+        "windows": {
+          "settling": 22,
+          "evaluation": 122
+        },
+        "families": {
+          "bait": {
+            "fitting": 72,
+            "eligible": 21,
+            "selected": 27,
+            "warned": 27,
+            "spawned": 27,
+            "completed": 5,
+            "completedFromEligible": 5,
+            "perEligible": 0.23809523809523808,
+            "actualNatural": 5,
+            "statuses": {
+              "interrupted": 19,
+              "verified": 5
+            },
+            "decisionToReleaseTicks": [
+              299,
+              223,
+              347,
+              364,
+              309
+            ],
+            "anchorToReleaseTicks": [
+              1957,
+              4130,
+              1989,
+              1985,
+              1885
+            ]
+          },
+          "crossfire": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 23,
+            "warned": 23,
+            "spawned": 23,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 3,
+            "statuses": {
+              "missing-directed-projectile": 2,
+              "interrupted": 12,
+              "verified": 3,
+              "no-separated-releases": 3
+            },
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "blind": {
+        "assigned": 24,
+        "success": 0,
+        "deaths": 24,
+        "earlyDeath": 3,
+        "reachedSix": 21,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 8,
+        "anchorNotReached": 0,
+        "windows": {
+          "settling": 22,
+          "evaluation": 122
+        },
+        "families": {
+          "bait": {
+            "fitting": 68,
+            "eligible": 20,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": 0,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          },
+          "crossfire": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "difference": 0.20833333333333334,
+      "interval": [
+        0.041666666666666664,
+        0.375
+      ]
+    },
+    "sustain-close": {
+      "pairs": 24,
+      "aware": {
+        "assigned": 24,
+        "success": 3,
+        "deaths": 24,
+        "earlyDeath": 0,
+        "reachedSix": 24,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 7,
+        "anchorNotReached": 0,
+        "windows": {
+          "evaluation": 144
+        },
+        "families": {
+          "bait": {
+            "fitting": 83,
+            "eligible": 25,
+            "selected": 29,
+            "warned": 29,
+            "spawned": 29,
+            "completed": 3,
+            "completedFromEligible": 3,
+            "perEligible": 0.12,
+            "actualNatural": 3,
+            "statuses": {
+              "interrupted": 21,
+              "verified": 3
+            },
+            "decisionToReleaseTicks": [
+              345,
+              242,
+              268
+            ],
+            "anchorToReleaseTicks": [
+              2204,
+              1942,
+              4279
+            ]
+          },
+          "crossfire": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 26,
+            "warned": 26,
+            "spawned": 26,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 3,
+            "statuses": {
+              "missing-directed-projectile": 2,
+              "interrupted": 12,
+              "verified": 3,
+              "no-separated-releases": 4
+            },
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "blind": {
+        "assigned": 24,
+        "success": 0,
+        "deaths": 24,
+        "earlyDeath": 3,
+        "reachedSix": 21,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 7,
+        "anchorNotReached": 0,
+        "windows": {
+          "evaluation": 143,
+          "no-opportunity": 1
+        },
+        "families": {
+          "bait": {
+            "fitting": 86,
+            "eligible": 23,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": 0,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          },
+          "crossfire": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "difference": 0.125,
+      "interval": [
+        0,
+        0.2916666666666667
+      ]
+    },
+    "close-sustain": {
+      "pairs": 24,
+      "aware": {
+        "assigned": 24,
+        "success": 0,
+        "deaths": 1,
+        "earlyDeath": 1,
+        "reachedSix": 0,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 24,
+        "anchorNotReached": 0,
+        "windows": {
+          "settling": 21,
+          "evaluation": 27
+        },
+        "families": {
+          "bait": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          },
+          "crossfire": {
+            "fitting": 23,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "blind": {
+        "assigned": 24,
+        "success": 0,
+        "deaths": 1,
+        "earlyDeath": 1,
+        "reachedSix": 0,
+        "reachedEight": 0,
+        "technical": 0,
+        "zeroEligible": 24,
+        "anchorNotReached": 0,
+        "windows": {
+          "settling": 21,
+          "evaluation": 27
+        },
+        "families": {
+          "bait": {
+            "fitting": 0,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          },
+          "crossfire": {
+            "fitting": 23,
+            "eligible": 0,
+            "selected": 0,
+            "warned": 0,
+            "spawned": 0,
+            "completed": 0,
+            "completedFromEligible": 0,
+            "perEligible": null,
+            "actualNatural": 0,
+            "statuses": {},
+            "decisionToReleaseTicks": [],
+            "anchorToReleaseTicks": []
+          }
+        }
+      },
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ]
+    }
+  },
+  "rawHashes": {
+    "fan-1001-sustain-stay": "858a9184663001d96dc27482cce26a14989421cd4aae55dd91035283892330f9",
+    "fan-1001-close-stay": "aedea83ab384a0063a171f5cbdadd7f43701bead4e543595e9f81bd7248879e9",
+    "fan-1001-sustain-close": "5d2bef90e414369092a90cc77f0c2ce28213e47c01a2201b8298b50705a5a586",
+    "fan-1001-close-sustain": "27ccdf75440f4a559a66f46c447c884e788213975e06988390a7c682fc7e3b17",
+    "fan-1002-sustain-stay": "dc5b7160ee73476c0a0ba02aaae47dac05801c0bb2ccb8a390b2115d21cb29de",
+    "fan-1002-close-stay": "e8ae5862647fbb8e22470d2e6b7146ea12a9c996d5c9a9a1ed08775fcc2a1d2a",
+    "fan-1002-sustain-close": "4db0adf97e09d1cd2f58b27c2bc44a68f89f1bca74c74ad630166abc8458b335",
+    "fan-1002-close-sustain": "f90b054bff2b97354419b6f90bb923ed5456d37edadbea9ed25857a89fcf4b5f",
+    "fan-1003-sustain-stay": "89924497a75de51443f3118e4b860a25324726f4a4ccbd8ca1df5efc7ea49a26",
+    "fan-1003-close-stay": "3c01a49cdb92dc1587b728b94513a06e31339cd6830815938c98f3066c67e96e",
+    "fan-1003-sustain-close": "4415ff17fd444ecb7f35320dd82e42160fe33256882b193f942b546e58deed78",
+    "fan-1003-close-sustain": "81f1ab0e54306d036c06a86e48d96f9b3329a4c7e2d1283b84208684dcef57c3",
+    "fan-1004-sustain-stay": "805b8d25176eeadcbd78b0fd6e01a5da3f0564915807c992ab9fc8cce446ef34",
+    "fan-1004-close-stay": "c291905fa1f530d3cf68ca5fbc5ccacbf3ead333eedec9d7f574516efbe3b0e9",
+    "fan-1004-sustain-close": "ac047be7aa08a1a01d32bab0057152140fa202831505f5d86d4d19f1679765a0",
+    "fan-1004-close-sustain": "9ef428a9f11af988501da6b969ae6150b1a4f3da35840a8757b4fa245d5ea1bb",
+    "fan-1005-sustain-stay": "582bc51b0fda04651d4586630c6d58026050041f2e9e70a28222125b1e6f136a",
+    "fan-1005-close-stay": "ef1cf99b227d684e472808970479ab44b834fbb48bbd1e4ff220b8f96be7d984",
+    "fan-1005-sustain-close": "fffd3684df01dba95cceb5685685ad6f43f33b5c338a3c97404ec3ed516ff66c",
+    "fan-1005-close-sustain": "d166219a130ec0b6b8dc5171b70229cfedc25b60ee87cb670e2401850c755454",
+    "fan-1006-sustain-stay": "78aaac75434be6cecd434414f6c684fc99f66203cd3b38933d71d42d2cd0d84b",
+    "fan-1006-close-stay": "3e21c211e8084533870c3705ac6827177897d431d4843ae2bd272c5151af3adf",
+    "fan-1006-sustain-close": "5131bf15d885bddd93beabb2aa0dc1f0750f8c5aec160d6fd5911406b96e9d4f",
+    "fan-1006-close-sustain": "96af9b609fefa331fa528c1b29a67bb928aed2fd969bfab4c562a6ec027cff1a",
+    "fan-1007-sustain-stay": "f9a03a483a98a3477d0aba48ce68a6a02d733f74af4f8dedb198d8da7631e810",
+    "fan-1007-close-stay": "3dfca3ec389b11b18e9bfe05d93a7a40f9a7310aef4d523caa077ef66d0b67a2",
+    "fan-1007-sustain-close": "06382389849f9c201b382f619fc3f38400f160bb65b1ee8869bfbd4b313ba52b",
+    "fan-1007-close-sustain": "e4c1a86e0775bd152ed159ae837874ee384db9fbcff20ab55ed9bee10f86399e",
+    "fan-1008-sustain-stay": "97be8c7897ab225c575b7800b8be104c6f355ec6db73f2894d88eacbf7b6ca10",
+    "fan-1008-close-stay": "0d5a2813fd85f75aa07a34f6369574e15b27faf0af4ba0cbe690a2f1b55cc525",
+    "fan-1008-sustain-close": "76d51ffc8b7252ff75177e8f6728776d90abbe4c6754507053e5d84a29133436",
+    "fan-1008-close-sustain": "b12ee87a1fc8a9fa6035f7861de4270a01a02b2b35f4ea5689ed7fa67369ce63",
+    "fan-1009-sustain-stay": "ccdfc0d94681263d73e0589abbf1a38579a9ef3e2b4bc1febfe741ba0abb2e4d",
+    "fan-1009-close-stay": "0288deda004902ee1a18436cf78d71b0d22a2705ed9c885dbfe5303749950a99",
+    "fan-1009-sustain-close": "c02133e83486f0f46a62e1a58632f94572bbda737db6831e562df96a859e1095",
+    "fan-1009-close-sustain": "45245d736de5cea6bcaa7c81e5d1c9a27ffbc8498fc08793fb6c1abcb1dd1d34",
+    "fan-1010-sustain-stay": "506edc628bff5269f46e0f35a1e7af1ca5bb0751a1248795dfe84489e968bfdf",
+    "fan-1010-close-stay": "85e5b88b2d4626d81e560e9d7ab3d6955fde6c3c997388539e26e3e5347fa988",
+    "fan-1010-sustain-close": "6544e9642a4a3e1594854adf1f5109f03598443c81982b90959693abc4e9650c",
+    "fan-1010-close-sustain": "342c0ce2ade2cc9323770abb2cc6b3c378b103be372f31baa8093219e16062e6",
+    "fan-1011-sustain-stay": "400477315ea65e0dedb88de1646bf762fd72396f016acb8414af1e15bbace751",
+    "fan-1011-close-stay": "65c3477b07dbb821ef3c9b44ef96d740084e38233076c914fcb869567ec7365b",
+    "fan-1011-sustain-close": "936dee66e424027e5084ad1748e6171297ef3bd2a1a35907d894220571e3a892",
+    "fan-1011-close-sustain": "7dd7c7d3c458d2f91a40c5578aacfa80efcd76d169cc979641e9b23e26c099d9",
+    "fan-1012-sustain-stay": "f13811f3cfb912eb8b6e14c90c52911571ecfbd538bb3e193dd934750bae3bb2",
+    "fan-1012-close-stay": "2117bc02252a0c7af562d854b7c4535be69cb1c82b5b50029888c5e7b467b41b",
+    "fan-1012-sustain-close": "0c8d2b6e8e3f7fa8a365adff9f1ebf2a2fab65943dcea7f98b96f08376f6494d",
+    "fan-1012-close-sustain": "74dd7e6feef48eea9ec7e97a184ee37916c22f54ee405bea2adfed50a95e9066",
+    "fan-1013-sustain-stay": "12bc0822adcb1b4fed38cc4e01b1e17290778e3065a7407e3ddc54e3b7da5198",
+    "fan-1013-close-stay": "c0626e3f647c5f0008d2a770370f1dbf8620bc08c2ac21390c57397c44bafa7e",
+    "fan-1013-sustain-close": "506b87817930327b3df80b08079787087262d529e881d65b10545db496f8818a",
+    "fan-1013-close-sustain": "864d8dcd04248560d7d8e6aef6110cbe4b4cfaf9a45f5d03a5b46322ea11a6d0",
+    "fan-1014-sustain-stay": "ed9d616cbc1b3a16850f592d0b9b9b423660f10d0f041d831814a0c5f9ee17c5",
+    "fan-1014-close-stay": "974403813d339feb13037c15792da1e3e5857792a340b4e5a23abec0d55011d0",
+    "fan-1014-sustain-close": "20411ffaf0d13be7473e50e27b888254655758e3424dc436a08e9df9691cbce5",
+    "fan-1014-close-sustain": "4fbff20b9b9fac345bb71038dec9c5d3fdf4282aa7f39feb0ab6fd7a4ab20753",
+    "fan-1015-sustain-stay": "08e5679cbc3ead7c7a0b9f90bbf475a6923a2d2284b29656e4ac6e45b9cadf52",
+    "fan-1015-close-stay": "664e0051dac1024a6694e5a03095aa55b93e9cd5da63b153a3fc3f41477b3e3f",
+    "fan-1015-sustain-close": "074e7255e38623623dddb254f46704fe623f452be3f4d6589327fbfed494d871",
+    "fan-1015-close-sustain": "f2bce2eb0d7dbfa16024fb444592528f84cc49dc6a321fc44bf074fce0f7eb31",
+    "fan-1016-sustain-stay": "17aa4e0d61c771f192a5ac8d0ae5b0677fe1d44ee84f2e76ba4b5f2251a7f2af",
+    "fan-1016-close-stay": "66bdf5feb1c0a4873173a0ed602696f0489fb8d9755644ba1ddc2232868364ba",
+    "fan-1016-sustain-close": "5a2ab5131335b058981dcc433a13aee1f591dac0e28677a165f0102d2411fd22",
+    "fan-1016-close-sustain": "956038aaaf0ae4468122405ef4ec36fc18caf72e61fca18b0f22442e46851697",
+    "fan-1017-sustain-stay": "129cdd9e2ccd7e73f7acfb7f94cb811deeaa5c44ffa157bf29b7d950bad02763",
+    "fan-1017-close-stay": "3772fe2d19cf5daf01af3a734b81f8fcdae7530c0856f16c3117a707ea7c47ac",
+    "fan-1017-sustain-close": "8d9e0c94fa611cb4789d758d5322c70552a34c8c72c14bc8e269449e10fab7bf",
+    "fan-1017-close-sustain": "7d8448b7a90794abd82f604add0284c5935c59cd8fe881041310921927109773",
+    "fan-1018-sustain-stay": "233130db8ab6719b39039d9ec17df7f93cd603f3d0f5a8e80f6bbcbd6130f069",
+    "fan-1018-close-stay": "1b3f771af96c93f0cc024bc3a3db5e90d7e42e3ed9d11324d5367abed67a651d",
+    "fan-1018-sustain-close": "8083a2b4202e7ed895286312ac79ca38da3800606b222d78f13780e7f2af35c2",
+    "fan-1018-close-sustain": "df28fdde5817efb12da14670330cb142526769962097312c23fdddbd32d31297",
+    "fan-1019-sustain-stay": "abaf476b915bfaaf419fb24915149085917bd738e5ee3b3e14ba15c4778e6451",
+    "fan-1019-close-stay": "1d4968c6f40817651627993ecc9f5377ca9dac132b1eaa245578869453d5fd7b",
+    "fan-1019-sustain-close": "33ef1ae1f7d0b02c646b3eabe01b8caac93f06e7d0de2360103da7abd4b71ac9",
+    "fan-1019-close-sustain": "94cdeefc152a629f88e2d06722e8e986dc52429db89321e428770def2572fc4b",
+    "fan-1020-sustain-stay": "c30951bec2332d07592bdf5d5da8bd2b99e02fec0e770bd5ab3ac8b0d0cea9b9",
+    "fan-1020-close-stay": "26a88398ce33ceea2b51c488487a4966ed9eb136307724e71e9ffd6ad8305105",
+    "fan-1020-sustain-close": "be54a8e1051ddb0d0d592c7c48d481bc72fce56245c8eb8d92562062ae9306ac",
+    "fan-1020-close-sustain": "30636ba8d239ae95e12c725ff1fbac0f58328161b6d2b916e73e8744b37e12f2",
+    "fan-1021-sustain-stay": "ca19b3959fd822c975ca4d32e864f441bc1ebe284e205b74d30edbbbc384824c",
+    "fan-1021-close-stay": "e1f034228c3679330f9f09f7664f6ef9a19e4b5211a3736e56d5c349fe88bc78",
+    "fan-1021-sustain-close": "a946675bac5989960d1b4ce50c3fe27359d1029ad1bb56890b5a260ced8d0eb5",
+    "fan-1021-close-sustain": "a12f3310a866df2280900f049a8ea3eadfe385d4526aa83dad9a179cc21a69da",
+    "fan-1022-sustain-stay": "a24a8afd2ea878efb48d6e60b3f93a0b09117531316eeb556b31e73a0fb2826e",
+    "fan-1022-close-stay": "995c7906cdd6e474d64979ab8b8da1a14a040b04f76eca4db278b0a02ac657e0",
+    "fan-1022-sustain-close": "3352c3a07794261eb8c621650c48d8fc4c92d8c47cfcd07a02542a3954092687",
+    "fan-1022-close-sustain": "07fd39b1c13f46629890156c0cc9e38e7356a07b0c08a99f25f4101b90d38917",
+    "fan-1023-sustain-stay": "56eb4128343bb3bf1bc58be54f23409d57cc9c69ae8f99670705f474a25c3de1",
+    "fan-1023-close-stay": "1ff8c2e584d45fcc115792ccb7a8a8ffb4c9cd4378ce9bb97ddd254e7c5a1180",
+    "fan-1023-sustain-close": "45d16329eccd1d0a5aa127a2d74f231d1eddd4b94caf7bbe5dfec3a2a4be316c",
+    "fan-1023-close-sustain": "8cc7f3c2d8a9445a7af3e76e3c8697b831026fa239281a1c63388aea4f27e266",
+    "fan-1024-sustain-stay": "2ad8be71e3a85068a3dcc600df1831fed8fcfbbe6b2709a2fcd77d3b8da8b2ff",
+    "fan-1024-close-stay": "23d4768deab17b61e8f54c49c4597a4d1488f10486bf97af5ee9a5b9c420af38",
+    "fan-1024-sustain-close": "3108ad7dc9cad7e39ebac015e8e619feb4b769ae1975cfe66b17574618a51932",
+    "fan-1024-close-sustain": "00716472a8917e11379b3349e0606141e28829bcd350702ae43faa6c269e8196"
+  }
+}
