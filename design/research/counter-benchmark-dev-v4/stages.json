@@ -1,0 +1,3379 @@
+{
+  "pairs": 96,
+  "arms": {
+    "aware": {
+      "selections": {
+        "crossfire": 53,
+        "bait": 12
+      },
+      "births": {
+        "selected:crossfire": 31,
+        "selected:bait": 10,
+        "incidental:bait": 2
+      },
+      "resolved": {
+        "none:no-compatible-birth": 661,
+        "none:no-match": 9,
+        "crossfire:interrupted": 21,
+        "crossfire:no-separated-releases": 6,
+        "bait:interrupted": 12,
+        "none:pressure": 2,
+        "crossfire:verified": 4,
+        "none:no-birth": 1
+      },
+      "reasons": {
+        "limit": 49,
+        "defeat": 47
+      },
+      "reseat": {
+        "no-legal-pads": 23,
+        "reseated": 23,
+        "pressure": 4
+      },
+      "assignedWithEligible": {
+        "close-sustain": 12,
+        "sustain-stay": 12,
+        "close-stay": 7,
+        "sustain-close": 6
+      },
+      "fittingStages": {
+        "bait:no-legal-fit": 82,
+        "crossfire:no-legal-fit": 266,
+        "crossfire:selected-fit": 26,
+        "crossfire:pressure": 14,
+        "bait:pressure": 5,
+        "bait:selected-fit": 12,
+        "bait:selected-other": 1
+      },
+      "roleOutcomes": {
+        "crossfire:reangle:expired": 8,
+        "crossfire:native:released": 21,
+        "crossfire:reangle:released": 14,
+        "crossfire:native:interrupted": 7,
+        "bait:feint:expired": 2,
+        "bait:native:interrupted": 10,
+        "crossfire:reangle:interrupted": 9,
+        "crossfire:native:expired": 3,
+        "bait:feint:interrupted": 9,
+        "bait:reangle:interrupted": 2,
+        "bait:feint:released": 1
+      },
+      "inputChanges": 5,
+      "stateChanges": 12,
+      "forecast": 1,
+      "stale": 22,
+      "staleInside180AtFallbackBirth": 17
+    },
+    "blind": {
+      "selections": {},
+      "births": {
+        "incidental:bait": 2
+      },
+      "resolved": {
+        "none:no-compatible-birth": 693,
+        "none:no-match": 13,
+        "none:no-birth": 1,
+        "bait:interrupted": 2
+      },
+      "reasons": {
+        "limit": 45,
+        "defeat": 51
+      },
+      "reseat": {},
+      "assignedWithEligible": {
+        "close-sustain": 12,
+        "sustain-stay": 12,
+        "close-stay": 6,
+        "sustain-close": 7
+      },
+      "fittingStages": {
+        "bait:no-legal-fit": 81,
+        "crossfire:no-legal-fit": 265,
+        "bait:pressure": 5,
+        "crossfire:no-selection": 26,
+        "bait:no-selection": 14,
+        "crossfire:pressure": 12
+      },
+      "roleOutcomes": {
+        "bait:feint:interrupted": 2,
+        "bait:reangle:interrupted": 2
+      },
+      "inputChanges": 0,
+      "stateChanges": 2,
+      "forecast": 0,
+      "stale": 0,
+      "staleInside180AtFallbackBirth": 0
+    }
+  },
+  "verified": [
+    {
+      "pair": {
+        "seed": 1015,
+        "persona": "close-sustain",
+        "ordinal": 29
+      },
+      "arm": "aware",
+      "room": 11,
+      "window": "evaluation",
+      "actual": "crossfire",
+      "expected": "crossfire",
+      "fits": true,
+      "ids": [
+        315,
+        314
+      ],
+      "releases": [
+        9644,
+        9689
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1017,
+        "persona": "sustain-stay",
+        "ordinal": 32
+      },
+      "arm": "aware",
+      "room": 10,
+      "window": "evaluation",
+      "actual": "crossfire",
+      "expected": "crossfire",
+      "fits": true,
+      "ids": [
+        242,
+        241
+      ],
+      "releases": [
+        7641,
+        7622
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "sustain-stay",
+        "ordinal": 44
+      },
+      "arm": "aware",
+      "room": 11,
+      "window": "evaluation",
+      "actual": "crossfire",
+      "expected": "crossfire",
+      "fits": true,
+      "ids": [
+        261,
+        263
+      ],
+      "releases": [
+        8228,
+        8240
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "close-sustain",
+        "ordinal": 46
+      },
+      "arm": "aware",
+      "room": 10,
+      "window": "evaluation",
+      "actual": "crossfire",
+      "expected": "crossfire",
+      "fits": true,
+      "ids": [
+        243,
+        244
+      ],
+      "releases": [
+        7954,
+        7979
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "pair": {
+        "seed": 1002,
+        "persona": "close-stay",
+        "ordinal": 2
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6061,
+      "actors": [
+        {
+          "id": 208,
+          "role": "reangle",
+          "started": 6131,
+          "abort": 6167,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 262.43322847149074,
+            "abortTick": 276.7355513557442
+          }
+        },
+        {
+          "id": 207,
+          "role": "native",
+          "started": 6122,
+          "reached": 6131,
+          "windup": 6131,
+          "release": 6178,
+          "abort": 6210,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 149.2229034287959,
+            "reachedTick": 156.2998187465226,
+            "windupTick": 156.2998187465226
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1002,
+        "persona": "close-sustain",
+        "ordinal": 2
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6685,
+      "actors": [
+        {
+          "id": 213,
+          "role": "reangle",
+          "started": 6755,
+          "reached": 6781,
+          "abort": 6817,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 218.3270150859951,
+            "reachedTick": 204.9898469913355,
+            "abortTick": 285.69865038731604
+          }
+        },
+        {
+          "id": 212,
+          "role": "native",
+          "started": 6746,
+          "reached": 6755,
+          "windup": 6755,
+          "release": 6802,
+          "abort": 6820,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 200.7414582972701,
+            "reachedTick": 200.7414582972701,
+            "windupTick": 200.7414582972701
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1002,
+        "persona": "sustain-close",
+        "ordinal": 3
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "no-separated-releases",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6035,
+      "actors": [
+        {
+          "id": 199,
+          "role": "reangle",
+          "started": 6105,
+          "reached": 6131,
+          "windup": 6131,
+          "release": 6176,
+          "abort": 6218,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 198.24209710139166,
+            "reachedTick": 155.58547578966528,
+            "windupTick": 155.58547578966528
+          }
+        },
+        {
+          "id": 198,
+          "role": "native",
+          "started": 6096,
+          "reached": 6164,
+          "windup": 6164,
+          "release": 6211,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 266.0447340955603,
+            "reachedTick": 130.53060061716388,
+            "windupTick": 130.53060061716388
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1002,
+        "persona": "sustain-stay",
+        "ordinal": 3
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6595,
+      "actors": [
+        {
+          "id": 222,
+          "role": "reangle",
+          "started": 6665,
+          "reached": 6691,
+          "abort": 6727,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 219.24929485326223,
+            "reachedTick": 205.89379166530009,
+            "abortTick": 267.01822192143
+          }
+        },
+        {
+          "id": 221,
+          "role": "native",
+          "started": 6656,
+          "reached": 6665,
+          "windup": 6665,
+          "release": 6712,
+          "abort": 6730,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 201.17642913972128,
+            "reachedTick": 201.17642913972128,
+            "windupTick": 201.17642913972128
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1003,
+        "persona": "close-stay",
+        "ordinal": 5
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6955,
+      "actors": [
+        {
+          "id": 261,
+          "role": "reangle",
+          "started": 7025,
+          "reached": 7051,
+          "abort": 7087,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 187.49967416923937,
+            "reachedTick": 239.03495929950742,
+            "abortTick": 228.06667308019672
+          }
+        },
+        {
+          "id": 260,
+          "role": "native",
+          "started": 7016,
+          "abort": 7052,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 104.78008907685147
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "close-stay",
+        "ordinal": 9
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 7122,
+      "actors": [
+        {
+          "id": 242,
+          "role": "feint",
+          "started": 7193,
+          "reached": 7205,
+          "abort": 7232,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 76.69960840275317,
+            "reachedTick": 90.99161310584324,
+            "abortTick": 106.44948277715963
+          }
+        },
+        {
+          "id": 243,
+          "role": "native",
+          "abort": 7232,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 259.943844416026
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "sustain-close",
+        "ordinal": 8
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 7203,
+      "actors": [
+        {
+          "id": 248,
+          "role": "feint",
+          "started": 7274,
+          "reached": 7286,
+          "abort": 7313,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 76.69895606249298,
+            "reachedTick": 90.99096731653027,
+            "abortTick": 106.44901632959322
+          }
+        },
+        {
+          "id": 249,
+          "role": "native",
+          "abort": 7313,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 259.94427991436595
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "sustain-stay",
+        "ordinal": 8
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6838,
+      "actors": [
+        {
+          "id": 205,
+          "role": "reangle",
+          "started": 6908,
+          "reached": 6934,
+          "abort": 6961,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 121.95877329436577,
+            "reachedTick": 180.18941315776132
+          }
+        },
+        {
+          "id": 204,
+          "role": "native",
+          "started": 6899,
+          "reached": 6908,
+          "windup": 6908,
+          "release": 6955,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 153.02258108355977,
+            "reachedTick": 160.57246255440668,
+            "windupTick": 160.57246255440668
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "close-stay",
+        "ordinal": 10
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6167,
+      "actors": [
+        {
+          "id": 195,
+          "role": "reangle",
+          "started": 6237,
+          "reached": 6263,
+          "windup": 6281,
+          "release": 6335,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 245.3738420074412,
+            "reachedTick": 213.84110243854647,
+            "windupTick": 209.22564170733546
+          }
+        },
+        {
+          "id": 194,
+          "role": "native",
+          "started": 6228,
+          "abort": 6388,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 390.54251490216717
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "close-stay",
+        "ordinal": 10
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7151,
+      "actors": [
+        {
+          "id": 261,
+          "role": "reangle",
+          "started": 7221,
+          "reached": 7247,
+          "abort": 7284,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 76.52022165171279,
+            "reachedTick": 71.78632246752146
+          }
+        },
+        {
+          "id": 260,
+          "role": "native",
+          "started": 7212,
+          "abort": 7387,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 349.40258678469337,
+            "abortTick": 274.38645545715036
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "sustain-close",
+        "ordinal": 11
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6284,
+      "actors": [
+        {
+          "id": 191,
+          "role": "reangle",
+          "started": 6354,
+          "reached": 6380,
+          "windup": 6398,
+          "release": 6452,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 245.37444251702794,
+            "reachedTick": 213.8416746819098,
+            "windupTick": 209.22621551651093
+          }
+        },
+        {
+          "id": 190,
+          "role": "native",
+          "started": 6345,
+          "abort": 6505,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 390.54162072843786
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "close-stay",
+        "ordinal": 14
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 3707,
+      "actors": [
+        {
+          "id": 126,
+          "role": "feint",
+          "started": 3839,
+          "reached": 3851,
+          "pursuit": 3863,
+          "windup": 3873,
+          "abort": 3875,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.37526499291347,
+            "reachedTick": 94.61349315136287,
+            "windupTick": 69.893941208714
+          }
+        },
+        {
+          "id": 127,
+          "role": "native",
+          "abort": 3807,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {}
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "close-stay",
+        "ordinal": 14
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "no-separated-releases",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6266,
+      "actors": [
+        {
+          "id": 203,
+          "role": "reangle",
+          "started": 6336,
+          "reached": 6358,
+          "windup": 6391,
+          "release": 6445,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 295.5363499211763,
+            "reachedTick": 252.77973599111098,
+            "windupTick": 221.72872192623385
+          }
+        },
+        {
+          "id": 202,
+          "role": "native",
+          "started": 6327,
+          "reached": 6430,
+          "windup": 6430,
+          "release": 6477,
+          "abort": 6517,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 364.91683938081377,
+            "reachedTick": 198.089718136164,
+            "windupTick": 198.089718136164
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "sustain-close",
+        "ordinal": 15
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 3705,
+      "actors": [
+        {
+          "id": 126,
+          "role": "feint",
+          "started": 3817,
+          "reached": 3829,
+          "pursuit": 3841,
+          "windup": 3851,
+          "abort": 3873,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.11646763399189,
+            "reachedTick": 88.82404039086829,
+            "windupTick": 68.82404039087018
+          }
+        },
+        {
+          "id": 127,
+          "role": "native",
+          "abort": 3807,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {}
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "sustain-close",
+        "ordinal": 15
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6424,
+      "actors": [
+        {
+          "id": 206,
+          "role": "reangle",
+          "started": 6494,
+          "abort": 6530,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 211.42223914282653,
+            "abortTick": 152.0464576780474
+          }
+        },
+        {
+          "id": 205,
+          "role": "native",
+          "started": 6485,
+          "reached": 6502,
+          "windup": 6502,
+          "release": 6549,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 262.83428095002006,
+            "reachedTick": 264.6577916110631,
+            "windupTick": 264.6577916110631
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1010,
+        "persona": "close-stay",
+        "ordinal": 18
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 5823,
+      "actors": [
+        {
+          "id": 197,
+          "role": "reangle",
+          "abort": 5884,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 202.14500188715584
+          }
+        },
+        {
+          "id": 196,
+          "role": "native",
+          "abort": 5884,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 130.37170549112395
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1010,
+        "persona": "sustain-close",
+        "ordinal": 19
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 5856,
+      "actors": [
+        {
+          "id": 197,
+          "role": "reangle",
+          "abort": 5917,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 202.1450015074386
+          }
+        },
+        {
+          "id": 196,
+          "role": "native",
+          "abort": 5917,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 130.37170572927496
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1010,
+        "persona": "sustain-stay",
+        "ordinal": 19
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7454,
+      "actors": [
+        {
+          "id": 239,
+          "role": "reangle",
+          "abort": 7575,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 445.49831113190606
+          }
+        },
+        {
+          "id": 238,
+          "role": "native",
+          "started": 7515,
+          "reached": 7561,
+          "windup": 7561,
+          "release": 7608,
+          "abort": 7656,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 254.79854411585217,
+            "reachedTick": 254.61631401369013,
+            "windupTick": 254.61631401369013
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1012,
+        "persona": "close-sustain",
+        "ordinal": 22
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "no-separated-releases",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 8179,
+      "actors": [
+        {
+          "id": 248,
+          "role": "reangle",
+          "started": 8249,
+          "reached": 8275,
+          "windup": 8275,
+          "release": 8320,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 215.48648724419664,
+            "reachedTick": 202.20682987628015,
+            "windupTick": 202.20682987628015
+          }
+        },
+        {
+          "id": 247,
+          "role": "native",
+          "started": 8240,
+          "reached": 8249,
+          "windup": 8249,
+          "release": 8296,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 228.3232276657271,
+            "reachedTick": 218.84722766572682,
+            "windupTick": 218.84722766572682
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1012,
+        "persona": "close-sustain",
+        "ordinal": 22
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 9305,
+      "actors": [
+        {
+          "id": 319,
+          "role": "reangle",
+          "started": 9375,
+          "abort": 9411,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 227.4680183797509,
+            "abortTick": 209.56767199339276
+          }
+        },
+        {
+          "id": 318,
+          "role": "native",
+          "started": 9366,
+          "reached": 9375,
+          "windup": 9375,
+          "release": 9422,
+          "abort": 9436,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 153.54907735738732,
+            "reachedTick": 180.02458708492048,
+            "windupTick": 180.02458708492048
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1014,
+        "persona": "sustain-stay",
+        "ordinal": 27
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "no-separated-releases",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7175,
+      "actors": [
+        {
+          "id": 214,
+          "role": "reangle",
+          "started": 7245,
+          "reached": 7271,
+          "windup": 7271,
+          "release": 7325,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 158.74595082965186,
+            "reachedTick": 179.6183283432125,
+            "windupTick": 179.6183283432125
+          }
+        },
+        {
+          "id": 213,
+          "role": "native",
+          "started": 7236,
+          "reached": 7402,
+          "windup": 7402,
+          "release": 7449,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 311.1117154593508,
+            "reachedTick": 275.4376310208685,
+            "windupTick": 275.4376310208685
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1015,
+        "persona": "close-sustain",
+        "ordinal": 29
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "verified",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 9494,
+      "actors": [
+        {
+          "id": 315,
+          "role": "reangle",
+          "started": 9564,
+          "reached": 9590,
+          "windup": 9590,
+          "release": 9644,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 200.47778191105246,
+            "reachedTick": 180.0711373440757,
+            "windupTick": 180.0711373440757
+          }
+        },
+        {
+          "id": 314,
+          "role": "native",
+          "started": 9555,
+          "reached": 9642,
+          "windup": 9642,
+          "release": 9689,
+          "abort": 9706,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 301.7670811824034,
+            "reachedTick": 174.7118049142559,
+            "windupTick": 174.7118049142559
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1017,
+        "persona": "sustain-close",
+        "ordinal": 32
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 3822,
+      "actors": [
+        {
+          "id": 147,
+          "role": "feint",
+          "started": 3898,
+          "reached": 3910,
+          "pursuit": 3922,
+          "windup": 3932,
+          "abort": 3938,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 76.14740576681291,
+            "reachedTick": 89.8452702303553,
+            "windupTick": 69.84527023035885
+          }
+        },
+        {
+          "id": 145,
+          "role": "native",
+          "abort": 3939,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 239.2366960636829
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1017,
+        "persona": "sustain-stay",
+        "ordinal": 32
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "verified",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7486,
+      "actors": [
+        {
+          "id": 242,
+          "role": "reangle",
+          "started": 7556,
+          "reached": 7582,
+          "windup": 7587,
+          "release": 7641,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 163.02985470896104,
+            "reachedTick": 196.2177559235374,
+            "windupTick": 209.09286504114138
+          }
+        },
+        {
+          "id": 241,
+          "role": "native",
+          "started": 7547,
+          "reached": 7575,
+          "windup": 7575,
+          "release": 7622,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 334.3532303282501,
+            "reachedTick": 276.3922945340878,
+            "windupTick": 276.3922945340878
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1019,
+        "persona": "sustain-stay",
+        "ordinal": 36
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7838,
+      "actors": [
+        {
+          "id": 261,
+          "role": "reangle",
+          "started": 7908,
+          "reached": 7934,
+          "abort": 7993,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 199.6541815940617,
+            "reachedTick": 208.71913311793892,
+            "abortTick": 250.71362490268018
+          }
+        },
+        {
+          "id": 264,
+          "role": "native",
+          "started": 7899,
+          "reached": 7908,
+          "windup": 7908,
+          "release": 7955,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 199.71308291287187,
+            "reachedTick": 199.71308291287187,
+            "windupTick": 199.71308291287187
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1020,
+        "persona": "close-sustain",
+        "ordinal": 38
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7438,
+      "actors": [
+        {
+          "id": 253,
+          "role": "reangle",
+          "started": 7508,
+          "reached": 7534,
+          "windup": 7534,
+          "release": 7579,
+          "abort": 7626,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 227.87333342925987,
+            "reachedTick": 205.43054860798202,
+            "windupTick": 205.43054860798202
+          }
+        },
+        {
+          "id": 252,
+          "role": "native",
+          "started": 7499,
+          "reached": 7508,
+          "windup": 7508,
+          "abort": 7550,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 165.35893382691552,
+            "reachedTick": 190.2589338269137,
+            "windupTick": 190.2589338269137
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1020,
+        "persona": "sustain-stay",
+        "ordinal": 39
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "no-separated-releases",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 8801,
+      "actors": [
+        {
+          "id": 294,
+          "role": "reangle",
+          "started": 8871,
+          "reached": 8897,
+          "windup": 8897,
+          "release": 8942,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 233.512539689961,
+            "reachedTick": 234.03099683024044,
+            "windupTick": 234.03099683024044
+          }
+        },
+        {
+          "id": 293,
+          "role": "native",
+          "started": 8862,
+          "reached": 8985,
+          "windup": 8985,
+          "release": 9032,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 263.6719589236033,
+            "reachedTick": 200.2183245066364,
+            "windupTick": 200.2183245066364
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1021,
+        "persona": "close-stay",
+        "ordinal": 41
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 6766,
+      "actors": [
+        {
+          "id": 234,
+          "role": "feint",
+          "started": 6898,
+          "reached": 6910,
+          "pursuit": 6922,
+          "abort": 6931,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.41918500139217,
+            "reachedTick": 89.72408408308019
+          }
+        },
+        {
+          "id": 233,
+          "role": "native",
+          "abort": 6932,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 200.74745669210338
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1021,
+        "persona": "close-sustain",
+        "ordinal": 41
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6791,
+      "actors": [
+        {
+          "id": 204,
+          "role": "reangle",
+          "started": 6861,
+          "reached": 6887,
+          "windup": 6913,
+          "release": 6967,
+          "abort": 6985,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 217.69440288414674,
+            "reachedTick": 200.39154614031347,
+            "windupTick": 154.47322439175107
+          }
+        },
+        {
+          "id": 203,
+          "role": "native",
+          "started": 6852,
+          "abort": 7027,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 356.9447309340545,
+            "abortTick": 218.66380062446373
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1021,
+        "persona": "sustain-stay",
+        "ordinal": 40
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6788,
+      "actors": [
+        {
+          "id": 208,
+          "role": "reangle",
+          "started": 6858,
+          "reached": 6884,
+          "windup": 6941,
+          "abort": 6982,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 217.6067288299096,
+            "reachedTick": 201.54860360102714,
+            "windupTick": 142.5212572417344
+          }
+        },
+        {
+          "id": 207,
+          "role": "native",
+          "started": 6849,
+          "abort": 7024,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 356.8751730407837,
+            "abortTick": 345.6670977172126
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "close-stay",
+        "ordinal": 42
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 3635,
+      "actors": [
+        {
+          "id": 126,
+          "role": "feint",
+          "started": 3855,
+          "reached": 3867,
+          "abort": 3869,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 74.89160557793628,
+            "reachedTick": 88.60140908536437
+          }
+        },
+        {
+          "id": 125,
+          "role": "native",
+          "abort": 3870,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 530.5730056224617
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "close-stay",
+        "ordinal": 42
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": false,
+      "status": "no-separated-releases",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7027,
+      "actors": [
+        {
+          "id": 240,
+          "role": "reangle",
+          "started": 7097,
+          "reached": 7123,
+          "windup": 7123,
+          "release": 7177,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 218.80517848207717,
+            "reachedTick": 191.05986602546065,
+            "windupTick": 191.05986602546065
+          }
+        },
+        {
+          "id": 239,
+          "role": "native",
+          "started": 7088,
+          "reached": 7097,
+          "windup": 7097,
+          "release": 7144,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 191.0281073995309,
+            "reachedTick": 166.12810739953443,
+            "windupTick": 166.12810739953443
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "sustain-close",
+        "ordinal": 43
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 3788,
+      "actors": [
+        {
+          "id": 129,
+          "role": "feint",
+          "started": 3974,
+          "reached": 3986,
+          "pursuit": 3998,
+          "windup": 4008,
+          "abort": 4019,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.61856845946073,
+            "reachedTick": 89.32158679684409,
+            "windupTick": 69.32158679684554
+          }
+        },
+        {
+          "id": 128,
+          "role": "native",
+          "abort": 4020,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 401.05769149577543
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "sustain-close",
+        "ordinal": 43
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7137,
+      "actors": [
+        {
+          "id": 246,
+          "role": "reangle",
+          "started": 7207,
+          "reached": 7233,
+          "abort": 7267,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 258.04441182723116,
+            "reachedTick": 362.9091015999391,
+            "abortTick": 362.83412367101795
+          }
+        },
+        {
+          "id": 245,
+          "role": "native",
+          "started": 7198,
+          "reached": 7207,
+          "windup": 7207,
+          "release": 7254,
+          "abort": 7262,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 211.01531003616375,
+            "reachedTick": 186.1153100361644,
+            "windupTick": 186.1153100361644
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "close-stay",
+        "ordinal": 45
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": false,
+      "status": "interrupted",
+      "actual": "bait",
+      "birth": 3617,
+      "actors": [
+        {
+          "id": 121,
+          "role": "feint",
+          "started": 3758,
+          "abort": 3764,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.39245095042463
+          }
+        },
+        {
+          "id": 120,
+          "role": "reangle",
+          "abort": 3765,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 183.841877905923
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "close-stay",
+        "ordinal": 45
+      },
+      "arm": "blind",
+      "room": 7,
+      "eligible": false,
+      "status": "interrupted",
+      "actual": "bait",
+      "birth": 3617,
+      "actors": [
+        {
+          "id": 121,
+          "role": "feint",
+          "started": 3758,
+          "abort": 3764,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.39245095042463
+          }
+        },
+        {
+          "id": 120,
+          "role": "reangle",
+          "abort": 3765,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 183.841877905923
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "close-sustain",
+        "ordinal": 45
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 6579,
+      "actors": [
+        {
+          "id": 208,
+          "role": "reangle",
+          "started": 6649,
+          "reached": 6675,
+          "abort": 6711,
+          "reason": "expired",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 242.5421209917427,
+            "reachedTick": 163.8823539179132,
+            "abortTick": 243.80125725338686
+          }
+        },
+        {
+          "id": 209,
+          "role": "native",
+          "started": 6640,
+          "reached": 6678,
+          "windup": 6678,
+          "release": 6725,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 199.46007767065177,
+            "reachedTick": 237.03929346325785,
+            "windupTick": 237.03929346325785
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "sustain-close",
+        "ordinal": 44
+      },
+      "arm": "blind",
+      "room": 7,
+      "eligible": false,
+      "status": "interrupted",
+      "actual": "bait",
+      "birth": 3635,
+      "actors": [
+        {
+          "id": 121,
+          "role": "feint",
+          "started": 3776,
+          "abort": 3782,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.39275502611267
+          }
+        },
+        {
+          "id": 120,
+          "role": "reangle",
+          "abort": 3783,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 183.84207003458155
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "sustain-close",
+        "ordinal": 44
+      },
+      "arm": "aware",
+      "room": 7,
+      "eligible": false,
+      "status": "interrupted",
+      "actual": "bait",
+      "birth": 3635,
+      "actors": [
+        {
+          "id": 121,
+          "role": "feint",
+          "started": 3776,
+          "abort": 3782,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.39275502611267
+          }
+        },
+        {
+          "id": 120,
+          "role": "reangle",
+          "abort": 3783,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 183.84207003458155
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "sustain-stay",
+        "ordinal": 44
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": true,
+      "status": "verified",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 8087,
+      "actors": [
+        {
+          "id": 261,
+          "role": "reangle",
+          "started": 8157,
+          "reached": 8183,
+          "windup": 8183,
+          "release": 8228,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 174.68961364539604,
+            "reachedTick": 200.70209215867092,
+            "windupTick": 200.70209215867092
+          }
+        },
+        {
+          "id": 263,
+          "role": "native",
+          "started": 8148,
+          "reached": 8193,
+          "windup": 8193,
+          "release": 8240,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 131.62468917661704,
+            "reachedTick": 218.75596244501654,
+            "windupTick": 218.75596244501654
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "close-stay",
+        "ordinal": 46
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 6806,
+      "actors": [
+        {
+          "id": 216,
+          "role": "feint",
+          "started": 6892,
+          "reached": 6904,
+          "windup": 6904,
+          "release": 6938,
+          "abort": 6939,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 75.93070434752502,
+            "reachedTick": 46.68323251081732,
+            "windupTick": 46.68323251081732
+          }
+        },
+        {
+          "id": 218,
+          "role": "native",
+          "abort": 6940,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 327.70840813774805
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "close-stay",
+        "ordinal": 46
+      },
+      "arm": "aware",
+      "room": 11,
+      "eligible": false,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7712,
+      "actors": [
+        {
+          "id": 278,
+          "role": "reangle",
+          "started": 7782,
+          "reached": 7808,
+          "windup": 7808,
+          "abort": 7812,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 187.93343317590723,
+            "reachedTick": 105.9466548764163,
+            "windupTick": 105.9466548764163
+          }
+        },
+        {
+          "id": 280,
+          "role": "native",
+          "started": 7773,
+          "reached": 7782,
+          "windup": 7782,
+          "release": 7829,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 275.37226344554983,
+            "reachedTick": 259.60521870396406,
+            "windupTick": 259.60521870396406
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "close-sustain",
+        "ordinal": 46
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "verified",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7813,
+      "actors": [
+        {
+          "id": 243,
+          "role": "reangle",
+          "started": 7883,
+          "reached": 7909,
+          "windup": 7909,
+          "release": 7954,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 193.84638487838743,
+            "reachedTick": 201.05813568506477,
+            "windupTick": 201.05813568506477
+          }
+        },
+        {
+          "id": 244,
+          "role": "native",
+          "started": 7874,
+          "reached": 7932,
+          "windup": 7932,
+          "release": 7979,
+          "stage": "recovered",
+          "ranges": {
+            "startedTick": 323.1412993540978,
+            "reachedTick": 194.4022376248542,
+            "windupTick": 194.4022376248542
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "sustain-close",
+        "ordinal": 47
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "bait",
+      "actual": "bait",
+      "birth": 6554,
+      "actors": [
+        {
+          "id": 208,
+          "role": "feint",
+          "abort": 6615,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 236.03811671984883
+          }
+        },
+        {
+          "id": 210,
+          "role": "native",
+          "abort": 6615,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "abortTick": 213.36722796382352
+          }
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "sustain-stay",
+        "ordinal": 47
+      },
+      "arm": "aware",
+      "room": 10,
+      "eligible": true,
+      "status": "interrupted",
+      "selected": "crossfire",
+      "actual": "crossfire",
+      "birth": 7829,
+      "actors": [
+        {
+          "id": 244,
+          "role": "reangle",
+          "started": 7899,
+          "abort": 7909,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 147.15000407010598,
+            "abortTick": 140.05009916317624
+          }
+        },
+        {
+          "id": 245,
+          "role": "native",
+          "started": 7890,
+          "abort": 7909,
+          "reason": "interrupted",
+          "stage": "aborted",
+          "ranges": {
+            "startedTick": 319.4795177648219,
+            "abortTick": 289.633020575179
+          }
+        }
+      ]
+    }
+  ],
+  "staleExamples": [
+    {
+      "pair": {
+        "seed": 1001,
+        "persona": "close-stay",
+        "ordinal": 1
+      },
+      "room": 11,
+      "tick": 7278,
+      "family": "crossfire",
+      "birthTick": 7344,
+      "closestOldPadAtFallbackBirth": 269.41423809006415
+    },
+    {
+      "pair": {
+        "seed": 1001,
+        "persona": "sustain-close",
+        "ordinal": 0
+      },
+      "room": 11,
+      "tick": 7325,
+      "family": "crossfire",
+      "birthTick": 7391,
+      "closestOldPadAtFallbackBirth": 269.40980534519844
+    },
+    {
+      "pair": {
+        "seed": 1003,
+        "persona": "close-sustain",
+        "ordinal": 5
+      },
+      "room": 10,
+      "tick": 6480,
+      "family": "crossfire",
+      "birthTick": 6546,
+      "closestOldPadAtFallbackBirth": 123.85839961324346
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "close-stay",
+        "ordinal": 9
+      },
+      "room": 10,
+      "tick": 6264,
+      "family": "crossfire",
+      "birthTick": 6330,
+      "closestOldPadAtFallbackBirth": 149.51025598235415
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "sustain-close",
+        "ordinal": 8
+      },
+      "room": 10,
+      "tick": 6345,
+      "family": "crossfire",
+      "birthTick": 6411,
+      "closestOldPadAtFallbackBirth": 149.15932888920523
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "close-sustain",
+        "ordinal": 10
+      },
+      "room": 10,
+      "tick": 6699,
+      "family": "crossfire",
+      "birthTick": 6765,
+      "closestOldPadAtFallbackBirth": 298.1530722214444
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "sustain-stay",
+        "ordinal": 11
+      },
+      "room": 10,
+      "tick": 7257,
+      "family": "crossfire",
+      "birthTick": 7323,
+      "closestOldPadAtFallbackBirth": 297.2428804752738
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "close-stay",
+        "ordinal": 14
+      },
+      "room": 11,
+      "tick": 7113,
+      "family": "crossfire",
+      "birthTick": 7179,
+      "closestOldPadAtFallbackBirth": 123.58369526116662
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "sustain-close",
+        "ordinal": 15
+      },
+      "room": 11,
+      "tick": 7346,
+      "family": "crossfire",
+      "birthTick": 7412,
+      "closestOldPadAtFallbackBirth": 122.09309893317729
+    },
+    {
+      "pair": {
+        "seed": 1010,
+        "persona": "close-sustain",
+        "ordinal": 18
+      },
+      "room": 10,
+      "tick": 6971,
+      "family": "crossfire",
+      "birthTick": 7037,
+      "closestOldPadAtFallbackBirth": 161.50641740938124
+    },
+    {
+      "pair": {
+        "seed": 1012,
+        "persona": "close-stay",
+        "ordinal": 22
+      },
+      "room": 10,
+      "tick": 6463,
+      "family": "crossfire",
+      "birthTick": 6529,
+      "closestOldPadAtFallbackBirth": 262.21344499286323
+    },
+    {
+      "pair": {
+        "seed": 1013,
+        "persona": "close-stay",
+        "ordinal": 25
+      },
+      "room": 11,
+      "tick": 6988,
+      "family": "crossfire",
+      "birthTick": 7054,
+      "closestOldPadAtFallbackBirth": 88.3686461405331
+    },
+    {
+      "pair": {
+        "seed": 1014,
+        "persona": "close-sustain",
+        "ordinal": 26
+      },
+      "room": 10,
+      "tick": 6880,
+      "family": "crossfire",
+      "birthTick": 6946,
+      "closestOldPadAtFallbackBirth": 164.72726020608775
+    },
+    {
+      "pair": {
+        "seed": 1019,
+        "persona": "close-stay",
+        "ordinal": 37
+      },
+      "room": 10,
+      "tick": 5977,
+      "family": "crossfire",
+      "birthTick": 6043,
+      "closestOldPadAtFallbackBirth": 113.9737236286741
+    },
+    {
+      "pair": {
+        "seed": 1019,
+        "persona": "sustain-close",
+        "ordinal": 36
+      },
+      "room": 10,
+      "tick": 6076,
+      "family": "crossfire",
+      "birthTick": 6142,
+      "closestOldPadAtFallbackBirth": 113.97368066980738
+    },
+    {
+      "pair": {
+        "seed": 1021,
+        "persona": "close-stay",
+        "ordinal": 41
+      },
+      "room": 10,
+      "tick": 5964,
+      "family": "crossfire",
+      "birthTick": 6030,
+      "closestOldPadAtFallbackBirth": 94.31493599132583
+    },
+    {
+      "pair": {
+        "seed": 1021,
+        "persona": "sustain-close",
+        "ordinal": 40
+      },
+      "room": 10,
+      "tick": 5970,
+      "family": "crossfire",
+      "birthTick": 6036,
+      "closestOldPadAtFallbackBirth": 85.69798916932909
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "close-sustain",
+        "ordinal": 42
+      },
+      "room": 11,
+      "tick": 7414,
+      "family": "crossfire",
+      "birthTick": 7480,
+      "closestOldPadAtFallbackBirth": 173.17453470085397
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "sustain-stay",
+        "ordinal": 43
+      },
+      "room": 11,
+      "tick": 8059,
+      "family": "crossfire",
+      "birthTick": 8125,
+      "closestOldPadAtFallbackBirth": 168.6696881049806
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "close-stay",
+        "ordinal": 45
+      },
+      "room": 10,
+      "tick": 5917,
+      "family": "crossfire",
+      "birthTick": 5983,
+      "closestOldPadAtFallbackBirth": 112.67582413969198
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "close-sustain",
+        "ordinal": 45
+      },
+      "room": 11,
+      "tick": 7328,
+      "family": "crossfire",
+      "birthTick": 7394,
+      "closestOldPadAtFallbackBirth": 69.49110625202324
+    },
+    {
+      "pair": {
+        "seed": 1023,
+        "persona": "sustain-close",
+        "ordinal": 44
+      },
+      "room": 10,
+      "tick": 5935,
+      "family": "crossfire",
+      "birthTick": 6001,
+      "closestOldPadAtFallbackBirth": 112.67582295921704
+    }
+  ],
+  "replacements": [
+    {
+      "pair": {
+        "seed": 1002,
+        "persona": "close-stay",
+        "ordinal": 2
+      },
+      "births": [
+        207,
+        208
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6061,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 680,
+          "y": -5618
+        },
+        {
+          "x": 500,
+          "y": -5746
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 680,
+          "y": -5442
+        },
+        {
+          "x": 500,
+          "y": -5746
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1002,
+        "persona": "sustain-close",
+        "ordinal": 3
+      },
+      "births": [
+        198,
+        199
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6035,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 680,
+          "y": -5618
+        },
+        {
+          "x": 500,
+          "y": -5746
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 680,
+          "y": -5746
+        },
+        {
+          "x": 500,
+          "y": -5746
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1003,
+        "persona": "close-stay",
+        "ordinal": 5
+      },
+      "births": [
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 6955,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 300,
+          "y": -6530
+        },
+        {
+          "x": 500,
+          "y": -6530
+        },
+        {
+          "x": 300,
+          "y": -6466
+        },
+        {
+          "x": 120,
+          "y": -6530
+        },
+        {
+          "x": 680,
+          "y": -6530
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 300,
+          "y": -6466
+        },
+        {
+          "x": 300,
+          "y": -6530
+        },
+        {
+          "x": 120,
+          "y": -6530
+        },
+        {
+          "x": 300,
+          "y": -6402
+        },
+        {
+          "x": 300,
+          "y": -6226
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "close-stay",
+        "ordinal": 9
+      },
+      "births": [
+        242,
+        243,
+        244,
+        245
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 7122,
+      "family": "bait",
+      "original": [
+        {
+          "x": 120,
+          "y": -6354
+        },
+        {
+          "x": 500,
+          "y": -6418
+        },
+        {
+          "x": 120,
+          "y": -6418
+        },
+        {
+          "x": 680,
+          "y": -6418
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 500,
+          "y": -6418
+        },
+        {
+          "x": 300,
+          "y": -6114
+        },
+        {
+          "x": 680,
+          "y": -6290
+        },
+        {
+          "x": 680,
+          "y": -6354
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1005,
+        "persona": "sustain-close",
+        "ordinal": 8
+      },
+      "births": [
+        248,
+        249,
+        250,
+        251
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 7203,
+      "family": "bait",
+      "original": [
+        {
+          "x": 120,
+          "y": -6354
+        },
+        {
+          "x": 500,
+          "y": -6418
+        },
+        {
+          "x": 120,
+          "y": -6418
+        },
+        {
+          "x": 680,
+          "y": -6418
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 500,
+          "y": -6418
+        },
+        {
+          "x": 300,
+          "y": -6114
+        },
+        {
+          "x": 680,
+          "y": -6290
+        },
+        {
+          "x": 680,
+          "y": -6354
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "close-stay",
+        "ordinal": 10
+      },
+      "births": [
+        194,
+        195
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6167,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 120,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6306
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6242
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "close-stay",
+        "ordinal": 10
+      },
+      "births": [
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 7151,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 120,
+          "y": -7202
+        },
+        {
+          "x": 500,
+          "y": -7202
+        },
+        {
+          "x": 120,
+          "y": -7138
+        },
+        {
+          "x": 300,
+          "y": -7202
+        },
+        {
+          "x": 680,
+          "y": -7202
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -7138
+        },
+        {
+          "x": 120,
+          "y": -7202
+        },
+        {
+          "x": 120,
+          "y": -7074
+        },
+        {
+          "x": 500,
+          "y": -7202
+        },
+        {
+          "x": 680,
+          "y": -7138
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1006,
+        "persona": "sustain-close",
+        "ordinal": 11
+      },
+      "births": [
+        190,
+        191
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6284,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 120,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6306
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6242
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "close-stay",
+        "ordinal": 14
+      },
+      "births": [
+        202,
+        203
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6266,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 120,
+          "y": -5442
+        },
+        {
+          "x": 120,
+          "y": -5746
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 300,
+          "y": -5746
+        },
+        {
+          "x": 120,
+          "y": -5618
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "sustain-close",
+        "ordinal": 15
+      },
+      "births": [
+        126,
+        127
+      ],
+      "room": 7,
+      "wave": 1,
+      "tick": 3705,
+      "family": "bait",
+      "original": [
+        {
+          "x": 500,
+          "y": -4226
+        },
+        {
+          "x": 300,
+          "y": -4162
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 500,
+          "y": -4226
+        },
+        {
+          "x": 300,
+          "y": -4226
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1008,
+        "persona": "sustain-close",
+        "ordinal": 15
+      },
+      "births": [
+        205,
+        206
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6424,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 500,
+          "y": -5442
+        },
+        {
+          "x": 120,
+          "y": -5746
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -5682
+        },
+        {
+          "x": 500,
+          "y": -5442
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1010,
+        "persona": "close-stay",
+        "ordinal": 18
+      },
+      "births": [
+        196,
+        197
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 5823,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 680,
+          "y": -5682
+        },
+        {
+          "x": 500,
+          "y": -5746
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 300,
+          "y": -5442
+        },
+        {
+          "x": 500,
+          "y": -5682
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1010,
+        "persona": "sustain-close",
+        "ordinal": 19
+      },
+      "births": [
+        196,
+        197
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 5856,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 680,
+          "y": -5682
+        },
+        {
+          "x": 500,
+          "y": -5746
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 300,
+          "y": -5442
+        },
+        {
+          "x": 500,
+          "y": -5682
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1014,
+        "persona": "sustain-stay",
+        "ordinal": 27
+      },
+      "births": [
+        213,
+        214
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 7175,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 300,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6402
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 500,
+          "y": -6002
+        },
+        {
+          "x": 120,
+          "y": -6002
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1017,
+        "persona": "sustain-close",
+        "ordinal": 32
+      },
+      "births": [
+        145,
+        146,
+        147
+      ],
+      "room": 7,
+      "wave": 1,
+      "tick": 3822,
+      "family": "bait",
+      "original": [
+        {
+          "x": 500,
+          "y": -4338
+        },
+        {
+          "x": 120,
+          "y": -4402
+        },
+        {
+          "x": 300,
+          "y": -4338
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -4338
+        },
+        {
+          "x": 120,
+          "y": -4402
+        },
+        {
+          "x": 300,
+          "y": -4402
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1019,
+        "persona": "sustain-stay",
+        "ordinal": 36
+      },
+      "births": [
+        261,
+        262,
+        263,
+        264
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 7838,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 120,
+          "y": -6642
+        },
+        {
+          "x": 300,
+          "y": -6642
+        },
+        {
+          "x": 500,
+          "y": -6642
+        },
+        {
+          "x": 300,
+          "y": -6514
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -6514
+        },
+        {
+          "x": 120,
+          "y": -6642
+        },
+        {
+          "x": 120,
+          "y": -6578
+        },
+        {
+          "x": 300,
+          "y": -6338
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1020,
+        "persona": "sustain-stay",
+        "ordinal": 39
+      },
+      "births": [
+        292,
+        293,
+        294,
+        295
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 8801,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 300,
+          "y": -6306
+        },
+        {
+          "x": 500,
+          "y": -5778
+        },
+        {
+          "x": 120,
+          "y": -5778
+        },
+        {
+          "x": 120,
+          "y": -6306
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 500,
+          "y": -5778
+        },
+        {
+          "x": 300,
+          "y": -6178
+        },
+        {
+          "x": 300,
+          "y": -5778
+        },
+        {
+          "x": 120,
+          "y": -5778
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "close-stay",
+        "ordinal": 42
+      },
+      "births": [
+        125,
+        126,
+        127
+      ],
+      "room": 7,
+      "wave": 1,
+      "tick": 3635,
+      "family": "bait",
+      "original": [
+        {
+          "x": 500,
+          "y": -3762
+        },
+        {
+          "x": 120,
+          "y": -3762
+        },
+        {
+          "x": 120,
+          "y": -4290
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -3762
+        },
+        {
+          "x": 500,
+          "y": -3762
+        },
+        {
+          "x": 500,
+          "y": -4226
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "close-stay",
+        "ordinal": 42
+      },
+      "births": [
+        239,
+        240,
+        241
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 7027,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 680,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6002
+        },
+        {
+          "x": 120,
+          "y": -6530
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 300,
+          "y": -6402
+        },
+        {
+          "x": 500,
+          "y": -6402
+        },
+        {
+          "x": 680,
+          "y": -6466
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1022,
+        "persona": "sustain-close",
+        "ordinal": 43
+      },
+      "births": [
+        128,
+        129,
+        130
+      ],
+      "room": 7,
+      "wave": 1,
+      "tick": 3788,
+      "family": "bait",
+      "original": [
+        {
+          "x": 500,
+          "y": -3762
+        },
+        {
+          "x": 120,
+          "y": -3762
+        },
+        {
+          "x": 120,
+          "y": -4290
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 120,
+          "y": -3762
+        },
+        {
+          "x": 500,
+          "y": -3762
+        },
+        {
+          "x": 500,
+          "y": -4226
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "close-stay",
+        "ordinal": 46
+      },
+      "births": [
+        216,
+        217,
+        218
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6806,
+      "family": "bait",
+      "original": [
+        {
+          "x": 500,
+          "y": -6306
+        },
+        {
+          "x": 120,
+          "y": -6306
+        },
+        {
+          "x": 680,
+          "y": -6306
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 680,
+          "y": -6178
+        },
+        {
+          "x": 680,
+          "y": -6002
+        },
+        {
+          "x": 300,
+          "y": -6306
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "close-stay",
+        "ordinal": 46
+      },
+      "births": [
+        278,
+        279,
+        280,
+        281
+      ],
+      "room": 11,
+      "wave": 1,
+      "tick": 7712,
+      "family": "crossfire",
+      "original": [
+        {
+          "x": 500,
+          "y": -6802
+        },
+        {
+          "x": 120,
+          "y": -6866
+        },
+        {
+          "x": 300,
+          "y": -6738
+        },
+        {
+          "x": 300,
+          "y": -6866
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 300,
+          "y": -6562
+        },
+        {
+          "x": 120,
+          "y": -6562
+        },
+        {
+          "x": 680,
+          "y": -6562
+        },
+        {
+          "x": 120,
+          "y": -6866
+        }
+      ]
+    },
+    {
+      "pair": {
+        "seed": 1024,
+        "persona": "sustain-close",
+        "ordinal": 47
+      },
+      "births": [
+        208,
+        209,
+        210
+      ],
+      "room": 10,
+      "wave": 1,
+      "tick": 6554,
+      "family": "bait",
+      "original": [
+        {
+          "x": 500,
+          "y": -6306
+        },
+        {
+          "x": 120,
+          "y": -6306
+        },
+        {
+          "x": 680,
+          "y": -6306
+        }
+      ],
+      "outcome": "reseated",
+      "replacement": [
+        {
+          "x": 680,
+          "y": -6002
+        },
+        {
+          "x": 680,
+          "y": -6306
+        },
+        {
+          "x": 300,
+          "y": -6242
+        }
+      ]
+    }
+  ],
+  "rewardMismatches": [],
+  "reseatViolations": []
+}
