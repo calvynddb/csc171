@@ -1,14 +1,24 @@
+import { simpleRelicScale } from './simpleRelics.ts';
 import { APPROACH, approachAllowed, ENTRY, EXIT, HEIGHT, makeRng, planStretch } from './planner.ts';
 import type { Approach, Point, Rect, PlanRequest, Planner, RoomPlan, Spawn, StretchPlan } from './planner.ts';
+import { sampleAttackEvidence } from './attackEvidence.ts';
 import { AFFIXES, ENEMIES, ITEMS, PERKS, WEAPONS, isHunter } from './content.ts';
 import type { Affix, Build, Item, Kind, Perk, Reward, Tactic, Weapon } from './content.ts';
+import type { LineForgeState } from './forgeLine.ts';
+import type { ForgeFormId, ForgeTuneId } from './relicCatalog.ts';
 import type { Rush } from './rush.ts';
 import type { Boss } from './bosses.ts';
 import type { BossSnapshot, Decision } from './champion.ts';
 import { spawnBoss, updateBoss } from './bosses.ts';
-import type { DamageSource, GameEvent, Projectile, Zone } from './combat.ts';
-import { advanceProjectiles, emit, inZone, tickZones } from './combat.ts';
-import { ENEMY_AI } from './enemies.ts';
+import type { DamageSource, GameEvent, HookDisc, Projectile, Zone } from './combat.ts';
+import { forgeStride } from './forgeEffects.ts';
+import type { ForgeEncounter } from './forgeEffects.ts';
+import { forgeDodge } from './forgePath.ts';
+import { aimAtRelicDecoy, onPlayerRelicDodge, stepPlayerRelics } from './playerRelics.ts';
+import { stepWeaponRelics } from './weaponRelics.ts';
+import { advanceProjectiles, damageEnemy, emit, inZone, payRelicDamageDebt, tickZones } from './combat.ts';
+import { ENEMY_AI, planTeammateCover } from './enemies.ts';
+import type { TeammateCover } from './enemies.ts';
 import { ITEM_USE, onDodgeEnd, WEAPON_FIRE } from './arsenal.ts';
 import type { Profile, LiveStats } from './profile.ts';
 import type { Carry } from './meta.ts';
@@ -31,16 +41,37 @@ export const SHRINE_POINTS = [{x:260,y:224},{x:400,y:224},{x:540,y:224}];
 export const CHAMBER_WALLS:Rect[] = [{x:250,y:158,w:44,h:66},{x:506,y:158,w:44,h:66}];
 export const LANDMARK_WALLS:Rect[] = [{x:0,y:0,w:90,h:HEIGHT},{x:710,y:0,w:90,h:HEIGHT}];
 export type RoomId = 'landing'|'combat'|'shrine'|'boss';
-export interface Input { moveX?:number; moveY?:number; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean; /** Live strip: choose card 0 or 1 of a weapon-mod offer. */ pick?:0|1 }
+export interface Input { moveX?:number; moveY?:number; sprint?:boolean; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean; /** Zero-based card index in a weapon-mod offer. */ pick?:number; forgeForm?:ForgeFormId; forgeTune?:ForgeTuneId; forgePicks?:readonly [string,string]; forgeLeave?:true }
+export interface Input { pairedRewardPicks?:readonly string[]; pairedRewardContinue?:true }
+export interface ReinforcementMove {
+  reserveCoordinationV6?:true; reserveCoordinationV8?:true; prepositionStart?:number; prepositionTick?:number;
+  reacquire?:true; pursuitTick?:number; nativeRole?:true; recoveryStart?:number; recoveryFirstId?:number; recoveryHit?:{tick:number;shotId:number};
+  squad?:'reangle'|'feint'|'native'; waitForId?:number; targetX?:number; targetY?:number; reachedTick?:number; readyTick?:number;
+  kind:'baitClose'|'flankFar'|'shiftAngle'; stage:'pending'|'move'|'windup'|'released'|'recovered'|'aborted'; since:number;
+  startedTick?:number; windupTick?:number; releaseTick?:number; recoverTick?:number; abortTick?:number;
+  reason?:'expired'|'blocked'|'interrupted'; x?:number; y?:number;
+  fallbackEnabled?:true; fallback?:'alternate-lane'|'standing-tell'; fallbackTick?:number; retryUsed?:true;
+  failedX?:number; failedY?:number;
+}
 export interface Enemy extends Point { id:number; kind:Kind; affix:Affix|null; hp:number; maxHp:number;
   phase:'reveal'|'idle'|'telegraph'|'active'|'recover'|'submerged'; timer:number; angle:number; aimX:number; aimY:number;
   hit:boolean; vx:number; vy:number; hitFlash:number; stun:number; slow:number; marked:number; scratch:number; born:number; homeChunk?:number;
   /** R7 reserves x/y as the landing pad while presentation draws the side-water hop. */
   entry?:{side:'left'|'right';tick:number};
+  reinforcementMove?:ReinforcementMove;
+  sluiceTender?:import('./sluiceTender.ts').SluiceTenderState;
+  chainFerry?:import('./chainFerry.ts').ChainFerryState;
+  wickkeeper?:import('./wickkeeper.ts').WickkeeperState;
+  siltMason?:import('./siltMason.ts').SiltMasonState;
+  specialistWait?:{actorId:number;since:number}; specialistFallback?:true;
+  reinforcementScreen?:{nativeRole?:true;blockShotId?:number;afterBlockId?:number;endBlockId?:number;partnerHit?:{tick:number;shotId:number};allyId:number;since:number;engagedTick?:number;leftTick?:number;plantEnabled?:true;blockTick?:number;plantAngle?:number;releaseTick?:number;interruptionTick?:number};
   /** Live strip only: speed-up memory, see rush.ts. */
   rush?:Rush;
   /** Live strip attack tracking, charged volleys and delayed follow-ups. */
   lock?:number; charge?:number; castAt?:number; volley?:{left:number;timer:number}; landings?:Point[];
+  /** Tactical live strip: planned preference, committed action and deterministic turn waiting. */
+  forgeSnareUntil?:number; forgeContacts?:number;
+  intent?:'close'|'sustain'|'strafe'|'static'; action?:'shove'|'charge'|'aimed'|'spread'|'mend'; pressureWait?:number; mendReadyAt?:number; warningDuration?:number;
   /** Planned movement. Absent means chase. `flankSign` and `engaged` are set lazily by enemies.ts. */
   approach?:Approach; flankSign?:1|-1; engaged?:boolean;
   hunter?:{cooldown:number;windup:number;opening:number;shots:number;shotTimer:number;aimX:number;aimY:number;pauseOpened:boolean} }
@@ -48,9 +79,14 @@ export interface Player extends Point { hp:number; maxHp:number; build:Build|nul
   dodgeCooldown:number; dodgeTime:number; invulnerable:number; dodgeX:number; dodgeY:number; angle:number; vx:number; vy:number; still:number; shots:number; hitFlash:number;
   /** Set only once the matching new perk is owned, so older state hashes are unchanged. */
   backwashUntil?:number; lastShot?:number; tideSpent?:boolean; curseUntil?:number; /** Live strip reed spin-up, 0..1. */ spin?:number; dodgeAt?:number;
+  attackReleaseTick?:number;
   hunterMemory?:{fireAgo:number;pause:number;fired:boolean;lastDodge?:{x:number;y:number;dx:number;dy:number}} }
 export interface Effect extends Point { kind:'bell'|'wake'|'hit'|'block'|'death'; life:number; maxLife:number; radius:number }
-export interface Game { seed:number; runId:number; revision:number; depth:number; slot:0|1|2; room:RoomId;
+export interface RosterRoom {
+  menderBeat:boolean; planned:boolean; staged:boolean; admitted:number[];
+  swarmChildren:number; deniedPacks:number; unsafeTurns:Partial<Record<Kind,number>>;
+}
+export interface Game { rosterRooms?:Record<number,RosterRoom>; teammateCover?:TeammateCover; seed:number; runId:number; revision:number; depth:number; slot:0|1|2; room:RoomId;
   status:'playing'|'dead'; paused:boolean; time:number; tick:number; roomTime:number; player:Player; walls:Rect[];
   enemies:Enemy[]; projectiles:Projectile[]; zones:Zone[]; effects:Effect[]; events:GameEvent[]; boss:Boss|null;
   stretch:StretchPlan|null; plan:RoomPlan|null; waveIndex:number; shrineUsed:boolean; doorOpen:boolean; message:string;
@@ -58,6 +94,14 @@ export interface Game { seed:number; runId:number; revision:number; depth:number
   counterNote:string; rooms:RoomLog[]; combatRng:()=>number; decorationRng:()=>number; planner:Planner;
   /** Strip only; absent in room games. `parked` is the strip's dormant list, for encounter caps. */
   arena?:ArenaGeometry; parked?:Enemy[]; /** Live strip only: attackers cast faster after misses. */ rushOn?:boolean; /** Live strip only: rebalanced weapons, mods and new perks. */ liveKit?:true;
+  /** Absent in room games, experiments and older recordings. */ tacticalKit?:true;
+  /** Weapon and coordination overhaul, scoped to current live strip. */ renewedKit?:true;
+  choreographedKit?:true;
+  adaptiveBossKit?:true;
+  coordinatedKit?:true;
+  /** Free-play single physical Hook Disk; not an entry in the ordinary projectile pool. */
+  hookDiskKit?:true; hookDisc?:HookDisc; lineForge?:LineForgeState;
+  /** Free-play attack commitment and close-pressure boss response. */ combatPacingKit?:true; keeperNavigation?:true; keeperToll?:true; keeperAreas?:true; keeperEscape?:true; keeperPace?:true; keeperReposition?:true; keeperPolicy?:true; warningCleanup?:true; relicKit?:true; simpleKit?:true; forgeEncounter?:ForgeEncounter;
   cheats:{invulnerable?:boolean}; carry?:Carry; inputLatch:Record<'interact'|'pause'|'dodge'|'item'|'fire',boolean>; nextId:number; roomState:RoomState;
   /** Champion experiment hooks. */
   bossPolicy?:'script'|'mcts'; onBossDecision?:(snapshot:BossSnapshot,decision:Decision)=>void }
@@ -116,6 +160,7 @@ export function equipWeapon(game:Game, weapon:Weapon): void {
     game.profile = {...structuredClone(carried),rooms:game.carry.death?.death?.weapon===weapon ? carried.rooms : Math.min(2,carried.rooms)};
   }
   game.player.shotCooldown = 0;
+  delete game.player.attackReleaseTick;
   game.player.charge = 0;
   game.doorOpen = true;
   game.revision++;
@@ -136,6 +181,7 @@ export function spawnEnemy(game:Game, spawn:Spawn, position:Point=spawn, homeChu
     game.player.hunterMemory ??= {fireAgo:Infinity,pause:0,fired:false};
   }
   if (homeChunk !== undefined) enemy.homeChunk = homeChunk;
+  if (game.tacticalKit && spawn.intent) enemy.intent = spawn.intent;
   if (spawn.approach && spawn.approach !== 'chase' && approachAllowed(spawn.kind,spawn.approach)) {
     enemy.approach = spawn.approach;
     // An ambusher waits submerged (untargetable) until enemies.ts wakes it.
@@ -292,9 +338,11 @@ function finishCombat(game:Game): void {
 }
 
 /** Profile, heal, skill and budget update shared by cleared rooms and strip distance windows. */
-export function foldOutcome(game:Game, plan:RoomPlan, observed:number, predictedBase?:number,liveStrip=false,stripDepth=game.depth): void {
+export function foldOutcome(game:Game, plan:RoomPlan, observed:number, predictedBase?:number,liveStrip=false,stripDepth=game.depth,keepBaselineFit=false): void {
   game.profile = foldRoom(game.profile,game.live,game.entryHp);
   heal(game,6+4*(game.carry?.upgrades.mending ?? 0));
+  // Extra dominance waves are a distinct intervention, not a baseline-fit sample.
+  if(keepBaselineFit)return;
   // skill < 1: the player loses less than predicted, so rooms grow. It settles where observed matches predicted.
   // The first room outweighs the neutral prior, so it moves skill and budget harder.
   const first = game.profile.rooms === 1, gain = first ? 0.7 : 0.35;
@@ -338,7 +386,9 @@ function useExit(game:Game): void {
 }
 
 /** Input latching through dead-enemy filtering, shared with the strip. False when no tick advanced. */
-export function stepActors(game:Game, input:Input={}): boolean {
+export const PLAYER_WALK_SPEED=166, PLAYER_SPRINT_SPEED=215;
+
+export function stepActors(game:Game, input:Input={}, allowSprint=false): boolean {
   game.events = [];
   const pressed = (key:keyof Game['inputLatch']) => !!input[key] && !game.inputLatch[key];
   const pause = pressed('pause'), interact = pressed('interact'), dodge = pressed('dodge'), item = pressed('item');
@@ -362,32 +412,41 @@ export function stepActors(game:Game, input:Input={}): boolean {
     player.dodgeTime = 0.18;
     game.roomState.nettedDodge = netted;
     player.dodgeCooldown = DODGE_COOLDOWN*(player.build?.perks.undertow ? 0.65 : 1)*(1-0.08*(game.carry?.upgrades.stride ?? 0))*(game.liveKit && player.build?.perks.barnaclePlate ? 1.2 : 1);
+    player.dodgeCooldown *= simpleRelicScale(game,'quickStep')*forgeDodge(player.build);
     player.dodgeX = movement.x || movement.y ? movement.x : Math.cos(player.angle);
     player.dodgeY = movement.x || movement.y ? movement.y : Math.sin(player.angle);
     if (game.liveKit) player.dodgeAt = game.tick;
     if (player.hunterMemory) player.hunterMemory.lastDodge={x:player.x,y:player.y,dx:player.dodgeX,dy:player.dodgeY};
+    if(game.relicKit) onPlayerRelicDodge(game,before);
   }
   if (player.dodgeTime > 0) {
-    const dodgeScale = game.roomState.nettedDodge ? 0.5 : 1;
+    const dodgeScale = (game.roomState.nettedDodge ? 0.5 : 1)*simpleRelicScale(game,'longStep');
     move(player,player.dodgeX*510*DT*dodgeScale,player.dodgeY*510*DT*dodgeScale,PLAYER_RADIUS,game.walls,game.arena);
     player.dodgeTime = Math.max(0,player.dodgeTime-DT);
     if (player.dodgeTime === 0) onDodgeEnd(game);
-  } else move(player,movement.x*166*DT*(1-slow),movement.y*166*DT*(1-slow),PLAYER_RADIUS,game.walls,game.arena);
+  } else {
+    const speed=(allowSprint && input.sprint ? PLAYER_SPRINT_SPEED : PLAYER_WALK_SPEED)*simpleRelicScale(game,'lightBoots')*forgeStride(game);
+    move(player,movement.x*speed*DT*(1-slow),movement.y*speed*DT*(1-slow),PLAYER_RADIUS,game.walls,game.arena);
+  }
+  if(game.relicKit) stepPlayerRelics(game,before,allowSprint&&!!input.sprint,(damage,source)=>payRelicDamageDebt(game,damage,source));
   player.vx = (player.x-before.x)/DT; player.vy = (player.y-before.y)/DT;
   player.still = distance(player,before) < 0.01 ? player.still+DT : 0;
+  if(game.relicKit) stepWeaponRelics(game,allowSprint&&!!input.sprint&&player.dodgeTime<=0,(target,amount)=>damageEnemy(game,target,amount,null));
   if (interact) interaction(game);
   if (item && player.build?.item && player.itemCooldown <= 0 && ITEM_USE[player.build.item](game)) {
     player.itemCooldown = ITEMS[player.build.item].cooldown;
     emit(game,{type:'item',x:player.x,y:player.y,tag:player.build.item});
   }
+  sampleAttackEvidence(game,!!input.fire,released);
   const shotsBefore=player.shots;
-  if (player.build) WEAPON_FIRE[player.build.weapon](game,!!input.fire,released);
+  if (player.build) WEAPON_FIRE[player.build.weapon](game,!!input.fire,released,input);
   if (player.hunterMemory) {
     player.hunterMemory.fireAgo=player.shots>shotsBefore ? 0 : player.hunterMemory.fireAgo+DT;
     if (player.shots>shotsBefore) player.hunterMemory.fired=true;
     player.hunterMemory.pause=input.fire ? 0 : player.hunterMemory.pause+DT;
   }
   tickZones(game);
+  if(game.teammateCover)planTeammateCover(game);
   for (const enemy of game.enemies) {
     const old = {x:enemy.x,y:enemy.y};
     enemy.hitFlash = Math.max(0,enemy.hitFlash-DT);
@@ -395,7 +454,9 @@ export function stepActors(game:Game, input:Input={}): boolean {
       advanceEntry(enemy);
       continue;
     }
+    const oldPhase=enemy.phase;
     ENEMY_AI[enemy.kind].update(game,enemy);
+    if(game.relicKit) aimAtRelicDecoy(game,enemy,oldPhase);
     enemy.vx = (enemy.x-old.x)/DT; enemy.vy = (enemy.y-old.y)/DT;
   }
   for (const enemy of game.parked ?? []) advanceEntry(enemy);
