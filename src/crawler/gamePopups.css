@@ -1,0 +1,163 @@
+/* Sluice-Gate popup family, art/UI directed and framed by Claude Sonnet.
+   Hades' clear decision hierarchy and Enter the Gungeon's hard-edged framing are references, not assets. */
+.game-popup-layer.btb-popup-veil,.mod-pick{
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;overflow:auto;
+  padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  background:#041019d9;
+}
+.btb-popup-veil[hidden]{display:none}
+.game-popup-layer .btb-popup,.mod-deck{
+  --btb-popup-stone:#1b2930;--btb-popup-paper:#eef0df;--btb-popup-brass:#efbd70;--btb-popup-glint:#9cdaca;
+  box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0;
+  width:min(650px,100%);max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+  padding:clamp(12px,3vw,24px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#967745 #121d25;
+  border:14px solid #ab8349;border-image:url('./vfx/popupFrame.svg') 8 stretch;
+  outline:none;background:repeating-linear-gradient(0deg,transparent 0 39px,#101c2355 39px 44px,#52736d22 44px 45px,transparent 45px 49px),var(--btb-popup-stone);
+  background-clip:padding-box;
+  color:var(--btb-popup-paper);text-align:left;font:400 18px/1.4 var(--btb-ui,'Courier New',monospace);
+  box-shadow:0 12px 0 #021019ad;
+}
+.btb-popup > *{flex:none;margin-block:0}
+.btb-popup.relic-dialog{width:min(920px,100%)}
+.btb-popup[data-popup="merchant"]{--btb-popup-glint:#edd08a}
+.btb-popup[data-popup="forge"]{--btb-popup-glint:#f1ae72}
+.btb-popup[data-popup="result"]{--btb-popup-glint:#eeb58c}
+.btb-popup[data-popup="study"]{width:min(620px,100%)}
+.btb-popup[data-popup="study"] > a{color:var(--btb-popup-glint)}
+.btb-popup[data-popup="study"] > label{display:flex;align-items:center;gap:10px;min-height:36px}
+.btb-popup[data-popup="study"] > label input{flex:none;width:20px;height:20px}
+.btb-popup .survey-question{min-width:0}
+.btb-popup .survey-ratings button{min-width:0;flex:0 1 54px;padding-inline:4px;font-size:20px}
+.btb-popup .survey-ratings button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #09141d}
+.btb-popup-kicker,.btb-popup .relic-kicker{color:var(--btb-popup-glint);font:700 16px/1.15 var(--btb-ui,'Courier New',monospace);letter-spacing:.10em;text-transform:uppercase}
+.btb-popup .btb-popup-title,.btb-popup.dialog h2,.mod-deck .mod-heading h2{
+  margin:0;padding:0;color:#fbe1a4;font:700 clamp(32px,5.5vw,56px)/.96 var(--btb-ui,Georgia,serif);
+  letter-spacing:.015em;text-shadow:3px 3px #76542f,5px 5px #09141d;overflow-wrap:break-word;
+}
+.btb-popup.dialog h2{padding:0 0 .14em}
+.btb-popup p,.btb-popup.dialog p{color:#d2e1d7;font-size:18px;line-height:1.4}
+.btb-popup .menu-note{font-size:16px;color:#c0d4c9}
+.btb-popup :is(button,a,summary,input,select):focus-visible{outline:3px solid #a9e6d5;outline-offset:3px;z-index:1}
+.btb-popup button:not(:disabled):active{transform:none}
+.btb-popup :is(button,.primary,.text-button){touch-action:manipulation;min-height:46px;font-size:18px}
+.btb-popup :is(.primary,.relic-confirm,.relic-continue){font-size:20px}
+.btb-popup > button{align-self:start}
+.btb-popup > .primary{width:min(23rem,100%);min-height:54px;text-align:left;padding-inline:14px}
+.btb-popup > .text-button{min-height:44px}
+.btb-popup-inset,.btb-popup details,.btb-popup .relic-column{
+  width:100%;min-width:0;padding:12px;background:#111d25;border:3px solid;border-color:#102026 #41595b #41595b #102026;box-shadow:inset 0 2px #0b151c;
+}
+.btb-popup details:has(summary:focus-visible){z-index:2}
+.btb-popup details summary{padding:4px;color:#f0d39d;min-height:32px;font-size:19px}
+.btb-popup details[open] summary{margin-bottom:9px;border-bottom:1px solid #3f5757}
+.btb-popup .field-kit small,.btb-popup .run-report small{font-size:16px}
+.btb-popup .play-preferences{display:grid;gap:12px;width:100%;margin:4px 0 0;font-size:18px}
+.btb-popup .play-preferences fieldset,.btb-popup .audio-settings{width:100%;box-sizing:border-box;border:2px solid #557776;background:#14252e;padding:9px 12px}
+.btb-popup .play-preferences legend,.btb-popup .audio-settings legend{font-size:19px;color:#eacf9b}
+.btb-popup .play-preferences label,.btb-popup .audio-settings label{min-height:36px;font-size:18px;color:#e8efdf}
+.btb-popup .play-preferences input[type=checkbox]{inline-size:20px;block-size:20px}
+.btb-popup .play-preferences p{font-size:16px}
+.btb-popup .play-preferences fieldset>label:not(.play-shake){min-height:44px}
+.btb-popup .play-preferences .play-credits{text-align:left}
+.btb-popup .shop-heading{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#f1ce8a}
+.btb-popup .shop-heading p{padding:6px 10px;background:#28352e;border:2px solid #8a7754;color:#f7d590;font-size:22px;white-space:nowrap}
+.btb-popup .descent-shop{display:grid;gap:10px}
+.btb-popup .descent-shop button{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;min-height:68px;border:2px solid #5d7873;background:#233b42;text-align:left}
+.btb-popup .descent-shop button[aria-disabled="true"]{background:#1b2c33;color:#a9c0bc}
+.btb-shop-product{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:10px}
+.btb-shop-product strong,.btb-popup .descent-shop button .btb-shop-price strong{font-size:22px;color:#f6d893}
+.btb-popup .descent-shop button small{margin:0;color:#d4e1d7;font-size:16px;line-height:1.12}
+.btb-popup .descent-shop button .btb-shop-price{display:grid;gap:4px;min-width:84px}
+.btb-popup .shop-receipt{font-size:18px;color:#f4d59c;min-height:1.4em}
+.btb-popup .shop-purchase-fx{right:20%}
+.btb-popup .relic-header,.btb-popup .relic-path-head{margin:0}
+.btb-popup .relic-hint,.btb-popup .relic-path-hint{margin:0;color:#d4e8df;font-size:18px}
+.btb-popup .relic-path-visit,.btb-popup .relic-path-kicker,.btb-popup .relic-path-status,.btb-popup .relic-path-count,
+.btb-popup .relic-column-title,.btb-popup .relic-column-lock,.btb-popup .relic-loadout small{font-size:16px;letter-spacing:.02em}
+.btb-popup .relic-path-node{min-height:44px;font-size:17px;align-items:center}
+.btb-popup .relic-path-node b{font-size:16px}
+.btb-popup .relic-path-option,.btb-popup .relic-choice{border-width:2px;padding:10px;gap:9px;min-height:82px}
+.btb-popup .relic-path-option strong,.btb-popup .relic-name{font-size:22px}
+.btb-popup .relic-path-description,.btb-popup .relic-description{font-size:17px;line-height:1.25}
+.btb-popup .relic-path-key,.btb-popup .relic-path-option-path,.btb-popup .relic-path-install,.btb-popup .relic-selected,.btb-popup .relic-category{font-size:16px;letter-spacing:0}
+.btb-popup .relic-path-actions,.btb-popup .relic-actions{padding-top:8px;border-top:2px solid #3f5757;margin-top:0}
+.btb-popup .relic-path-actions .relic-confirm{min-height:48px}
+.mod-deck .mod-heading{margin:0;padding:0 0 12px}
+.mod-deck .mod-heading>span,.mod-deck footer,.mod-deck .mod-card footer{font-size:16px}
+.mod-deck .mod-card h3{font-size:22px}
+.mod-deck .mod-card p,.mod-pick .mod-deck footer{font-size:17px}
+.mod-pick .mod-deck{width:min(940px,100%)}
+.offer-card,.pick-toast{
+  color:#eef0df;background:#15252df4;border:7px solid #a78450;border-image:url('./vfx/popupFrame.svg') 8 stretch;
+  padding:8px 12px;font:400 16px/1.22 var(--btb-ui,'Courier New',monospace);text-align:left;
+}
+.offer-card h3,.pick-toast h3,.offer-card .relic-shrine-offer strong{color:#f8da99;font-size:22px;line-height:1}
+.offer-card .relic-shrine-offer small,.offer-card small,.pick-toast p,.offer-card p{color:#d2e4d9;font-size:16px;line-height:1.2}
+.offer-card .relic-shrine-offer{grid-template-columns:36px minmax(0,1fr);padding:0;background:none;border:0}
+.btb-popup .relic-shrine-offer small{font-size:16px}
+.btb-popup .relic-shrine-offer strong{font-size:20px;color:#f3d99e}
+@media(max-width:640px){
+  .game-popup-layer.btb-popup-veil,.mod-pick{place-items:end center}
+  .game-popup-layer .btb-popup,.mod-deck{padding:11px;border-width:11px;gap:11px;max-height:calc(100dvh - 24px)}
+  .btb-popup .btb-popup-title,.btb-popup.dialog h2,.mod-deck .mod-heading h2{font-size:clamp(29px,8vw,44px)}
+  .btb-popup .relic-path-options{grid-template-columns:1fr}
+  .btb-popup .relic-path-option,.btb-popup .relic-choice{min-height:72px}
+  .btb-popup .relic-path-option strong,.btb-popup .relic-name{font-size:20px}
+  .btb-popup .relic-path-actions,.btb-popup .relic-actions{
+    position:sticky;bottom:-11px;padding:7px 10px;margin:0 -11px -11px;background:#182a32;z-index:1;border-top:2px solid #82774e;
+  }
+  .btb-popup .relic-path-actions button,.btb-popup .relic-actions button{font-size:16px;padding-inline:8px}
+  .btb-popup .relic-path-count{font-size:16px;white-space:nowrap}
+  .btb-popup .relic-path-node,.btb-popup .relic-path-node b{font-size:16px}
+  .btb-popup .audio-settings,.btb-popup .play-preferences fieldset{padding:8px}
+  .btb-popup .audio-settings label{grid-template-columns:minmax(5.25em,auto) minmax(3em,1fr) 2.75em}
+  .btb-shop-product{grid-template-columns:38px minmax(0,1fr);gap:6px}
+  .btb-shop-product .relic-badge-canvas{width:36px;height:36px}
+  .btb-popup .descent-shop button{gap:6px;padding:8px}
+}
+@media(max-height:480px){
+  .game-popup-layer.btb-popup-veil,.mod-pick{place-items:center}
+  .game-popup-layer .btb-popup,.mod-deck{max-height:calc(100dvh - 18px);gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.btb-popup *,.offer-card,.pick-toast{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.game-popup-layer .btb-popup,.mod-deck,.offer-card,.pick-toast{border-image:none}.btb-popup :focus-visible{outline-color:Highlight}}
+
+
+/* Castings and stamped plates turn the veil into an object, not a generic box. */
+.game-popup-layer .btb-popup,.mod-deck { border-width:20px;border-image-slice:8;border-image-repeat:repeat;min-width:0; }
+.btb-popup,.mod-deck { --btb-popup-stamp:0%; }
+.btb-popup[data-popup="forge"] { --btb-popup-stamp:25%; }
+.btb-popup[data-popup="merchant"] { --btb-popup-stamp:50%; }
+.btb-popup[data-popup="result"] { --btb-popup-stamp:75%; }
+.mod-deck,.btb-popup[data-popup="study"] { --btb-popup-stamp:100%; }
+.btb-popup :is(.btb-popup-title,h2),.mod-deck .mod-heading h2{
+  --btb-popup-stamp-size:48px;
+  position:relative;display:flex;align-items:center;gap:12px;min-width:0;
+}
+.btb-popup :is(.btb-popup-title,h2)::before,.mod-deck .mod-heading h2::before {
+  content:"";flex:none;width:var(--btb-popup-stamp-size);height:var(--btb-popup-stamp-size);
+  image-rendering:pixelated;background-image:url('./vfx/popupStamps.svg');
+  background-repeat:no-repeat;background-size:500% 100%;
+  background-position:var(--btb-popup-stamp) 0;
+}
+.btb-popup .relic-path-head > div:first-child{min-width:0}
+.btb-popup .shop-heading h2{flex:0 1 auto}
+@media(max-width:640px){
+  .game-popup-layer .btb-popup,.mod-deck{border-width:12px}
+  .btb-popup :is(.btb-popup-title,h2),.mod-deck .mod-heading h2{--btb-popup-stamp-size:32px;gap:7px}
+  .btb-popup .relic-path-actions,.btb-popup .relic-actions{flex-wrap:wrap;margin-inline:0;padding-inline:0;justify-content:flex-start}
+}
+@media(max-width:360px){
+  .btb-popup .relic-path-head,.btb-popup .relic-path-strip{flex-wrap:wrap}
+  .game-popup-layer .relic-path-dialog{gap:8px;padding:9px 10px}
+  .btb-popup .relic-path-head h2{font-size:26px;line-height:1.05}
+  .btb-popup .relic-path-node{min-height:30px;min-width:0;gap:0}
+  .btb-popup .relic-path-node>span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .btb-popup .relic-path-visit{padding-block:3px}
+  .btb-popup .relic-path-actions{padding-block:4px}
+  .btb-popup .descent-shop button .btb-shop-price{min-width:60px}
+}
+@media(forced-colors:active){
+  .btb-popup :is(.btb-popup-title,h2)::before,.mod-deck .mod-heading h2::before{display:none}
+}
+
