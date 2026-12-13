@@ -1,0 +1,874 @@
+{
+  "scope": "Automated DEV Chrome only. No participant. Both surveys skipped.",
+  "origin": "http://localhost:3000",
+  "pair": "DEV-01-0",
+  "runs": [
+    {
+      "arm": 1,
+      "stops": [
+        {
+          "tick": 1285,
+          "text": "STUDY SESSION\nShrine reward\n\nDrowning Bell\n\nContinue"
+        },
+        {
+          "tick": 2890,
+          "text": "STUDY SESSION\nWeapon Forge\n\nTempered Edge + Braced Grip\n\nContinue"
+        },
+        {
+          "tick": 4665,
+          "text": "STUDY SESSION\nShrine reward\n\nLantern Heart\n\nContinue"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 11,
+          "clears": 0,
+          "x": 400,
+          "y": 386,
+          "hp": 100,
+          "shots": 0,
+          "item": null,
+          "events": {}
+        },
+        {
+          "tick": 462,
+          "clears": 0,
+          "x": 336,
+          "y": -39,
+          "hp": 86,
+          "shots": 10,
+          "item": null,
+          "events": {
+            "shot": 10,
+            "telegraph": 5,
+            "hit": 5,
+            "playerHit": 1,
+            "death": 3,
+            "wave": 1,
+            "block": 2
+          }
+        },
+        {
+          "tick": 915,
+          "clears": 1,
+          "x": 368,
+          "y": -716,
+          "hp": 92,
+          "shots": 19,
+          "item": null,
+          "events": {
+            "shot": 19,
+            "telegraph": 7,
+            "hit": 10,
+            "playerHit": 1,
+            "death": 5,
+            "wave": 3,
+            "block": 4
+          }
+        },
+        {
+          "tick": 1368,
+          "clears": 2,
+          "x": 419,
+          "y": -1158,
+          "hp": 95,
+          "shots": 27,
+          "item": "drowningBell",
+          "events": {
+            "shot": 27,
+            "telegraph": 12,
+            "hit": 15,
+            "playerHit": 3,
+            "death": 8,
+            "wave": 3,
+            "block": 4
+          }
+        },
+        {
+          "tick": 1818,
+          "clears": 2,
+          "x": 369,
+          "y": -1974,
+          "hp": 81,
+          "shots": 34,
+          "item": "drowningBell",
+          "events": {
+            "shot": 34,
+            "telegraph": 17,
+            "hit": 19,
+            "playerHit": 4,
+            "death": 10,
+            "wave": 5,
+            "block": 4,
+            "item": 1
+          }
+        },
+        {
+          "tick": 2270,
+          "clears": 3,
+          "x": 415,
+          "y": -2645,
+          "hp": 75,
+          "shots": 42,
+          "item": "drowningBell",
+          "events": {
+            "shot": 45,
+            "telegraph": 19,
+            "hit": 23,
+            "playerHit": 5,
+            "death": 12,
+            "wave": 6,
+            "block": 4,
+            "item": 1
+          }
+        },
+        {
+          "tick": 2724,
+          "clears": 3,
+          "x": 622,
+          "y": -2850,
+          "hp": 59,
+          "shots": 51,
+          "item": "drowningBell",
+          "events": {
+            "shot": 56,
+            "telegraph": 28,
+            "hit": 32,
+            "playerHit": 6,
+            "death": 18,
+            "wave": 7,
+            "block": 4,
+            "item": 2
+          }
+        },
+        {
+          "tick": 3174,
+          "clears": 4,
+          "x": 307,
+          "y": -3657,
+          "hp": 65,
+          "shots": 59,
+          "item": "drowningBell",
+          "events": {
+            "shot": 64,
+            "telegraph": 29,
+            "hit": 34,
+            "playerHit": 6,
+            "death": 19,
+            "wave": 8,
+            "block": 4,
+            "item": 2
+          }
+        },
+        {
+          "tick": 3626,
+          "clears": 4,
+          "x": 519,
+          "y": -3894,
+          "hp": 21,
+          "shots": 68,
+          "item": "drowningBell",
+          "events": {
+            "shot": 79,
+            "telegraph": 32,
+            "hit": 40,
+            "playerHit": 9,
+            "death": 22,
+            "wave": 9,
+            "block": 4,
+            "item": 3
+          }
+        },
+        {
+          "tick": 4079,
+          "clears": 5,
+          "x": 271,
+          "y": -4437,
+          "hp": 1,
+          "shots": 77,
+          "item": "drowningBell",
+          "events": {
+            "shot": 91,
+            "telegraph": 36,
+            "hit": 45,
+            "playerHit": 11,
+            "death": 24,
+            "wave": 10,
+            "block": 6,
+            "item": 3
+          }
+        },
+        {
+          "tick": 4529,
+          "clears": 5,
+          "x": 647,
+          "y": -4453,
+          "hp": 1,
+          "shots": 87,
+          "item": "drowningBell",
+          "events": {
+            "shot": 107,
+            "telegraph": 41,
+            "hit": 51,
+            "playerHit": 11,
+            "death": 26,
+            "wave": 11,
+            "block": 7,
+            "item": 4
+          }
+        },
+        {
+          "tick": 4979,
+          "clears": 6,
+          "x": 389,
+          "y": -5299,
+          "hp": 38.25,
+          "shots": 94,
+          "item": "drowningBell",
+          "events": {
+            "shot": 117,
+            "telegraph": 43,
+            "hit": 57,
+            "playerHit": 11,
+            "death": 28,
+            "wave": 11,
+            "block": 7,
+            "item": 4,
+            "decision": 1
+          }
+        }
+      ],
+      "qPresses": 5,
+      "sprintSamples": 294,
+      "maxStride": 215.0000000000091,
+      "reason": "defeat",
+      "ticks": 5284,
+      "clears": 6
+    },
+    {
+      "arm": 2,
+      "stops": [
+        {
+          "tick": 1230,
+          "text": "STUDY SESSION\nShrine reward\n\nDrowning Bell\n\nChoice matched from run 1.\n\nContinue"
+        },
+        {
+          "tick": 2678,
+          "text": "STUDY SESSION\nWeapon Forge\n\nTempered Edge + Braced Grip\n\nChoice matched from run 1.\n\nContinue"
+        },
+        {
+          "tick": 4115,
+          "text": "STUDY SESSION\nShrine reward\n\nLantern Heart\n\nChoice matched from run 1.\n\nContinue"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 14,
+          "clears": 0,
+          "x": 400,
+          "y": 386,
+          "hp": 100,
+          "shots": 0,
+          "item": null,
+          "events": {}
+        },
+        {
+          "tick": 464,
+          "clears": 0,
+          "x": 296,
+          "y": -48,
+          "hp": 86,
+          "shots": 10,
+          "item": null,
+          "events": {
+            "shot": 10,
+            "telegraph": 5,
+            "hit": 7,
+            "death": 3,
+            "playerHit": 1,
+            "wave": 1,
+            "block": 1
+          }
+        },
+        {
+          "tick": 914,
+          "clears": 1,
+          "x": 292,
+          "y": -803,
+          "hp": 92,
+          "shots": 19,
+          "item": null,
+          "events": {
+            "shot": 19,
+            "telegraph": 7,
+            "hit": 12,
+            "death": 5,
+            "playerHit": 1,
+            "wave": 3,
+            "block": 2
+          }
+        },
+        {
+          "tick": 1364,
+          "clears": 2,
+          "x": 419,
+          "y": -1338,
+          "hp": 100,
+          "shots": 25,
+          "item": "drowningBell",
+          "events": {
+            "shot": 25,
+            "telegraph": 12,
+            "hit": 17,
+            "death": 8,
+            "playerHit": 2,
+            "wave": 3,
+            "block": 2
+          }
+        },
+        {
+          "tick": 1817,
+          "clears": 2,
+          "x": 348,
+          "y": -2108,
+          "hp": 86,
+          "shots": 33,
+          "item": "drowningBell",
+          "events": {
+            "shot": 34,
+            "telegraph": 16,
+            "hit": 23,
+            "death": 11,
+            "playerHit": 3,
+            "wave": 5,
+            "block": 2,
+            "item": 1
+          }
+        },
+        {
+          "tick": 2269,
+          "clears": 3,
+          "x": 307,
+          "y": -2706,
+          "hp": 78,
+          "shots": 43,
+          "item": "drowningBell",
+          "events": {
+            "shot": 50,
+            "telegraph": 21,
+            "hit": 32,
+            "death": 15,
+            "playerHit": 4,
+            "wave": 7,
+            "block": 2,
+            "item": 1,
+            "armorHit": 1
+          }
+        },
+        {
+          "tick": 2723,
+          "clears": 4,
+          "x": 378,
+          "y": -3151,
+          "hp": 72,
+          "shots": 50,
+          "item": "drowningBell",
+          "events": {
+            "shot": 60,
+            "telegraph": 25,
+            "hit": 37,
+            "death": 18,
+            "playerHit": 5,
+            "wave": 7,
+            "block": 2,
+            "item": 2,
+            "armorHit": 1
+          }
+        },
+        {
+          "tick": 3174,
+          "clears": 4,
+          "x": 132,
+          "y": -3830,
+          "hp": 58,
+          "shots": 59,
+          "item": "drowningBell",
+          "events": {
+            "shot": 69,
+            "telegraph": 28,
+            "hit": 43,
+            "death": 21,
+            "playerHit": 6,
+            "wave": 9,
+            "block": 2,
+            "item": 2,
+            "armorHit": 1
+          }
+        },
+        {
+          "tick": 3627,
+          "clears": 5,
+          "x": 289,
+          "y": -4240,
+          "hp": 56,
+          "shots": 68,
+          "item": "drowningBell",
+          "events": {
+            "shot": 78,
+            "telegraph": 38,
+            "hit": 49,
+            "death": 26,
+            "playerHit": 7,
+            "wave": 10,
+            "block": 2,
+            "item": 3,
+            "armorHit": 1
+          }
+        },
+        {
+          "tick": 4079,
+          "clears": 6,
+          "x": 321,
+          "y": -4488,
+          "hp": 24,
+          "shots": 78,
+          "item": "drowningBell",
+          "events": {
+            "shot": 91,
+            "telegraph": 47,
+            "hit": 58,
+            "death": 30,
+            "playerHit": 10,
+            "wave": 11,
+            "block": 3,
+            "item": 3,
+            "armorHit": 1
+          }
+        },
+        {
+          "tick": 4531,
+          "clears": 6,
+          "x": 387,
+          "y": -5291,
+          "hp": 35.25,
+          "shots": 85,
+          "item": "drowningBell",
+          "events": {
+            "shot": 98,
+            "telegraph": 49,
+            "hit": 65,
+            "death": 30,
+            "playerHit": 11,
+            "wave": 11,
+            "block": 3,
+            "item": 4,
+            "armorHit": 1,
+            "decision": 2
+          }
+        },
+        {
+          "tick": 4981,
+          "clears": 6,
+          "x": 455,
+          "y": -5347,
+          "hp": 4.25,
+          "shots": 96,
+          "item": "drowningBell",
+          "events": {
+            "shot": 109,
+            "telegraph": 51,
+            "hit": 76,
+            "death": 30,
+            "playerHit": 13,
+            "wave": 11,
+            "block": 3,
+            "item": 4,
+            "armorHit": 1,
+            "decision": 4,
+            "bossBrace": 1,
+            "bossRepulse": 1
+          }
+        }
+      ],
+      "qPresses": 4,
+      "sprintSamples": 265,
+      "maxStride": 215.0000000000091,
+      "reason": "defeat",
+      "ticks": 5040,
+      "clears": 6
+    }
+  ],
+  "ledgers": [
+    {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "echoMark",
+            "wakeStep",
+            "drowningBell"
+          ],
+          "picks": [
+            "drowningBell"
+          ],
+          "status": "chosen",
+          "openedTick": 1285,
+          "before": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": null,
+            "perks": {},
+            "forgeRank": 0
+          },
+          "appliedTick": 1285,
+          "after": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          },
+          "continuedTick": 1285
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [
+            "stock-0-0",
+            "stock-0-1"
+          ],
+          "status": "chosen",
+          "openedTick": 2890,
+          "before": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          },
+          "appliedTick": 2890,
+          "after": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          },
+          "continuedTick": 2890
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "heart",
+            "bellToll",
+            "barnaclePlate"
+          ],
+          "picks": [
+            "heart"
+          ],
+          "status": "chosen",
+          "openedTick": 4665,
+          "before": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          },
+          "appliedTick": 4665,
+          "after": {
+            "weapon": "echo",
+            "maxHp": 125,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          },
+          "continuedTick": 4665
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": null,
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 696,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": null,
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1420,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2133,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 3025,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 3837,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          }
+        }
+      ],
+      "notReached": []
+    },
+    {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "echoMark",
+            "wakeStep",
+            "drowningBell"
+          ],
+          "picks": [
+            "drowningBell"
+          ],
+          "status": "matched",
+          "openedTick": 1230,
+          "before": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": null,
+            "perks": {},
+            "forgeRank": 0
+          },
+          "appliedTick": 1230,
+          "after": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          },
+          "continuedTick": 1230
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [
+            "stock-0-0",
+            "stock-0-1"
+          ],
+          "status": "matched",
+          "openedTick": 2678,
+          "before": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          },
+          "appliedTick": 2678,
+          "after": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          },
+          "continuedTick": 2678
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "heart",
+            "bellToll",
+            "barnaclePlate"
+          ],
+          "picks": [
+            "heart"
+          ],
+          "status": "matched",
+          "openedTick": 4115,
+          "before": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          },
+          "appliedTick": 4115,
+          "after": {
+            "weapon": "echo",
+            "maxHp": 125,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          },
+          "continuedTick": 4115
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": null,
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 611,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": null,
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1366,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2013,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 2813,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 3314,
+          "build": {
+            "weapon": "echo",
+            "maxHp": 100,
+            "item": "drowningBell",
+            "perks": {},
+            "forgeRank": 1,
+            "forgeVotes": [
+              2,
+              0
+            ]
+          }
+        }
+      ],
+      "notReached": []
+    }
+  ],
+  "archiveCount": 1,
+  "partialReload": true,
+  "legacyUnchanged": true,
+  "downloadMatches": true,
+  "errors": []
+}

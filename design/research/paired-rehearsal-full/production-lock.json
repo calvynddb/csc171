@@ -1,0 +1,34 @@
+{
+  "scope": "Production, empty schedule, localhost only. No participant.",
+  "locked": true,
+  "publicMatched": 142,
+  "images": [
+    [
+      "title-scene",
+      800,
+      448
+    ],
+    [
+      "player-echo",
+      1056,
+      4928
+    ],
+    [
+      "warden",
+      1152,
+      10752
+    ],
+    [
+      "mudskipper",
+      864,
+      8064
+    ]
+  ],
+  "errors": [],
+  "bundle": {
+    "assets/index-DoMMMAD1.css": "6a8375a1b81131a100afd1908aeefbe9f5d47acea29f7754392ca8c8e69e120d",
+    "assets/index-NQYcD5L4.js": "2a5d9034334dbaaf1714275b6481f98fde2378379b3e813c85735d5e8affc3fa",
+    "assets/planning.worker-GHVqPtSy.js": "fb6c44fc3c8742370ac8c17dbc6c1da6902b4cca33e634cfbc96c12944a556b8",
+    "index.html": "46be650cf45cc2ccf4633db82f30e06a6a629f64bc8b2238f6e2d64ec44af05f"
+  }
+}
