@@ -1,0 +1,7097 @@
+{
+  "config": {
+    "jobs": [
+      {
+        "id": "61001-echo-close-stay",
+        "seed": 61001,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61001-echo-sustain-stay",
+        "seed": 61001,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61001-fan-close-stay",
+        "seed": 61001,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61001-fan-sustain-stay",
+        "seed": 61001,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61001-reed-close-stay",
+        "seed": 61001,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61001-reed-sustain-stay",
+        "seed": 61001,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61002-echo-close-stay",
+        "seed": 61002,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61002-echo-sustain-stay",
+        "seed": 61002,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61002-fan-close-stay",
+        "seed": 61002,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61002-fan-sustain-stay",
+        "seed": 61002,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61002-reed-close-stay",
+        "seed": 61002,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61002-reed-sustain-stay",
+        "seed": 61002,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61003-echo-close-stay",
+        "seed": 61003,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61003-echo-sustain-stay",
+        "seed": 61003,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61003-fan-close-stay",
+        "seed": 61003,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61003-fan-sustain-stay",
+        "seed": 61003,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61003-reed-close-stay",
+        "seed": 61003,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61003-reed-sustain-stay",
+        "seed": 61003,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61004-echo-close-stay",
+        "seed": 61004,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61004-echo-sustain-stay",
+        "seed": 61004,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61004-fan-close-stay",
+        "seed": 61004,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61004-fan-sustain-stay",
+        "seed": 61004,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61004-reed-close-stay",
+        "seed": 61004,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61004-reed-sustain-stay",
+        "seed": 61004,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61005-echo-close-stay",
+        "seed": 61005,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61005-echo-sustain-stay",
+        "seed": 61005,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61005-fan-close-stay",
+        "seed": 61005,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61005-fan-sustain-stay",
+        "seed": 61005,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61005-reed-close-stay",
+        "seed": 61005,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61005-reed-sustain-stay",
+        "seed": 61005,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61006-echo-close-stay",
+        "seed": 61006,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61006-echo-sustain-stay",
+        "seed": 61006,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61006-fan-close-stay",
+        "seed": 61006,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61006-fan-sustain-stay",
+        "seed": 61006,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61006-reed-close-stay",
+        "seed": 61006,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61006-reed-sustain-stay",
+        "seed": 61006,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61007-echo-close-stay",
+        "seed": 61007,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61007-echo-sustain-stay",
+        "seed": 61007,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61007-fan-close-stay",
+        "seed": 61007,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61007-fan-sustain-stay",
+        "seed": 61007,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61007-reed-close-stay",
+        "seed": 61007,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61007-reed-sustain-stay",
+        "seed": 61007,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61008-echo-close-stay",
+        "seed": 61008,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61008-echo-sustain-stay",
+        "seed": 61008,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61008-fan-close-stay",
+        "seed": 61008,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61008-fan-sustain-stay",
+        "seed": 61008,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61008-reed-close-stay",
+        "seed": 61008,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61008-reed-sustain-stay",
+        "seed": 61008,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61009-echo-close-stay",
+        "seed": 61009,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61009-echo-sustain-stay",
+        "seed": 61009,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61009-fan-close-stay",
+        "seed": 61009,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61009-fan-sustain-stay",
+        "seed": 61009,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61009-reed-close-stay",
+        "seed": 61009,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61009-reed-sustain-stay",
+        "seed": 61009,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61010-echo-close-stay",
+        "seed": 61010,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61010-echo-sustain-stay",
+        "seed": 61010,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61010-fan-close-stay",
+        "seed": 61010,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61010-fan-sustain-stay",
+        "seed": 61010,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61010-reed-close-stay",
+        "seed": 61010,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61010-reed-sustain-stay",
+        "seed": 61010,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61011-echo-close-stay",
+        "seed": 61011,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61011-echo-sustain-stay",
+        "seed": 61011,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61011-fan-close-stay",
+        "seed": 61011,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61011-fan-sustain-stay",
+        "seed": 61011,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61011-reed-close-stay",
+        "seed": 61011,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61011-reed-sustain-stay",
+        "seed": 61011,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61012-echo-close-stay",
+        "seed": 61012,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61012-echo-sustain-stay",
+        "seed": 61012,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61012-fan-close-stay",
+        "seed": 61012,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61012-fan-sustain-stay",
+        "seed": 61012,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61012-reed-close-stay",
+        "seed": 61012,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61012-reed-sustain-stay",
+        "seed": 61012,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61013-echo-close-stay",
+        "seed": 61013,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61013-echo-sustain-stay",
+        "seed": 61013,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61013-fan-close-stay",
+        "seed": 61013,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61013-fan-sustain-stay",
+        "seed": 61013,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61013-reed-close-stay",
+        "seed": 61013,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61013-reed-sustain-stay",
+        "seed": 61013,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61014-echo-close-stay",
+        "seed": 61014,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61014-echo-sustain-stay",
+        "seed": 61014,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61014-fan-close-stay",
+        "seed": 61014,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61014-fan-sustain-stay",
+        "seed": 61014,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61014-reed-close-stay",
+        "seed": 61014,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61014-reed-sustain-stay",
+        "seed": 61014,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61015-echo-close-stay",
+        "seed": 61015,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61015-echo-sustain-stay",
+        "seed": 61015,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61015-fan-close-stay",
+        "seed": 61015,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61015-fan-sustain-stay",
+        "seed": 61015,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61015-reed-close-stay",
+        "seed": 61015,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61015-reed-sustain-stay",
+        "seed": 61015,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61016-echo-close-stay",
+        "seed": 61016,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61016-echo-sustain-stay",
+        "seed": 61016,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61016-fan-close-stay",
+        "seed": 61016,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61016-fan-sustain-stay",
+        "seed": 61016,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61016-reed-close-stay",
+        "seed": 61016,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61016-reed-sustain-stay",
+        "seed": 61016,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61017-echo-close-stay",
+        "seed": 61017,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61017-echo-sustain-stay",
+        "seed": 61017,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61017-fan-close-stay",
+        "seed": 61017,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61017-fan-sustain-stay",
+        "seed": 61017,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61017-reed-close-stay",
+        "seed": 61017,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61017-reed-sustain-stay",
+        "seed": 61017,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61018-echo-close-stay",
+        "seed": 61018,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61018-echo-sustain-stay",
+        "seed": 61018,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61018-fan-close-stay",
+        "seed": 61018,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61018-fan-sustain-stay",
+        "seed": 61018,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61018-reed-close-stay",
+        "seed": 61018,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61018-reed-sustain-stay",
+        "seed": 61018,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61019-echo-close-stay",
+        "seed": 61019,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61019-echo-sustain-stay",
+        "seed": 61019,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61019-fan-close-stay",
+        "seed": 61019,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61019-fan-sustain-stay",
+        "seed": 61019,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61019-reed-close-stay",
+        "seed": 61019,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61019-reed-sustain-stay",
+        "seed": 61019,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61020-echo-close-stay",
+        "seed": 61020,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61020-echo-sustain-stay",
+        "seed": 61020,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61020-fan-close-stay",
+        "seed": 61020,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61020-fan-sustain-stay",
+        "seed": 61020,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61020-reed-close-stay",
+        "seed": 61020,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61020-reed-sustain-stay",
+        "seed": 61020,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61021-echo-close-stay",
+        "seed": 61021,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61021-echo-sustain-stay",
+        "seed": 61021,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61021-fan-close-stay",
+        "seed": 61021,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61021-fan-sustain-stay",
+        "seed": 61021,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61021-reed-close-stay",
+        "seed": 61021,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61021-reed-sustain-stay",
+        "seed": 61021,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61022-echo-close-stay",
+        "seed": 61022,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61022-echo-sustain-stay",
+        "seed": 61022,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61022-fan-close-stay",
+        "seed": 61022,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61022-fan-sustain-stay",
+        "seed": 61022,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61022-reed-close-stay",
+        "seed": 61022,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61022-reed-sustain-stay",
+        "seed": 61022,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61023-echo-close-stay",
+        "seed": 61023,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61023-echo-sustain-stay",
+        "seed": 61023,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61023-fan-close-stay",
+        "seed": 61023,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61023-fan-sustain-stay",
+        "seed": 61023,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61023-reed-close-stay",
+        "seed": 61023,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61023-reed-sustain-stay",
+        "seed": 61023,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61024-echo-close-stay",
+        "seed": 61024,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61024-echo-sustain-stay",
+        "seed": 61024,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61024-fan-close-stay",
+        "seed": 61024,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61024-fan-sustain-stay",
+        "seed": 61024,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61024-reed-close-stay",
+        "seed": 61024,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61024-reed-sustain-stay",
+        "seed": 61024,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61025-echo-close-stay",
+        "seed": 61025,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61025-echo-sustain-stay",
+        "seed": 61025,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61025-fan-close-stay",
+        "seed": 61025,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61025-fan-sustain-stay",
+        "seed": 61025,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61025-reed-close-stay",
+        "seed": 61025,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61025-reed-sustain-stay",
+        "seed": 61025,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61026-echo-close-stay",
+        "seed": 61026,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61026-echo-sustain-stay",
+        "seed": 61026,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61026-fan-close-stay",
+        "seed": 61026,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61026-fan-sustain-stay",
+        "seed": 61026,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61026-reed-close-stay",
+        "seed": 61026,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61026-reed-sustain-stay",
+        "seed": 61026,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61027-echo-close-stay",
+        "seed": 61027,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61027-echo-sustain-stay",
+        "seed": 61027,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61027-fan-close-stay",
+        "seed": 61027,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61027-fan-sustain-stay",
+        "seed": 61027,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61027-reed-close-stay",
+        "seed": 61027,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61027-reed-sustain-stay",
+        "seed": 61027,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61028-echo-close-stay",
+        "seed": 61028,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61028-echo-sustain-stay",
+        "seed": 61028,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61028-fan-close-stay",
+        "seed": 61028,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61028-fan-sustain-stay",
+        "seed": 61028,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61028-reed-close-stay",
+        "seed": 61028,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61028-reed-sustain-stay",
+        "seed": 61028,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61029-echo-close-stay",
+        "seed": 61029,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61029-echo-sustain-stay",
+        "seed": 61029,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61029-fan-close-stay",
+        "seed": 61029,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61029-fan-sustain-stay",
+        "seed": 61029,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61029-reed-close-stay",
+        "seed": 61029,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61029-reed-sustain-stay",
+        "seed": 61029,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61030-echo-close-stay",
+        "seed": 61030,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61030-echo-sustain-stay",
+        "seed": 61030,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61030-fan-close-stay",
+        "seed": 61030,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61030-fan-sustain-stay",
+        "seed": 61030,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61030-reed-close-stay",
+        "seed": 61030,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61030-reed-sustain-stay",
+        "seed": 61030,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61031-echo-close-stay",
+        "seed": 61031,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61031-echo-sustain-stay",
+        "seed": 61031,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61031-fan-close-stay",
+        "seed": 61031,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61031-fan-sustain-stay",
+        "seed": 61031,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61031-reed-close-stay",
+        "seed": 61031,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61031-reed-sustain-stay",
+        "seed": 61031,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61032-echo-close-stay",
+        "seed": 61032,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61032-echo-sustain-stay",
+        "seed": 61032,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61032-fan-close-stay",
+        "seed": 61032,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61032-fan-sustain-stay",
+        "seed": 61032,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61032-reed-close-stay",
+        "seed": 61032,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61032-reed-sustain-stay",
+        "seed": 61032,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61033-echo-close-stay",
+        "seed": 61033,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61033-echo-sustain-stay",
+        "seed": 61033,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61033-fan-close-stay",
+        "seed": 61033,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61033-fan-sustain-stay",
+        "seed": 61033,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61033-reed-close-stay",
+        "seed": 61033,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61033-reed-sustain-stay",
+        "seed": 61033,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61034-echo-close-stay",
+        "seed": 61034,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61034-echo-sustain-stay",
+        "seed": 61034,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61034-fan-close-stay",
+        "seed": 61034,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61034-fan-sustain-stay",
+        "seed": 61034,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61034-reed-close-stay",
+        "seed": 61034,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61034-reed-sustain-stay",
+        "seed": 61034,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61035-echo-close-stay",
+        "seed": 61035,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61035-echo-sustain-stay",
+        "seed": 61035,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61035-fan-close-stay",
+        "seed": 61035,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61035-fan-sustain-stay",
+        "seed": 61035,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61035-reed-close-stay",
+        "seed": 61035,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61035-reed-sustain-stay",
+        "seed": 61035,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61036-echo-close-stay",
+        "seed": 61036,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61036-echo-sustain-stay",
+        "seed": 61036,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61036-fan-close-stay",
+        "seed": 61036,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61036-fan-sustain-stay",
+        "seed": 61036,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61036-reed-close-stay",
+        "seed": 61036,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61036-reed-sustain-stay",
+        "seed": 61036,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61037-echo-close-stay",
+        "seed": 61037,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61037-echo-sustain-stay",
+        "seed": 61037,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61037-fan-close-stay",
+        "seed": 61037,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61037-fan-sustain-stay",
+        "seed": 61037,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61037-reed-close-stay",
+        "seed": 61037,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61037-reed-sustain-stay",
+        "seed": 61037,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61038-echo-close-stay",
+        "seed": 61038,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61038-echo-sustain-stay",
+        "seed": 61038,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61038-fan-close-stay",
+        "seed": 61038,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61038-fan-sustain-stay",
+        "seed": 61038,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61038-reed-close-stay",
+        "seed": 61038,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61038-reed-sustain-stay",
+        "seed": 61038,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61039-echo-close-stay",
+        "seed": 61039,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61039-echo-sustain-stay",
+        "seed": 61039,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61039-fan-close-stay",
+        "seed": 61039,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61039-fan-sustain-stay",
+        "seed": 61039,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61039-reed-close-stay",
+        "seed": 61039,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61039-reed-sustain-stay",
+        "seed": 61039,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61040-echo-close-stay",
+        "seed": 61040,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61040-echo-sustain-stay",
+        "seed": 61040,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61040-fan-close-stay",
+        "seed": 61040,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61040-fan-sustain-stay",
+        "seed": 61040,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61040-reed-close-stay",
+        "seed": 61040,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61040-reed-sustain-stay",
+        "seed": 61040,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61041-echo-close-stay",
+        "seed": 61041,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61041-echo-sustain-stay",
+        "seed": 61041,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61041-fan-close-stay",
+        "seed": 61041,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61041-fan-sustain-stay",
+        "seed": 61041,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61041-reed-close-stay",
+        "seed": 61041,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61041-reed-sustain-stay",
+        "seed": 61041,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61042-echo-close-stay",
+        "seed": 61042,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61042-echo-sustain-stay",
+        "seed": 61042,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61042-fan-close-stay",
+        "seed": 61042,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61042-fan-sustain-stay",
+        "seed": 61042,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61042-reed-close-stay",
+        "seed": 61042,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61042-reed-sustain-stay",
+        "seed": 61042,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61043-echo-close-stay",
+        "seed": 61043,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61043-echo-sustain-stay",
+        "seed": 61043,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61043-fan-close-stay",
+        "seed": 61043,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61043-fan-sustain-stay",
+        "seed": 61043,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61043-reed-close-stay",
+        "seed": 61043,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61043-reed-sustain-stay",
+        "seed": 61043,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61044-echo-close-stay",
+        "seed": 61044,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61044-echo-sustain-stay",
+        "seed": 61044,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61044-fan-close-stay",
+        "seed": 61044,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61044-fan-sustain-stay",
+        "seed": 61044,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61044-reed-close-stay",
+        "seed": 61044,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61044-reed-sustain-stay",
+        "seed": 61044,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61045-echo-close-stay",
+        "seed": 61045,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61045-echo-sustain-stay",
+        "seed": 61045,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61045-fan-close-stay",
+        "seed": 61045,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61045-fan-sustain-stay",
+        "seed": 61045,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61045-reed-close-stay",
+        "seed": 61045,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61045-reed-sustain-stay",
+        "seed": 61045,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61046-echo-close-stay",
+        "seed": 61046,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61046-echo-sustain-stay",
+        "seed": 61046,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61046-fan-close-stay",
+        "seed": 61046,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61046-fan-sustain-stay",
+        "seed": 61046,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61046-reed-close-stay",
+        "seed": 61046,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61046-reed-sustain-stay",
+        "seed": 61046,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61047-echo-close-stay",
+        "seed": 61047,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61047-echo-sustain-stay",
+        "seed": 61047,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61047-fan-close-stay",
+        "seed": 61047,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61047-fan-sustain-stay",
+        "seed": 61047,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61047-reed-close-stay",
+        "seed": 61047,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61047-reed-sustain-stay",
+        "seed": 61047,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61048-echo-close-stay",
+        "seed": 61048,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61048-echo-sustain-stay",
+        "seed": 61048,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61048-fan-close-stay",
+        "seed": 61048,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61048-fan-sustain-stay",
+        "seed": 61048,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61048-reed-close-stay",
+        "seed": 61048,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61048-reed-sustain-stay",
+        "seed": 61048,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61049-echo-close-stay",
+        "seed": 61049,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61049-echo-sustain-stay",
+        "seed": 61049,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61049-fan-close-stay",
+        "seed": 61049,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61049-fan-sustain-stay",
+        "seed": 61049,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61049-reed-close-stay",
+        "seed": 61049,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61049-reed-sustain-stay",
+        "seed": 61049,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61050-echo-close-stay",
+        "seed": 61050,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61050-echo-sustain-stay",
+        "seed": 61050,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61050-fan-close-stay",
+        "seed": 61050,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61050-fan-sustain-stay",
+        "seed": 61050,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61050-reed-close-stay",
+        "seed": 61050,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61050-reed-sustain-stay",
+        "seed": 61050,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61051-echo-close-stay",
+        "seed": 61051,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61051-echo-sustain-stay",
+        "seed": 61051,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61051-fan-close-stay",
+        "seed": 61051,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61051-fan-sustain-stay",
+        "seed": 61051,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61051-reed-close-stay",
+        "seed": 61051,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61051-reed-sustain-stay",
+        "seed": 61051,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61052-echo-close-stay",
+        "seed": 61052,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61052-echo-sustain-stay",
+        "seed": 61052,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61052-fan-close-stay",
+        "seed": 61052,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61052-fan-sustain-stay",
+        "seed": 61052,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61052-reed-close-stay",
+        "seed": 61052,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61052-reed-sustain-stay",
+        "seed": 61052,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61053-echo-close-stay",
+        "seed": 61053,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61053-echo-sustain-stay",
+        "seed": 61053,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61053-fan-close-stay",
+        "seed": 61053,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61053-fan-sustain-stay",
+        "seed": 61053,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61053-reed-close-stay",
+        "seed": 61053,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61053-reed-sustain-stay",
+        "seed": 61053,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61054-echo-close-stay",
+        "seed": 61054,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61054-echo-sustain-stay",
+        "seed": 61054,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61054-fan-close-stay",
+        "seed": 61054,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61054-fan-sustain-stay",
+        "seed": 61054,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61054-reed-close-stay",
+        "seed": 61054,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61054-reed-sustain-stay",
+        "seed": 61054,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61055-echo-close-stay",
+        "seed": 61055,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61055-echo-sustain-stay",
+        "seed": 61055,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61055-fan-close-stay",
+        "seed": 61055,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61055-fan-sustain-stay",
+        "seed": 61055,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61055-reed-close-stay",
+        "seed": 61055,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61055-reed-sustain-stay",
+        "seed": 61055,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61056-echo-close-stay",
+        "seed": 61056,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61056-echo-sustain-stay",
+        "seed": 61056,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61056-fan-close-stay",
+        "seed": 61056,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61056-fan-sustain-stay",
+        "seed": 61056,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61056-reed-close-stay",
+        "seed": 61056,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61056-reed-sustain-stay",
+        "seed": 61056,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61057-echo-close-stay",
+        "seed": 61057,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61057-echo-sustain-stay",
+        "seed": 61057,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61057-fan-close-stay",
+        "seed": 61057,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61057-fan-sustain-stay",
+        "seed": 61057,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61057-reed-close-stay",
+        "seed": 61057,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61057-reed-sustain-stay",
+        "seed": 61057,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61058-echo-close-stay",
+        "seed": 61058,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61058-echo-sustain-stay",
+        "seed": 61058,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61058-fan-close-stay",
+        "seed": 61058,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61058-fan-sustain-stay",
+        "seed": 61058,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61058-reed-close-stay",
+        "seed": 61058,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61058-reed-sustain-stay",
+        "seed": 61058,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61059-echo-close-stay",
+        "seed": 61059,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61059-echo-sustain-stay",
+        "seed": 61059,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61059-fan-close-stay",
+        "seed": 61059,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61059-fan-sustain-stay",
+        "seed": 61059,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61059-reed-close-stay",
+        "seed": 61059,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61059-reed-sustain-stay",
+        "seed": 61059,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61060-echo-close-stay",
+        "seed": 61060,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61060-echo-sustain-stay",
+        "seed": 61060,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61060-fan-close-stay",
+        "seed": 61060,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61060-fan-sustain-stay",
+        "seed": 61060,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61060-reed-close-stay",
+        "seed": 61060,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61060-reed-sustain-stay",
+        "seed": 61060,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61061-echo-close-stay",
+        "seed": 61061,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61061-echo-sustain-stay",
+        "seed": 61061,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61061-fan-close-stay",
+        "seed": 61061,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61061-fan-sustain-stay",
+        "seed": 61061,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61061-reed-close-stay",
+        "seed": 61061,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61061-reed-sustain-stay",
+        "seed": 61061,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61062-echo-close-stay",
+        "seed": 61062,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61062-echo-sustain-stay",
+        "seed": 61062,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61062-fan-close-stay",
+        "seed": 61062,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61062-fan-sustain-stay",
+        "seed": 61062,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61062-reed-close-stay",
+        "seed": 61062,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61062-reed-sustain-stay",
+        "seed": 61062,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61063-echo-close-stay",
+        "seed": 61063,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61063-echo-sustain-stay",
+        "seed": 61063,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61063-fan-close-stay",
+        "seed": 61063,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61063-fan-sustain-stay",
+        "seed": 61063,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61063-reed-close-stay",
+        "seed": 61063,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61063-reed-sustain-stay",
+        "seed": 61063,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61064-echo-close-stay",
+        "seed": 61064,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61064-echo-sustain-stay",
+        "seed": 61064,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61064-fan-close-stay",
+        "seed": 61064,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61064-fan-sustain-stay",
+        "seed": 61064,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61064-reed-close-stay",
+        "seed": 61064,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61064-reed-sustain-stay",
+        "seed": 61064,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61065-echo-close-stay",
+        "seed": 61065,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61065-echo-sustain-stay",
+        "seed": 61065,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61065-fan-close-stay",
+        "seed": 61065,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61065-fan-sustain-stay",
+        "seed": 61065,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61065-reed-close-stay",
+        "seed": 61065,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61065-reed-sustain-stay",
+        "seed": 61065,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61066-echo-close-stay",
+        "seed": 61066,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61066-echo-sustain-stay",
+        "seed": 61066,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61066-fan-close-stay",
+        "seed": 61066,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61066-fan-sustain-stay",
+        "seed": 61066,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61066-reed-close-stay",
+        "seed": 61066,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61066-reed-sustain-stay",
+        "seed": 61066,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61067-echo-close-stay",
+        "seed": 61067,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61067-echo-sustain-stay",
+        "seed": 61067,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61067-fan-close-stay",
+        "seed": 61067,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61067-fan-sustain-stay",
+        "seed": 61067,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61067-reed-close-stay",
+        "seed": 61067,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61067-reed-sustain-stay",
+        "seed": 61067,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61068-echo-close-stay",
+        "seed": 61068,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61068-echo-sustain-stay",
+        "seed": 61068,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61068-fan-close-stay",
+        "seed": 61068,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61068-fan-sustain-stay",
+        "seed": 61068,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61068-reed-close-stay",
+        "seed": 61068,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61068-reed-sustain-stay",
+        "seed": 61068,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61069-echo-close-stay",
+        "seed": 61069,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61069-echo-sustain-stay",
+        "seed": 61069,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61069-fan-close-stay",
+        "seed": 61069,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61069-fan-sustain-stay",
+        "seed": 61069,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61069-reed-close-stay",
+        "seed": 61069,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61069-reed-sustain-stay",
+        "seed": 61069,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61070-echo-close-stay",
+        "seed": 61070,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61070-echo-sustain-stay",
+        "seed": 61070,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61070-fan-close-stay",
+        "seed": 61070,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61070-fan-sustain-stay",
+        "seed": 61070,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61070-reed-close-stay",
+        "seed": 61070,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61070-reed-sustain-stay",
+        "seed": 61070,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61071-echo-close-stay",
+        "seed": 61071,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61071-echo-sustain-stay",
+        "seed": 61071,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61071-fan-close-stay",
+        "seed": 61071,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61071-fan-sustain-stay",
+        "seed": 61071,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61071-reed-close-stay",
+        "seed": 61071,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61071-reed-sustain-stay",
+        "seed": 61071,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61072-echo-close-stay",
+        "seed": 61072,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61072-echo-sustain-stay",
+        "seed": 61072,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61072-fan-close-stay",
+        "seed": 61072,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61072-fan-sustain-stay",
+        "seed": 61072,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61072-reed-close-stay",
+        "seed": 61072,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61072-reed-sustain-stay",
+        "seed": 61072,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61073-echo-close-stay",
+        "seed": 61073,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61073-echo-sustain-stay",
+        "seed": 61073,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61073-fan-close-stay",
+        "seed": 61073,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61073-fan-sustain-stay",
+        "seed": 61073,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61073-reed-close-stay",
+        "seed": 61073,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61073-reed-sustain-stay",
+        "seed": 61073,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61074-echo-close-stay",
+        "seed": 61074,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61074-echo-sustain-stay",
+        "seed": 61074,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61074-fan-close-stay",
+        "seed": 61074,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61074-fan-sustain-stay",
+        "seed": 61074,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61074-reed-close-stay",
+        "seed": 61074,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61074-reed-sustain-stay",
+        "seed": 61074,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61075-echo-close-stay",
+        "seed": 61075,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61075-echo-sustain-stay",
+        "seed": 61075,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61075-fan-close-stay",
+        "seed": 61075,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61075-fan-sustain-stay",
+        "seed": 61075,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61075-reed-close-stay",
+        "seed": 61075,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61075-reed-sustain-stay",
+        "seed": 61075,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61076-echo-close-stay",
+        "seed": 61076,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61076-echo-sustain-stay",
+        "seed": 61076,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61076-fan-close-stay",
+        "seed": 61076,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61076-fan-sustain-stay",
+        "seed": 61076,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61076-reed-close-stay",
+        "seed": 61076,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61076-reed-sustain-stay",
+        "seed": 61076,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61077-echo-close-stay",
+        "seed": 61077,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61077-echo-sustain-stay",
+        "seed": 61077,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61077-fan-close-stay",
+        "seed": 61077,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61077-fan-sustain-stay",
+        "seed": 61077,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61077-reed-close-stay",
+        "seed": 61077,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61077-reed-sustain-stay",
+        "seed": 61077,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61078-echo-close-stay",
+        "seed": 61078,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61078-echo-sustain-stay",
+        "seed": 61078,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61078-fan-close-stay",
+        "seed": 61078,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61078-fan-sustain-stay",
+        "seed": 61078,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61078-reed-close-stay",
+        "seed": 61078,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61078-reed-sustain-stay",
+        "seed": 61078,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61079-echo-close-stay",
+        "seed": 61079,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61079-echo-sustain-stay",
+        "seed": 61079,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61079-fan-close-stay",
+        "seed": 61079,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61079-fan-sustain-stay",
+        "seed": 61079,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61079-reed-close-stay",
+        "seed": 61079,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61079-reed-sustain-stay",
+        "seed": 61079,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61080-echo-close-stay",
+        "seed": 61080,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61080-echo-sustain-stay",
+        "seed": 61080,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61080-fan-close-stay",
+        "seed": 61080,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61080-fan-sustain-stay",
+        "seed": 61080,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61080-reed-close-stay",
+        "seed": 61080,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61080-reed-sustain-stay",
+        "seed": 61080,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61081-echo-close-stay",
+        "seed": 61081,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61081-echo-sustain-stay",
+        "seed": 61081,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61081-fan-close-stay",
+        "seed": 61081,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61081-fan-sustain-stay",
+        "seed": 61081,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61081-reed-close-stay",
+        "seed": 61081,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61081-reed-sustain-stay",
+        "seed": 61081,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61082-echo-close-stay",
+        "seed": 61082,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61082-echo-sustain-stay",
+        "seed": 61082,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61082-fan-close-stay",
+        "seed": 61082,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61082-fan-sustain-stay",
+        "seed": 61082,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61082-reed-close-stay",
+        "seed": 61082,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61082-reed-sustain-stay",
+        "seed": 61082,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61083-echo-close-stay",
+        "seed": 61083,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61083-echo-sustain-stay",
+        "seed": 61083,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61083-fan-close-stay",
+        "seed": 61083,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61083-fan-sustain-stay",
+        "seed": 61083,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61083-reed-close-stay",
+        "seed": 61083,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61083-reed-sustain-stay",
+        "seed": 61083,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61084-echo-close-stay",
+        "seed": 61084,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61084-echo-sustain-stay",
+        "seed": 61084,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61084-fan-close-stay",
+        "seed": 61084,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61084-fan-sustain-stay",
+        "seed": 61084,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61084-reed-close-stay",
+        "seed": 61084,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61084-reed-sustain-stay",
+        "seed": 61084,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61085-echo-close-stay",
+        "seed": 61085,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61085-echo-sustain-stay",
+        "seed": 61085,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61085-fan-close-stay",
+        "seed": 61085,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61085-fan-sustain-stay",
+        "seed": 61085,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61085-reed-close-stay",
+        "seed": 61085,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61085-reed-sustain-stay",
+        "seed": 61085,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61086-echo-close-stay",
+        "seed": 61086,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61086-echo-sustain-stay",
+        "seed": 61086,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61086-fan-close-stay",
+        "seed": 61086,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61086-fan-sustain-stay",
+        "seed": 61086,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61086-reed-close-stay",
+        "seed": 61086,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61086-reed-sustain-stay",
+        "seed": 61086,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61087-echo-close-stay",
+        "seed": 61087,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61087-echo-sustain-stay",
+        "seed": 61087,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61087-fan-close-stay",
+        "seed": 61087,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61087-fan-sustain-stay",
+        "seed": 61087,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61087-reed-close-stay",
+        "seed": 61087,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61087-reed-sustain-stay",
+        "seed": 61087,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61088-echo-close-stay",
+        "seed": 61088,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61088-echo-sustain-stay",
+        "seed": 61088,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61088-fan-close-stay",
+        "seed": 61088,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61088-fan-sustain-stay",
+        "seed": 61088,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61088-reed-close-stay",
+        "seed": 61088,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61088-reed-sustain-stay",
+        "seed": 61088,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61089-echo-close-stay",
+        "seed": 61089,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61089-echo-sustain-stay",
+        "seed": 61089,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61089-fan-close-stay",
+        "seed": 61089,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61089-fan-sustain-stay",
+        "seed": 61089,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61089-reed-close-stay",
+        "seed": 61089,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61089-reed-sustain-stay",
+        "seed": 61089,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61090-echo-close-stay",
+        "seed": 61090,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61090-echo-sustain-stay",
+        "seed": 61090,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61090-fan-close-stay",
+        "seed": 61090,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61090-fan-sustain-stay",
+        "seed": 61090,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61090-reed-close-stay",
+        "seed": 61090,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61090-reed-sustain-stay",
+        "seed": 61090,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61091-echo-close-stay",
+        "seed": 61091,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61091-echo-sustain-stay",
+        "seed": 61091,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61091-fan-close-stay",
+        "seed": 61091,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61091-fan-sustain-stay",
+        "seed": 61091,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61091-reed-close-stay",
+        "seed": 61091,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61091-reed-sustain-stay",
+        "seed": 61091,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61092-echo-close-stay",
+        "seed": 61092,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61092-echo-sustain-stay",
+        "seed": 61092,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61092-fan-close-stay",
+        "seed": 61092,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61092-fan-sustain-stay",
+        "seed": 61092,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61092-reed-close-stay",
+        "seed": 61092,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61092-reed-sustain-stay",
+        "seed": 61092,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61093-echo-close-stay",
+        "seed": 61093,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61093-echo-sustain-stay",
+        "seed": 61093,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61093-fan-close-stay",
+        "seed": 61093,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61093-fan-sustain-stay",
+        "seed": 61093,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61093-reed-close-stay",
+        "seed": 61093,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61093-reed-sustain-stay",
+        "seed": 61093,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61094-echo-close-stay",
+        "seed": 61094,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61094-echo-sustain-stay",
+        "seed": 61094,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61094-fan-close-stay",
+        "seed": 61094,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61094-fan-sustain-stay",
+        "seed": 61094,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61094-reed-close-stay",
+        "seed": 61094,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61094-reed-sustain-stay",
+        "seed": 61094,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61095-echo-close-stay",
+        "seed": 61095,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61095-echo-sustain-stay",
+        "seed": 61095,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61095-fan-close-stay",
+        "seed": 61095,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 0,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61095-fan-sustain-stay",
+        "seed": 61095,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61095-reed-close-stay",
+        "seed": 61095,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 2,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61095-reed-sustain-stay",
+        "seed": 61095,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61096-echo-close-stay",
+        "seed": 61096,
+        "weapon": "echo",
+        "style": "close-stay",
+        "shard": 5,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61096-echo-sustain-stay",
+        "seed": 61096,
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "shard": 0,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61096-fan-close-stay",
+        "seed": 61096,
+        "weapon": "fan",
+        "style": "close-stay",
+        "shard": 1,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      },
+      {
+        "id": "61096-fan-sustain-stay",
+        "seed": 61096,
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "shard": 2,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61096-reed-close-stay",
+        "seed": 61096,
+        "weapon": "reed",
+        "style": "close-stay",
+        "shard": 3,
+        "order": [
+          "adaptive",
+          "depth"
+        ]
+      },
+      {
+        "id": "61096-reed-sustain-stay",
+        "seed": 61096,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "shard": 4,
+        "order": [
+          "depth",
+          "adaptive"
+        ]
+      }
+    ],
+    "content": "strip-64+btb-trial-10",
+    "version": 10,
+    "cap": 8,
+    "activeCap": 43200,
+    "stepCap": 45000,
+    "rules": {
+      "signal": 0.24,
+      "padSeparation": 82,
+      "baitPadCos": 0.76,
+      "crossfireCos": 0.62,
+      "retreat": 12,
+      "outward": 8,
+      "minimumSamples": 45,
+      "lookback": 120,
+      "switchAt": 90,
+      "closeRange": 110,
+      "nearFraction": 0.6,
+      "minShots": 2,
+      "shotCos": 0.82,
+      "baitReleaseGap": 90,
+      "crossfireReleaseGap": 150
+    },
+    "profiles": {
+      "echo": {
+        "rewards": [
+          "skippingStone",
+          "echoMark",
+          "quickRecovery",
+          "heart"
+        ],
+        "forgeBranch": 0
+      },
+      "fan": {
+        "rewards": [
+          "heavyShell",
+          "shoalBite",
+          "quickRecovery",
+          "heart"
+        ],
+        "forgeBranch": 0,
+        "spacing": {
+          "close-stay": 64,
+          "sustain-stay": 125
+        },
+        "shotRange": 170
+      },
+      "reed": {
+        "rewards": [
+          "quickRecovery",
+          "piercing",
+          "echoMark",
+          "heart"
+        ],
+        "forgeBranch": 1
+      }
+    },
+    "node": "v24.16.0",
+    "layouts": {
+      "61001": {
+        "echo": "824425ad2587bc842c07f4c193acbd722e5f3f97e4f326c855758aad7f5d84ad",
+        "fan": "01f0e59198f96507fc9f33f17e7bf6c8b053070d26c58381460b210230d4ccc6",
+        "reed": "a896c91aeb331972ebd01981226367e0fe1c60b0343b37c007b123e2a7a4df26"
+      },
+      "61002": {
+        "echo": "028646d0fb411e574568a5bad2a277ef60aafffc23aa0b7297462e5b97c0cebe",
+        "fan": "021f75bf9e708ccff2699f7fe6655e2761cdcd14df29bcdbb803030f7af1465f",
+        "reed": "ee423fb5d643d093d8f2c9c9db5628b03d923f60fecbe03f5998595d3adf9d56"
+      },
+      "61003": {
+        "echo": "22bfb829ea66db479ca0fde3f794865d33d464f309f661955d8fd2e8c7eb5e42",
+        "fan": "6d42bc7df65dbc4227511b5d56b5fc2c5afab5724e8160c92b14bbeecbcc1376",
+        "reed": "21b77347c0b024db5a3d4fc68feaf4adf4958877b30e3306db0a7f3a24d4db4f"
+      },
+      "61004": {
+        "echo": "bf130f22176ffb7b51bedadfd661962d2c6169339ac8c875d56fe3fa4a7c72d4",
+        "fan": "c04cc4722355afce41ae0343437a9040e8d0c54f753ec51864b7e990462815be",
+        "reed": "4743227c7496f4685fb55afb76412b09987d0d1b3a2ff75116db7111322c0ab7"
+      },
+      "61005": {
+        "echo": "8e743abd205f50c0c82951129817219a81e854517b12cef4a3cbb0dd2dda9591",
+        "fan": "59c7921a1b6a2874935d31bfb27b1cfa814d07db6ce5ff0ffae146474413ca72",
+        "reed": "f85b81c9b2bfe95beb61d680aa80ab8b2b66d17f1a34e9ad3e4f77e5cf18ef51"
+      },
+      "61006": {
+        "echo": "96c6f855bbbab44182e4feaa25c7d32e5ddcfc952edaaad924029cef52504cd9",
+        "fan": "e4d306cd7f7e2b42023b6ed5226a96c8afdd90df9d752835791da417b58f3338",
+        "reed": "391546082a10510e93abf4e6c6b8df1cf8981d50112f0144e331d1472fa9d675"
+      },
+      "61007": {
+        "echo": "8904b471a2ca8f2d603c7998c10608673cbe36b57b2ec99861b14eefc6c6a36e",
+        "fan": "a8600e0b5b386ffbb12b08420d0927558ed259fc72ec4062a290fa0132a8d9b0",
+        "reed": "d97aeb07474f88c812c760fdc67ba0b1f7fb46a42a24b7820330ef2f4b4f4088"
+      },
+      "61008": {
+        "echo": "c6bd4ff13f8e493ba42fbe7a8f7b168f3ad9b7877997fd7d228dd2a587d80cf7",
+        "fan": "54ef330018c736432cdf3387a1960deeefe01cef75bcdaf039f582cfc65d1a84",
+        "reed": "28b0904419a604490bb23d0d3ea498edae9bdc8cc978c9420caaf15826150080"
+      },
+      "61009": {
+        "echo": "5a1f75c36c199c2d78dc317c910d4a4656df754989138b8ef2309e67b1413366",
+        "fan": "b1a2d99769f5d61ccdf0ab69b267233712e22ba6ab4f51333deefe5836ee2927",
+        "reed": "2611c25aa64ebaa4a4b65fd04949115b24fb02010d59d192251a09b82c20ada0"
+      },
+      "61010": {
+        "echo": "6735f954db91d9dba898d0fe9681ad8d64bdda670dce52bad09d382eed439b1a",
+        "fan": "8fd9c1bdf6677d813b3c691ef0a08c6d23e01df85f315220a6c7a6043b5b3f67",
+        "reed": "0b3fe2406b38201848e470ed7ba8c2905b4bdefda950599aae819aa817da7c9d"
+      },
+      "61011": {
+        "echo": "29b46711945246f809d68c5e08dfd906ffe22428cdfa215825bf23356cfbfa2b",
+        "fan": "3954be98d78b3f8f10e5aa87c674929d7639cfaf151420de2dbc73929b21f0eb",
+        "reed": "1eeecca9ff0b260bc9bfea74b1c992a62b634d14b0569772ca26297655c88edd"
+      },
+      "61012": {
+        "echo": "38b316e047e8ff859a30c17e126ffb692bc6ce2e81eea50f77aaf567ea8a5a66",
+        "fan": "514748419ed3724165817d29584cb3f3120ccc8443488ae70a09f51082725bbb",
+        "reed": "ec047388e5e36332a7e8a8bc131dbf8513e5e8c414af9ce7e8e386b3b1f21c63"
+      },
+      "61013": {
+        "echo": "f3b55fa1e1e8ea1c18e3b1af1a936dd2a8b5e98fede5eb7d030c338fe6e4de02",
+        "fan": "149902d5e26f1f1798b2ee5687e319d0b67c19bc749e4e13225cbbda5f3df712",
+        "reed": "646808b4123d944d4946f295b474bbb266bcb189ef3f1cfd86e3f1ad562895fb"
+      },
+      "61014": {
+        "echo": "d146ce8333fd815962a1bd2738b2d65e0e52fcfe0c056cd51289b8dadfc0e67d",
+        "fan": "0b06d0cbcc6a9d6fe7f351d431ccf26c41c930c0c46eee7f4be22dd36c17c2d1",
+        "reed": "fef289077e4fd932b80a6b824e9427bcb380ab45d6baac953e6ae41da2f616e3"
+      },
+      "61015": {
+        "echo": "0ddbf13c1355d9766bd638b79ec2d3d1938278356145207a6f5472399d885214",
+        "fan": "4efe3a974df19212e49f0f6e1f0eb0c54e34cc3b874d230d09f5a627509239db",
+        "reed": "1bb19967eba9148c4e9f4b4e296313f5ede3ca6018d23766ec4465c309ea710e"
+      },
+      "61016": {
+        "echo": "172fe3a023f100274fc1b06df8d5d74a2573bcbbdda9bf41fcdc8fd77df35187",
+        "fan": "50b989c91318db5dd757224289654ceb59fb69f72b0e90141bc286307bcdf0ce",
+        "reed": "bd496608a8176ed50264c87de2cf22e5871c9d49987fa4e1a02a5daddf5b159a"
+      },
+      "61017": {
+        "echo": "cf636731989fe4c597d1d3210089f4e0dd3d3efa41fdcd22c8e85c03ed59c1b1",
+        "fan": "93b727317781d18e238a0f7e7b92799e4b27bc2d21fea8fe52119c7299d19438",
+        "reed": "5d873c6d025ea298f606b3fd481acf47abaa26d4142b3092ca3d5c145b1e3ac4"
+      },
+      "61018": {
+        "echo": "8308559ceaa97e20f749a3818cdec0ef1016cb6b839db62078877843cca4733f",
+        "fan": "394f144c77c93a31890ab945c1c5b3a7f4e09b5432418b16552b3591808aa98b",
+        "reed": "cf08cf142c66bf735ab5af3d9691923e168bb5026747cb529b218e48abc42368"
+      },
+      "61019": {
+        "echo": "5951694673d8b751d49ea6d8dd813b407a4631a85f4693e686ce1e92b59a906a",
+        "fan": "401afbcb160e762eaf1af8f3d2c5c797419c6ba63a4a10493a3daea19939cf04",
+        "reed": "5febb9d68dcc85ca3f530d8276a291f3591f8ec8c8fb273c1019d82f82973572"
+      },
+      "61020": {
+        "echo": "0fbf9edb610701a4740208b951f49e2b7416bc232a3a353c165fbe0142c150a7",
+        "fan": "73b81d044d631178cbcf8cd12ed2cfd6196fb9faec05341eb68f890cd4aca34d",
+        "reed": "a8bdec9b958b8dce85de61415c7627606c08806732e56035ecdaa962181bb34d"
+      },
+      "61021": {
+        "echo": "6e496f9e17ea4d236d08fa470dc200a8fec61278a450379341d47e907f5abec4",
+        "fan": "92e9169e29caf7bf7eb25cd1d9072c74f9100e97e9b41f2cebee5e4742ca3e94",
+        "reed": "7c5d14f37a3791a5a16101509306c8964ad7379cbbe77564115626f52a35db17"
+      },
+      "61022": {
+        "echo": "0c51a20d853efc76f73db630c4cf0cd6d16be83c75c5caba5b7fb5db8097bebd",
+        "fan": "001bf2df6603e35a44f0ff50bfb249d27d95cb8df1bbfa3ec863d0b7480bb467",
+        "reed": "012013b873658c492c8b1638e8423e2cebf7b4b6c68f6bdc993cf72d61597103"
+      },
+      "61023": {
+        "echo": "d2faebfd9b189029132697a5a75c612faac300eae1acc18d9af64ba0055a8a33",
+        "fan": "162a1b94c7caf5459cf63d2600204dde25f8f5537546f34bec617278345fa187",
+        "reed": "47cb2dc3b540a5c1f9625f55cbe49ec363b66276e1287ba8a129ead9e2e708ef"
+      },
+      "61024": {
+        "echo": "40d5d091ef41044be4f778ef2bdcad7b550f50600ef4d8e2e0df1f33d323b257",
+        "fan": "f40cab3fe1817fa042e80e1863697db98e900a561bb2c1c14d745ac086f73b25",
+        "reed": "e23477c4d9f8ec9050f33ae94cff54bc5bbefa376acb9dceaa69c4edace21466"
+      },
+      "61025": {
+        "echo": "1cf6a9e2feb4df8522da1ae37206f8089b095c084cce1a0ae108df0295be2865",
+        "fan": "61a413da39a38bfc761e467521c1df3a54a1d90718978cd052c3979915b5a3b1",
+        "reed": "4e7ade420264c4f4ef22e929a56a9c22f93117b74c3bc8c67782410958ce0704"
+      },
+      "61026": {
+        "echo": "42ed2ce31e943993a676c2166332cde6c8e9ad5d4db8315d2766754e916f9ab3",
+        "fan": "06ee42bc1cffd9611a8192aba519742dbab6a1f255e886fe4df0171320cd5fc0",
+        "reed": "e517569dafdba6a7838ab9b85a90c98ac81c989374c2b74aab6dea97d28dbeb3"
+      },
+      "61027": {
+        "echo": "b8dee45e5e4afd70eac49f08e15b3ad739549899f9de5fe80912e34f9ca5ee6f",
+        "fan": "66382ecbcff8ab8ed489dd3a8159ec04097d53da9ba5531fe4320d11e480db98",
+        "reed": "3805210f9f077e124a080560715d73e6a4a3afbbfb9cd275b73110a364c26c97"
+      },
+      "61028": {
+        "echo": "624ef2b04565eae39aaf10c4cd083e23b719a9f8e72e2876a376509b993a8b5b",
+        "fan": "92a2ee49bbe685a131985e86d328267d22e6de26489eb5b33078102712a08ac0",
+        "reed": "17c24f9c92737d9d454c7c1fba25224b6356909deec0c0e1bf329adedc907612"
+      },
+      "61029": {
+        "echo": "fbf41510a7a8eed6c4a3ee522bb287a38dc4f423cb0866edca37fddffccdbe01",
+        "fan": "9ee1cc618317b477fe03df334f64df420a4fcdc94e2bf1e80be640098ac54891",
+        "reed": "f9ddae2e1b5b5430e4e220273aca19d4ba9f7ec376d316b7b3fa162ed54de88a"
+      },
+      "61030": {
+        "echo": "db7af92ba613e998e59d943017e37496e7c8dc944305157d5f6059576a9af661",
+        "fan": "135829e24a3f313199daf45bfcdf54b229c4044307920c77df7c6dd787b01898",
+        "reed": "652a7f351992f519e8a12895e1bf7e229b47ddd45ef9b73ca57e7b1ded6072fe"
+      },
+      "61031": {
+        "echo": "01106d54b01dffd99f30416f6ffbd6e8d5bf4b9513a9051103117691f228f669",
+        "fan": "591a7c6ae8cff374b3527587d65ad0ac3ade002fa5e28cc65c48b83cc7ceeca0",
+        "reed": "1da5638824340352a5e94268087654325529cc7a9df62cd5eceb93848d6c3bf6"
+      },
+      "61032": {
+        "echo": "2f8a0b84774bb57a0881011af1d835aea2f9737c30ca2b1de641a1dc2f6b4d24",
+        "fan": "560e49b90f9a15ef788fb96d70e42e992d7df9aefaac68227f42799030315cd7",
+        "reed": "193b6342fffdd39a1be57e4668e6eb8611a1c16c52a7195c4800c2c60c30c63b"
+      },
+      "61033": {
+        "echo": "e53fad1356755cfacfaa84e8ab3138aabc6f2f762fc0249a4efdcb9f41113b1f",
+        "fan": "227ba665d793d11864893d6a6d746d7ddd5059d6e8c1bf0d1be0a647790a5d63",
+        "reed": "49b361296c63135af92b9f4d55f5510cc7a6e976a063962b2440c7c19224ed9a"
+      },
+      "61034": {
+        "echo": "8d4e4232050e06122f3b98fc97d7d5c7c30eb53229e2786279906cf961a19df7",
+        "fan": "f5118d23d4e98a848231689186bbd8306fde4976fa3b318fb1772bdcbd5a58fd",
+        "reed": "42587988a9359f459c454587bfdc83dbb09a3f9c6eda30375d4ea3abaa8bc747"
+      },
+      "61035": {
+        "echo": "0cc2e9d90e980cbef090ff9a95a6582bbcc8528740aeafd91cf63b245c227eee",
+        "fan": "2a80dec2474cfb0ce868a3c291f2db1c642b09ce73dd4a4fc959baca62a38772",
+        "reed": "23701fe1a1e8e379c1bfb7eee796e4c68f99b19f5f6c143083850fcb704334fe"
+      },
+      "61036": {
+        "echo": "09510ab484b25d39b2ae1f8710e4810485087ae46f2f201c5c21d50c0ff44891",
+        "fan": "a584871817c06a8216897a45828886baa16a71e898d6f49a00ca9f4d79d9163b",
+        "reed": "510f6aac99a6906dc231afd84102a517bf59e2049e2c849a7274f4cc99de8b84"
+      },
+      "61037": {
+        "echo": "9e72ed6543ba0c2c03d885fe31d5cb238caa04eedb3f9419b1a445e82dcb934e",
+        "fan": "86d648d7dbbf0c480f7c163fe3ae2e16b34a02a1e09e16faa55135dfd9d21a23",
+        "reed": "45bc76e424e4e04adc432004005b81cf144dae247461e28961bdb1c4ab3976ce"
+      },
+      "61038": {
+        "echo": "a1687b415d213db952a4beee030ad5db631257c0ca8e767511c597d8326f66e9",
+        "fan": "98c08c6ece593cfca94ccc609553eb6c2c96d8f8226a6395b544468ac723a9a8",
+        "reed": "1efa1630244a10ce55f3761d25d4a2f76c726eafd7c46c37b803a9419995fe7f"
+      },
+      "61039": {
+        "echo": "e3b022dd3e55a8cd27375a8305233e2b3a22acc6027097dd2b93d798a5e3587d",
+        "fan": "8f3838ed4d02bc669909808078f580747045ce32194275c52be8e70deb4c581d",
+        "reed": "7fa40871512b2998e911b198f4820e811f47111e8d31f4f9976f684756622422"
+      },
+      "61040": {
+        "echo": "230c3c4a9aee406b85cccd3ef0be6af3586b76501f9dc366191ae5a115c60a5a",
+        "fan": "2bdddb7fdd76ea66c85c430dcd6e236963a04e61cca58d1f2980da65d0806033",
+        "reed": "6fd6e6e7c8bd5aa04e83e2b48a56faaa98cd092858d3ed67041aeee2a3582be6"
+      },
+      "61041": {
+        "echo": "efa590c0fe69793968b80bfe13348703888ffb4c533f88f42b8300b0751fee90",
+        "fan": "ce8d294a044fa752968e35e332424d1818e2bb8cc0cf18e3a728a80861da5cfe",
+        "reed": "f521fe0a99431996c83fcc2154e7f9d9951090493d79b24c3d8b51655d2d55d5"
+      },
+      "61042": {
+        "echo": "5894cbbfbebb0b9e10f31a16d6f0dd93eae93b01fd27a17739e3845203733878",
+        "fan": "f579a45be88cd604bbabf081e0af017e0fd5d559511c20bba8b82733de9de842",
+        "reed": "b47c7fc166ec447f5c8717570270ed3dd49c360e02a4bbd9e07fb7eaefab6dff"
+      },
+      "61043": {
+        "echo": "495bb9d8372dd6669cb300845f020dc1bcf58f1f9dd58cbd9ebc58892adae978",
+        "fan": "9493882c7cc6f143d937d8e383b980838c153d5a6092f49ed807eabad13e9237",
+        "reed": "3fee027552fb409801a81a7f4bd0de164262a50cda68ceef1ee2d2864b6c73a0"
+      },
+      "61044": {
+        "echo": "53b4c4898d5fc36972062bc93c4c59098a4d297f89eb93fb6c5ec743f99d4a09",
+        "fan": "e1e2a1b5e03add47f3414bd64561348faa3749706874af6b14b36d1320f3a144",
+        "reed": "334ef7954a84d19a283a31844d917c8eb7dc3704f6c1629f83e14a67345a00b4"
+      },
+      "61045": {
+        "echo": "64ac8cb4c5399e7c3dec4e04eab24f7f195ee44d58925d75b292c56a77525f90",
+        "fan": "59754440e174bb302762d71835a1526823c3eef02931b3c27c0063311e8c5621",
+        "reed": "53a7b2d17e2d808306852120293a1b6c20031ae97ccbe90509df083f683f3eff"
+      },
+      "61046": {
+        "echo": "d1d8cb81f5b9856dcece5a3d5693565997380342be0ffd0f1d8f38eb2ab30dbb",
+        "fan": "02484d6f05729ab7d7cc7c614613cd9cfe7dd7c2678905e5b969a0391f6cd7af",
+        "reed": "25485275d37961937c112e3795e70dd1ed0e1dda2d0bbf50a5d4f9a4723d84ee"
+      },
+      "61047": {
+        "echo": "2391443cf257632d41e7f693dc515f177c498cd16b9986ded485a4c9b70c15cf",
+        "fan": "aaea970d76db600b3026b07c3187bf5f915eaf43dc893d87bc47d9205be5bf87",
+        "reed": "56b749d07f706942b3c94a0b0f9ebc260eb2db2dd8fd4fabc5561fe0e46d5822"
+      },
+      "61048": {
+        "echo": "b852c72ea322771abe139fa9f98a9f8c6e13f53bca5643b33bc1d2bfabd162c6",
+        "fan": "3eba0e26cdce8c9d8b7fcf20ab6ea680c84f879de275e5c978510a569d905183",
+        "reed": "31ed405259d9003fc3791385302e47ed1840bf39a468d026d0aa852127625c73"
+      },
+      "61049": {
+        "echo": "6b3b35161baf2c0ea078c264e26d65cb9c9febe637162cc6cfc1abd002b64aea",
+        "fan": "a6220c5ec1add4f400f20bd9178f6b635e0bb88ad9fd2f1faa7cc6d0846aae41",
+        "reed": "5667666c07eada91f579270254f313842df96a3f0fd50265e5fcffd3232795c3"
+      },
+      "61050": {
+        "echo": "30a116032d24dcef09b78c7c218848cf23e62749bede29f392976359c689de4d",
+        "fan": "9de730c32a7d0bbec0542ea58a09ec1dd93f35c476e1f1e01d7b4c96b32eac24",
+        "reed": "a2b7fdd72ce63476bb0c70bb505f6abc6714de1544e34829b3b18e3d39d2ce83"
+      },
+      "61051": {
+        "echo": "80a20ea6722c1c76614594257be8c636a3ad62f4d20edd985407bb9d6e6d67f6",
+        "fan": "94683518dc25e41a67ca19998c6fda2f2b23a76a0058df6f1b411394c6019182",
+        "reed": "25f6485ca602f5d2465b69bd19ec5939a4fd7caf901adf12cf059e04b646aeb8"
+      },
+      "61052": {
+        "echo": "796aa4309e98126eead319621fb9e89cc3f9bbc1756f9dfb11a71bd80b55ea30",
+        "fan": "326124acf39d04dcf65751fbc9d9f2e345bf63883d42dde384634c04cf7a8d66",
+        "reed": "ca252a13e8c5d8bcb100f4750a9aaad326579562d7507a066e48a5f01d7ac5a1"
+      },
+      "61053": {
+        "echo": "6f8261d6cec07579cda8d429404b5b5f32b9b3519219032b34d0a54ac96dee57",
+        "fan": "ef7512d55b9577b0609a4ab8860041ebd843b43866672c4ea5d3362bee5fd0e1",
+        "reed": "77e3f6ffbe7d9a642f273e88f953d69f526f4ab8b3d482648ded33617095291d"
+      },
+      "61054": {
+        "echo": "97eb781ba45c025483f7ceaa54a7dda3187a7c95d5ef08bb2fefc0e01fb718ce",
+        "fan": "8a2b8594963e991ff6de32acda75397297635929ce3e13d0f98f1e2e4b550c1e",
+        "reed": "b9246e698f55977c12b5c494faa9eef63e9a3fa9ea2a74c25b1aec92447ba4b4"
+      },
+      "61055": {
+        "echo": "0af6ac75dbde07543c6b811c513171ec90270b4c844e26047763fa036ec85d1d",
+        "fan": "df14f3039f79192e75f9dea205be68229e328876bf82aa87feca92742da573f0",
+        "reed": "872de05d36f4ac68402e7611ce6a62a32178494db48f1e4a456a904c4821a0f1"
+      },
+      "61056": {
+        "echo": "01c5e619bb72d83cd9473fdc9904171eb2f10e9077af2d2ab546c4315c3f0a9d",
+        "fan": "886756927639128ff476bd970f6e90f372f393313d4c8e22cc60ebd7713f1e75",
+        "reed": "3e9df13ed50a318f03c0a8862dce0bf1561738d808b8743faae25b5a03812f1f"
+      },
+      "61057": {
+        "echo": "a9c412725b50d0e24ad7c0de4986d75f3bd84116527a036435c452d4d4500473",
+        "fan": "b883c98cf3d2c83c1655e75a3e74201867e04091ea6f60b9e5dc40cf4fdd7b27",
+        "reed": "1f928d6ac1b93bcdb555d4dbd7d3e5f0212dd4c2bf55f5bbacb39ad96e1350fa"
+      },
+      "61058": {
+        "echo": "b8d5438e9aad14c68730eb897fb78b08333778da56e96ac0117bbf4bb33b9dd4",
+        "fan": "ad1529ca148f9ce2bbfe08bb91fd2adcab584c176965e04e053b817df12d7ce4",
+        "reed": "a031ce91f9dc9bef09855760c069939ae17dfa4ca90328d984136c32379e50c8"
+      },
+      "61059": {
+        "echo": "1d561ba6e3b1b8237003ac9c2d5b49f894a700370339a4a5e00f914b03f99c76",
+        "fan": "ae5dfe5a6c899b80fcf3da76026ed285a370e61737d54f0f2ba66af607899e9e",
+        "reed": "3e14f51dd3377fa87cf58a732321cff7360cba10cc9aad816ff08b9b7b1b3b9c"
+      },
+      "61060": {
+        "echo": "fd4d238e0c24f1f7517416e1f9ee9dc33504bcdc0ac99b8b98906e45139b66c2",
+        "fan": "abcab5113963d4c319ce5d74a30d90fab5e45e083b9a935b086048810cb5b9e1",
+        "reed": "e8f0f2eb776331af3fc57fed243550fef82f3195d54376d808ae68568e16e0db"
+      },
+      "61061": {
+        "echo": "805c603ad7ce5bb79360389ae8dee2a5d7c836ba558d903a0a9ab800e3bd559e",
+        "fan": "1c29afdddc352ce5b1e66e20bb856f9ca297ae2a2483e2f1f9906cd22f6be02e",
+        "reed": "577c28624ed25c3457c423306195f8339714e94dc5c6038f10d771ed1169106d"
+      },
+      "61062": {
+        "echo": "70d9faf29d2473ab54020a58c95219c6b99d986e0aff0273e72b0ccf79d76966",
+        "fan": "1b71bfdf8ce67edfabd175f1ecf6101db878dde9c68922c38b3b0a93816933a1",
+        "reed": "83754b89e580b90d45b1214a8e6df6819bf8a35450e9bdfe9eaf9415df025cce"
+      },
+      "61063": {
+        "echo": "86fccc4db5c3aa13bec1e37e2cc3001c3a9479b6d660db4bb9afc1853c001964",
+        "fan": "79d31d6dfb1945ee6d71838ddb66684ab737068afdced1288aee72b6d8473550",
+        "reed": "2e3c3ab45fe368a948e260cc521de8e8405ebabc8e7a7b5b80324fad908bef09"
+      },
+      "61064": {
+        "echo": "d7a37c806ca1583a2c75dae45a8daab92420007453284ce6a2cc6e2139f95122",
+        "fan": "ee41deb85be0bf11b0592aee0029f741dd2b382f1edf188e3f7a43fc7995bcce",
+        "reed": "156419f2a7092f0b54fbfe4b2f2d7fde0673d081ffafbca1ec10378c499802c0"
+      },
+      "61065": {
+        "echo": "fc38c055baaba4b9753a742c1cf738160590e996b052b8c1dc3f0a5fbf147b0e",
+        "fan": "421e41071fa93ec18cabedfa0e7658ba61e45d84bdae24268be30d199eccb381",
+        "reed": "6a02c54f946efed72bf96f0fcfa05960e2fdef7b9311066b5b75edd9b3d928ec"
+      },
+      "61066": {
+        "echo": "d4fc60c040b31f126def2a4ac327bda18264d807070d0e0abe55b1f31b03cd48",
+        "fan": "ea2901fbf6b98e779a438a1c53885b934a6b915b9153023a922b90dbbae5dd62",
+        "reed": "135b43144f104f54c596305203e81abfb554f02f5b2622edef9c8e69e5b97ae4"
+      },
+      "61067": {
+        "echo": "ddfaa98998df31b6eeb43083fafe32ea755f488e66ec594dea7c232ade4a94c1",
+        "fan": "0635da058ae5fa6b3f9e6cf47b1bdc4c040f46ce253c574315bb16064c9f8f80",
+        "reed": "5ec76197eda60c7fe5aff54d90e1915fb65e1e7e1666422bb6131e9d6704b374"
+      },
+      "61068": {
+        "echo": "39568a2bc308088400bc3fc381a7f7310669f9499f8d3d085c1bd62966b87632",
+        "fan": "b5dd430e894403e3499854a8b2fc81c63468d46b5aa97a85b101d2e01a8075b9",
+        "reed": "0b639492e63280f5ccc0d812a41fe495c09c1918384900497a4383c9a76de7c9"
+      },
+      "61069": {
+        "echo": "2d70718c0dec34f5805650506550da533ac3e5fc517df1e814515392cc6fea69",
+        "fan": "5ae315e5a34414533a3b90e9228ee77f51798aac6dd954ab815f60087c9a393a",
+        "reed": "0507c100a1b8189a86b091fe616669717027e4e2c88eaacec03ab44854ac81f9"
+      },
+      "61070": {
+        "echo": "2d2302308eddbd2f9dbb2303207628cd2c3c5c42d11f6ef83408ef18f8478ffa",
+        "fan": "a6ee6453afaf1ce596bd0b34c0787309394d7c610981b4aa196991cda100aced",
+        "reed": "5efc580f3673092049938e894d2f98e6ec7df401a7d89be2286eb88d8cef228c"
+      },
+      "61071": {
+        "echo": "2c04b025ee91e8678b9c9cf023a1ab7f1ad0567d03d3d25e061b8516f9f10de3",
+        "fan": "228130980c21cc1e0de64fce7188cab7b3b01da8a7e31f7b9b2300e16427ca0f",
+        "reed": "b8816d70968a7f9a3c5102afc5495e2d0092f2ea690a9c48c92ee9ca99d80951"
+      },
+      "61072": {
+        "echo": "4438c739c3623a143319d7f123c9a11cb0a468eeeb064bb7b25bfdac49310cf3",
+        "fan": "4af63ce9efb29191e1c60f9981df9f2a6d0aa8f7aa610ba035ca7834206ac3b8",
+        "reed": "722bbd0b71928f5a5075fe534d9c98c79685fe29bf7b376b11b9fc4011e62d78"
+      },
+      "61073": {
+        "echo": "637a11afd3a62db915950588ac9cee6cd8e3b2c61584e7db361ee569ff13a145",
+        "fan": "fb0819fff4514037e704f99e5cde54d98a0751f194339d3efff92b0710d7cc4c",
+        "reed": "1168d922887b4b75fe5384f414aa21076caf0775205533ef076a4917ec7cc360"
+      },
+      "61074": {
+        "echo": "de03bd8183cf842a49e09ca615968e45b2d467223fcd54f36ccdff607de98fe3",
+        "fan": "afc47502c8e329f8355c7a1fc2accd125ff144d8f764c70d59757d0023f440da",
+        "reed": "6f6db94efd74a0a228ffb977d40b53fcf62bdf23328d9de04f45d801b9ed8a57"
+      },
+      "61075": {
+        "echo": "12fd67eb2f3db72fe5f45bacf0e02cbfb5b6de153063a2cd9206eb326301ab81",
+        "fan": "449d836c888bd800a92da60449fceb7dba53eb48dfa9cd3bd2ba382ac1805005",
+        "reed": "3a0bfe4645e291fc340fcc5153756357829a3c80608bc3757ba1390657490b70"
+      },
+      "61076": {
+        "echo": "bea7d726746a55cf5077c4354921a1857a6aa12a8d4b0b0659cdfd5e4e79cfde",
+        "fan": "a033df9a5de5dfeb5e20f9da396792f155386a94b105bb9ea182405b7a7b6012",
+        "reed": "f9d5c884664aa30d97cbd128644236b9e3f4626bf711e095649d108e695f7025"
+      },
+      "61077": {
+        "echo": "b864ac2aff80bb75bbb79541b5447908ab42bc86bfd45aa77e3e6517f8fcf29f",
+        "fan": "ce75571a1112551146224c86d2d1db09f5a83ec013ac29eba7d0b3033c2199a2",
+        "reed": "733d046ed47d7f0d2ef83c803392ff61b1ecb8e89fbcc05bfd8df98a4b58f2ee"
+      },
+      "61078": {
+        "echo": "b1cf81ce534d0784b7f0e5cf316e3d783713d617d616733204f70be65b2f0492",
+        "fan": "aa6912d8067b9a06587ecbb4acffc2c5254d2559f8d379499e7f8b18a5cdaa32",
+        "reed": "bcf1351d2fe698491511beb5305acea622458568702d06d36aa6db5b7474839b"
+      },
+      "61079": {
+        "echo": "40ad1c53576dd0b9bb9db3cd7596477b7cdc853ae212b61315d82cd988687eb1",
+        "fan": "3d18213c242296cd94135f19c92ec5a2c811614c12bd26bcbf0685575d7055e1",
+        "reed": "e6fb7db04ebb81820996e10df3d84b7b4295d5f9bdb1c11642eee85a28aad3a2"
+      },
+      "61080": {
+        "echo": "b5733cc0daf23bbdfeab9bd13124cb1cf851e319c74477d9fdaa6b55bc18691b",
+        "fan": "c3e09c37fffdf94830acb62325c246cd157ad07a7bc946653f4df41ab0d954f4",
+        "reed": "deb22938c3ee5283743efa4383e898dcfb9fb76e97a92c3c9c0721d086341e09"
+      },
+      "61081": {
+        "echo": "69f6e3ec2d193107e4a43cac46d64fe4a301a6e088bdc7e14ba125d8132300b7",
+        "fan": "c8483e666ea6f12fd1a568b8da0e461ce51efedb92d1ae68a765d50df6d52a1e",
+        "reed": "92d7583635c713c37904e6ad83750f9e88eb2e13a92ec6389d439d2046b3a7e0"
+      },
+      "61082": {
+        "echo": "7a2c631e1335b149e82704928fee320ed80d1e748e63ce026e7c3a49f6116d4d",
+        "fan": "9b5201c5234f0a9db2a0e879dfe576052c2b434fb2b2a30838f33147ae1f7dc0",
+        "reed": "5eaa266707f98254aa1f75ab4be35b1ea837bb74a4aae881e22d733fc4d89eb5"
+      },
+      "61083": {
+        "echo": "8f8d9f8b7aafeb268401098de8b02a53491fe86505a46258bae72a1177f1750a",
+        "fan": "29a8c6846e8675e2a5c1ed8e767c660e3c8b7115eb9660916b730e0a2808ab5c",
+        "reed": "5313aa0c96be7ee3a7413b0ca971fbd32b03e5d6ebe41ff3101fd7b3199ebd0e"
+      },
+      "61084": {
+        "echo": "918f68c97a8859b02c5781a8b360ac76470c7169f96b40c487482fa08c23303d",
+        "fan": "b3c726344f2d36ebb0b7c0e94a0a9091da365d389afbf495404f74796ef254bc",
+        "reed": "61a36db0a66aefa45758aea1304d479071d032964738dd54e63e7dc9483e3556"
+      },
+      "61085": {
+        "echo": "e95435d07c0297a757f4baacd37417d237517def69426fd5a1d9c252a9ac7960",
+        "fan": "42ae1b4d0cbb8ad75980f01743728465a259cf841d6c4b3bb870e4225d3bac37",
+        "reed": "393b187b05eb4d859e85b70297c1dc16ecf3dabebd2527e15559caaa74c51c78"
+      },
+      "61086": {
+        "echo": "78776f75dfb641285d92a093346669af2bd7931e116d6f870ddec43250238acb",
+        "fan": "02f6641c2449941bec25c0e135c727f8b263c7b035410df2032a71d6d3dfb6bf",
+        "reed": "b2c04bf6f5c10699ea130963b8e93aeb36dffb977cb1098ddfda1bbd0f48919a"
+      },
+      "61087": {
+        "echo": "7c5fcefb551b6c0e857e6d4bb022df751d09aad17da1d3be70f229ee4ce54302",
+        "fan": "215abc3655a741b82c32160fef604809974b507d108e6f42d3b2f55f63c8e083",
+        "reed": "6a1cc66b6302629dc93ef679967efff76d82eca451aa5056399409d7e7107301"
+      },
+      "61088": {
+        "echo": "e88218228fe7c770ab353bea2461fb843a6d9703feb1d02f897f459fc54c2950",
+        "fan": "d5d4a7f409bd618204471b39df291938bc163d3e512a5caaff8499d2ffc3b603",
+        "reed": "b0da1843a4ab24100b65dfb357c500634e7ca4aaa7f19ac34b0abe06f69f3afd"
+      },
+      "61089": {
+        "echo": "b9054417a173aa93a4c5f13c01794bb2b2399524492357a662feb126ed82457c",
+        "fan": "894efd31be8367f6ead5eec0604744e1943ebe12813d258dd8c426ccf40fa412",
+        "reed": "51ea9ccb34bcede743a676daf53846d0eb981191cbbef79d5c098daa356ae270"
+      },
+      "61090": {
+        "echo": "1bac083cdcb090acd377fe97d7bfe351423a1ea88ebdb1933d9d1f1089b57793",
+        "fan": "25e8741d70307ab7b3145cef4f1f0ede3692e0cb2bb2b1af5ba0e88a9d5ee328",
+        "reed": "55c2d065e09d7a691c19516068e5dc7744fe0ba818fe155e1f713461aa9ecb90"
+      },
+      "61091": {
+        "echo": "ae03465af0973c229aed2d369a93336224d3a8641d8f47bb4c3ec59054cb215f",
+        "fan": "2d021fa871e63df5d189b32b82d37beeb6c76fd4b10e23ec00794f7d411cd53b",
+        "reed": "7524e9dc77ab41813de6fcb6e83fe14e55213a731874d77833d25ac9ba884aa2"
+      },
+      "61092": {
+        "echo": "2fedcb40e83d5010d24425425be6b4ab86d230f73e1af9c0b8f5c55562fd933a",
+        "fan": "b95ea6a0cf46ef272f571214e6560ab0a686743df5fcde150c846445914687c4",
+        "reed": "b7e2b8b0088efbf7bac89247831b968bdfc7d497fdac07bb599602f798186130"
+      },
+      "61093": {
+        "echo": "13d407a1272d4e11e66f77f3393967b3a077c6aa81b7ca0794091a1855e11fdc",
+        "fan": "417169f2d3849b864e805ef6e414e7b54246af9c967988341261862f66320a68",
+        "reed": "b8b172dc674775027139b87119d69d19192307f14de78139066595f64762f1c8"
+      },
+      "61094": {
+        "echo": "bbfbc00c564ebcce38cd29a044e78554b61cc61c6920ae50dd92af672659fd50",
+        "fan": "ca53b1f4f866e2a223901eb463e6283305181ef1d995ec5a87d1b7ed90329c53",
+        "reed": "cc06163c20c722ebc80af83b9bbe418b0019a993e9d3744e2bc6a16275b7c93b"
+      },
+      "61095": {
+        "echo": "5253e3eb7b0942665bfa46f3c70ff3d043d5589b0126cd0055caabd345b71d63",
+        "fan": "0cd27139f521ef564a9520e7db00a5a080f4049e35624607d19398f6fc8ec86e",
+        "reed": "b355d32b3910d6b5bc83fad5fe2076b4ce8b7aebc78b1387b1446da389ec1165"
+      },
+      "61096": {
+        "echo": "e3537d6abc203835e8d361adbed2d495ac4bc663cb280157e9d93587566cea83",
+        "fan": "2477f626ec48135b2e136c91799a2eaa68b42a8adef1de3ebcd871d3dc202a1b",
+        "reed": "aba7d31985375841198703d8590c64f585efee3b7edd3f74a107dd78acdcd715"
+      }
+    },
+    "balance": [
+      {
+        "weapon": "echo",
+        "style": "close-stay",
+        "adaptiveFirst": 48,
+        "depthFirst": 48
+      },
+      {
+        "weapon": "echo",
+        "style": "sustain-stay",
+        "adaptiveFirst": 48,
+        "depthFirst": 48
+      },
+      {
+        "weapon": "fan",
+        "style": "close-stay",
+        "adaptiveFirst": 48,
+        "depthFirst": 48
+      },
+      {
+        "weapon": "fan",
+        "style": "sustain-stay",
+        "adaptiveFirst": 48,
+        "depthFirst": 48
+      },
+      {
+        "weapon": "reed",
+        "style": "close-stay",
+        "adaptiveFirst": 48,
+        "depthFirst": 48
+      },
+      {
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "adaptiveFirst": 48,
+        "depthFirst": 48
+      }
+    ],
+    "qualificationRule": {
+      "perCell": 12,
+      "reachThird": 10,
+      "postAnchorFit": 10
+    },
+    "tuningSeeds": [
+      1002,
+      1003,
+      1005,
+      1007
+    ],
+    "qualificationSeeds": [
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024
+    ],
+    "shards": 6,
+    "precision": {
+      "seedBlocks": 96,
+      "planningSD": 0.5,
+      "normal95HalfWidth": 0.10002083116364645,
+      "unit": "assigned match"
+    },
+    "endpoints": {
+      "primary": "primary assigned-arm at least one independently verified fitting reserve execution",
+      "missing": "technical or fitting evidence with missing event stays undefined unless a verified event exists",
+      "uncertainty": "resample complete layout seed blocks; show unknown arms separately",
+      "secondary": "budget, ordinary clears, deaths, rewards, births, observed releases and verified execution, by family and arm"
+    },
+    "files": {
+      "scripts/counter-benchmark-core.mjs": "08300069dbe2eed708f084fec3c5c2c20dd22ed7c9ca2cda55978b4e2b452958",
+      "scripts/paired-bot-controller.mjs": "185a6f3ec27a2df760557cace56dc21819002517a913709c370ac10bc36c7ddb",
+      "scripts/paired-bot-v2.mjs": "d9a4ff026c9b8cd8f06c50466a0b61ad052efd3acbd0e2972deb28d4466ad015",
+      "scripts/personal-reed-proxy.mjs": "c141b2943799b2e41300e2162e7e5519057fa0738ce1e23cba143b01a1891d1a",
+      "scripts/three-weapon-proxy.mjs": "244a17593410f5c42526c04c9d7ae47fda81921e8c7de81c77879b8b81d24b17",
+      "scripts/three-weapon-qualification.mjs": "bd8abb489056034d6fac01be37b28a4fbb67796135d397a7ecd96003bf3c387b",
+      "scripts/three-weapon-upgraded-policy.mjs": "2ad25b2f52b28696f2d462458f669f0a561d36217a5b8255b1289d06c0923e85",
+      "scripts/three-weapon-upgraded-seeds.mjs": "35d1cbef421a3b1b128864a91d6d9f9ad91020eecc32065f16f5c64403ed56d4",
+      "scripts/three-weapon-upgraded.mjs": "c526bdabd3609a439fc978f3c8e09b1434185b195450cfa23b32adaaf66fe7ce",
+      "src\\crawler\\Crawler.tsx": "3dd56dbcdac33099b25473bafbab1ae384ecc9523298cdb1c97caebe0857e68d",
+      "src\\crawler\\FieldInterface.tsx": "b47ee4b57cbc1e04519edd1181e1b2812d549c086c149294cc27f1f55767a76a",
+      "src\\crawler\\GameAudioControls.tsx": "0a844b37a509bf9eedf23c97daf5703d046d38f22d58b49cd7a05ba2fc7ad683",
+      "src\\crawler\\PlayPreferences.tsx": "6de26346f8103bef0d590616df28101b6688b7760b932a54cf5ecde7a807fdce",
+      "src\\crawler\\RelicStops.tsx": "55b908fb286ee2980894c941261a10b6c01297d4f9b1ceb579650d61f9085032",
+      "src\\crawler\\RunHud.tsx": "415eeb2b61effcc9d1abdf1415c829c4da2d710e627e1d42d850097299e718c0",
+      "src\\crawler\\StripPlay.tsx": "ab33df220d4af71b174aa70d15470012eda0434c5a355eefdc3927710151052e",
+      "src\\crawler\\TitleScreen.tsx": "c64379cef640f6543a6705ea7cae42ef3aac6eb206a39394ce6cf551f6b4d533",
+      "src\\crawler\\adaptationCue.ts": "0ba7828973de6d4a4b006cf59b384945df948d2bc90fa0dc2a2b78e627014de2",
+      "src\\crawler\\arsenal.ts": "85fb1eba52b17235471a2d063709aa7e7182360ab3103e791d50b2e6fa31fb02",
+      "src\\crawler\\art.ts": "cfaa941c203d122344d7abcb93ce632c880a95df2e5a8aa4bb021fe4672a89a6",
+      "src\\crawler\\art10.ts": "7520b8830ac57873883e3d528faa1bf25f9fc11e7f602bb4c6ffce28fad59bdb",
+      "src\\crawler\\attackEvidence.ts": "e4e9930fcde42e86bdaf17170f93550d723acf931ff3a8e7daed8a466f1235b5",
+      "src\\crawler\\bossFootwork.ts": "2c20300c256a19301a4fc49a098b42053f75d32748384b2d7e090b4c1268618c",
+      "src\\crawler\\bosses.ts": "1dd3c76da7af192fd986b8397ab93ee7d3c37b1f9664929a2e0a54239edf67b3",
+      "src\\crawler\\bots.ts": "3752110d00e0afaf5a592ddcd4bd5ce2a1f912c3fe503d705c3e437fef97296c",
+      "src\\crawler\\chainFerry.ts": "d83de57d5e940d0191cfc93ec04957ef11003e4165b93706a35c297d5e050f80",
+      "src\\crawler\\champion.ts": "dc34605550f5e003c56949b92c8de16af221f193cd616c815339d755c44bbb04",
+      "src\\crawler\\closeControl.ts": "d30760f6347a87c1a467a92b096bcce55adf855f342ec94970ed5018575f33bf",
+      "src\\crawler\\combat.ts": "add08ee5b4d94d5f963ed7656bdee3efe24fd1f6b1c55500590c44c14a9de5ac",
+      "src\\crawler\\content.ts": "b348cadc1f02849f67d9df56841e953bfaf281562ae36d1d07447e9044ef2f1c",
+      "src\\crawler\\coordinatedReserve.ts": "365911460c267f5906360f43f87bca82ac9bc5f1aea817b94e9c63f0bb73dfa4",
+      "src\\crawler\\decisionTrace.ts": "87b1225a3c27b58257c23cf6cc03d6999d7920c4cdfa23ce58d5d554703817b5",
+      "src\\crawler\\descent.ts": "2bdf3a5dc1bb67b3827cbc8bb0b5cfd6ec057e89ece4f0242f81c70a0ec204af",
+      "src\\crawler\\descentTrial.ts": "1b5d8ebaf3d87528898b6cc3f92eabc2d73cc64ca09c46080391b0ca5a7d41ef",
+      "src\\crawler\\dev\\DescentArt.tsx": "a7160b17bd1afc78d9ccd35949e7014ca4bc7406748186343ae99549c8c54d9e",
+      "src\\crawler\\dev\\ReedDemo.tsx": "2ecaf8e61542a151ec16821e5a79e6ee3d3efe71f05d969e2fd176ce1781fb70",
+      "src\\crawler\\dev\\cisternTravelArt.ts": "a35df20fc981af5a09133c13ff929b880510fdfb2e62e2f8dab6c4ebe7f7ced0",
+      "src\\crawler\\dev\\reedModel.ts": "a7f0af10a22c7975f7ae50e58d9f85cf869d3eb6f259dc10012876d75fc01d6f",
+      "src\\crawler\\dev\\reedMovementArt.ts": "bf64efc8f8edb7cca35d8df1f6a3b26b8390b1260f6b374d078d4259f30b1433",
+      "src\\crawler\\difficulty.ts": "38c8ee3a9137462521fec3c36c1bfb0843752fc8a98a9150abe1a5dc9c8ada12",
+      "src\\crawler\\dominance.ts": "828b4c22cbad28098023a2f80c9a784a3827799599b313d7287de6a420ac02fc",
+      "src\\crawler\\enemies.ts": "b13a545abb4ef80dba2136a924668e69ea39a8a92af759d4c49964e9fc7550f6",
+      "src\\crawler\\enemyEntryArt.ts": "918462399b93817ecdf6ec60a5c0d9dce02577fdbf8881b06d9194f127eda30a",
+      "src\\crawler\\experiment.ts": "cd1d91ee3cf7dc87aafbbaa52365d2739e7367dfff0a77e9788b4aa9059f1af2",
+      "src\\crawler\\firstKillObservation.ts": "0130bbb1a21b7148f3d774e4ddc589a74dcbc1c10b48ec73020b81d9496b41a0",
+      "src\\crawler\\forgeEffects.ts": "5971c1a8740b7d57eb9192d8cc721c5f1d5ab4243455966aa2a14ab4363c0a70",
+      "src\\crawler\\forgeLine.ts": "3607dc1a4128bc000914ef45a37964ac71bb922c04c23ad628eaa942e8fea047",
+      "src\\crawler\\forgePath.ts": "6140c275609f4c889291d8ae9cc4226b06f88c35dd2d7ddc9a4ba3e94a6afc79",
+      "src\\crawler\\formalPairedStudy.ts": "1d64e8fc078d6c84e12db1e522f09bc42640293ffada0cb69f7a2b5f3a77d31a",
+      "src\\crawler\\gamePreferences.ts": "6ade830ecb985f954027a73e28a565ed8a3d298a0916dbf49e20b42502309b1c",
+      "src\\crawler\\geometry.ts": "20d7dd41a0dd8b33180ab0aa9df7d3d164a4d10057caae43b750b8290c6d1146",
+      "src\\crawler\\juice.ts": "07442ba226362a559dc62e5e3ae8e8fa4554cae53f5005ae01e379c02763f1ca",
+      "src\\crawler\\juiceFx.ts": "4baab36836d6525badbb8531f72762d49feaac9d9b3f795c2bcf4c6b1adb9024",
+      "src\\crawler\\meta.ts": "0398cc38394ea557c88185bdf2ae5b7677534ed8096fe6afd36763ee11f9ca2c",
+      "src\\crawler\\mods.ts": "fc70ffb10ffa5062b84681089561d52f813bb51767ebd7aacb77535ab8d3f867",
+      "src\\crawler\\movementKeys.ts": "c6de25c56f2a25ea624900d5e730da63191558065beeb1d93160ec5c490714b3",
+      "src\\crawler\\onlineFit.ts": "0490fa0b9f62c5ad1a1077c7958a8339c665967e1caa00ffa8c37d1560a9d727",
+      "src\\crawler\\pairedRehearsal.ts": "b57cc49a73226a19e559dae4c224b15c8deeea76791b6594e1c33d9cad9ca586",
+      "src\\crawler\\pairedRewards.ts": "f8fb86cd50aa7055619098de8cd138660c8e5ce2468112fa3268323547f60812",
+      "src\\crawler\\pairedStudy.ts": "c76608bc8ba3886bb8873ebedf4d50ff225f2813fa1759d025a5c8ca74a3f64e",
+      "src\\crawler\\pairedStudyScreenshots.ts": "731722aab02914043f25299abce65b311ab2dc7ecbcc2c98e0c3e1c91f3c1559",
+      "src\\crawler\\pixelfx\\index.ts": "0d6e6bb095d6955e63c77d7a08dd4b8aa32355a8947f5ab069dd3791f38447c4",
+      "src\\crawler\\planner.ts": "5abdfaa77b03b2939bcd9327ce7566a80222ea868328186ae205fb5eefd8d1b7",
+      "src\\crawler\\planning.worker.ts": "da9eb98f8e24cf01887edf54b2e556cf2f9a77cdd4ca88a4d088680162487e6f",
+      "src\\crawler\\playerRelics.ts": "12cd6f6ebd7315e170291fc49984a769ebeb030521cdff28ed547611bd0a7a5f",
+      "src\\crawler\\pressurePacing.ts": "b2594524fcb99cef0d582dbbe09e95360aabc24d3458f836371dd4f11d0e9a9e",
+      "src\\crawler\\profile.ts": "d7e506852851c9618599b747c972102fba01818f1aecfa9f868472f4e7e2bd73",
+      "src\\crawler\\readout.ts": "efabff62fc76058aec22de5dc4d0366a9c9f57d1b3f0cbe48e443fa73f5b26b4",
+      "src\\crawler\\reinforcementAwareness.ts": "25a3900f8d22206c944d533bbf4402f7b5dc6715aa2aabdd27e7634e5bec7c0e",
+      "src\\crawler\\reinforcementFormations.ts": "beae1eb3262afa95366a70c95858784dac5f6be0333648f93409b1f287c14ffc",
+      "src\\crawler\\relicCatalog.ts": "a242e4e2dafd54df9f8ab76bcf1799bb9cda7cb496f280939cf7afeae818cb43",
+      "src\\crawler\\render.ts": "ffa6f142c28d2f1aabf73db797adfaa47b5dcd0080fca0f0828442829166d372",
+      "src\\crawler\\researchDepth.ts": "e4e3c475421f2bd8c98cc421849f6b5b66aae5d0ed61557c3e68ee6ff68a0905",
+      "src\\crawler\\researchReinforcement.ts": "44d2c7ff23ab56bfca715478ff97d2d7c53f20d70b8267d980b346088d2417bc",
+      "src\\crawler\\roomArt13.ts": "c825594521c67fdfcedcdbb6452a01c3630149cab5b0f2ae5a153d2d907d54d4",
+      "src\\crawler\\roomLighting.ts": "5388f8b1d1768d49b3d5a04081adff8e40acb24ff30cae914a8367713eaf5283",
+      "src\\crawler\\roomRelics.ts": "0ddabde00e9c9d9ab790d58e6c2de2b671778cc42bcb71d3b875104993604b73",
+      "src\\crawler\\roomScenography.ts": "c302d5bbcf9591fa404205f674881e5b741e153950bd7c2497c4294ba22eb55c",
+      "src\\crawler\\roomSetpieces.ts": "1f3a2dc93add9e7f349e94bd572c1a03abfbec8e264d7389df307fdd72196ec2",
+      "src\\crawler\\roomShapeDrafts.ts": "c19e645c13e513d5f8fabbfb313b09f60b15e1acbf2f7d93c4462f8145ace634",
+      "src\\crawler\\rooms.ts": "320a74953f942e5899fa8a42109880596c541e2f8f545bcd6a237e505e1877dd",
+      "src\\crawler\\rush.ts": "c21eccb29c94462a7b884bbe418bf1ca54ddf30fe69885477d27c974fa052633",
+      "src\\crawler\\search.ts": "a989905c0fdbe5b79007aabd3bd05ce9f857f8d6fae045ac2298c6682320f305",
+      "src\\crawler\\sessionLog.ts": "de67a589025a5a20d77dc47023fac934dedc967a70a49ce83555d0ed6d10d0de",
+      "src\\crawler\\shieldPilotHooks.ts": "9b0019b0df0b296a301891a0ac4ea6d707de8546db5ff4c937dc5ef587a32a41",
+      "src\\crawler\\siltMason.ts": "d636aef03841ae062dae11ae8b4b6ec91a8b511ce3bca1923fffad332109645c",
+      "src\\crawler\\siltMasonArt.ts": "fbf18ecb6435d3820ead9c99c4c09b52340f598167fe63644cbd55d99b65ccc8",
+      "src\\crawler\\simpleRelics.ts": "2c001a8be8c3de218ede2985c2c0e0930300c55622794faf94a996adea8f1d62",
+      "src\\crawler\\simulation.ts": "cdc883efb6a5a79d1dc4ff05c9e69c5b2ca71f5cea86891329e59ae67db209df",
+      "src\\crawler\\singleReinforcement.ts": "b11103ba7fcf6e5effa4ceed2b920065a00e6ba50e6b3773dbcd5ccc112a7b15",
+      "src\\crawler\\sluiceTender.ts": "9cc4c3880d4c18bd9fb29a07a4a6a734d7337bb19373b05626bec5f20d017f53",
+      "src\\crawler\\sluiceTenderArt.ts": "cd8253d51050765df77e1340258dfddf92c1003811ab32e151131a9b54a6934b",
+      "src\\crawler\\spriteLighting.ts": "a7493c25f889704f4ed39e67e22b9cb5f12538a7067d85d98c5471960ec111b1",
+      "src\\crawler\\squadPlanner.ts": "43d8c628eb38fcb792edaa3dfc7105a80299aff1d2f74da5fd9f3015ef40ed03",
+      "src\\crawler\\stack.ts": "c1948befbdac2a8f96d3de4cc92db7a6625f9f02f74470ebdc50a5fef4905544",
+      "src\\crawler\\strip.ts": "d1c3f699a6c72e6380f9105f5232365aac7b68db9726667767ef9db266c30510",
+      "src\\crawler\\stripLayouts.ts": "cd3d92b49fa47639f31554f7ba1e481de13bdcd1d384dffa320e4869b837f411",
+      "src\\crawler\\stripMemory.ts": "b786263be6ab42ae5386cb23f54997d0df55de824d3988d39322e61bd749026d",
+      "src\\crawler\\stripPlanning.ts": "c2278f81069d2e4cd3ee0aab08bf77db71c57550bdedc8bde087f282e042d8c3",
+      "src\\crawler\\stripReplay.ts": "63c78bc3489baa0eba92172b018c1ac1d4214a04d3034923496aba1e1b189778",
+      "src\\crawler\\studyOrder.ts": "cb25b7f05d019b298535f283ad6c98503450dd3dc0a42ffec731c560fa8605da",
+      "src\\crawler\\toll.ts": "b146cc843070cb670d6845d562222126c0b6f1888d7e8ef4958aaa4e3573b09c",
+      "src\\crawler\\traps.ts": "613b2081e61f29687e4e33db81005f4ac45f8f5ce77d66c2369b5349f0338130",
+      "src\\crawler\\trialVersion.ts": "da8430d4c40f23e0ca6ed91af9fb75fcc8e3c4254726219d2bfa3072a55908d2",
+      "src\\crawler\\vfx\\adaptationStone.ts": "5416a486a45df0b5f425d9056d6c9e642f75fe754963534f59aae876332a02d6",
+      "src\\crawler\\vfx\\bossRepulseArt.ts": "582ab5e04befc9b1970e8b55d61bde5fe3a2cfd695bf016c59c667a9cb34d9c5",
+      "src\\crawler\\vfx\\bubbles.ts": "99a290e526b4f2a04ece3a66c0d2d7a48848f5773878868ec5b48fc6523d17d9",
+      "src\\crawler\\vfx\\enemyWarning.ts": "506e8657c98b1b757688417b2c29478ade00ccb28ba6b57b573a35fdb0d029b4",
+      "src\\crawler\\vfx\\fog.ts": "ed6810c29af805c246e3fc37be39911827041bc5d9c9e29a476f2e5a13dc7209",
+      "src\\crawler\\vfx\\gateShopArt.ts": "26c15b6f73fb6354a546ebf78d1e7ce5079f560fc42c8062ff3a9747960cc0e2",
+      "src\\crawler\\vfx\\heal.ts": "1af705e18b77dc2e3e2cb7b953461d7f268a2289bd7a16bd2c6e348013c46a05",
+      "src\\crawler\\vfx\\holy-light.ts": "4e996b530c06653ad5969b720410747d4737cd136d1aa01be7e313a0564d59d0",
+      "src\\crawler\\vfx\\hookDiskArt.ts": "2db6ca322b943c680439ab8401eb946eda30c7df04453a512b35a5c2cf302e32",
+      "src\\crawler\\vfx\\impact.ts": "c8f451a3cecb704ec43d05ecbf2b7b7dca419c45c76e93dcbd3cb6b3b52a980c",
+      "src\\crawler\\vfx\\index.ts": "eb4a84cfa1bab589341300f7b342e46d45977e0ef7f1c7d57c160c74d2340356",
+      "src\\crawler\\vfx\\mapAssembly.ts": "f723b11d1bf57d4caa28d5126bfb6f48204696da5f8e75cd70dbe3a347b78907",
+      "src\\crawler\\vfx\\menderArt.ts": "6877f86cc0b46ae6cbd3af3b4e98c409f56e23391e66356f675217bc52fc93db",
+      "src\\crawler\\vfx\\movement.ts": "8552525bcab30e4f412e0b04c3f41a32b7a462b315ab4f95f76a9911a0e070da",
+      "src\\crawler\\vfx\\muzzle-flash.ts": "e85279c18f1eb1ed7ba39f74aba2638d80c3c41796ea6fdff597d75e4042f1e5",
+      "src\\crawler\\vfx\\pickup.ts": "4633905177fe66d40b1180a20e9331c9f9233d1df65245dc06c7a1e2912ce3ce",
+      "src\\crawler\\vfx\\pixelArt.ts": "7cef065e28a0b3ed05804776ace7ae0178350a0dbd80cc834fc9f765c6f8a2b9",
+      "src\\crawler\\vfx\\power-up.ts": "43765eb272be23de6dd74768b28237b585a80669b7f1dcd7cfbec925c5892fa1",
+      "src\\crawler\\vfx\\relicArt.ts": "44a52a1e9b4420359908f420688c0530af0c145329655ae06dcf2db7246534a0",
+      "src\\crawler\\vfx\\relicProps.ts": "7eb7357d3023bfe371350ec4bd60504e3c64fc235fb0a6041e2dbe007612bf99",
+      "src\\crawler\\vfx\\roomArrival.ts": "10bd17ef226716a76c0b911f24de4c2179cab3c8ed52d4c4fc3ecf4a24bc7158",
+      "src\\crawler\\vfx\\shield.ts": "2312d86d59e97432d6e4755127935216b8e07eef3d7f543b2363c626acf18084",
+      "src\\crawler\\vfx\\shrineOffer.ts": "07e29ad64120de4f3a2146fb7ea8920df988a5ccd812b11ffb05011c33f86924",
+      "src\\crawler\\vfx\\sparkle.ts": "d2f67008b9373b5e1b62c388dcd61167741f6a522c668706e8924379c89d96d7",
+      "src\\crawler\\vfx\\trapModel.ts": "30dab3a42dccff7244243f8be0a2976f3bc428c9fe6deef66f503a87bcd57aed",
+      "src\\crawler\\vfx\\weaponCharge.ts": "d4a633f98d1b82e34d05c1665d9f478e3d75c1d0cd1b54a496a1bbca48e9e684",
+      "src\\crawler\\viewport.ts": "63ef88668b4752762600dae209ebe974a93365ab417b7feaf11d71bd9ad6ad9a",
+      "src\\crawler\\weaponMotion.ts": "541f977c660d9f559fd34a8aa44eb313da5eb85bd3ced508011119b95ef5630d",
+      "src\\crawler\\weaponRelics.ts": "555ba174dfdb328220556ccda05afc585d0a3af970ecfaae23753ddfc2f0bd31",
+      "src\\crawler\\wickkeeper.ts": "b59175f5f13e5e449922141c3983f9a43bc48eae0b9a7cc06125b067c287eee2"
+    },
+    "reportSource": "d2b1c8581993a726359b14b6f8a7e5dd52f3e858dda7a209baa78b3b51d6a455",
+    "qualification": "6768eb9b98da3813e3899021339b6183e147a920e8f8c5566831f57ec7e7de44",
+    "preflight": "a99196977557733a91c47aed1e39fb186fa762e8698906a89320e83c0f628249"
+  },
+  "fingerprint": "feddc963398ce32b9ac5b7190a168ee7f1a27eaa50e430cc4a7137ef1424c594"
+}
