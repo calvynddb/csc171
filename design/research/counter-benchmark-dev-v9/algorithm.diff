@@ -1,0 +1,657 @@
+--- v8/design\research\counter-benchmark-dev-v9-change.md
++++ v9/design\research\counter-benchmark-dev-v9-change.md
+@@ -0,0 +1,7 @@
++# Development benchmark revision 9
++
++Preserve the original matrix, interventions, execution definitions, stopping rules and engineering gates in counter-benchmark.md. V8 showed continuous close firing could overwhelm range evidence. Use the existing close detector over the most recent 90 ticks (15-tick sample grid). At strength >= 0.24 take the stronger current close signal and discount competing sustained fire by its overlap with close evidence. Keep a previously qualified fallback at 0.24. Mask the entire resulting vector in the control. No policy identity or future inputs enter ranking.
++
++Prefer a legal, stable pad pair with room for a compact move and 12 pixels of support range margin (+0.06). Keep the ordinary placement if none qualifies. No changes to costs, traversal, admission, attacks, counterplay or pressure. A separate game-only room objective recognizes a clear Harrier/Caster angle against sustained fire. The reserve ablation disables that objective in both arms.
++
++Secondary counts use one selected squad per run/room/wave, separating placement fallbacks from retained directives. Report all decisions, changed species multisets, evaluation-window decisions, and eligible target-family selections with warning, first birth, binding and independently verified execution separately. Include assigned runs with any selection and any fitting selection. Masking removes explicit tactic directives by design. Incidental executions still count. These process counts cannot replace the primary assigned-run endpoint or prove player benefit.
+--- v8/scripts\counter-benchmark-core.mjs
++++ v9/scripts\counter-benchmark-core.mjs
+@@ -1,3 +1,4 @@
++import {rankPads} from '../src/crawler/coordinatedReserve.ts';
+ import {ENEMIES} from '../src/crawler/content.ts';
+ import {distance,lineOfSight,waypoint} from '../src/crawler/geometry.ts';
+ import {PLAYER_RADIUS} from '../src/crawler/simulation.ts';
+@@ -43,6 +44,16 @@
+           };
+           const pads=request.place(spawns,roles,fits);
+           if(!pads)continue;
++          if(request.ready){
++            const pick=rankPads(request,spawns,roles,fits,pads,stablePlacement);
++            offers[family]??={...roles,spawns,pads};
++            if(pick.bonus){
++              offers[family]={...roles,spawns,pads:pick.pads,forecastStable:true,bonus:pick.bonus};
++              break;
++            }
++            if(!stablePlacement)break;
++            continue;
++          }
+           offers[family]??={...roles,spawns,pads};
+           if(!stablePlacement)break;
+           const stable=points=>stablePlacement(spawns,roles,points);
+@@ -60,7 +71,7 @@
+   let orderedCandidates;
+   return signals=>{
+     const strengths={bait:signals.close??0,crossfire:signals.sustain??0};
+-    const value=offer=>strengths[offer.family]+(offer.forecastStable?1e-7:0);
++    const value=offer=>strengths[offer.family]+(offer.bonus??(offer.forecastStable?1e-7:0));
+     const scored=spawns=>Object.values(find(spawns)).filter(o=>strengths[o.family]>=rules.signal)
+       .sort((a,b)=>value(b)-value(a))[0];
+     const inOrder=new Set();
+--- v8/scripts\counter-benchmark.mjs
++++ v9/scripts\counter-benchmark.mjs
+@@ -26,11 +26,12 @@
+   'design/research/counter-benchmark-dev-v4-change.md','design/research/counter-benchmark-dev-v5-change.md',
+   'design/research/counter-benchmark-dev-v6-change.md','scripts/counter-lifecycle.mjs',
+   'design/research/counter-benchmark-dev-v7-change.md',
++  'design/research/counter-benchmark-dev-v9-change.md','scripts/counter-counts.mjs','tests/reserve-priority.test.mjs',
+   'design/research/counter-benchmark-dev-v8-change.md','tests/reserve-coordination-v6.test.ts',
+ ];
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const jsonify=value=>JSON.stringify(value);
+-const manifest={benchmark:'counter-dev',version:8,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
++const manifest={benchmark:'counter-dev',version:9,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
+   source:Object.fromEntries(codeFiles.map(path=>[path,hash(readFileSync(path))]))};
+ const [action,out,shardArg='0/1']=process.argv.slice(2);
+ if(!['--lock','--run','--verify','--report','--diagnose-v6'].includes(action)||!out)throw Error('Use --lock, --run [INDEX/TOTAL], --verify or --report DIRECTORY');
+@@ -76,8 +77,8 @@
+   const controller=createStripController(pair.seed,undefined,undefined,options);
+   const {run}=controller,{game}=run,decisions=[],reseats=[],drive=policy(persona),obs=watch(),inputs=createHash('sha256');
+   const log=lifecycle();
+-  shieldPilotHooks.set(game,{roleEvent:log.record,frame(g){obs.frame(g);log.frame(g);},baitReentry:true,harrierReacquire:true,reserveCoordinationV6:true,reserveCoordinationV7:action!=='--diagnose-v6',reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
+-    const {place,...context}=request;
++  shieldPilotHooks.set(game,{reservePriority:true,roleEvent:log.record,frame(g){obs.frame(g);log.frame(g);},baitReentry:true,harrierReacquire:true,reserveCoordinationV6:true,reserveCoordinationV7:action!=='--diagnose-v6',reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
++    const {place,ready,...context}=request;
+     const select=makeSearch(request,placementPreference(run,request),action!=='--diagnose-v6'),samples=drive.evidence(game.tick,request.room);
+     const clones=Object.fromEntries(Object.entries(vectors).map(([name,v])=>[name,select(v)]));
+     const live=select(aware&&!request.detection.pressure?.high?request.detection.signals:{});
+--- v8/scripts\counter-counts.mjs
++++ v9/scripts\counter-counts.mjs
+@@ -0,0 +1,51 @@
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import assert from 'node:assert/strict';
++
++const dir=process.argv[2];
++const read=name=>readFileSync(dir+'/'+name+'.json');
++const {matrix,version}=JSON.parse(read('manifest'));
++const {rawHashes}=JSON.parse(read('verification'));
++const output={version};
++const roster=kinds=>[...kinds].sort().join(',');
++for(const {seed,persona} of matrix){
++  const name=seed+'-'+persona,raw=read(name);
++  assert.equal(createHash('sha256').update(raw).digest('hex'),rawHashes[name]);
++  for(const row of JSON.parse(raw).rows){
++    const totals=output[row.arm]??={runs:0,any:0,anyFitting:0,anyRetained:0,all:0,fallbacks:0,retained:0,evaluation:0,changedSpecies:0,
++      eligible:0,fitting:0,fittingRetained:0,warned:0,started:0,bound:0,executed:0,byFamily:{}};
++    totals.runs++;
++    let any=false,matched=false,retained=false;
++    const seen=new Set();
++    for(const w of row.classified){
++      if(w.decisionTick===undefined)continue;
++      const key=w.room+'/'+w.wave;
++      assert(!seen.has(key));seen.add(key);
++      const rec=row.records.find(r=>r.chunk===w.room&&r.wave===w.wave);
++      const chosen=rec?.squad?.family;
++      assert.equal(chosen,w.selected);
++      if(chosen){
++        totals.all++;any=true;
++        if(w.window==='evaluation')totals.evaluation++;
++        if(rec.formationFallback)totals.fallbacks++;
++        else {assert.equal(rec.reason,'squad-response');totals.retained++;retained=true;}
++        if(!rec.formationFallback&&roster(rec.baseline)!==roster(rec.chosen))totals.changedSpecies++;
++      }
++      if(!w.eligible)continue;
++      const group=totals.byFamily[w.family]??={eligible:0,fitting:0,executed:0};
++      totals.eligible++;group.eligible++;
++      if(chosen===w.family){
++        totals.fitting++;group.fitting++;matched=true;
++        if(!rec.formationFallback)totals.fittingRetained++;
++        if(!rec.formationFallback&&Number.isFinite(w.warningTick))totals.warned++;
++        if(!rec.formationFallback&&Number.isFinite(w.spawnTick))totals.started++;
++        if(w.binding==='bound')totals.bound++;
++      }
++      if(w.event?.family===w.family&&w.event.status==='verified'){
++        totals.executed++;group.executed++;
++      }
++    }
++    totals.anyRetained+=+retained;totals.any+=+any;totals.anyFitting+=+matched;
++  }
++}
++console.log(JSON.stringify(output,null,2));
+--- v8/src\crawler\coordinatedReserve.ts
++++ v9/src\crawler\coordinatedReserve.ts
+@@ -0,0 +1,68 @@
++import type { Kind } from './content.ts';
++import type { Point, Spawn } from './planner.ts';
++import type { PilotRequest } from './shieldPilotHooks.ts';
++import type { SquadDraft, SquadRoles } from './squadPlanner.ts';
++import { squadPadGeometry } from './squadPlanner.ts';
++import { climbReserve, squadBudget } from './singleReinforcement.ts';
++
++const pool:Kind[]=['barbel','caster','diver','harrier','lamprey','mudskipper','snapjaw','warden'];
++const packs=(ss:Spawn[])=>ss.filter(s=>s.kind==='swarmling'||s.affix==='splitting').length;
++const guards=(ss:Spawn[])=>ss.filter(s=>s.kind==='warden').length;
++type Forecast=(spawns:Spawn[],roles:SquadRoles,pads:readonly Point[])=>boolean;
++
++export function rangePriority(signals:NonNullable<PilotRequest['detection']['signals']>,recent:number){
++  if(recent<.24)return signals;
++  const close=Math.max(signals.close??0,recent),fire=signals.sustain??0;
++  // Retain a qualified fallback when the more specific pair has no legal placement.
++  return {...signals,close,...(fire>=.24?{sustain:Math.max(.24,fire*(1-recent))}:{})};
++}
++
++export function rankPads(req:PilotRequest,spawns:Spawn[],roles:SquadRoles,
++  fits:(pads:readonly Point[])=>boolean,pads:Point[],stable?:Forecast){
++  const safe=(p:readonly Point[])=>!stable||stable(spawns,roles,p);
++  const ready=(p:readonly Point[])=>!!req.ready?.(spawns,roles,p);
++  const preferred=(p:readonly Point[])=>safe(p)&&ready(p);
++  if(req.ready){
++    const best=preferred(pads)?pads:req.place(spawns,roles,p=>fits(p)&&preferred(p));
++    if(best&&preferred(best))return {pads:best,bonus:.06};
++  }
++  const candidate=stable&&(safe(pads)?pads:req.place(spawns,roles,p=>fits(p)&&safe(p)));
++  return candidate&&safe(candidate)?{pads:candidate,bonus:1e-7}:{pads,bonus:0};
++}
++
++// Single-step V8 search. The offline reference also evaluates masked and hypothetical vectors.
++export function coordinatedReserve(req:PilotRequest,stable?:Forecast):SquadDraft|undefined {
++  const {start,player,detection}=req;
++  const {close=0,sustain=0}=detection.signals??{};
++  if(detection.pressure?.high||Math.max(close,sustain)<.24)return;
++  const cost=squadBudget(start),maxPacks=packs(start),maxGuards=Math.max(1,guards(start));
++  const offers=new Map<Spawn[],SquadDraft>();
++  const objective=(spawns:Spawn[])=>{
++    if(squadBudget(spawns)!==cost||spawns.length>req.maxBodies||packs(spawns)>maxPacks||guards(spawns)>maxGuards)return 0;
++    let best=0;
++    for(const family of ['bait','crossfire'] as const){
++      const bait=family==='bait',score=bait?close:sustain;
++      if(score<.24||score+(req.ready?.06:1e-7)<=best)continue;
++      leads: for(const [lead,a] of spawns.entries()){
++        if(a.kind!==(bait?'barbel':'harrier')||a.affix||a.intent)continue;
++        for(const [partner,b] of spawns.entries()){
++          if(b.affix||b.intent||!(b.kind==='caster'||bait&&b.kind==='harrier'))continue;
++          const roles={family,lead,partner};
++          const fits=(pads:readonly Point[])=>squadPadGeometry(roles,pads,player);
++          const pads=req.place(spawns,roles,fits);
++          if(!pads)continue;
++          // The pad solver tests the roles before adding filler. Recheck the whole roster.
++          const ranked=rankPads(req,spawns,roles,fits,pads,stable);
++          const rank=score+ranked.bonus;
++          if(rank>best){
++            best=rank;
++            offers.set(spawns,{...roles,score,spawns,pads:ranked.pads});
++          }
++          if(ranked.bonus||!stable)break leads;
++        }
++      }
++    }
++    return best;
++  };
++  return offers.get(climbReserve(start,pool,()=>true,objective,undefined,1,true).squad);
++}
+--- v8/src\crawler\descentTrial.ts
++++ v9/src\crawler\descentTrial.ts
+@@ -3,16 +3,16 @@
+ import type { PairedStudy, PairedStorageResult, PairedStudyStorage, PairedStudyTelemetry } from './pairedStudy.ts';
+ import type { StripOptions, StripRun } from './strip.ts';
+ 
+-import { assertTrialSeed, KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TOLL_TRIAL_CONTENT, TRIAL_CONTENT } from './trialVersion.ts';
+-export { KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TRIAL_CONTENT, TOLL_TRIAL_CONTENT };
+-type TrialVersion=boolean|3|4|5|6|7|8; // boolean retains the original v1/v2 call sites
++import { assertTrialSeed, PRIORITY_TRIAL_CONTENT, COORDINATED_TRIAL_CONTENT, KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TOLL_TRIAL_CONTENT, TRIAL_CONTENT } from './trialVersion.ts';
++export { PRIORITY_TRIAL_CONTENT, COORDINATED_TRIAL_CONTENT, KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TRIAL_CONTENT, TOLL_TRIAL_CONTENT };
++type TrialVersion=boolean|3|4|5|6|7|8|9|10; // boolean retains the original v1/v2 call sites
+ const version=(toll:TrialVersion)=>typeof toll==='number'?toll:toll?2:1;
+-export const trialContent=(toll:TrialVersion)=>toll===8?KEEPER_POLICY_TRIAL_CONTENT:toll===7?REPOSITION_TRIAL_CONTENT:toll===6?PACE_TRIAL_CONTENT:toll===5?ESCAPE_TRIAL_CONTENT:toll===4?AREA_TRIAL_CONTENT:toll===3?BIRTH_TRIAL_CONTENT:toll?TOLL_TRIAL_CONTENT:TRIAL_CONTENT;
++export const trialContent=(toll:TrialVersion)=>toll===10?PRIORITY_TRIAL_CONTENT:toll===9?COORDINATED_TRIAL_CONTENT:toll===8?KEEPER_POLICY_TRIAL_CONTENT:toll===7?REPOSITION_TRIAL_CONTENT:toll===6?PACE_TRIAL_CONTENT:toll===5?ESCAPE_TRIAL_CONTENT:toll===4?AREA_TRIAL_CONTENT:toll===3?BIRTH_TRIAL_CONTENT:toll?TOLL_TRIAL_CONTENT:TRIAL_CONTENT;
+ const key=(toll:TrialVersion)=>'btb-descent-trial-'+version(toll);
+ export function trialOptions(arm:'adaptive'|'depth',matchedRewards:NonNullable<StripOptions['matchedRewards']>,seed:number,toll:TrialVersion=false):StripOptions{
+   assertTrialSeed(seed);
+   const revision=version(toll);
+-  return {...matchedDecisionOptions(arm),...(revision===8?{keeperPolicy:true}:{}),...(revision>=7?{keeperReposition:true}:{}),...(revision>=6?{keeperPace:true}:{}),...(revision>=5?{keeperEscape:true}:{}),...(revision>=4?{keeperAreas:true}:{}),...(revision>=3?{birthBinding:true}:{}),...(toll?{keeperToll:true}:{}),descentTrial:true,tide:false,memory:null,mods:true,pressurePacing:true,
++  return {...matchedDecisionOptions(arm),...(revision===10?{priorityTrial:true,...(arm==='adaptive'?{reservePriority:true as const}:{})}:{}),...(revision>=9?{coordinatedTrial:true,...(arm==='adaptive'?{reserveCoordination:true as const}:{})}:{}),...(revision>=8?{keeperPolicy:true}:{}),...(revision>=7?{keeperReposition:true}:{}),...(revision>=6?{keeperPace:true}:{}),...(revision>=5?{keeperEscape:true}:{}),...(revision>=4?{keeperAreas:true}:{}),...(revision>=3?{birthBinding:true}:{}),...(toll?{keeperToll:true}:{}),descentTrial:true,tide:false,memory:null,mods:true,pressurePacing:true,
+     executionPlan:true,rosterSafety:true,nativeRoles:true,plantedScreen:true,roomier:true,hookDisk:true,
+     combatPacing:true,keeperNavigation:true,warningCleanup:true,relics:true,simpleKit:true,dryRun:true,
+     evolvedForge:true,teammateCover:true,tacticalSquads:true,matchedRewards,
+--- v8/src\crawler\enemies.ts
++++ v9/src\crawler\enemies.ts
+@@ -428,7 +428,7 @@
+ function runSquadMove(game:Game,enemy:Enemy):boolean {
+   const r=enemy.reinforcementMove!;
+   const player=game.player,reach=attackReach(game,enemy);
+-  const coordinated=r.reserveCoordinationV6&&shieldPilotHooks.get(game)?.reserveCoordinationV7;
++  const coordinated=r.reserveCoordinationV6&&(r.reserveCoordinationV8||shieldPilotHooks.get(game)?.reserveCoordinationV7);
+   if(!game.liveKit||enemy.hunter||player.hp<=player.maxHp*.25){
+     stopResponseMove(game,enemy,'interrupted','safety-or-kit'); return false;
+   }
+--- v8/src\crawler\planner.ts
++++ v9/src\crawler\planner.ts
+@@ -30,7 +30,7 @@
+   /** Habit Hunters are enabled only by live gated strip requests. Absent preserves legacy keys. */
+   elites?:true;
+   /** True: ignore the profile and the weapon prior when choosing counters, so no counter kinds and no habit pressure. */
+-  noCounters?:boolean; counterEvidence?:CounterEvidence; attackBurst?:number; executionPlan?:true; simpleKit?:true }
++  noCounters?:boolean; counterEvidence?:CounterEvidence; attackBurst?:number; executionPlan?:true; reservePriority?:true; simpleKit?:true }
+ export interface StretchPlan { key:string; depth:number; revision:number; rooms:[RoomPlan,RoomPlan,RoomPlan];
+   offers:[Reward,Reward,Reward]; energy:number; proposals:number; legalProposals:number; fallback:boolean; uphill?:number }
+ export type Planner = (req:PlanRequest) => StretchPlan;
+@@ -384,7 +384,7 @@
+ }
+ /** Outcome evidence affects scoring and cache identity, while preserving the proposal and layout seeds. */
+ export const planningSeed = (req:PlanRequest,key:string) =>
+-  parseInt(req.executionPlan||req.counterEvidence||req.attackBurst!==undefined ? requestKey({...req,executionPlan:undefined,counterEvidence:undefined,attackBurst:undefined}) : key,16);
++  parseInt(req.executionPlan||req.counterEvidence||req.attackBurst!==undefined ? requestKey({...req,executionPlan:undefined,reservePriority:undefined,counterEvidence:undefined,attackBurst:undefined}) : key,16);
+ export function anneal<T>(initial:T,evaluate:(candidate:T)=>number|null,propose:(current:T,rng:()=>number,iteration:number)=>T,seed:number,steps:number=SETTINGS.proposals,tStart:number=0.08,tEnd:number=0.001,ms:number=Infinity) {
+   const proposal=makeRng(seed,'proposals'),accept=makeRng(seed,'acceptance');
+   let current=initial,energy=evaluate(initial);
+@@ -663,18 +663,20 @@
+     });
+   });
+ }
+-export function formationRead(room:RoomPlan,counters:Tactic[]){
++export function formationRead(room:RoomPlan,counters:Tactic[],priority=false){
+   const ready=new Set<PairRole>(),nominal=new Set<PairRole>();
+   let stacked=false;
+   for(const {spawns} of room.waves){
+     for(const a of spawns){
+       const role=a.kind==='warden'&&counters.includes('sustain')?'screen':
+         a.kind==='barbel'&&counters.includes('close')?'bait':
+-        a.kind==='harrier'&&counters.includes('strafe')?'crossfire':undefined;
++        a.kind==='harrier'&&(counters.includes('strafe')||priority&&counters.includes('sustain')&&
++          spawns.some(b=>b.kind==='caster'&&!b.affix&&!b.intent)&&!a.intent)?'crossfire':undefined;
+       if(!role)continue;
+       if(spawns.some(b=>b!==a&&b.kind===a.kind))stacked=true;
+       for(const b of spawns){
+         if(!(role==='screen'?['caster','harrier']:role==='bait'?['harrier','caster','diver','snapjaw']:['caster','lamprey']).includes(b.kind))continue;
++        if(priority&&role==='crossfire'&&!counters.includes('strafe')&&(b.kind!=='caster'||b.intent))continue;
+         nominal.add(role);
+         if(!ready.has(role)&&laneWitness(room,a,b,role))ready.add(role);
+       }
+@@ -682,11 +684,11 @@
+   }
+   return {ready:[...ready],infeasible:nominal.size-ready.size,stacked};
+ }
+-export function formationCost(rooms:RoomPlan[],counters:Tactic[]):number {
++export function formationCost(rooms:RoomPlan[],counters:Tactic[],priority=false):number {
+   const seen=new Set<PairRole>();
+   let cost=0;
+   for(const room of rooms){
+-    const read=formationRead(room,counters);
++    const read=formationRead(room,counters,priority);
+     if(read.stacked)cost+=.015;
+     if(read.infeasible)cost+=.01;
+     if(read.ready.length)cost+=read.ready.every(role=>seen.has(role))?.01:-.035;
+@@ -737,7 +739,7 @@
+       outcome+=value*ENEMIES[spawn.kind].cost/budget;
+     }
+   }
+-  const execution=req.executionPlan && liveStrip(req) && !req.noCounters ? formationCost(stretch.rooms,counters) : 0;
++  const execution=req.executionPlan && liveStrip(req) && !req.noCounters ? formationCost(stretch.rooms,counters,req.reservePriority) : 0;
+   return execution+documented+w.counterShare*firm.counterShare*Math.max(0,share-0.6)/0.4+w.habit*firm.habit*(1-habitCoverage)+offers+MOVE_COST*moved-0.45*outcome/3;
+ }
+ function cloneRoom(room:RoomPlan):RoomPlan {
+--- v8/src\crawler\researchReinforcement.ts
++++ v9/src\crawler\researchReinforcement.ts
+@@ -96,6 +96,18 @@
+   if(tick-(state.samples.at(-1)?.at??tick)<SNAPSHOT_STRIDE)return;
+   state.samples.push({at:tick,counts:snapshot(state,live)});
+   while(state.samples.length>2 && state.samples[1].at<=tick-(state.flex?LONG_LOOKBACK:LOOKBACK))state.samples.shift();
++}
++
++// Use the same range detector and confidence rule over the newest half-window.
++// Close-range continuous fire is evidence of both habits, not two independent votes.
++export function recentRange(state:ResearchReinforcementState,tick:number,live:LiveStats){
++  const base=state.samples.filter(s=>s.at<=tick-90).at(-1)??state.samples[0];
++  if(!base)return undefined;
++  const now=snapshot(state,live);
++  const counts={...now,ticks:now.ticks-base.counts.ticks,samples:now.samples-base.counts.samples,
++    close:now.close-base.counts.close};
++  return {ticks:counts.ticks,samples:counts.samples,close:counts.close,
++    strength:scoreReinforcementSignals(counts).close??0};
+ }
+ 
+ function flexDetection(state:ResearchReinforcementState,tick:number,live:LiveStats,
+--- v8/src\crawler\shieldPilotHooks.ts
++++ v9/src\crawler\shieldPilotHooks.ts
+@@ -8,6 +8,8 @@
+ export interface PilotRequest {
+   room:number; wave:number; tick:number; start:Spawn[]; player:Point; depth:number;
+   maxBodies:number; pads:readonly Point[]; detection:ResearchDetection;
++  rangeEvidence?:{ticks:number;samples:number;close:number;strength:number;original:ResearchDetection['signals']};
++  ready?:(spawns:Spawn[],roles:SquadRoles,pads:readonly Point[])=>boolean;
+   place:(spawns:Spawn[],roles:SquadRoles,accepts:(pads:readonly Point[])=>boolean)=>Point[]|undefined;
+ }
+ 
+@@ -16,6 +18,7 @@
+   admit?(draft:SquadDraft,home:number):boolean;
+   baitReentry?:true;
+   harrierReacquire?:true;
++  reservePriority?:true;
+   reserveCoordinationV6?:true;
+   reserveCoordinationV7?:boolean;
+   roleEvent?(game:Game,actor:Enemy,reason:string):void;
+--- v8/src\crawler\simulation.ts
++++ v9/src\crawler\simulation.ts
+@@ -44,7 +44,7 @@
+ export interface Input { moveX?:number; moveY?:number; sprint?:boolean; aimX?:number; aimY?:number; fire?:boolean; dodge?:boolean; interact?:boolean; item?:boolean; pause?:boolean; /** Zero-based card index in a weapon-mod offer. */ pick?:number; forgeForm?:ForgeFormId; forgeTune?:ForgeTuneId; forgePicks?:readonly [string,string]; forgeLeave?:true }
+ export interface Input { pairedRewardPicks?:readonly string[]; pairedRewardContinue?:true }
+ export interface ReinforcementMove {
+-  reserveCoordinationV6?:true; prepositionStart?:number; prepositionTick?:number;
++  reserveCoordinationV6?:true; reserveCoordinationV8?:true; prepositionStart?:number; prepositionTick?:number;
+   reacquire?:true; pursuitTick?:number; nativeRole?:true; recoveryStart?:number; recoveryFirstId?:number; recoveryHit?:{tick:number;shotId:number};
+   squad?:'reangle'|'feint'|'native'; waitForId?:number; targetX?:number; targetY?:number; reachedTick?:number; readyTick?:number;
+   kind:'baitClose'|'flankFar'|'shiftAngle'; stage:'pending'|'move'|'windup'|'released'|'recovered'|'aborted'; since:number;
+--- v8/src\crawler\strip.ts
++++ v9/src\crawler\strip.ts
+@@ -1,3 +1,5 @@
++import { coordinatedReserve, rangePriority } from './coordinatedReserve.ts';
++import type { PilotRequest } from './shieldPilotHooks.ts';
+ import { shieldPilotHooks } from './shieldPilotHooks.ts';
+ import { ENTRY, EXIT, HEIGHT, WIDTH, drawModOffer } from './planner.ts';
+ import type { WeaponMod } from './mods.ts';
+@@ -44,7 +46,7 @@
+ import { pacedTier, pacedBias } from './pressurePacing.ts';
+ import type { RoomPacing } from './pressurePacing.ts';
+ import { readReinforcementPressure } from './reinforcementAwareness.ts';
+-import { decideReinforcement, detectReinforcement, RESEARCH_PRESSURE_DELAY, RESEARCH_REINFORCEMENT_TELL, sampleReinforcement } from './researchReinforcement.ts';
++import { decideReinforcement, detectReinforcement, RESEARCH_PRESSURE_DELAY, RESEARCH_REINFORCEMENT_TELL, recentRange, sampleReinforcement } from './researchReinforcement.ts';
+ import type { PairedResearchArm, ResearchReinforcementRecord, ResearchReinforcementState } from './researchReinforcement.ts';
+ import { createCloseControl, observeCloseControl } from './closeControl.ts';
+ import { beginAttackEvidence, liveAttackEvidence, readAttackEvidence } from './attackEvidence.ts';
+@@ -75,7 +77,7 @@
+   /** Free-play adaptive search uses counter outcomes from the current run. */ counterLearning?:true;
+   /** Free play: add a maneuvering court to standard fight rooms. */ roomier?:true;
+   /** New single physical Hook Disk; study and legacy playback keep the original kit. */ hookDisk?:true;
+-  /** New combat reads in free play only. */ combatPacing?:true; keeperNavigation?:true; keeperToll?:true; keeperAreas?:true; keeperEscape?:true; keeperPace?:true; keeperReposition?:true; keeperPolicy?:true; warningCleanup?:true; /** Separate shrine powers and weapon forge in free play. */ relics?:true; /** Simple rewards and progressive Forge in newer free play. */ simpleKit?:true; evolvedForge?:true; pairedResearch?:PairedResearchArm; firstKillObservation?:true; attackEvidence?:true; decisionTrace?:true; /** Current two-timescale director, opt-in for replay safety. */ liveReinforcement?:true; closeControlEvidence?:true; tacticControlEvidence?:true; reinforcementMoves?:true; reinforcementFormations?:true; reinforcementFallbacks?:true; dominanceBudget?:true; singleReinforcement?:true; tacticalSquads?:true; specialistSquads?:true; teammateCover?:true; plantedScreen?:true; nativeRoles?:true; rosterSafety?:true; executionPlan?:true; pressurePacing?:true; descentTrial?:true; birthBinding?:true; art14?:true; practiceBoss?:Encounter }
++  /** New combat reads in free play only. */ combatPacing?:true; keeperNavigation?:true; keeperToll?:true; keeperAreas?:true; keeperEscape?:true; keeperPace?:true; keeperReposition?:true; keeperPolicy?:true; reserveCoordination?:true; reservePriority?:true; priorityTrial?:true; coordinatedTrial?:true; warningCleanup?:true; /** Separate shrine powers and weapon forge in free play. */ relics?:true; /** Simple rewards and progressive Forge in newer free play. */ simpleKit?:true; evolvedForge?:true; pairedResearch?:PairedResearchArm; firstKillObservation?:true; attackEvidence?:true; decisionTrace?:true; /** Current two-timescale director, opt-in for replay safety. */ liveReinforcement?:true; closeControlEvidence?:true; tacticControlEvidence?:true; reinforcementMoves?:true; reinforcementFormations?:true; reinforcementFallbacks?:true; dominanceBudget?:true; singleReinforcement?:true; tacticalSquads?:true; specialistSquads?:true; teammateCover?:true; plantedScreen?:true; nativeRoles?:true; rosterSafety?:true; executionPlan?:true; pressurePacing?:true; descentTrial?:true; birthBinding?:true; art14?:true; practiceBoss?:Encounter }
+ export interface StripOptions { matchedRewards?:PairedRewardOptions }
+ export interface WindowLog { index:number; weapon:Weapon; landmark:boolean; target:number; predicted:number;
+   observed:number; entryHp:number; hpAfter?:number; ticks:number; endTick:number; died:boolean; features:number[];
+@@ -296,14 +298,14 @@
+   return result;
+ }
+ 
+-function formationPads(run:StripRun,chunk:StripChunk,pads:readonly Point[],squad:readonly Spawn[],formation?:FormationChoice, accepts?:(points:readonly Point[])=>boolean,requiredSlots:readonly number[]=[]):Point[]|undefined {
++function formationPads(run:StripRun,chunk:StripChunk,pads:readonly Point[],squad:readonly Spawn[],formation?:FormationChoice, accepts?:(points:readonly Point[])=>boolean,requiredSlots:readonly number[]=[],preferApproach=false):Point[]|undefined {
+   if(squad.length>activeBodyCap(run,chunk)-livingIn(run,chunk.index)().length)return;
+   const gateSafe=pads.filter(p=>p.y>=roomTop(chunk)+42&&p.y<=roomTop(chunk)+roomHeight(chunk)-42);
+   const available=squad.map(spawn=>gateSafe.filter(p=>placement(run,spawn,p,PAD_SAFE)));
+   if(available.some(list=>list.length===0))return;
+   const screen=formation?.kind==='shield-screen'?formation:undefined;
+   const roles=screen?[screen.guardSlot,screen.allySlot]:requiredSlots;
+-  if(requiredSlots.length>=2&&shieldPilotHooks.get(run.game)?.reserveCoordinationV7){
++  if(requiredSlots.length>=2&&(preferApproach||shieldPilotHooks.get(run.game)?.reserveCoordinationV7)){
+     for(const i of requiredSlots){
+       const band=squad[i].kind==='barbel'?190:i===roles[0]?210:240;
+       const gap=(p:Point)=>Math.abs(distance(p,run.game.player)-band);
+@@ -341,6 +343,46 @@
+ }
+ 
+ type WaveSquad = NonNullable<ResearchReinforcementRecord['squad']>;
++
++// Prefer an existing legal placement that survives ordinary movement during the tell.
++// The forecast ranks pads; the live scheduler still decides whether they are safe.
++function placementPreference(run:StripRun,request:PilotRequest){
++  const {game}=run,{vx,vy}=game.player,chunk=chunkAt(run,request.room);
++  if(!chunk||!Number.isFinite(vx)||!Number.isFinite(vy)||Math.hypot(vx,vy)<1)return undefined;
++  const samples:Point[]=[];
++  const position={...request.player};
++  for(let i=0;i<2;i++){
++    const seconds=RESEARCH_REINFORCEMENT_TELL*DT/2;
++    move(position,vx*seconds,vy*seconds,PLAYER_RADIUS,game.walls,game.arena);
++    samples.push({...position});
++  }
++  if(distance(request.player,position)<1)return undefined;
++  return (spawns:Spawn[],roles:SquadRoles,pads:readonly Point[])=>samples.every(at=>
++    // Matches the live reinforcement minimum distance in strip admission.
++    pads.every(p=>!p||distance(at,p)>=180)&&squadPadGeometry(roles,pads,at)&&
++    squadViable({...run,game:{...game,player:{...game.player,...at}}},chunk,spawns,pads,roles));
++}
++
++// Rank an already legal pair by clearance for the actual compact move and its support shot.
++// Never precommit the move. Enemies still recheck the live player and obstacles on their turn.
++export function readyPair(game:Game,spawns:Spawn[],roles:SquadRoles,pads:readonly Point[]){
++  if(roles.partner===undefined)return false;
++  const a=pads[roles.lead],b=pads[roles.partner],p=game.player;
++  const kind=spawns[roles.lead].kind,other=spawns[roles.partner].kind;
++  const d=distance(a,p),dx=(a.x-p.x)/d,dy=(a.y-p.y)/d;
++  const side=(b.y-p.y)*dx-(b.x-p.x)*dy>0?-1:1;
++  const bait=roles.family==='bait',start=bait?STRIP_SETTINGS.live.barbel.reach:d;
++  const at=(out:number,shift:number)=>({x:p.x+dx*(start+out)-dy*shift,y:p.y+dy*(start+out)+dx*shift});
++  const end=bait?at(16,side*18):at(-20,side*45);
++  if(distance(b,p)>(STRIP_SETTINGS.live.engage[other]??240)-12||!lineOfSight(b,p,game.walls,game.zones))return false;
++  for(let i=1;i<=5;i++){
++    const pt=at((bait?16:-20)*i/5,side*(bait?18:45)*i/5);
++    if(collides(pt,ENEMIES[kind].radius,game.walls,game.arena))return false;
++  }
++  return lineOfSight(end,p,game.walls,game.zones)&&
++    (bait||distance(end,p)<=(STRIP_SETTINGS.live.engage.harrier??240))&&
++    squadPadGeometry(roles,pads.map((pad,i)=>i===roles.lead?end:pad),p);
++}
+ 
+ export function squadViable(run:StripRun,chunk:StripChunk,spawns:readonly Spawn[],pads:readonly Point[],roles:SquadRoles):boolean {
+   const {game}=run,player=game.player;
+@@ -478,10 +520,10 @@
+     }
+     const mode=native&&screened?'native':e.kind==='harrier'&&s.family!=='open-gate'?'reangle':e.kind==='barbel'&&s.family==='bait'?'feint':'native';
+     const pilot=shieldPilotHooks.get(game);
+-    const reacquire=native&&(mode==='reangle'&&(run.pacing||pilot?.harrierReacquire)||mode==='feint'&&pilot?.baitReentry);
++    const reacquire=native&&(mode==='reangle'&&(run.pacing||pilot?.harrierReacquire)||mode==='feint'&&(run.options.reserveCoordination||pilot?.baitReentry));
+     const execution:ReinforcementMove={kind:mode==='feint'?'baitClose':waitForId?'flankFar':'shiftAngle',
+       ...(native?{nativeRole:true as const}:{}),...(reacquire?{reacquire:true as const}:{}),
+-      ...(native&&pilot?.reserveCoordinationV6&&['bait','crossfire'].includes(s.family)?{reserveCoordinationV6:true as const}:{}),
++      ...(native&&(run.options.reserveCoordination||pilot?.reserveCoordinationV6)&&['bait','crossfire'].includes(s.family)?{reserveCoordinationV6:true as const,...(run.options.reserveCoordination?{reserveCoordinationV8:true as const}:{})}:{}),
+       squad:mode,stage:'pending',since:game.tick,fallbackEnabled:true,...(waitForId===undefined?{}:{waitForId})};
+     e.reinforcementMove=execution;
+     s.actions!.push({slot,actorId:e.id,execution});
+@@ -615,15 +657,15 @@
+       (squadPadGeometry(s,s.pads,game.player)&&squadViable(run,chunk,s.spawns,s.pads,s)))&&s.pads.every((point,i)=>placement(run,s.spawns[i],point,PAD_SAFE))&&
+       (!pilotAdmit||(!pressured()&&pilotAdmit(s,home)))?s.pads:undefined:
+       formationPads(run,chunk,pads,research.formationSpawns,research.formation);
+-    // The room-wide tell has elapsed. Only the offline benchmark may re-seat
+-    // the same roster on this tick, under the current geometry and pressure.
+-    if(!reserved&&s&&pilot?.reseat&&atomic&&game.tick===research.admitAfterTick){
++    // One same-roster placement retry at admission after the room-wide tell.
++    const coordinated=run.options.reserveCoordination&&s&&(s.family==='bait'||s.family==='crossfire');
++    if(!reserved&&s&&(coordinated||pilot?.reseat)&&atomic&&game.tick===research.admitAfterTick){
+       const high=pressured();
+-      const replacement=high?undefined:formationPads(run,chunk,pilot.reserveCoordinationV7?reserveApproachPads(pads):pads,s.spawns,undefined,
++      const replacement=high?undefined:formationPads(run,chunk,coordinated||pilot?.reserveCoordinationV7?reserveApproachPads(pads):pads,s.spawns,undefined,
+         chosen=>squadPadGeometry(s,chosen,game.player)&&squadViable(run,chunk,s.spawns,chosen,s),
+-        [s.lead,s.partner,s.follow].filter((slot):slot is number=>slot!==undefined));
++        [s.lead,s.partner,s.follow].filter((slot):slot is number=>slot!==undefined),!!coordinated);
+       reserved=replacement&&(!pilotAdmit||pilotAdmit({...s,pads:replacement},home))?replacement:undefined;
+-      pilot.reseat({room:home,wave:index,tick:game.tick,family:s.family,original:s.pads,
++      pilot?.reseat?.({room:home,wave:index,tick:game.tick,family:s.family,original:s.pads,
+         outcome:reserved?'reseated':high?'pressure':'no-legal-pads',...(reserved?{replacement:reserved}:{})});
+       if(reserved)s.pads=reserved;
+     }
+@@ -735,7 +777,7 @@
+       const base=chunk.plan,streak=run.pacing&&game.player.hp<=.25*game.player.maxHp?0:run.dominanceStreak??0;
+       chunk.plan=stageSingleReinforcement(base,game.player.build,streak,activeBodyCap(run,chunk),
+         (run.options.decisionTrace||run.options.tacticalSquads)&&chunk.index>=STRIP_SETTINGS.rooms.bossEvery?2:0,
+-        shieldPilotHooks.get(game)?.reserveCoordinationV6===true&&stripFightDepth(chunk.index)>=3);
++        (run.options.reserveCoordination||shieldPilotHooks.get(game)?.reserveCoordinationV6===true)&&stripFightDepth(chunk.index)>=3);
+       if(run.options.tacticalSquads&&dominanceBudget(base.budget,streak)>chunk.plan.budget)chunk.squadUnspent=dominanceBudget(base.budget,streak)-chunk.plan.budget;
+       if(run.pacing)run.pacing[chunk.index]={base:base.budget,staged:chunk.plan.budget,tier:streak};
+       if(chunk.plan.budget>base.budget)chunk.dominanceBoost={streak,baseBudget:base.budget,budget:chunk.plan.budget,appliedTick:game.tick};
+@@ -867,14 +909,28 @@
+       }
+       if(single)decision.budgetSplit={opening:openingCost,reserve:squadBudget(wave.spawns),...(chunk.squadUnspent?{unspent:chunk.squadUnspent}:{})};
+       if(fallback){decision.detection=detection;decision.reason='baseline-candidate';decision.coverage='baseline-candidate';}
+-      if(pilot&&space&&!fallback){
++      const coordinated=run.options.reserveCoordination&&tactical&&arm==='adaptive'&&!detection.pressure?.high;
++      if((pilot||coordinated)&&space&&!fallback){
+         const original=wave.altPads.map(p=>roomPoint(chunk,p));
+-        const pads=pilot.reserveCoordinationV7?reserveApproachPads(original):original;
+-        const proposed=pilot.select({room:home,wave:index,tick:game.tick,start:wave.spawns,
++        const pads=coordinated||pilot?.reserveCoordinationV7?reserveApproachPads(original):original;
++        const request:PilotRequest={room:home,wave:index,tick:game.tick,start:wave.spawns,
+           player:{x:game.player.x,y:game.player.y},depth:stripFightDepth(home),maxBodies:space.maxBodies,pads,detection:detect(false),
+-          place:(spawns,roles,accepts)=>formationPads(run,chunk,pads,spawns,undefined,
+-            chosen=>accepts(chosen)&&squadViable(run,chunk,spawns,chosen,roles),
+-            roles.partner===undefined?[roles.lead]:[roles.lead,roles.partner])});
++          place:(spawns,roles,accepts)=>{
++            if(coordinated&&game.rosterRooms?.[home]){
++              const packs=spawns.filter(s=>s.kind==='swarmling'||s.affix==='splitting').length;
++              if(packs&&(packs>1||spawns.length+2>space.maxBodies||living().some(e=>e.kind==='swarmling'||e.affix==='splitting')))return;
++            }
++            return formationPads(run,chunk,pads,spawns,undefined,
++              chosen=>accepts(chosen)&&squadViable(run,chunk,spawns,chosen,roles),
++              roles.partner===undefined?[roles.lead]:[roles.lead,roles.partner],!!coordinated);
++          }};
++        if(run.options.reservePriority||pilot?.reservePriority){
++          const range=recentRange(research,game.tick,game.live);
++          if(range)request.rangeEvidence={...range,original:request.detection.signals};
++          request.ready=(ss,roles,points)=>readyPair(game,ss,roles,points);
++          request.detection={...request.detection,signals:rangePriority(request.detection.signals??{},range?.strength??0)};
++        }
++        const proposed=pilot?pilot.select(request):coordinatedReserve(request,placementPreference(run,request));
+         if(proposed){
+           decision.squad=proposed;
+           decision.formationSpawns=proposed.spawns;
+@@ -885,7 +941,7 @@
+           delete decision.formation;
+         }
+       }
+-      if(tactical&&decision.budgetSplit&&!fallback){
++      if(tactical&&decision.budgetSplit&&!fallback&&!decision.squad){
+         const pads=wave.altPads.map(p=>roomPoint(chunk,p));
+         const current=game.player, budget=squadBudget(wave.spawns);
+         const witnesses=new Map<string,boolean>();
+--- v8/src\crawler\stripPlanning.ts
++++ v9/src\crawler\stripPlanning.ts
+@@ -194,7 +194,7 @@
+       ...(gated && !options.experiment ? {elites:true as const} : {}),
+       ...(gated && (index === 0 || isShrine(index,gated)) && !isBoss(index,gated) ? {searchOffers:true as const} : {}),
+       ...(options.executionPlan && options.rosterSafety && gated && !paired && !options.experiment && director==='adaptive' &&
+-        !isBoss(index,gated) && !isShrine(index,gated) ? {executionPlan:true as const} : {}),
++        !isBoss(index,gated) && !isShrine(index,gated) ? {executionPlan:true as const,...(options.reservePriority?{reservePriority:true as const}:{})} : {}),
+       ...(evidence ? {counterEvidence:evidence} : {}),
+       ...(run&&gated&&paired==='adaptive'&&options.attackEvidence&&!options.experiment
+         ? {attackBurst:planningBurst(run.windows,run.game.tick)} : {}),
+--- v8/src\crawler\stripReplay.ts
++++ v9/src\crawler\stripReplay.ts
+@@ -5,7 +5,9 @@
+ import { SETTINGS } from './difficulty.ts';
+ import { markLegacyStripBosses, markLegacyStripGeometry } from './bosses.ts';
+ 
+-import { KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TOLL_TRIAL_CONTENT, TRIAL_CONTENT, assertTrialSeed } from './trialVersion.ts';
++import { PRIORITY_TRIAL_CONTENT, COORDINATED_TRIAL_CONTENT, KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TOLL_TRIAL_CONTENT, TRIAL_CONTENT, assertTrialSeed } from './trialVersion.ts';
++export const PRIORITY_CONTENT='strip-64+'+SETTINGS.contentVersion;
++export const COORDINATED_CONTENT='strip-63+'+SETTINGS.contentVersion;
+ export const PACE_CONTENT='strip-60+'+SETTINGS.contentVersion;
+ export const ESCAPE_CONTENT='strip-59+'+SETTINGS.contentVersion;
+ export const AREA_CONTENT='strip-58+'+SETTINGS.contentVersion;
+@@ -53,7 +55,7 @@
+ 
+ export function recordStrip({run,seed,initial,inputs,commits,options,deferred,replayAvailable}:StripController): StripReplay {
+   if (!replayAvailable) throw new Error('Replay unavailable after the recording limit');
+-  return {version:1,mode:'strip',...(options.rosterSafety?{rosterRooms:structuredClone(run.game.rosterRooms)}:{}),...(options.pressurePacing?{pacing:structuredClone(run.pacing)}:{}),contentVersion:run.game.keeperPolicy?KEEPER_POLICY_TRIAL_CONTENT:run.game.keeperReposition?REPOSITION_TRIAL_CONTENT:options.keeperPace?(options.descentTrial?PACE_TRIAL_CONTENT:PACE_CONTENT):options.keeperEscape?(options.descentTrial?ESCAPE_TRIAL_CONTENT:ESCAPE_CONTENT):options.keeperAreas?(options.descentTrial?AREA_TRIAL_CONTENT:AREA_CONTENT):options.birthBinding?BIRTH_TRIAL_CONTENT:options.keeperToll?(options.descentTrial?TOLL_TRIAL_CONTENT:TOLL_CONTENT):options.descentTrial?TRIAL_CONTENT:options.pressurePacing?PACING_CONTENT:options.executionPlan?EXECUTION_CONTENT:options.rosterSafety?ROSTER_CONTENT:options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,seed,initial,
++  return {version:1,mode:'strip',...(options.rosterSafety?{rosterRooms:structuredClone(run.game.rosterRooms)}:{}),...(options.pressurePacing?{pacing:structuredClone(run.pacing)}:{}),contentVersion:options.priorityTrial?PRIORITY_TRIAL_CONTENT:options.reservePriority?PRIORITY_CONTENT:options.coordinatedTrial?COORDINATED_TRIAL_CONTENT:options.reserveCoordination?COORDINATED_CONTENT:run.game.keeperPolicy?KEEPER_POLICY_TRIAL_CONTENT:run.game.keeperReposition?REPOSITION_TRIAL_CONTENT:options.keeperPace?(options.descentTrial?PACE_TRIAL_CONTENT:PACE_CONTENT):options.keeperEscape?(options.descentTrial?ESCAPE_TRIAL_CONTENT:ESCAPE_CONTENT):options.keeperAreas?(options.descentTrial?AREA_TRIAL_CONTENT:AREA_CONTENT):options.birthBinding?BIRTH_TRIAL_CONTENT:options.keeperToll?(options.descentTrial?TOLL_TRIAL_CONTENT:TOLL_CONTENT):options.descentTrial?TRIAL_CONTENT:options.pressurePacing?PACING_CONTENT:options.executionPlan?EXECUTION_CONTENT:options.rosterSafety?ROSTER_CONTENT:options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,seed,initial,
+     ...(options.nativeRoles?{nativeRecords:structuredClone(run.researchReinforcement?.records??[])}:{}),options:structuredClone(options),inputs:[...inputs],commits:[...commits],hash:stripHash(run),
+     ...(deferred ? {deferred:true as const} : {})};
+ }
+@@ -63,12 +65,20 @@
+   const legacyLive = ['strip-14+','strip-15+','strip-16+'].some(version => record.contentVersion === version+SETTINGS.contentVersion);
+   const legacyActions = record.contentVersion === 'strip-14+'+SETTINGS.contentVersion;
+   const legacyGeometry = record.contentVersion === 'strip-15+'+SETTINGS.contentVersion;
+-  const keeperPolicy=record.contentVersion===KEEPER_POLICY_TRIAL_CONTENT;
++  const priorityTrial=record.contentVersion===PRIORITY_TRIAL_CONTENT;
++  const priority=record.contentVersion===PRIORITY_CONTENT||priorityTrial&&record.options.pairedResearch==='adaptive';
++  if(priorityTrial!==!!record.options.priorityTrial||priority!==!!record.options.reservePriority)
++    throw new Error('Incompatible priority reserve replay');
++  const coordinatedTrial=priorityTrial||record.contentVersion===COORDINATED_TRIAL_CONTENT;
++  const coordinated=priority||record.contentVersion===COORDINATED_CONTENT||coordinatedTrial&&record.options.pairedResearch==='adaptive';
++  if(coordinatedTrial!==!!record.options.coordinatedTrial||coordinated!==!!record.options.reserveCoordination)
++    throw new Error('Incompatible coordinated reserve replay');
++  const keeperPolicy=coordinatedTrial||record.contentVersion===KEEPER_POLICY_TRIAL_CONTENT;
+   if(keeperPolicy!==!!record.options.keeperPolicy)throw new Error('Incompatible Keeper policy replay');
+   const reposition=keeperPolicy||record.contentVersion===REPOSITION_TRIAL_CONTENT;
+   if(reposition!==!!record.options.keeperReposition)throw new Error('Incompatible Keeper reposition replay');
+   const paceTrial=reposition||record.contentVersion===PACE_TRIAL_CONTENT;
+-  const pace=paceTrial||record.contentVersion===PACE_CONTENT;
++  const pace=paceTrial||record.contentVersion===PACE_CONTENT||record.contentVersion===COORDINATED_CONTENT||record.contentVersion===PRIORITY_CONTENT;
+   if(pace!==!!record.options.keeperPace)throw new Error('Incompatible Keeper pace replay');
+   const escapeTrial=paceTrial||record.contentVersion===ESCAPE_TRIAL_CONTENT;
+   const escape=pace||escapeTrial||record.contentVersion===ESCAPE_CONTENT;
+--- v8/src\crawler\trialVersion.ts
++++ v9/src\crawler\trialVersion.ts
+@@ -1,3 +1,5 @@
++export const PRIORITY_TRIAL_CONTENT='strip-64+btb-trial-10';
++export const COORDINATED_TRIAL_CONTENT='strip-63+btb-trial-9';
+ export const KEEPER_POLICY_TRIAL_CONTENT='strip-62+btb-trial-8';
+ export const REPOSITION_TRIAL_CONTENT='strip-61+btb-trial-7';
+ export const PACE_TRIAL_CONTENT='strip-60+btb-trial-6';
+--- v8/tests\reserve-priority.test.mjs
++++ v9/tests\reserve-priority.test.mjs
+@@ -0,0 +1,65 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {rangePriority,coordinatedReserve} from '../src/crawler/coordinatedReserve.ts';
++import {formationRead} from '../src/crawler/planner.ts';
++import {readyPair} from '../src/crawler/strip.ts';
++import {trialOptions} from '../src/crawler/descentTrial.ts';
++import {createStripController} from '../src/crawler/stripPlanning.ts';
++import {recordStrip,replayStrip,PRIORITY_CONTENT} from '../src/crawler/stripReplay.ts';
++import {makeSearch} from '../scripts/counter-benchmark-core.mjs';
++
++const start=['barbel','harrier','caster'].map(kind=>({kind,affix:null}));
++test('recent close pressure distinguishes continuous near fire without relaxing threshold',()=>{
++  assert.deepEqual(rangePriority({sustain:1},.23),{sustain:1});
++  const signals=rangePriority({sustain:1,close:.3},.8);
++  assert.deepEqual(signals,{sustain:.24,close:.8});
++  assert.deepEqual(rangePriority({},0),{});
++  const request={start,player:{x:0,y:0},maxBodies:3,ready:(_s,r,p)=>p[r.lead].x===215,
++    place(ss,r,accept){
++      for(const x of [200,215]){
++        const pads=ss.map((_,i)=>({x:i===r.lead?x:-200,y:0}));
++        if(accept(pads))return pads;
++      }
++    }};
++  const search=makeSearch(request,()=>true,true);
++  for(const vector of [signals,{sustain:1},{close:.3,sustain:.34},{},{}]){
++    const ref=search(vector).selected;
++    const outcome=coordinatedReserve({...request,detection:{signals:vector}},()=>true);
++    if(ref){delete ref.bonus;delete ref.forecastStable;}
++    assert.deepEqual(outcome,ref);
++    if(outcome)assert.equal(outcome.pads[outcome.lead].x,215);
++    if(vector===signals)assert.equal(outcome.family,'bait');
++  }
++});
++test('real lateral step needs space, support range and sight',()=>{
++  const game={player:{x:400,y:200},walls:[],zones:[]};
++  const roles={family:'crossfire',lead:1,partner:2};
++  const pads=[{}, {x:600,y:200},{x:190,y:200}];
++  assert(readyPair(game,start,roles,pads));
++  assert(!readyPair({...game,walls:[{x:573,y:224,w:26,h:24}]},start,roles,pads));
++  assert(!readyPair(game,start,roles,[{},pads[1],{x:-500,y:0}]));
++});
++test('room scoring recognizes a usable firing pair only with relevant history',()=>{
++  const room={walls:[],waves:[{spawns:[{kind:'harrier',x:280,y:150},{kind:'caster',x:520,y:150}]}]};
++  assert.deepEqual(formationRead(room,['sustain']).ready,[]);
++  assert.deepEqual(formationRead(room,['sustain'],true).ready,['crossfire']);
++  assert.deepEqual(formationRead(room,[],true).ready,[]);
++  room.walls.push({x:25,y:25,w:750,h:320});
++  assert.deepEqual(formationRead(room,['sustain'],true).ready,[]);
++});
++test('Trial 10 isolates priority and leaves depth rules intact',()=>{
++  for(const arm of ['adaptive','depth']){
++    const options=n=>({...trialOptions(arm,{ordinaryLimit:8},1001,n),weapon:'reed'});
++    const fresh=options(10);
++    assert.deepEqual(fresh,{...options(9),priorityTrial:true,...(arm==='adaptive'?{reservePriority:true}:{})});
++    const c=createStripController(1001,undefined,undefined,fresh);
++    try{
++      c.step({});
++      const replay=recordStrip(c);
++      assert.equal(replay.contentVersion,'strip-64+btb-trial-10');
++      replayStrip(JSON.parse(JSON.stringify(replay)));
++      assert.throws(()=>replayStrip({...replay,contentVersion:'strip-63+btb-trial-9'}),/priority/);
++      assert.throws(()=>replayStrip({...replay,contentVersion:PRIORITY_CONTENT}),/priority/);
++    }finally{c.dispose();}
++  }
++});
