@@ -1,0 +1,188 @@
+{
+  "fingerprint": "bbd4d593ebc580f027e3caa99137137e58232a01205bf98a723efd66ef5b41a0",
+  "source": "6660c491a216ab12b20e870d7d21dd7e0b7e9d5e9e5d1713dbe41dccc42845a6",
+  "rows": [
+    {
+      "seed": 1020,
+      "weapon": "reed",
+      "style": "close",
+      "algorithm": "hill",
+      "tacticQualified": true,
+      "from": 2280,
+      "through": 2297,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "reed",
+      "style": "close",
+      "algorithm": "rule",
+      "tacticQualified": true,
+      "from": 2238,
+      "through": 2255,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "reed",
+      "style": "close",
+      "algorithm": "depth",
+      "tacticQualified": true,
+      "from": 2244,
+      "through": 2261,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "reed",
+      "style": "sustain",
+      "algorithm": "rule",
+      "tacticQualified": true,
+      "from": 2238,
+      "through": 2255,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "reed",
+      "style": "sustain",
+      "algorithm": "depth",
+      "tacticQualified": true,
+      "from": 2255,
+      "through": 2272,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "reed",
+      "style": "sustain",
+      "algorithm": "hill",
+      "tacticQualified": true,
+      "from": 2280,
+      "through": 2297,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "fan",
+      "style": "close",
+      "algorithm": "rule",
+      "tacticQualified": true,
+      "from": 3194,
+      "through": 3211,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "fan",
+      "style": "close",
+      "algorithm": "depth",
+      "tacticQualified": true,
+      "from": 3194,
+      "through": 3211,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "fan",
+      "style": "close",
+      "algorithm": "hill",
+      "tacticQualified": true,
+      "from": 3194,
+      "through": 3211,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "fan",
+      "style": "sustain",
+      "algorithm": "depth",
+      "tacticQualified": true,
+      "from": 3194,
+      "through": 3211,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "fan",
+      "style": "sustain",
+      "algorithm": "hill",
+      "tacticQualified": true,
+      "from": 3194,
+      "through": 3211,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "fan",
+      "style": "sustain",
+      "algorithm": "rule",
+      "tacticQualified": true,
+      "from": 3194,
+      "through": 3211,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "echo",
+      "style": "close",
+      "algorithm": "depth",
+      "tacticQualified": true,
+      "from": 3011,
+      "through": 3028,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "echo",
+      "style": "close",
+      "algorithm": "hill",
+      "tacticQualified": true,
+      "from": 3029,
+      "through": 3046,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "echo",
+      "style": "close",
+      "algorithm": "rule",
+      "tacticQualified": true,
+      "from": 3061,
+      "through": 3078,
+      "status": "confirmed",
+      "damage": 16,
+      "attackId": 43
+    },
+    {
+      "seed": 1020,
+      "weapon": "echo",
+      "style": "sustain",
+      "algorithm": "hill",
+      "tacticQualified": true,
+      "from": 3023,
+      "through": 3040,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "echo",
+      "style": "sustain",
+      "algorithm": "rule",
+      "tacticQualified": true,
+      "from": 3060,
+      "through": 3077,
+      "status": "no-hit-in-fork"
+    },
+    {
+      "seed": 1020,
+      "weapon": "echo",
+      "style": "sustain",
+      "algorithm": "depth",
+      "tacticQualified": true,
+      "from": 3015,
+      "through": 3032,
+      "status": "no-hit-in-fork"
+    }
+  ]
+}
