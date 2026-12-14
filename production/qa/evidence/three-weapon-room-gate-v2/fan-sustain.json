@@ -1,0 +1,64 @@
+{
+  "weapon": "fan",
+  "style": "sustain",
+  "entry": {
+    "hp": 100,
+    "x": 377.0489409566459,
+    "y": -2242.3601179235225,
+    "build": {
+      "weapon": "fan",
+      "perks": {
+        "echoMark": 1
+      },
+      "item": null,
+      "maxHp": 100,
+      "renewed": true
+    }
+  },
+  "exposure": {
+    "before": {
+      "visible": 90,
+      "near": 0,
+      "shots": 2,
+      "adequateWindows": 24,
+      "fit": {
+        "tick": 3600,
+        "home": 4,
+        "samples": 68,
+        "near": 0,
+        "shots": 2,
+        "sameLane": 2,
+        "adequate": true,
+        "bait": false,
+        "crossfire": true
+      }
+    },
+    "after": {
+      "visible": 1050,
+      "near": 59,
+      "shots": 22,
+      "adequateWindows": 144,
+      "fit": {
+        "tick": 3810,
+        "home": 4,
+        "samples": 120,
+        "near": 25,
+        "shots": 3,
+        "sameLane": 2,
+        "adequate": true,
+        "bait": false,
+        "crossfire": true
+      }
+    }
+  },
+  "seconds": 7.472897999999997,
+  "final": "5a71ff9a",
+  "outcome": {
+    "index": 4,
+    "target": 0.24500000000000002,
+    "status": "observed",
+    "loss": 0,
+    "gross": 0,
+    "error": 0.24500000000000002
+  }
+}
