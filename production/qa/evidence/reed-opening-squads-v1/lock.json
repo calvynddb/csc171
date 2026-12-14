@@ -1,0 +1,106 @@
+{
+  "id": "cf4477fe52238d6879b26feaee7251fff47cd0d2342d465e37e6460db8ad1b70",
+  "design": {
+    "jobs": [
+      {
+        "id": "reed-1001",
+        "seed": 1001,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "hill-fixed",
+          "hill-flex",
+          "depth-fixed",
+          "walk-fixed"
+        ]
+      },
+      {
+        "id": "reed-1004",
+        "seed": 1004,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "hill-flex",
+          "walk-fixed",
+          "hill-fixed",
+          "depth-fixed"
+        ]
+      },
+      {
+        "id": "reed-1007",
+        "seed": 1007,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "walk-fixed",
+          "depth-fixed",
+          "hill-flex",
+          "hill-fixed"
+        ]
+      },
+      {
+        "id": "reed-1010",
+        "seed": 1010,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "depth-fixed",
+          "hill-fixed",
+          "walk-fixed",
+          "hill-flex"
+        ]
+      },
+      {
+        "id": "reed-1014",
+        "seed": 1014,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "hill-fixed",
+          "hill-flex",
+          "depth-fixed",
+          "walk-fixed"
+        ]
+      },
+      {
+        "id": "reed-1017",
+        "seed": 1017,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "hill-flex",
+          "walk-fixed",
+          "hill-fixed",
+          "depth-fixed"
+        ]
+      },
+      {
+        "id": "reed-1020",
+        "seed": 1020,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "walk-fixed",
+          "depth-fixed",
+          "hill-flex",
+          "hill-fixed"
+        ]
+      },
+      {
+        "id": "reed-1024",
+        "seed": 1024,
+        "weapon": "reed",
+        "style": "sustain-stay",
+        "order": [
+          "depth-fixed",
+          "hill-fixed",
+          "walk-fixed",
+          "hill-flex"
+        ]
+      }
+    ],
+    "node": "v24.16.0",
+    "source": "44c563b3dded3028fd4d89ea21a006918eab95fe0b737c40ba2ec06b8a4d58ce",
+    "rule": "80% scheduled, 18% active slot squad attempt after flex draw. Native close Bait, sustain or strafe Crossfire. Exact cost and native geometry from entry. No post-search hunters/live kinds/Mender. Native split anchored to matching opening. Count winning matched compositions regardless of origin. Depth neutral, no dominance. Eight assigned errors including defeat/unreached."
+  }
+}
