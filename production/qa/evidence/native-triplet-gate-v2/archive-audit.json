@@ -1,0 +1,374 @@
+{
+  "legality": [
+    {
+      "seed": 73203,
+      "weapon": "echo",
+      "schedule": "sustain-close",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "echo",
+      "schedule": "sustain-sustain",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "fan",
+      "schedule": "close-close",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "fan",
+      "schedule": "close-sustain",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "fan",
+      "schedule": "sustain-close",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "fan",
+      "schedule": "sustain-sustain",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "reed",
+      "schedule": "close-close",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "reed",
+      "schedule": "close-sustain",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "reed",
+      "schedule": "sustain-close",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    },
+    {
+      "seed": 73203,
+      "weapon": "reed",
+      "schedule": "sustain-sustain",
+      "offerRepair": true,
+      "eligible": true,
+      "originalUnchanged": true
+    }
+  ],
+  "depth": [
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    },
+    {
+      "sharedNeutralShell": true,
+      "nativeShellMatch": false,
+      "fallback": false,
+      "changedRoster": true
+    }
+  ]
+}

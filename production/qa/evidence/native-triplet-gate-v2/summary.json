@@ -1,0 +1,321 @@
+{
+  "rows": [
+    {
+      "seed": 73301,
+      "schedule": "close-close",
+      "sha256": "ff5e9415a084fd15840a63dbabcbc7e321c4ce387f4108fdab4e301bf0f77478",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 71.89787916104426,
+      "lateRange": 77.80689159099435,
+      "earlyShots": 24,
+      "lateShots": 50
+    },
+    {
+      "seed": 73301,
+      "schedule": "close-sustain",
+      "sha256": "3efb2cce30a8d1cfb5697fa994f746efd642c41ee0392094d51b7e11774bfee6",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 71.89787916104426,
+      "lateRange": 122.01992477542032,
+      "earlyShots": 24,
+      "lateShots": 65
+    },
+    {
+      "seed": 73301,
+      "schedule": "sustain-close",
+      "sha256": "191738b4b9f9929383f8000b8a440e884eb926a5df97dda83bbe1bbe719e4ffb",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 144.7406434302375,
+      "lateRange": 69.66302309497914,
+      "earlyShots": 48,
+      "lateShots": 30
+    },
+    {
+      "seed": 73301,
+      "schedule": "sustain-sustain",
+      "sha256": "65f0959b0805638ba305cfe54fd540469fa117924ca00bff6cc9cc14db594a55",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 144.7406434302375,
+      "lateRange": 133.96049239923198,
+      "earlyShots": 48,
+      "lateShots": 185
+    },
+    {
+      "seed": 73302,
+      "schedule": "close-close",
+      "sha256": "3af60e3931bdffc6a06d73e8a11a9b899be59a1786164606da4187187b05b4fb",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 83.01739015189936,
+      "lateRange": 67.53022552920852,
+      "earlyShots": 24,
+      "lateShots": 42
+    },
+    {
+      "seed": 73302,
+      "schedule": "close-sustain",
+      "sha256": "232db8934f0284b7f861faa876e2a999fb267192229ea8fae2a009a4ee1d63a1",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 83.01739015189936,
+      "lateRange": 140.7482057636327,
+      "earlyShots": 24,
+      "lateShots": 60
+    },
+    {
+      "seed": 73302,
+      "schedule": "sustain-close",
+      "sha256": "0bcfb0ce8a9560c3eeba8e061df1b2cf86ed39ae40d6b4c164cc9b78f14a199e",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 142.984176494204,
+      "lateRange": 95.37662409565122,
+      "earlyShots": 54,
+      "lateShots": 36
+    },
+    {
+      "seed": 73302,
+      "schedule": "sustain-sustain",
+      "sha256": "bf827e416d73eea6998ec9e5113b0d8a75f2c32b4402fee306838c51eea9792e",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 142.984176494204,
+      "lateRange": 133.28505166863692,
+      "earlyShots": 54,
+      "lateShots": 27
+    },
+    {
+      "seed": 73303,
+      "schedule": "close-close",
+      "sha256": "2dfbf7cfa088db293d555865688b714faa9c6a22ff1fcee3030a9f237750e9b6",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 72.14481200179135,
+      "lateRange": 85.29112855587621,
+      "earlyShots": 39,
+      "lateShots": 30
+    },
+    {
+      "seed": 73303,
+      "schedule": "close-sustain",
+      "sha256": "7aeb607100650cdd4f933aa49a03b05b470e6c3493a6af94198dfeeacd880b31",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 72.14481200179135,
+      "lateRange": 150.42394522162192,
+      "earlyShots": 39,
+      "lateShots": 48
+    },
+    {
+      "seed": 73303,
+      "schedule": "sustain-close",
+      "sha256": "e6c4d8aeb377ca3fcf229bb1bbf33f25d5ce3682ad2c44f5d7c255d066189ce5",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 147.63444619874517,
+      "lateRange": 84.17787907739678,
+      "earlyShots": 51,
+      "lateShots": 21
+    },
+    {
+      "seed": 73303,
+      "schedule": "sustain-sustain",
+      "sha256": "ff98c6628395b197eef63c7399b5d3baefb3c1fd854debf9832201165f758c75",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 147.63444619874517,
+      "lateRange": 133.54224688513108,
+      "earlyShots": 51,
+      "lateShots": 36
+    },
+    {
+      "seed": 73304,
+      "schedule": "close-close",
+      "sha256": "ac748c9f65ad295df9a0164d84aacd43473e5c7708a38b3cf704789ff32551e6",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 68.3818155350657,
+      "lateRange": 86.73317521637276,
+      "earlyShots": 27,
+      "lateShots": 39
+    },
+    {
+      "seed": 73304,
+      "schedule": "close-sustain",
+      "sha256": "9e387eb2d46d4047df9f7900748639bf52748d01dece16e83064ec3474515a7d",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 68.3818155350657,
+      "lateRange": 153.84275495646872,
+      "earlyShots": 27,
+      "lateShots": 60
+    },
+    {
+      "seed": 73304,
+      "schedule": "sustain-close",
+      "sha256": "ec4acdc734166a16af1b39a3e45a351d5d1acfa5a47314aaade1f460f275a316",
+      "reason": "checkpoint",
+      "separation": true,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 130.5411474552123,
+      "lateRange": 87.4646669065814,
+      "earlyShots": 45,
+      "lateShots": 33
+    },
+    {
+      "seed": 73304,
+      "schedule": "sustain-sustain",
+      "sha256": "2960122040df9e48073aa514690c5edbc6639b62e3851150080864798b4b4dbd",
+      "reason": "checkpoint",
+      "separation": null,
+      "comparable": true,
+      "birthChange": false,
+      "depth": {
+        "sharedNeutralShell": true,
+        "nativeShellMatch": false,
+        "fallback": false,
+        "changedRoster": true
+      },
+      "earlyRange": 130.5411474552123,
+      "lateRange": 129.31915083667292,
+      "earlyShots": 45,
+      "lateShots": 39
+    }
+  ],
+  "directions": {
+    "close-sustain": {
+      "assigned": 4,
+      "separated": 4,
+      "verifiedBirthChange": 0
+    },
+    "sustain-close": {
+      "assigned": 4,
+      "separated": 4,
+      "verifiedBirthChange": 0
+    }
+  },
+  "qualified": false
+}
