@@ -1,0 +1,267 @@
+{
+  "lock": "b5e8f2bd67a05fa2ae1fc0b1097e1deea41abca2c19b0ba4677196a65c6786c0",
+  "triplets": 48,
+  "arms": {
+    "hill": {
+      "runs": 48,
+      "end": {
+        "limit": 22,
+        "defeat": 26,
+        "timeLimit": 0
+      },
+      "meanClears": 6.666666666666667,
+      "reach": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        31,
+        27
+      ],
+      "objectiveCalls": 260389,
+      "fallbacks": 0,
+      "averagePlanned": 12.18421052631579,
+      "averageStaged": 14.921052631578947,
+      "averageSpent": 14.660818713450292,
+      "meanAssignedError": 0.25368922094338847,
+      "meanObservedError": 0.20675924222883416,
+      "meanObservedSigned": -0.08604143330951843,
+      "statuses": {
+        "observed": 326,
+        "defeat": 16,
+        "truncated": 0,
+        "unreached": 42
+      }
+    },
+    "walk": {
+      "runs": 48,
+      "end": {
+        "limit": 19,
+        "defeat": 29,
+        "timeLimit": 0
+      },
+      "meanClears": 6.729166666666667,
+      "reach": [
+        48,
+        48,
+        48,
+        48,
+        46,
+        46,
+        33,
+        24
+      ],
+      "objectiveCalls": 272102,
+      "fallbacks": 6,
+      "averagePlanned": 11.765395894428153,
+      "averageStaged": 14.947214076246334,
+      "averageSpent": 14.715542521994134,
+      "meanAssignedError": 0.2546082512048819,
+      "meanObservedError": 0.2065969749638556,
+      "meanObservedSigned": -0.09656091037951638,
+      "statuses": {
+        "observed": 326,
+        "defeat": 15,
+        "truncated": 0,
+        "unreached": 43
+      }
+    },
+    "depth": {
+      "runs": 48,
+      "end": {
+        "limit": 30,
+        "defeat": 18,
+        "timeLimit": 0
+      },
+      "meanClears": 7.3125,
+      "reach": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        35,
+        34
+      ],
+      "objectiveCalls": 0,
+      "fallbacks": 0,
+      "averagePlanned": 8.985994397759104,
+      "averageStaged": 10.056022408963585,
+      "averageSpent": 10.022408963585434,
+      "meanAssignedError": 0.24624347610438913,
+      "meanObservedError": 0.21707981743441299,
+      "meanObservedSigned": -0.17091699135005495,
+      "statuses": {
+        "observed": 351,
+        "defeat": 6,
+        "truncated": 0,
+        "unreached": 27
+      }
+    }
+  },
+  "contrasts": {
+    "hillMinuswalk": {
+      "n": 48,
+      "difference": -0.0009190302614935387,
+      "interval95": [
+        -0.026486626811913577,
+        0.023748180250221008
+      ],
+      "commonObservedRoomDifference": -0.00021347967563936515,
+      "commonObservedRooms": 327
+    },
+    "hillMinusdepth": {
+      "n": 48,
+      "difference": 0.007445744838999357,
+      "interval95": [
+        -0.009835132795713552,
+        0.024928194864137287
+      ],
+      "commonObservedRoomDifference": -0.008610060758172182,
+      "commonObservedRooms": 337
+    }
+  },
+  "priorStates": {
+    "hill": {
+      "dominate": {
+        "assignedWithSource": 149,
+        "observed": 146,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.19429580764190943,
+        "observedSigned": -0.11432765115564045
+      },
+      "middle": {
+        "assignedWithSource": 63,
+        "observed": 52,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.3102648676347987,
+        "observedSigned": -0.11174365687306927
+      },
+      "struggle": {
+        "assignedWithSource": 15,
+        "observed": 9,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.39033817477608335,
+        "observedSigned": -0.19725772613572176
+      }
+    },
+    "walk": {
+      "dominate": {
+        "assignedWithSource": 169,
+        "observed": 159,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.22949110590313818,
+        "observedSigned": -0.13852670397569072
+      },
+      "middle": {
+        "assignedWithSource": 59,
+        "observed": 48,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.29711334913386606,
+        "observedSigned": -0.1306493188231711
+      },
+      "struggle": {
+        "assignedWithSource": 6,
+        "observed": 3,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.4127941176470588,
+        "observedSigned": -0.08774509803921572
+      }
+    },
+    "depth": {
+      "dominate": {
+        "assignedWithSource": 194,
+        "observed": 187,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.24700202709539246,
+        "observedSigned": -0.2123802357466249
+      },
+      "middle": {
+        "assignedWithSource": 40,
+        "observed": 36,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.2444307101241749,
+        "observedSigned": -0.17535954646042107
+      },
+      "struggle": {
+        "assignedWithSource": 5,
+        "observed": 2,
+        "rawChunkLags": [
+          3
+        ],
+        "assignedError": 0.5471999999999999,
+        "observedSigned": 0.11299999999999999
+      }
+    }
+  },
+  "checksums": {
+    "74801": "aa88f20468701a4a9c796d66fe6a4003c5766fa8c5621083c2e4992c7e820139",
+    "74802": "f5825b8a9fb7ee1a719a157c3678570e40761bd5edd94c1164db299ca1fdb3be",
+    "74803": "b14cda71c423fc4bee4de47eac048fa923851547b7f65aae7f01d661998df698",
+    "74804": "de8943cf4f93a3dc04d14cb70f08dc40fa2685966fb93958934ae248d55317d0",
+    "74805": "e34dfbf1eaeeaf3c99be7e77359046ab9a6884bc4b4c8c3f10a91887cb7ee588",
+    "74806": "4be602ff63ed118e9ce85a0e68408077580eb1a1d854b4334d6f4d6f0cac30c3",
+    "74807": "0a5b739a6b5512376b71c798fcb37bee73943a2d77bc6dea4a6e768d307eb929",
+    "74808": "e79b23274ceeeb1930b0c14af2edcf10c63c928fc310ed6b012a92778cb13a0a",
+    "74809": "8daecf128270115aab1f2c738ed5e6564a38b89cd78e62cf167ed6959c349608",
+    "74810": "737abee6d60fc5ceaf511db3ee48a47fa9cb9bf5c7ca009e71b6057fd27e61b8",
+    "74811": "7b259bd691898b7893d45a505ae39c47e88b554702f9030f8acb0a45907764bf",
+    "74812": "6c6a82e57ceb01160dedd254d8129b856b197e9a1df35b717667768fa4892113",
+    "74813": "961c459c194c4ee95b04208127cf890f0f9eed33ea22cb94b63ce822d6775506",
+    "74814": "840469f20a3e45b58f11f57612ec08d6b655f3adc8a924e0a84059edbe2d8009",
+    "74815": "e68fd0e9d109c3b9c5c9699f29772e0ac8e97472a11b27f59fdf6a7d69fab444",
+    "74816": "f44b15baf6ac33cbad148e75265233792732368e65613c124cc32916153d1240",
+    "74817": "e6e762bd6574cc13a7bff106004ed463629ee35b1ec555541be3f43cff1b6f11",
+    "74818": "5185f017e01be3fb89228305e9c4aea8a34aa633d4233de8ea57e36ddae49d4a",
+    "74819": "e5146986e994105f5212f8bf9ded4b2310bc13b18127283c7cd618fb719773cd",
+    "74820": "cffeb755ae0ded3bbd83d6977e9f616200d36d3bea7cb03b9870298c3530630d",
+    "74821": "e6d88c9be6858c62ca5777478a2102963820ae965f2c4fc94c5581e78a46e460",
+    "74822": "a287416283163ac46d6d5c29ef75310b851abd34007fe0760e7ce84466758a9c",
+    "74823": "abcffa4a8ee152551e7d23a03927a1b33e2fa741199fb5e23c98d73fec2e94fd",
+    "74824": "5986a2992cab477926f39bcdca00152d12d221a6d3c9d8f52f84e2088f3bd84b",
+    "74825": "d9ab802186b74b43f598e217603931f95f455388c5842711329bb4f29aa3ef33",
+    "74826": "e100e74b7a4101815dc9e0c4e5d4c6c7ac8d3af9a6c0d920f69bab094a6446ca",
+    "74827": "010d8839ddd76fa52af94d7378b0ce01ea389a0f472528a11133de72a00e2c96",
+    "74828": "9eda0582981ac728c435f944dd92fe29dd7408209d08aaeee75c9fc66c6b04bc",
+    "74829": "b4eccbc01f0360f52b5788d1ffd394832d6368e6a000f5dee6757f1e93141571",
+    "74830": "5a0b32203be8cd18f1315fb4ccc132f1b4e9b11b5967dd864d28771750bbb537",
+    "74831": "f23b2ad9ecfddcc81cff7232f9ba7c1f3262f5c71a5edd7c4f72726d3fb50a21",
+    "74832": "6ec7303220d816fd3b8805694e5fa75a58eef4788ec3702f7d7535cef8a4b46c",
+    "74833": "9c2b5b191b1a5ddb46b01a78e968421b31e9267d4dd058c1af40762c72b2c346",
+    "74834": "b5c9442259933768e00b6dbc7001f378001e69352f01ab16deb29db10718c758",
+    "74835": "daa34dfd44940779e14a1f56bc815cd59371f8e0def9207bf1585e4722372d58",
+    "74836": "3f87094dfb4f046622a89b04dd05c799022f6f4765cba85db906f4a536b04343",
+    "74837": "a97e29076ef569ff5636b58d3d2e8cb8bb099a72439d2e197c73c38709b2483e",
+    "74838": "d3ff7c1e278ce4609f88a5b64fdcd069c0e27df3b7e82243bd01e08652809e2b",
+    "74839": "ed869bbbd5bb7650941c9753155127309e9ddfebaf5118361b0aff686efa1c76",
+    "74840": "7ef79f04dcc74812c7cf63f3a9c0af9f58a0c090627fd25878067b69aa89d46a",
+    "74841": "7038cf05127f596aba757190d57e1a40457b9f100b225b890c698a4a8517d3ab",
+    "74842": "bcf4f64173837a994532d4782a29f6190684c430f15613e0c4898a3e1d81aa1f",
+    "74843": "7b68bb45ed63e1798e472deb5804564c60317f1ff113a5964ed4034e2ae9194d",
+    "74844": "d31f6456087555f69b27e322055360a3784caf2b7821b79ee017ad55cc556491",
+    "74845": "eb060fa732473519a0462a8953144152cd1ba2f8ea8ce6dedd625b7de0f3411d",
+    "74846": "04211fe7896e48bf81d688625e748e96079e351da4422e6aa2f247bc121cb063",
+    "74847": "f92859f3b8244fb6e074e7fac1eb26236744dafcbdd307853300e735f7d60b54",
+    "74848": "34a208fc49f9cb58e09969d3e446e9fece06d51862baf8f3218f29d64a163e96"
+  },
+  "rewardDivergentTriplets": 0
+}
