@@ -1,0 +1,10 @@
+{
+  "original": "2e88634240eb1ed234684ee302dfec39300473ad5bc15c62b3e923b4426362f3",
+  "seed": 1001,
+  "revision": 4,
+  "signal": "synthetic close",
+  "bot": "Reed sustain prefix, close on entry",
+  "change": "Only wave 1 slot 1 Net Weaver to Barbel, both cost 2, same pad. Native close specialist versus existing close counter.",
+  "criterion": "Lower absolute gross loss error at original 1200 tick horizon or earlier terminal. One diagnostic evaluation outside search.",
+  "search": "80% adjustable scheduled hill, original seed and 900 attempts"
+}
