@@ -1,0 +1,24 @@
+{
+  "state": "stopped-safely",
+  "owner": 15400,
+  "pid": 30264,
+  "started": "2026-12-14T10:22:26.082Z",
+  "workers": {
+    "8": {
+      "shard": 8,
+      "count": 235,
+      "technical": 0,
+      "done": true,
+      "why": "memory headroom fell below 2.65 GiB"
+    },
+    "9": {
+      "shard": 9,
+      "count": 230,
+      "technical": 0,
+      "done": true,
+      "why": "memory headroom fell below 2.65 GiB"
+    }
+  },
+  "errors": [],
+  "ended": "2026-12-14T12:01:27.807Z"
+}
