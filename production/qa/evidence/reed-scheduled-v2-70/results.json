@@ -1,0 +1,2139 @@
+{
+  "lock": "5b7d6a8b007082621a737beae874d5cf138586854c6a6a9cf0fdadbec16f62a7",
+  "blocks": 8,
+  "runs": 32,
+  "outcomes": {
+    "hill-fixed": {
+      "runs": 8,
+      "clearedAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "enteredAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "defeats": 0,
+      "timeLimits": 0,
+      "assignedRooms": 64,
+      "error": 0.19453356889471018,
+      "unreached": 0,
+      "enteredRooms": 64,
+      "plannedMean": 10.421875,
+      "stagedMean": 14.953125,
+      "spawnedMean": 14.953125,
+      "spawnedTotal": 957,
+      "fallbacks": 0,
+      "reserves": 64,
+      "qualified": 64,
+      "legalFamily": 0,
+      "selectedFamily": 0,
+      "admittedFamily": 0,
+      "choices": {
+        "down": 0,
+        "same": 56,
+        "up": 0
+      },
+      "enteredChoices": {
+        "down": 0,
+        "same": 48,
+        "up": 0
+      },
+      "adjustmentAttempts": [
+        0,
+        0
+      ],
+      "legalAdjustmentAttempts": [
+        0,
+        0
+      ]
+    },
+    "hill-flex": {
+      "runs": 8,
+      "clearedAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "enteredAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "defeats": 0,
+      "timeLimits": 0,
+      "assignedRooms": 64,
+      "error": 0.17933491640505494,
+      "unreached": 0,
+      "enteredRooms": 64,
+      "plannedMean": 9.5625,
+      "stagedMean": 15.109375,
+      "spawnedMean": 15.109375,
+      "spawnedTotal": 967,
+      "fallbacks": 1,
+      "reserves": 64,
+      "qualified": 64,
+      "legalFamily": 0,
+      "selectedFamily": 0,
+      "admittedFamily": 0,
+      "choices": {
+        "down": 20,
+        "same": 22,
+        "up": 14
+      },
+      "enteredChoices": {
+        "down": 18,
+        "same": 18,
+        "up": 12
+      },
+      "adjustmentAttempts": [
+        3761,
+        3832
+      ],
+      "legalAdjustmentAttempts": [
+        1829,
+        1827
+      ]
+    },
+    "walk-fixed": {
+      "runs": 8,
+      "clearedAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "enteredAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "defeats": 0,
+      "timeLimits": 0,
+      "assignedRooms": 64,
+      "error": 0.18434448110963889,
+      "unreached": 0,
+      "enteredRooms": 64,
+      "plannedMean": 10.234375,
+      "stagedMean": 15.65625,
+      "spawnedMean": 15.65625,
+      "spawnedTotal": 1002,
+      "fallbacks": 1,
+      "reserves": 64,
+      "qualified": 64,
+      "legalFamily": 0,
+      "selectedFamily": 0,
+      "admittedFamily": 0,
+      "choices": {
+        "down": 0,
+        "same": 56,
+        "up": 0
+      },
+      "enteredChoices": {
+        "down": 0,
+        "same": 48,
+        "up": 0
+      },
+      "adjustmentAttempts": [
+        0,
+        0
+      ],
+      "legalAdjustmentAttempts": [
+        0,
+        0
+      ]
+    },
+    "walk-flex": {
+      "runs": 8,
+      "clearedAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "enteredAtLeast": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "defeats": 0,
+      "timeLimits": 0,
+      "assignedRooms": 64,
+      "error": 0.19008735665823123,
+      "unreached": 0,
+      "enteredRooms": 64,
+      "plannedMean": 10.328125,
+      "stagedMean": 15.328125,
+      "spawnedMean": 15.328125,
+      "spawnedTotal": 981,
+      "fallbacks": 0,
+      "reserves": 64,
+      "qualified": 64,
+      "legalFamily": 0,
+      "selectedFamily": 0,
+      "admittedFamily": 0,
+      "choices": {
+        "down": 9,
+        "same": 16,
+        "up": 31
+      },
+      "enteredChoices": {
+        "down": 7,
+        "same": 15,
+        "up": 26
+      },
+      "adjustmentAttempts": [
+        5629,
+        2033
+      ],
+      "legalAdjustmentAttempts": [
+        1654,
+        1702
+      ]
+    }
+  },
+  "effect": {
+    "hill": -0.015198652489655233,
+    "walk": 0.005742875548592357,
+    "interaction": -0.02094152803824759,
+    "hillMinusWalkFixed": 0.010189087785071268,
+    "hillMinusWalkFlex": -0.010752440253176322
+  },
+  "differences": [
+    {
+      "seed": 1001,
+      "hill": -0.012800056256070225,
+      "walk": -0.0019465488576165257,
+      "interaction": -0.010853507398453699,
+      "hillMinusWalkFixed": 0.02345685321951202,
+      "hillMinusWalkFlex": 0.01260334582105832
+    },
+    {
+      "seed": 1004,
+      "hill": 0.014794962189594835,
+      "walk": -0.048655248668314444,
+      "interaction": 0.06345021085790928,
+      "hillMinusWalkFixed": -0.07350704849027948,
+      "hillMinusWalkFlex": -0.010056837632370197
+    },
+    {
+      "seed": 1007,
+      "hill": 0.06266391043194422,
+      "walk": -0.05862987887519974,
+      "interaction": 0.12129378930714396,
+      "hillMinusWalkFixed": -0.06711537555647279,
+      "hillMinusWalkFlex": 0.05417841375067117
+    },
+    {
+      "seed": 1010,
+      "hill": -0.10198793174571358,
+      "walk": -0.004372220000806976,
+      "interaction": -0.0976157117449066,
+      "hillMinusWalkFixed": 0.08513194450388453,
+      "hillMinusWalkFlex": -0.01248376724102207
+    },
+    {
+      "seed": 1014,
+      "hill": -0.06787159040214139,
+      "walk": 0.09134308258811155,
+      "interaction": -0.15921467299025294,
+      "hillMinusWalkFixed": 0.062496363131097965,
+      "hillMinusWalkFlex": -0.09671830985915497
+    },
+    {
+      "seed": 1017,
+      "hill": -0.026825000000000015,
+      "walk": -0.011733948582729081,
+      "interaction": -0.015091051417270934,
+      "hillMinusWalkFixed": 0.0037910514172709298,
+      "hillMinusWalkFlex": -0.011300000000000004
+    },
+    {
+      "seed": 1020,
+      "hill": -0.0030815560038774947,
+      "walk": 0.015013545206846696,
+      "interaction": -0.01809510121072419,
+      "hillMinusWalkFixed": -0.0011164158781676037,
+      "hillMinusWalkFlex": -0.019211517088891794
+    },
+    {
+      "seed": 1024,
+      "hill": 0.01351804186902178,
+      "walk": 0.06492422157844738,
+      "interaction": -0.0514061797094256,
+      "hillMinusWalkFixed": 0.048375329933724565,
+      "hillMinusWalkFlex": -0.0030308497757010333
+    }
+  ],
+  "terrain": [
+    {
+      "seed": 1001,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1004,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1007,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1010,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1014,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1017,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1020,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "seed": 1024,
+      "comparisons": [
+        {
+          "field": "commits",
+          "compared": 14,
+          "allFour": 14,
+          "mismatches": 0
+        },
+        {
+          "field": "entered",
+          "compared": 12,
+          "allFour": 12,
+          "mismatches": 0
+        },
+        {
+          "field": "evaluated",
+          "compared": 11,
+          "allFour": 11,
+          "mismatches": 0
+        }
+      ],
+      "mismatches": 0
+    }
+  ],
+  "actions": {
+    "hill-fixed": {
+      "minutes": 13.516388888888889,
+      "totals": {
+        "triggers": 1436,
+        "warnings": 745,
+        "releases": 565,
+        "contacts": 57,
+        "linkedDodgeContacts": 3,
+        "proxyWarnings": 726,
+        "proxyOverlaps": 271,
+        "dodgeAttempts": 318,
+        "dodges": 318
+      },
+      "perMinute": {
+        "triggers": 106.24139419223576,
+        "warnings": 55.118272056556854,
+        "releases": 41.801105653630366,
+        "contacts": 4.2171026942600545,
+        "linkedDodgeContacts": 0.22195277338210814,
+        "proxyWarnings": 53.71257115847017,
+        "proxyOverlaps": 20.049733862183768,
+        "dodgeAttempts": 23.526993978503462,
+        "dodges": 23.526993978503462
+      },
+      "firingDuty": 0.8884276290100496,
+      "inputFireDuty": 0.8887975502990197,
+      "clearSecondsMean": 12.671614583333335,
+      "grossFractionMean": 0.11963556606958421,
+      "openingSpend": 451,
+      "reserveSpend": 506,
+      "scheduledReserveBirths": 242,
+      "omittedAttacks": 0,
+      "liveRosterSubstitutions": 0,
+      "movedFromAuthoredPad": 223,
+      "species": {
+        "acolyte": 1,
+        "barbel": 46,
+        "bellows": 2,
+        "caster": 77,
+        "diver": 1,
+        "harrier": 13,
+        "lamprey": 5,
+        "mender": 4,
+        "mirrorCrab": 1,
+        "mudskipper": 213,
+        "netWeaver": 24,
+        "shellDrake": 7,
+        "siltMortar": 20,
+        "swarmling": 52,
+        "warden": 16
+      },
+      "roles": {
+        "ambush": 20,
+        "close": 1,
+        "flank": 3,
+        "hold": 15,
+        "static": 10,
+        "strafe": 1,
+        "sustain": 14,
+        "unmarked": 418
+      },
+      "matchedRewardApplications": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "hill-flex": {
+      "minutes": 13.396666666666667,
+      "totals": {
+        "triggers": 1429,
+        "warnings": 728,
+        "releases": 543,
+        "contacts": 52,
+        "linkedDodgeContacts": 0,
+        "proxyWarnings": 710,
+        "proxyOverlaps": 254,
+        "dodgeAttempts": 313,
+        "dodges": 313
+      },
+      "perMinute": {
+        "triggers": 106.66832545409306,
+        "warnings": 54.34187608857925,
+        "releases": 40.53247076387161,
+        "contacts": 3.881562577755661,
+        "linkedDodgeContacts": 0,
+        "proxyWarnings": 52.99825827320229,
+        "proxyOverlaps": 18.95994028365265,
+        "dodgeAttempts": 23.364020900721574,
+        "dodges": 23.364020900721574
+      },
+      "firingDuty": 0.8797171767438002,
+      "inputFireDuty": 0.8801940781288878,
+      "clearSecondsMean": 12.559375000000005,
+      "grossFractionMean": 0.11067759529099552,
+      "openingSpend": 419,
+      "reserveSpend": 548,
+      "scheduledReserveBirths": 251,
+      "omittedAttacks": 0,
+      "liveRosterSubstitutions": 0,
+      "movedFromAuthoredPad": 237,
+      "species": {
+        "acolyte": 1,
+        "barbel": 41,
+        "bellows": 1,
+        "caster": 99,
+        "diver": 2,
+        "harrier": 12,
+        "lamprey": 4,
+        "mender": 2,
+        "mudskipper": 211,
+        "netWeaver": 17,
+        "shellDrake": 5,
+        "siltMortar": 16,
+        "swarmling": 55,
+        "warden": 14
+      },
+      "roles": {
+        "ambush": 19,
+        "flank": 1,
+        "hold": 22,
+        "static": 11,
+        "sustain": 12,
+        "unmarked": 415
+      },
+      "matchedRewardApplications": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "walk-fixed": {
+      "minutes": 13.746944444444445,
+      "totals": {
+        "triggers": 1471,
+        "warnings": 752,
+        "releases": 563,
+        "contacts": 60,
+        "linkedDodgeContacts": 1,
+        "proxyWarnings": 738,
+        "proxyOverlaps": 266,
+        "dodgeAttempts": 331,
+        "dodges": 331
+      },
+      "perMinute": {
+        "triggers": 107.00559720341894,
+        "warnings": 54.70306532764857,
+        "releases": 40.954555557800724,
+        "contacts": 4.3646062761421724,
+        "linkedDodgeContacts": 0.07274343793570288,
+        "proxyWarnings": 53.68465719654873,
+        "proxyOverlaps": 19.349754490896967,
+        "dodgeAttempts": 24.078077956717653,
+        "dodges": 24.078077956717653
+      },
+      "firingDuty": 0.8949261452039847,
+      "inputFireDuty": 0.8952696558831256,
+      "clearSecondsMean": 12.887760416666664,
+      "grossFractionMean": 0.11939018162612117,
+      "openingSpend": 455,
+      "reserveSpend": 547,
+      "scheduledReserveBirths": 241,
+      "omittedAttacks": 0,
+      "liveRosterSubstitutions": 0,
+      "movedFromAuthoredPad": 224,
+      "species": {
+        "acolyte": 4,
+        "barbel": 52,
+        "bellows": 2,
+        "caster": 85,
+        "diver": 1,
+        "harrier": 19,
+        "lamprey": 11,
+        "mender": 4,
+        "mirrorCrab": 2,
+        "mudskipper": 211,
+        "netWeaver": 12,
+        "shellDrake": 14,
+        "siltMortar": 22,
+        "swarmling": 39,
+        "warden": 14
+      },
+      "roles": {
+        "ambush": 33,
+        "flank": 13,
+        "hold": 39,
+        "static": 14,
+        "sustain": 11,
+        "unmarked": 382
+      },
+      "matchedRewardApplications": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "walk-flex": {
+      "minutes": 13.375833333333333,
+      "totals": {
+        "triggers": 1448,
+        "warnings": 709,
+        "releases": 545,
+        "contacts": 60,
+        "linkedDodgeContacts": 1,
+        "proxyWarnings": 698,
+        "proxyOverlaps": 267,
+        "dodgeAttempts": 320,
+        "dodges": 320
+      },
+      "perMinute": {
+        "triggers": 108.2549373870787,
+        "warnings": 53.00604323718149,
+        "releases": 40.745124914335555,
+        "contacts": 4.485701825431438,
+        "linkedDodgeContacts": 0.07476169709052397,
+        "proxyWarnings": 52.18366456918572,
+        "proxyOverlaps": 19.961373123169896,
+        "dodgeAttempts": 23.923743068967667,
+        "dodges": 23.923743068967667
+      },
+      "firingDuty": 0.8965796523581085,
+      "inputFireDuty": 0.8969119265673997,
+      "clearSecondsMean": 12.53984375,
+      "grossFractionMean": 0.1260428090227601,
+      "openingSpend": 457,
+      "reserveSpend": 524,
+      "scheduledReserveBirths": 240,
+      "omittedAttacks": 0,
+      "liveRosterSubstitutions": 0,
+      "movedFromAuthoredPad": 221,
+      "species": {
+        "acolyte": 4,
+        "barbel": 44,
+        "caster": 86,
+        "diver": 2,
+        "harrier": 20,
+        "mender": 2,
+        "mirrorCrab": 2,
+        "mudskipper": 214,
+        "netWeaver": 7,
+        "shellDrake": 9,
+        "siltMortar": 22,
+        "swarmling": 54,
+        "warden": 18
+      },
+      "roles": {
+        "ambush": 28,
+        "flank": 16,
+        "hold": 30,
+        "static": 13,
+        "strafe": 1,
+        "sustain": 14,
+        "unmarked": 382
+      },
+      "matchedRewardApplications": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "rewardDivergentComparisons": 0,
+  "rawSha256": {
+    "reed-1001": "7e6af57d2611f7ae0afd5ab9b3e9ad1db2dc4d2aa291acb8b505b8ae5901233b",
+    "reed-1004": "f094fae1efabee9489a087740a1739dffa8ffe63b9e0bb4e0974b906bce15feb",
+    "reed-1007": "babcc6065aad6e3d754ac2683e8fe8b8df4e62312ffc36a71ee092ba7e80b70f",
+    "reed-1010": "20dc9fcf88f3db0ca1e0833971216b4c5b85ce39348c78cb436f15d551d43b89",
+    "reed-1014": "7bcd3ceee835851d54385aeba6fb4fe3c5d2db50eecb7e6133435f7a67fa887a",
+    "reed-1017": "2b43e3ad6c2d440fa39d388f279602e20fc196a9cd4d3c768d83c312ff6aaa03",
+    "reed-1020": "7764f271d3bcd896f4b012f9e47199189dec94659e2d526e05b99db272fa3c30",
+    "reed-1024": "521a614e3784106260cb8440988ed81cf2b13a4dc54dee09ee3ae851bc5ef59f"
+  },
+  "comparison": {
+    "hill-fixed": {
+      "current": {
+        "signed": -0.14286443393041584,
+        "actions": {
+          "minutes": 13.516388888888889,
+          "totals": {
+            "triggers": 1436,
+            "warnings": 745,
+            "releases": 565,
+            "contacts": 57,
+            "linkedDodgeContacts": 3,
+            "proxyWarnings": 726,
+            "proxyOverlaps": 271,
+            "dodgeAttempts": 318,
+            "dodges": 318
+          },
+          "perMinute": {
+            "triggers": 106.24139419223576,
+            "warnings": 55.118272056556854,
+            "releases": 41.801105653630366,
+            "contacts": 4.2171026942600545,
+            "linkedDodgeContacts": 0.22195277338210814,
+            "proxyWarnings": 53.71257115847017,
+            "proxyOverlaps": 20.049733862183768,
+            "dodgeAttempts": 23.526993978503462,
+            "dodges": 23.526993978503462
+          },
+          "firingDuty": 0.8884276290100496,
+          "inputFireDuty": 0.8887975502990197,
+          "clearSecondsMean": 12.671614583333335,
+          "grossFractionMean": 0.11963556606958421,
+          "openingSpend": 451,
+          "reserveSpend": 506,
+          "scheduledReserveBirths": 242,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 223,
+          "species": {
+            "acolyte": 1,
+            "barbel": 46,
+            "bellows": 2,
+            "caster": 77,
+            "diver": 1,
+            "harrier": 13,
+            "lamprey": 5,
+            "mender": 4,
+            "mirrorCrab": 1,
+            "mudskipper": 213,
+            "netWeaver": 24,
+            "shellDrake": 7,
+            "siltMortar": 20,
+            "swarmling": 52,
+            "warden": 16
+          },
+          "roles": {
+            "ambush": 20,
+            "close": 1,
+            "flank": 3,
+            "hold": 15,
+            "static": 10,
+            "strafe": 1,
+            "sustain": 14,
+            "unmarked": 418
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.16250000000000003,
+            "signed": -0.16250000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.1477021276595745,
+            "signed": -0.1477021276595745,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.23216793122537369,
+            "signed": -0.23216793122537369,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.19586345861527907,
+            "signed": -0.19586345861527907,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.24462424672102093,
+            "signed": -0.13800395840718424,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2759107869364331,
+            "signed": 0.03082200446408491,
+            "observed": 8
+          }
+        ]
+      },
+      "baseline": {
+        "signed": -0.12364446433041368,
+        "actions": {
+          "minutes": 13.046666666666667,
+          "totals": {
+            "triggers": 1395,
+            "warnings": 697,
+            "releases": 528,
+            "contacts": 68,
+            "linkedDodgeContacts": 1,
+            "proxyWarnings": 679,
+            "proxyOverlaps": 237,
+            "dodgeAttempts": 300,
+            "dodges": 300
+          },
+          "perMinute": {
+            "triggers": 106.9238630556975,
+            "warnings": 53.42360756259581,
+            "releases": 40.47010730710271,
+            "contacts": 5.212059274399591,
+            "linkedDodgeContacts": 0.07664793050587634,
+            "proxyWarnings": 52.043944813490036,
+            "proxyOverlaps": 18.165559529892693,
+            "dodgeAttempts": 22.994379151762903,
+            "dodges": 22.994379151762903
+          },
+          "firingDuty": 0.8882004769204564,
+          "inputFireDuty": 0.8885624254811787,
+          "clearSecondsMean": 12.19005376344086,
+          "grossFractionMean": 0.13885553566958636,
+          "openingSpend": 469,
+          "reserveSpend": 496,
+          "scheduledReserveBirths": 234,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 220,
+          "species": {
+            "acolyte": 6,
+            "barbel": 34,
+            "bellows": 2,
+            "caster": 85,
+            "diver": 2,
+            "harrier": 12,
+            "lamprey": 5,
+            "mender": 1,
+            "mirrorCrab": 1,
+            "mudskipper": 206,
+            "netWeaver": 13,
+            "shellDrake": 12,
+            "siltMortar": 26,
+            "swarmling": 53,
+            "warden": 15
+          },
+          "roles": {
+            "ambush": 19,
+            "close": 1,
+            "hold": 16,
+            "static": 11,
+            "strafe": 1,
+            "sustain": 14,
+            "unmarked": 411
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.17750000000000002,
+            "signed": -0.17750000000000002,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14122340425531918,
+            "signed": -0.08372340425531917,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2066517615176152,
+            "signed": -0.2066517615176152,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.24444217160548432,
+            "signed": -0.2307551968155684,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.21842270620496432,
+            "signed": -0.21842270620496432,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 6,
+            "error": 0.3414869756688436,
+            "signed": 0.2253973541501576,
+            "observed": 8
+          }
+        ]
+      },
+      "changedAnchors": [
+        "2/9 7 to 6",
+        "4/11 9 to 8",
+        "4/13 10 to 9",
+        "5/11 9 to 8",
+        "6/13 10 to 9",
+        "6/15 12 to 11",
+        "6/12 10 to 8",
+        "7/14 11 to 10",
+        "8/16 13 to 11",
+        "7/17 14 to 12",
+        "8/20 16 to 14",
+        "9/19 15 to 13",
+        "10/22 18 to 15",
+        "10/18 14 to 13",
+        "5/12 10 to 8",
+        "4/14 11 to 10",
+        "6/16 13 to 11",
+        "7/15 12 to 11",
+        "8/18 14 to 13",
+        "7/18 14 to 13",
+        "8/21 17 to 15",
+        "9/21 17 to 15",
+        "10/24 19 to 17",
+        "10/16 13 to 11",
+        "9/17 14 to 12",
+        "10/20 16 to 14",
+        "10/14 11 to 10",
+        "9/15 12 to 11",
+        "9/22 18 to 15",
+        "10/25 20 to 18",
+        "5/14 11 to 10",
+        "4/15 12 to 11",
+        "6/17 14 to 12",
+        "8/23 18 to 16",
+        "7/23 18 to 16",
+        "8/26 21 to 18",
+        "9/26 21 to 18",
+        "10/29 23 to 20"
+      ],
+      "errorChange": {
+        "mean": -0.008869808511818175,
+        "lower": 4,
+        "higher": 4,
+        "values": [
+          0.02799287859476443,
+          -0.04603960758967174,
+          -0.10431989782690221,
+          0.031826923076923086,
+          0.037959098645436645,
+          0.1165508427102954,
+          -0.07046553107058429,
+          -0.06446317463480672
+        ]
+      },
+      "commonClear": {
+        "n": 62,
+        "seconds": 12.66666666666667,
+        "previous": 12.19005376344086
+      }
+    },
+    "hill-flex": {
+      "current": {
+        "signed": -0.15182240470900454,
+        "actions": {
+          "minutes": 13.396666666666667,
+          "totals": {
+            "triggers": 1429,
+            "warnings": 728,
+            "releases": 543,
+            "contacts": 52,
+            "linkedDodgeContacts": 0,
+            "proxyWarnings": 710,
+            "proxyOverlaps": 254,
+            "dodgeAttempts": 313,
+            "dodges": 313
+          },
+          "perMinute": {
+            "triggers": 106.66832545409306,
+            "warnings": 54.34187608857925,
+            "releases": 40.53247076387161,
+            "contacts": 3.881562577755661,
+            "linkedDodgeContacts": 0,
+            "proxyWarnings": 52.99825827320229,
+            "proxyOverlaps": 18.95994028365265,
+            "dodgeAttempts": 23.364020900721574,
+            "dodges": 23.364020900721574
+          },
+          "firingDuty": 0.8797171767438002,
+          "inputFireDuty": 0.8801940781288878,
+          "clearSecondsMean": 12.559375000000005,
+          "grossFractionMean": 0.11067759529099552,
+          "openingSpend": 419,
+          "reserveSpend": 548,
+          "scheduledReserveBirths": 251,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 237,
+          "species": {
+            "acolyte": 1,
+            "barbel": 41,
+            "bellows": 1,
+            "caster": 99,
+            "diver": 2,
+            "harrier": 12,
+            "lamprey": 4,
+            "mender": 2,
+            "mudskipper": 211,
+            "netWeaver": 17,
+            "shellDrake": 5,
+            "siltMortar": 16,
+            "swarmling": 55,
+            "warden": 14
+          },
+          "roles": {
+            "ambush": 19,
+            "flank": 1,
+            "hold": 22,
+            "static": 11,
+            "sustain": 12,
+            "unmarked": 415
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.1925,
+            "signed": -0.1925,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.19626086956521743,
+            "signed": -0.19626086956521743,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.17750000000000002,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.22288913525498893,
+            "signed": -0.1190254988913526,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2123196794871795,
+            "signed": -0.14039660256410263,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.13570964693305357,
+            "signed": -0.11139626665136343,
+            "observed": 8
+          }
+        ]
+      },
+      "baseline": {
+        "signed": -0.12499956549585292,
+        "actions": {
+          "minutes": 12.290277777777778,
+          "totals": {
+            "triggers": 1309,
+            "warnings": 645,
+            "releases": 490,
+            "contacts": 61,
+            "linkedDodgeContacts": 1,
+            "proxyWarnings": 637,
+            "proxyOverlaps": 214,
+            "dodgeAttempts": 285,
+            "dodges": 285
+          },
+          "perMinute": {
+            "triggers": 106.50694993784609,
+            "warnings": 52.48050627189513,
+            "releases": 39.86891174143971,
+            "contacts": 4.963272686179229,
+            "linkedDodgeContacts": 0.08136512600293819,
+            "proxyWarnings": 51.82958526387162,
+            "proxyOverlaps": 17.412136964628772,
+            "dodgeAttempts": 23.189060910837384,
+            "dodges": 23.189060910837384
+          },
+          "firingDuty": 0.8924850265566731,
+          "inputFireDuty": 0.8928466493389083,
+          "clearSecondsMean": 11.522135416666663,
+          "grossFractionMean": 0.1375004345041471,
+          "openingSpend": 453,
+          "reserveSpend": 483,
+          "scheduledReserveBirths": 223,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 207,
+          "species": {
+            "acolyte": 4,
+            "barbel": 32,
+            "bellows": 4,
+            "caster": 70,
+            "diver": 1,
+            "harrier": 12,
+            "lamprey": 3,
+            "mender": 3,
+            "mirrorCrab": 3,
+            "mudskipper": 201,
+            "netWeaver": 21,
+            "shellDrake": 11,
+            "siltMortar": 31,
+            "swarmling": 49,
+            "warden": 14
+          },
+          "roles": {
+            "ambush": 19,
+            "close": 1,
+            "flank": 4,
+            "hold": 15,
+            "static": 10,
+            "sustain": 12,
+            "unmarked": 398
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.19,
+            "signed": -0.1775,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.148,
+            "signed": -0.03550000000000001,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.22910545594756124,
+            "signed": -0.1276768845189898,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.19505952380952382,
+            "signed": -0.10869047619047625,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.18789201388888893,
+            "signed": -0.17861423611111113,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2258449710143778,
+            "signed": -0.07451492714624613,
+            "observed": 8
+          }
+        ]
+      },
+      "changedAnchors": [
+        "2/9 7 to 6",
+        "4/11 9 to 8",
+        "4/13 10 to 9",
+        "5/11 9 to 8",
+        "6/13 10 to 9",
+        "6/15 12 to 11",
+        "6/12 10 to 8",
+        "7/14 11 to 10",
+        "8/16 13 to 11",
+        "7/17 14 to 12",
+        "8/20 16 to 14",
+        "9/19 15 to 13",
+        "10/22 18 to 15",
+        "10/18 14 to 13",
+        "10/14 11 to 10",
+        "9/15 12 to 11",
+        "5/12 10 to 8",
+        "4/14 11 to 10",
+        "6/16 13 to 11",
+        "7/15 12 to 11",
+        "8/18 14 to 13",
+        "7/18 14 to 13",
+        "8/21 17 to 15",
+        "9/21 17 to 15",
+        "10/24 19 to 17",
+        "10/20 16 to 14",
+        "6/9 7 to 6",
+        "7/11 9 to 8",
+        "8/13 10 to 9",
+        "5/14 11 to 10",
+        "4/15 12 to 11",
+        "6/17 14 to 12"
+      ],
+      "errorChange": {
+        "mean": -0.004840329177489052,
+        "lower": 5,
+        "higher": 3,
+        "values": [
+          -0.01555702489718519,
+          -0.049192907854771234,
+          0.016891173245614066,
+          -0.025321534417551528,
+          -0.01248239436619722,
+          0.07069960547080484,
+          -0.025312646807126776,
+          0.001553096206500626
+        ]
+      },
+      "commonClear": {
+        "n": 64,
+        "seconds": 12.559375000000005,
+        "previous": 11.522135416666663
+      }
+    },
+    "walk-fixed": {
+      "current": {
+        "signed": -0.14721340470955552,
+        "actions": {
+          "minutes": 13.746944444444445,
+          "totals": {
+            "triggers": 1471,
+            "warnings": 752,
+            "releases": 563,
+            "contacts": 60,
+            "linkedDodgeContacts": 1,
+            "proxyWarnings": 738,
+            "proxyOverlaps": 266,
+            "dodgeAttempts": 331,
+            "dodges": 331
+          },
+          "perMinute": {
+            "triggers": 107.00559720341894,
+            "warnings": 54.70306532764857,
+            "releases": 40.954555557800724,
+            "contacts": 4.3646062761421724,
+            "linkedDodgeContacts": 0.07274343793570288,
+            "proxyWarnings": 53.68465719654873,
+            "proxyOverlaps": 19.349754490896967,
+            "dodgeAttempts": 24.078077956717653,
+            "dodges": 24.078077956717653
+          },
+          "firingDuty": 0.8949261452039847,
+          "inputFireDuty": 0.8952696558831256,
+          "clearSecondsMean": 12.887760416666664,
+          "grossFractionMean": 0.11939018162612117,
+          "openingSpend": 455,
+          "reserveSpend": 547,
+          "scheduledReserveBirths": 241,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 224,
+          "species": {
+            "acolyte": 4,
+            "barbel": 52,
+            "bellows": 2,
+            "caster": 85,
+            "diver": 1,
+            "harrier": 19,
+            "lamprey": 11,
+            "mender": 4,
+            "mirrorCrab": 2,
+            "mudskipper": 211,
+            "netWeaver": 12,
+            "shellDrake": 14,
+            "siltMortar": 22,
+            "swarmling": 39,
+            "warden": 14
+          },
+          "roles": {
+            "ambush": 33,
+            "flank": 13,
+            "hold": 39,
+            "static": 14,
+            "sustain": 11,
+            "unmarked": 382
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.1925,
+            "signed": -0.1925,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.17350000000000002,
+            "signed": -0.17350000000000002,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.21587928788536695,
+            "signed": -0.21587928788536695,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.18485091077051619,
+            "signed": -0.16103680820641364,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.19048228935465222,
+            "signed": -0.14958228935465223,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.22004336086657578,
+            "signed": 0.012291147769989005,
+            "observed": 8
+          }
+        ]
+      },
+      "baseline": {
+        "signed": -0.13400923517469823,
+        "actions": {
+          "minutes": 13.667777777777777,
+          "totals": {
+            "triggers": 1489,
+            "warnings": 711,
+            "releases": 543,
+            "contacts": 78,
+            "linkedDodgeContacts": 2,
+            "proxyWarnings": 698,
+            "proxyOverlaps": 236,
+            "dodgeAttempts": 319,
+            "dodges": 319
+          },
+          "perMinute": {
+            "triggers": 108.9423624095602,
+            "warnings": 52.02016096252338,
+            "releases": 39.728477359564266,
+            "contacts": 5.706853101373873,
+            "linkedDodgeContacts": 0.14632956670189415,
+            "proxyWarnings": 51.06901877896106,
+            "proxyOverlaps": 17.26688887082351,
+            "dodgeAttempts": 23.33956588895212,
+            "dodges": 23.33956588895212
+          },
+          "firingDuty": 0.9063287537598569,
+          "inputFireDuty": 0.9065929599219575,
+          "clearSecondsMean": 12.813541666666666,
+          "grossFractionMean": 0.13521026243295733,
+          "openingSpend": 491,
+          "reserveSpend": 527,
+          "scheduledReserveBirths": 234,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 220,
+          "species": {
+            "acolyte": 4,
+            "barbel": 49,
+            "bellows": 6,
+            "caster": 70,
+            "diver": 8,
+            "harrier": 21,
+            "lamprey": 7,
+            "mender": 3,
+            "mirrorCrab": 1,
+            "mudskipper": 199,
+            "netWeaver": 9,
+            "shellDrake": 14,
+            "siltMortar": 26,
+            "swarmling": 52,
+            "warden": 23
+          },
+          "roles": {
+            "ambush": 33,
+            "flank": 22,
+            "hold": 38,
+            "static": 12,
+            "sustain": 18,
+            "unmarked": 369
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.1775,
+            "signed": -0.1775,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.09229347826086957,
+            "signed": -0.04495652173913044,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.17759031853666876,
+            "signed": -0.15759031853666877,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2582467532467532,
+            "signed": -0.21913961038961044,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.25265405293631105,
+            "signed": -0.24412841191067003,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.16499098117849395,
+            "signed": 0.06874098117849395,
+            "observed": 8
+          }
+        ]
+      },
+      "changedAnchors": [
+        "2/9 7 to 6",
+        "4/11 9 to 8",
+        "4/13 10 to 9",
+        "5/11 9 to 8",
+        "6/13 10 to 9",
+        "6/15 12 to 11",
+        "6/12 10 to 8",
+        "7/14 11 to 10",
+        "8/16 13 to 11",
+        "7/17 14 to 12",
+        "8/20 16 to 14",
+        "9/19 15 to 13",
+        "10/22 18 to 15",
+        "10/18 14 to 13",
+        "5/12 10 to 8",
+        "4/14 11 to 10",
+        "6/16 13 to 11",
+        "7/15 12 to 11",
+        "8/18 14 to 13",
+        "7/18 14 to 13",
+        "8/21 17 to 15",
+        "9/21 17 to 15",
+        "10/24 19 to 17",
+        "10/20 16 to 14",
+        "10/14 11 to 10",
+        "9/15 12 to 11",
+        "5/14 11 to 10",
+        "4/15 12 to 11",
+        "6/17 14 to 12",
+        "8/13 10 to 9"
+      ],
+      "errorChange": {
+        "mean": 0.006747533089751814,
+        "lower": 3,
+        "higher": 5,
+        "values": [
+          0.030988559091753964,
+          0.030245911819932303,
+          0.03620488079987208,
+          -0.043487708329715796,
+          -0.012284941172569813,
+          0.10665992304582181,
+          0.007513186394884908,
+          -0.10185954693196494
+        ]
+      },
+      "commonClear": {
+        "n": 64,
+        "seconds": 12.887760416666664,
+        "previous": 12.813541666666666
+      }
+    },
+    "walk-flex": {
+      "current": {
+        "signed": -0.13645719097723993,
+        "actions": {
+          "minutes": 13.375833333333333,
+          "totals": {
+            "triggers": 1448,
+            "warnings": 709,
+            "releases": 545,
+            "contacts": 60,
+            "linkedDodgeContacts": 1,
+            "proxyWarnings": 698,
+            "proxyOverlaps": 267,
+            "dodgeAttempts": 320,
+            "dodges": 320
+          },
+          "perMinute": {
+            "triggers": 108.2549373870787,
+            "warnings": 53.00604323718149,
+            "releases": 40.745124914335555,
+            "contacts": 4.485701825431438,
+            "linkedDodgeContacts": 0.07476169709052397,
+            "proxyWarnings": 52.18366456918572,
+            "proxyOverlaps": 19.961373123169896,
+            "dodgeAttempts": 23.923743068967667,
+            "dodges": 23.923743068967667
+          },
+          "firingDuty": 0.8965796523581085,
+          "inputFireDuty": 0.8969119265673997,
+          "clearSecondsMean": 12.53984375,
+          "grossFractionMean": 0.1260428090227601,
+          "openingSpend": 457,
+          "reserveSpend": 524,
+          "scheduledReserveBirths": 240,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 221,
+          "species": {
+            "acolyte": 4,
+            "barbel": 44,
+            "caster": 86,
+            "diver": 2,
+            "harrier": 20,
+            "mender": 2,
+            "mirrorCrab": 2,
+            "mudskipper": 214,
+            "netWeaver": 7,
+            "shellDrake": 9,
+            "siltMortar": 22,
+            "swarmling": 54,
+            "warden": 18
+          },
+          "roles": {
+            "ambush": 28,
+            "flank": 16,
+            "hold": 30,
+            "static": 13,
+            "strafe": 1,
+            "sustain": 14,
+            "unmarked": 382
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.161,
+            "signed": -0.161,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14847826086956523,
+            "signed": -0.1190217391304348,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2678048780487805,
+            "signed": -0.1978048780487805,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.1854094895737338,
+            "signed": -0.14472572888997312,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.22547066050634015,
+            "signed": -0.22238864992432958,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.23503556426743027,
+            "signed": 0.050783468175598694,
+            "observed": 8
+          }
+        ]
+      },
+      "baseline": {
+        "signed": -0.11612239494308862,
+        "actions": {
+          "minutes": 12.922777777777778,
+          "totals": {
+            "triggers": 1409,
+            "warnings": 668,
+            "releases": 511,
+            "contacts": 70,
+            "linkedDodgeContacts": 0,
+            "proxyWarnings": 651,
+            "proxyOverlaps": 235,
+            "dodgeAttempts": 290,
+            "dodges": 290
+          },
+          "perMinute": {
+            "triggers": 109.03228580026654,
+            "warnings": 51.691672756975194,
+            "releases": 39.54258200421306,
+            "contacts": 5.416792055371652,
+            "linkedDodgeContacts": 0,
+            "proxyWarnings": 50.37616611495636,
+            "proxyOverlaps": 18.184944757319116,
+            "dodgeAttempts": 22.440995657968273,
+            "dodges": 22.440995657968273
+          },
+          "firingDuty": 0.9124070332315893,
+          "inputFireDuty": 0.9127939469498302,
+          "clearSecondsMean": 12.168817204301074,
+          "grossFractionMean": 0.14637760505691144,
+          "openingSpend": 472,
+          "reserveSpend": 522,
+          "scheduledReserveBirths": 233,
+          "omittedAttacks": 0,
+          "liveRosterSubstitutions": 0,
+          "movedFromAuthoredPad": 221,
+          "species": {
+            "acolyte": 2,
+            "barbel": 54,
+            "bellows": 6,
+            "caster": 76,
+            "diver": 1,
+            "harrier": 19,
+            "lamprey": 8,
+            "mender": 5,
+            "mirrorCrab": 3,
+            "mudskipper": 186,
+            "netWeaver": 10,
+            "shellDrake": 18,
+            "siltMortar": 16,
+            "swarmling": 54,
+            "warden": 19
+          },
+          "roles": {
+            "ambush": 25,
+            "flank": 22,
+            "hold": 25,
+            "static": 16,
+            "sustain": 17,
+            "unmarked": 372
+          },
+          "matchedRewardApplications": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "rooms": [
+          {
+            "ordinal": 1,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.14,
+            "signed": -0.14,
+            "observed": 8
+          },
+          {
+            "ordinal": 2,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.15750000000000003,
+            "signed": -0.15750000000000003,
+            "observed": 8
+          },
+          {
+            "ordinal": 3,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.21,
+            "signed": -0.21,
+            "observed": 8
+          },
+          {
+            "ordinal": 4,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.1345,
+            "signed": -0.05450000000000002,
+            "observed": 8
+          },
+          {
+            "ordinal": 5,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.20435897435897438,
+            "signed": -0.20435897435897438,
+            "observed": 8
+          },
+          {
+            "ordinal": 6,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.2074097953084127,
+            "signed": -0.11949312864174605,
+            "observed": 8
+          },
+          {
+            "ordinal": 7,
+            "entered": 8,
+            "cleared": 8,
+            "error": 0.19243295350098646,
+            "signed": -0.1633303893984224,
+            "observed": 8
+          },
+          {
+            "ordinal": 8,
+            "entered": 8,
+            "cleared": 6,
+            "error": 0.31648419705196495,
+            "signed": 0.12020333285443408,
+            "observed": 8
+          }
+        ]
+      },
+      "changedAnchors": [
+        "2/9 7 to 6",
+        "4/11 9 to 8",
+        "4/13 10 to 9",
+        "5/11 9 to 8",
+        "6/13 10 to 9",
+        "6/15 12 to 11",
+        "6/12 10 to 8",
+        "7/14 11 to 10",
+        "8/16 13 to 11",
+        "7/17 14 to 12",
+        "8/20 16 to 14",
+        "9/19 15 to 13",
+        "10/22 18 to 15",
+        "10/18 14 to 13",
+        "5/12 10 to 8",
+        "4/14 11 to 10",
+        "6/16 13 to 11",
+        "7/15 12 to 11",
+        "8/18 14 to 13",
+        "8/15 12 to 11",
+        "9/17 14 to 12",
+        "10/20 16 to 14",
+        "10/16 13 to 11",
+        "6/9 7 to 6",
+        "7/11 9 to 8",
+        "8/13 10 to 9",
+        "9/15 12 to 11",
+        "10/14 11 to 10",
+        "5/14 11 to 10",
+        "4/15 12 to 11",
+        "6/17 14 to 12",
+        "6/10 8 to 7"
+      ],
+      "errorChange": {
+        "mean": -0.00524838336931106,
+        "lower": 4,
+        "higher": 4,
+        "values": [
+          0.007133628843768308,
+          -0.037899155363200654,
+          0.010653710945617817,
+          -0.0890554465559735,
+          0.12338167579176551,
+          -0.007825000000000026,
+          0.029857246818062427,
+          -0.07823372743452836
+        ]
+      },
+      "commonClear": {
+        "n": 62,
+        "seconds": 12.46962365591398,
+        "previous": 12.168817204301074
+      }
+    }
+  }
+}
