@@ -1,0 +1,47 @@
+[
+  {
+    "seed": 1002,
+    "exit": 0,
+    "seconds": 162.82
+  },
+  {
+    "seed": 1003,
+    "exit": 0,
+    "seconds": 110.59
+  },
+  {
+    "seed": 1004,
+    "exit": 1,
+    "seconds": 11.45
+  },
+  {
+    "seed": 1005,
+    "exit": 1,
+    "seconds": 12.75
+  },
+  {
+    "seed": 1006,
+    "exit": 1,
+    "seconds": 15.55
+  },
+  {
+    "seed": 1007,
+    "exit": 1,
+    "seconds": 13.73
+  },
+  {
+    "seed": 1008,
+    "exit": 1,
+    "seconds": 9.5
+  },
+  {
+    "seed": 1009,
+    "exit": 0,
+    "seconds": 103.89
+  },
+  {
+    "seed": 1010,
+    "exit": 0,
+    "seconds": 119.18
+  }
+]

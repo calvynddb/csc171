@@ -1,0 +1,73 @@
+{
+  "fingerprint": "861dd69aab29ee14435a5a43d108cf5eff88ddfa10689612f822f0950e250d97",
+  "design": {
+    "layouts": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010
+    ],
+    "focus": 4,
+    "weapons": [
+      "reed",
+      "fan",
+      "echo"
+    ],
+    "styles": [
+      "close",
+      "sustain"
+    ],
+    "arms": [
+      [
+        "hill",
+        "matching"
+      ],
+      [
+        "hill",
+        "stale"
+      ],
+      [
+        "walk",
+        "matching"
+      ],
+      [
+        "walk",
+        "stale"
+      ],
+      [
+        "depth",
+        "blind"
+      ]
+    ],
+    "vectors": {
+      "close": {
+        "range": {
+          "close": 0.8,
+          "mid": 0.14,
+          "far": 0.06
+        },
+        "fireShare": 0.78
+      },
+      "sustain": {
+        "range": {
+          "close": 0.2,
+          "mid": 0.74,
+          "far": 0.06
+        },
+        "fireShare": 0.87
+      }
+    },
+    "node": "v24.16.0",
+    "sourceHash": "c03650e5e5b854b774e9e945eac3de2e11450d26aac9153f2ceed66861efd509",
+    "common": "Within weapon/layout all runs execute the same hill warm-up and policy; only the focus decision changes. Entry, prefix inputs, RNG stream, build, shell and state must match exactly before the focus bot acts.",
+    "signal": "Controlled profile vectors; same actual focal tactic for matching/stale; behavior-blind depth neutralizes both planning and shape. Other profile components held fixed.",
+    "metric": "Native births vs intended per slot; possession of qualifying tactic independent of planner; exact factual input replay. Damage, clear, attempts, executed dodges, and warning overlap as descriptive distinct outcomes, not confirmed avoids.",
+    "gate": "A complete 30-condition layout with exact shared state and factual replay plus a qualifying observed focal tactic for every condition. No favorable response rate required. Stop if a strict invariant fails."
+  }
+}
