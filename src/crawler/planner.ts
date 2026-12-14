@@ -10,11 +10,14 @@ export type { Weapon, Perk, Kind } from './content.ts';
 /** How an enemy closes on the player. Absent means 'chase', so old plans are unchanged. */
 export type Approach = 'chase'|'flank'|'hold'|'ambush';
 export type Trap = (Point&{kind:'spikes'|'steam'|'clapper'|'crumble';phase:number}) | (Point&{kind:'jet';side:'west'|'east';phase:number});
-export interface Spawn extends Point { kind:Kind; affix:Affix|null; approach?:Approach }
+export interface Spawn extends Point { kind:Kind; affix:Affix|null; approach?:Approach;
+  /** Live Warden/Harrier preference searched at the same body and attack pressure. */ intent?:'close'|'sustain'|'strafe'|'static' }
 /** `side` is the water side of the hop entrance for the whole wave. Absent derives it from each spawn's x. */
 export interface Wave { trigger:'entry'|'cleared'|'time'; at:number; spawns:Spawn[]; altPads:Point[]; side?:'left'|'right' }
+export type CounterEvidence = Partial<Record<Kind,{attacks:number;loss:number}>>;
 export interface RoomPlan { shell:Shell; cover:number; walls:Rect[]; waves:Wave[]; budget:number; target:number;
   opportunity:string; counters:Tactic[]; predictedLoss:number; score:number; fallback:boolean; features?:number[];
+  counterEvidence?:CounterEvidence;
   theme?:'market'|'archive'|'cistern'|'foundry'|'crypt'|'boiler'; traps?:Trap[]; quirk?:'dark'|'lowTide'|'echo'; h?:number }
 export interface PlanRequest { seed:number; runId:number; revision:number; depth:number; build:Build; profile:Profile;
   frozen:(RoomPlan|null)[]; adaptiveBudget:boolean; budgetBias:number;
@@ -27,7 +30,7 @@ export interface PlanRequest { seed:number; runId:number; revision:number; depth
   /** Habit Hunters are enabled only by live gated strip requests. Absent preserves legacy keys. */
   elites?:true;
   /** True: ignore the profile and the weapon prior when choosing counters, so no counter kinds and no habit pressure. */
-  noCounters?:boolean }
+  noCounters?:boolean; counterEvidence?:CounterEvidence; attackBurst?:number; executionPlan?:true; reservePriority?:true; simpleKit?:true }
 export interface StretchPlan { key:string; depth:number; revision:number; rooms:[RoomPlan,RoomPlan,RoomPlan];
   offers:[Reward,Reward,Reward]; energy:number; proposals:number; legalProposals:number; fallback:boolean; uphill?:number }
 export type Planner = (req:PlanRequest) => StretchPlan;
@@ -63,7 +66,7 @@ const MELEE:Approach[]=['chase','flank','hold','ambush'],RANGED:Approach[]=['cha
 export const APPROACHES:Record<Kind,Approach[]> = {
   mudskipper:MELEE,warden:MELEE,mirrorCrab:MELEE,lamprey:MELEE,swarmling:['chase','hold','ambush'],
   caster:RANGED,netWeaver:RANGED,siltMortar:['chase'],acolyte:['chase'],diver:['chase'],
-  barbel:MELEE,harrier:RANGED,snapjaw:MELEE,bellows:MELEE,shellDrake:['chase'],
+  barbel:MELEE,harrier:RANGED,snapjaw:MELEE,bellows:MELEE,shellDrake:['chase'],mender:['chase'],
 };
 export const RANGED_KINDS:Kind[]=['caster','netWeaver'];
 export const approachAllowed = (kind:Kind,approach:Approach|undefined) => !approach || APPROACHES[kind].includes(approach);
@@ -99,6 +102,10 @@ export function weightsFor(profile:Profile,build:Build):Readonly<Record<Tactic,n
   })) as Record<Tactic,number>;
   weightCache.set(profile,{build,weights});
   return weights;
+}
+function counterWeights(req:PlanRequest):Readonly<Record<Tactic,number>> {
+  const weights=weightsFor(req.profile,req.build);
+  return req.attackBurst===undefined?weights:{...weights,burst:req.attackBurst};
 }
 // Sixteen sockets in each authored shell. Vertical pairs make pinches and
 // piercing lines, while the outer columns leave flanking routes around cover.
@@ -160,14 +167,18 @@ function blocked(a:Point,b:Point,walls:Rect[]):boolean {
   });
 }
 const spawnCost = (spawn:Spawn) => ENEMIES[spawn.kind].cost+(spawn.affix ? AFFIXES[spawn.affix].cost : 0);
-const tags = (spawn:Spawn):Tactic[] => spawn.affix ? [...ENEMIES[spawn.kind].counters,...AFFIXES[spawn.affix].counters] : ENEMIES[spawn.kind].counters;
+type EnemyTags=Pick<Spawn,'kind'|'intent'|'affix'>;
+const tags = (spawn:EnemyTags):Tactic[] => {
+  const counters=spawn.intent ? [spawn.intent] : ENEMIES[spawn.kind].counters;
+  return spawn.affix ? [...counters,...AFFIXES[spawn.affix].counters] : counters;
+};
 // A plain loop: flatMap dominated the annealing profile.
 function allSpawns(room:RoomPlan):Spawn[] {
   const out:Spawn[]=[];
   for (const wave of room.waves) for (const spawn of wave.spawns) out.push(spawn);
   return out;
 }
-export const countered = (spawn:Spawn,counters:Tactic[]) => tags(spawn).some(tactic => counters.includes(tactic));
+export const countered = (spawn:EnemyTags,counters:Tactic[]) => tags(spawn).some(tactic => counters.includes(tactic));
 function tools(build:Build):Tool[] {
   return [build.weapon,...(Object.keys(build.perks) as Perk[]).filter(perk => (build.perks[perk] ?? 0)>0),...(build.item ? [build.item] : [])];
 }
@@ -238,7 +249,7 @@ export function stageStripWaves(room:RoomPlan,build:Build,fight:number):RoomPlan
     ...(last.length ? [{trigger:'cleared' as const,at:0,spawns:place(last),altPads:pads,side:side==='left' ? 'right' as const : 'left' as const}] : [])]});
   if (!second) {
     const first=make(spawns);
-    return legalRoom(first,build,true) && hasOpening(first,build.weapon) ? first : room;
+    return legalRoom(first,build,true) ? first : room;
   }
   // Keep an authored opening together. Exact-cost subset search chooses the closest
   // affordable 60/40 split; indivisible enemy costs may put it on either side.
@@ -258,12 +269,50 @@ export function stageStripWaves(room:RoomPlan,build:Build,fight:number):RoomPlan
       const [cost,count]=key.split('/').map(Number),difference=Math.abs(fixedCost+cost-target);
       if (difference>=error || spawns.length-fixed.length-count<1 || spawns.length-fixed.length-count>9) continue;
       const chosen=new Set(selected),candidate=make([...fixed,...remaining.filter((_,index) => chosen.has(index))],remaining.filter((_,index) => !chosen.has(index)));
-      if (!legalRoom(candidate,build,true) || !hasOpening(candidate,build.weapon)) continue;
-      best=candidate; error=difference;
+      if (!legalRoom(candidate,build,true)) continue;
+      const score=difference+(hasOpening(candidate,build.weapon) ? 0 : room.budget);
+      if (score>=error) continue;
+      best=candidate; error=score;
     }
   }
   // The original legal room is retained if a custom planner supplies an unstaggable squad.
   return best ?? room;
+}
+
+/** Fit one healer to an existing staged wave without buying extra pressure or breaking the player's escape routes.
+ * Reserved support beats are spaced apart; among legal fits, prefer actual nearby anchors and complementary threats. */
+export function draftMender(room:RoomPlan,req:PlanRequest,fight:number):RoomPlan {
+  if (!req.simpleKit || !liveStrip(req) || fight<4 || (fight-4)%3!==0 || allSpawns(room).some(s=>s.kind==='mender')) return room;
+  let best=room,rank=-Infinity;
+  const weights=req.noCounters ? null : weightsFor(req.profile,req.build);
+  for (const [waveIndex,wave] of room.waves.entries()) {
+    for (const [aIndex,a] of wave.spawns.entries()) {
+      if (a.affix) continue;
+      const cost=ENEMIES[a.kind].cost;
+      const removed:Spawn[][]=cost===ENEMIES.mender.cost ? [[a]] :
+        wave.spawns.slice(aIndex+1).filter(b=>!b.affix && cost+ENEMIES[b.kind].cost===ENEMIES.mender.cost).map(b=>[a,b]);
+      for (const cut of removed) {
+        const allies=wave.spawns.filter(spawn=>!cut.includes(spawn));
+        if (allies.length<2 || allies.reduce((sum,ally)=>sum+ENEMIES[ally.kind].hp,0)<55) continue;
+        for (const pad of [...cut,...wave.altPads]) {
+          if (!clear(pad,ENEMIES.mender.radius,room.walls) || allies.some(ally=>distance(ally,pad)<48)) continue;
+          const nearby=allies.filter(ally=>Math.hypot(ally.x-pad.x,(ally.y-pad.y)*1.5)<=126 && !blocked(pad,ally,room.walls));
+          if (!nearby.length) continue;
+          const holds=nearby.some(ally=>ENEMIES[ally.kind].hp>=55),vanguard=allies.some(ally=>!ENEMIES[ally.kind].ranged),
+            coveringFire=allies.some(ally=>ENEMIES[ally.kind].ranged);
+          const tactics=weights ? nearby.reduce((sum,ally)=>sum+Math.max(0,...tags(ally).map(tag=>weights[tag])),0) : 0;
+          const score=nearby.length*2+Number(holds)*1.8+Number(vanguard&&coveringFire)*1.5+tactics-Math.abs(waveIndex-1)*0.2-cut.length*0.75;
+          if (score<=rank) continue;
+          const candidate={...room,waves:room.waves.map((w,index):Wave=>index!==waveIndex?w:
+            {...w,spawns:[...allies,{x:pad.x,y:pad.y,kind:'mender',affix:null}]})};
+          if (!legalRoom(candidate,req.build,room.waves.length<=2 && room.waves.slice(1).every(w=>w.trigger==='cleared'&&w.at===0))) continue;
+          best=candidate;
+          rank=score;
+        }
+      }
+    }
+  }
+  return best;
 }
 
 const WEAPON_IDS=Object.keys(WEAPONS) as Weapon[];
@@ -333,6 +382,9 @@ export function requestKey(req:PlanRequest):string {
   for (const char of JSON.stringify(canonical(req))) hash=Math.imul(hash^char.charCodeAt(0),16777619);
   return (hash>>>0).toString(16).padStart(8,'0');
 }
+/** Outcome evidence affects scoring and cache identity, while preserving the proposal and layout seeds. */
+export const planningSeed = (req:PlanRequest,key:string) =>
+  parseInt(req.executionPlan||req.counterEvidence||req.attackBurst!==undefined ? requestKey({...req,executionPlan:undefined,reservePriority:undefined,counterEvidence:undefined,attackBurst:undefined}) : key,16);
 export function anneal<T>(initial:T,evaluate:(candidate:T)=>number|null,propose:(current:T,rng:()=>number,iteration:number)=>T,seed:number,steps:number=SETTINGS.proposals,tStart:number=0.08,tEnd:number=0.001,ms:number=Infinity) {
   const proposal=makeRng(seed,'proposals'),accept=makeRng(seed,'acceptance');
   let current=initial,energy=evaluate(initial);
@@ -372,7 +424,7 @@ export function hillClimb<T>(initial:T,evaluate:(candidate:T)=>number|null,propo
 
 export function relevantTactics(req:PlanRequest):Tactic[] {
   if (req.noCounters) return [];
-  const weights=weightsFor(req.profile,req.build);
+  const weights=counterWeights(req);
   return [...TACTICS].sort((a,b) => weights[b]-weights[a]).slice(0,liveStrip(req) ? STRIP_SETTINGS.director.firm.counters : 2).filter(tactic => weights[tactic]>0.05);
 }
 export function budgetFor(req:PlanRequest,slot:0|1|2):number {
@@ -382,6 +434,7 @@ export function budgetFor(req:PlanRequest,slot:0|1|2):number {
   const base=req.skillAware ? Math.round(roomBudget(req.depth,slot)/req.profile.skill) : roomBudget(req.depth,slot);
   const budget=base+bias+(req.build.perks.lanternHeart ?? 0)+(live ? (req.build.mods?.length ?? 0)*STRIP_SETTINGS.director.modBudget : 0);
   const scale=STRIP_SETTINGS.coldStart.budgetScale+STRIP_SETTINGS.director.rampPerDepth*(fightDepth(req,slot)-1);
+  if (live && fightDepth(req,slot)===3) return clamp(Math.round(budget*scale),6,7);
   return clamp(live ? Math.round(budget*scale) : budget,1,40);
 }
 const liveStrip=(req:PlanRequest) => req.liveStrip && req.difficulty===2 && !req.experiment;
@@ -399,7 +452,8 @@ export const LIVE_COUNTER_KINDS:Partial<Record<Tactic,Kind[]>>={close:['barbel']
 function squad(budget:number,counters:Tactic[],favored:Tactic|undefined,lowPressure:boolean,layered=false,snapjaw=true):Kind[] {
   const kinds=layered ? LIVE_KINDS.filter(kind => kind!=='snapjaw' || snapjaw) : KINDS;
   const mandatory=Math.min(2,Math.floor(0.55*budget));
-  const taggedMud=ENEMIES.mudskipper.counters.some(t => counters.includes(t));
+  const counterKinds=new Set(kinds.filter(kind => countered({kind,affix:null,intent:layered ? combatIntent(kind,counters) : undefined},counters)));
+  const taggedMud=counterKinds.has('mudskipper');
   const cap=Math.floor(0.6*budget)-(taggedMud ? mandatory : 0), width=cap+1,total=budget-mandatory;
   const scores=new Float64Array((total+1)*width).fill(Infinity),from=new Int32Array(scores.length).fill(-1);
   const chosen:Kind[]=Array.from({length:mandatory},() => 'mudskipper');
@@ -409,7 +463,7 @@ function squad(budget:number,counters:Tactic[],favored:Tactic|undefined,lowPress
     if (!Number.isFinite(scores[previous])) continue;
     for (let index=0;index<kinds.length;index++) {
       const kind=kinds[index],cost=ENEMIES[kind].cost,next=spent+cost;
-      const counter=ENEMIES[kind].counters.some(t => counters.includes(t)),tagged=count+(counter ? cost : 0);
+      const counter=counterKinds.has(kind),tagged=count+(counter ? cost : 0);
       if (next>total || tagged>cap) continue;
       // Favor one specific observed habit and paid supporting roles. A modest
       // per-body cost prevents cost-one padding at deep budgets.
@@ -424,17 +478,35 @@ function squad(budget:number,counters:Tactic[],favored:Tactic|undefined,lowPress
   }
   let remaining=total,counter=0;
   for (let tagged=1;tagged<=cap;tagged++) if (scores[total*width+tagged]<scores[total*width+counter]) counter=tagged;
+  // Tiny requested budgets can have no legal counter share. Return an exact-cost
+  // candidate so seedStretch can repair it with its existing legality search.
+  if (!Number.isFinite(scores[total*width+counter])) return layered ? [] : Array.from({length:budget},()=>'mudskipper');
   while (remaining>0) {
     const kind=kinds[from[remaining*width+counter]];
     if (!kind) throw new Error('No exact-cost fallback for budget '+budget);
     chosen.push(kind); remaining-=ENEMIES[kind].cost;
-    if (ENEMIES[kind].counters.some(t => counters.includes(t))) counter-=ENEMIES[kind].cost;
+    if (counterKinds.has(kind)) counter-=ENEMIES[kind].cost;
   }
   return chosen;
 }
 function seedRoom(req:PlanRequest,slot:0|1|2,counters:Tactic[],fallback=false,shell:Shell=PREFERRED[req.build.weapon],budget=budgetFor(req,slot)):RoomPlan {
   const cover=1,ground=layout(shell,cover);
-  const kinds=squad(budget,counters,counters[slot%counters.length],fallback,liveStrip(req),req.profile.dodgeDir.toward>0.4);
+  const fight=fightDepth(req,slot),live=liveStrip(req),opening=live && fight<=2;
+  const frozenFirst=req.frozen.find((_room,index)=>fightDepth(req,index as 0|1|2)===1);
+  const frozenSecond=req.frozen.find((_room,index)=>fightDepth(req,index as 0|1|2)===2);
+  const fixedFirst=frozenFirst && allSpawns(frozenFirst).find(spawn=>spawn.kind==='warden' || spawn.kind==='harrier');
+  const fixedSecond=frozenSecond && allSpawns(frozenSecond).find(spawn=>spawn.kind==='warden' || spawn.kind==='harrier');
+  const firstSpecialist=fixedFirst?.kind ?? (fixedSecond ? fixedSecond.kind==='warden' ? 'harrier' : 'warden' : counters.includes('strafe') ? 'harrier' : 'warden');
+  const specialist=fight===1 ? firstSpecialist : firstSpecialist==='warden' ? 'harrier' : 'warden';
+  const roomCounters=opening ? [] : [...counters];
+  const pickKinds=()=>squad(budget,roomCounters,roomCounters[slot%roomCounters.length],fallback,live,req.profile.dodgeDir.toward>0.4);
+  let kinds:Kind[]=opening ? ['mudskipper','mudskipper',specialist,'mudskipper'] : pickKinds();
+  // Broad habit coverage can make the 60% counter ceiling infeasible.
+  while (live && !kinds.length && roomCounters.length) {
+    roomCounters.pop();
+    kinds=pickKinds();
+  }
+  if (opening) budget=kinds.reduce((sum,kind)=>sum+ENEMIES[kind].cost,0);
   const waves:Wave[]=[{trigger:'entry',at:0,spawns:[],altPads:ground.pads},{trigger:'time',at:8,spawns:[],altPads:ground.pads}];
   if (kinds.length>=4) waves.push({trigger:'time',at:12,spawns:[],altPads:ground.pads});
   const waveCost=[0,0,0];
@@ -447,10 +519,11 @@ function seedRoom(req:PlanRequest,slot:0|1|2,counters:Tactic[],fallback=false,sh
       waveCost[0]+cost<=Math.floor(0.55*budget) ? 0 : waves.length===2 || waveCost[1]<=waveCost[2] ? 1 : 2;
     if (waves[index].spawns.length>=9) index=index===1 ? 2 : 1;
     const used=waves[index].spawns.length,pad=ground.pads[order[used]%ground.pads.length];
-    waves[index].spawns.push({...pad,kind,affix:null}); waveCost[index]+=cost;
+    const intent=live ? combatIntent(kind,opening ? counters : roomCounters) : undefined;
+    waves[index].spawns.push({...pad,kind,affix:null,...(intent ? {intent} : {})}); waveCost[index]+=cost;
   }
   const room:RoomPlan={shell,cover,walls:ground.walls,waves,budget,target:targetFor(req,slot),
-    opportunity:OPENINGS[req.build.weapon],counters:[...counters],predictedLoss:0,score:0,fallback};
+    opportunity:OPENINGS[req.build.weapon],counters:roomCounters,predictedLoss:0,score:0,fallback};
   return room;
 }
 /** Live strip shrines swap their last offering for one new perk or item, drawn from its own rng stream so existing draws never shift. */
@@ -464,9 +537,9 @@ export function withNewOffer(offers:[Reward,Reward,Reward],req:PlanRequest,index
   return [offers[0],offers[1],pick];
 }
 /** Two distinct unowned mods for the build's weapon, from a stream of their own; fewer when the pool runs short. */
-export function drawModOffer(build:Build,seed:number,index:number):WeaponMod[] {
-  const pool=modsFor(build.weapon).filter(mod => !build.mods?.includes(mod)),r=makeRng(seed,`mod-${index}`),out:WeaponMod[]=[];
-  while(out.length<2 && pool.length) out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
+export function drawModOffer(build:Build,seed:number,index:number,renewed=false):WeaponMod[] {
+  const pool=modsFor(build.weapon,renewed).filter(mod => !build.mods?.includes(mod)),r=makeRng(seed,`mod-${index}`),out:WeaponMod[]=[];
+  while(out.length<(renewed ? 3 : 2) && pool.length) out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
   return out;
 }
 function rewardPool(build:Build):Reward[] {
@@ -477,7 +550,7 @@ function rewardPool(build:Build):Reward[] {
 }
 const rewardKey=(reward:Reward) => reward.type==='perk' ? reward.perk : reward.type==='item' ? reward.item : 'heart';
 function dominantWeakTo(room:RoomPlan,req:PlanRequest):Tool[] {
-  const weights=weightsFor(req.profile,req.build);
+  const weights=counterWeights(req);
   const ranked=allSpawns(room).filter(spawn => countered(spawn,room.counters)).sort((a,b) =>
     Math.max(...tags(b).map(t => weights[t]))*spawnCost(b)-Math.max(...tags(a).map(t => weights[t]))*spawnCost(a));
   if (!ranked.length) return [];
@@ -527,6 +600,17 @@ export function counterShare(room:RoomPlan):number {
 }
 /** Movement is searched and credited only for a strip (difficulty 2) request with an observed profile; legacy room mode keeps its trace. */
 const movesOn = (req:PlanRequest) => !req.freezeMoves && req.difficulty===2 && req.profile.rooms>0;
+function combatIntent(kind:Kind,counters:Tactic[]):Spawn['intent'] {
+  if (kind==='warden') {
+    const preferred=counters.find(tactic=>tactic==='close' || tactic==='sustain');
+    return preferred==='close' ? 'close' : 'sustain';
+  }
+  if (kind==='harrier') {
+    const preferred=counters.find(tactic=>tactic==='strafe' || tactic==='static');
+    return preferred==='strafe' ? 'strafe' : 'static';
+  }
+  return undefined;
+}
 /** Strongest habit weight that this spawn's approach counters. */
 function approachCredit(spawn:Spawn,counters:Tactic[],weights:Record<Tactic,number>):number {
   if (!spawn.approach) return 0;
@@ -534,6 +618,84 @@ function approachCredit(spawn:Spawn,counters:Tactic[],weights:Record<Tactic,numb
     entry.approach===spawn.approach && (!entry.ranged || RANGED_KINDS.includes(spawn.kind)))).map(tactic => weights[tactic]));
 }
 const movedShare = (room:RoomPlan) => (allSpawns(room).filter(spawn => spawn.approach).length+room.waves.filter(wave => wave.side).length)/Math.max(1,allSpawns(room).length);
+const outcomeValue = (evidence:CounterEvidence,kind:Kind) => {
+  const sample=evidence[kind];
+  return !sample ? 0 : sample.loss===0 ? -1 : Math.min(1,sample.loss/sample.attacks/0.05);
+};
+// A conservative witness on the *provisional* room. Layout, staging and the
+// live admission checks still decide whether this combination can be delivered.
+type PairRole='screen'|'bait'|'crossfire';
+function laneWitness(room:RoomPlan,a:Spawn,b:Spawn,role:PairRole):boolean {
+  const walls=room.walls,ground=layoutFor(walls);
+  const walk=(p:Point,q:Point,r:number)=>clear(q,r,walls)&&!blocked(p,q,walls.map(w=>({x:w.x-r,y:w.y-r,w:w.w+2*r,h:w.h+2*r})));
+  if(a.affix||b.affix||a.approach==='ambush'||b.approach==='ambush')return false;
+  if(role==='screen'?distance(a,b)>145||blocked(a,b,walls):distance(a,b)<82)return false;
+  return ROUTE.some(p=>{
+    const da=distance(p,a),db=distance(p,b);
+    if(Math.min(da,db)<84||!ground.reaches(p)||blocked(p,b,walls)||blocked(p,a,walls))return false;
+    const cos=((a.x-p.x)*(b.x-p.x)+(a.y-p.y)*(b.y-p.y))/(da*db);
+    const ready=(s:Spawn,d:number)=>{
+      const info=ENEMIES[s.kind],reach=STRIP_SETTINGS.live.engage[s.kind]??(s.kind==='barbel'?STRIP_SETTINGS.live.barbel.reach:100);
+      if(info.ranged)return d<=reach&&Math.abs(s.y-p.y)<=STRIP_SETTINGS.live.view;
+      const f=Math.min(1,reach/d);
+      return d-reach<=info.speed*1.6&&walk(s,{x:p.x+(s.x-p.x)*f,y:p.y+(s.y-p.y)*f},info.radius);
+    };
+    if(!ready(b,db))return false;
+    const guard={x:p.x+(b.x-p.x)*.58,y:p.y+(b.y-p.y)*.58};
+    if(role==='screen'){
+      if(cos<.78||da>=db-12||db*.58<78||distance(a,guard)>145||!walk(a,guard,ENEMIES.warden.radius))return false;
+    }else{
+      if(cos>(role==='bait'?.76:.62)||!ready(a,da))return false;
+      // Check the compact radial feint or one actual independent Harrier step.
+      const dx=(a.x-p.x)/da,dy=(a.y-p.y)/da;
+      if(role==='bait'){
+        const r=Math.min(da,STRIP_SETTINGS.live.barbel.reach);
+        if(!walk({x:p.x+dx*r,y:p.y+dy*r},{x:p.x+dx*(r+20),y:p.y+dy*(r+20)},ENEMIES.barbel.radius))return false;
+      }else if(![-45,45].some(offset=>{
+        const q={x:a.x-20*dx-offset*dy,y:a.y-20*dy+offset*dx};
+        return walk(a,q,ENEMIES.harrier.radius)&&!blocked(q,p,walls)&&ready({...a,...q},distance(p,q));
+      }))return false;
+    }
+    return [-1,1].some(side=>{
+      const e={x:p.x+side*84*(b.y-p.y)/db,y:p.y-side*84*(b.x-p.x)/db};
+      return walk(p,e,11)&&distance(e,a)>=da-44&&!blocked(e,b,walls)&&(role!=='screen'||
+        Math.abs((guard.x-e.x)*(b.y-e.y)-(guard.y-e.y)*(b.x-e.x))>(ENEMIES.warden.radius+5)*distance(e,b));
+    });
+  });
+}
+export function formationRead(room:RoomPlan,counters:Tactic[],priority=false){
+  const ready=new Set<PairRole>(),nominal=new Set<PairRole>();
+  let stacked=false;
+  for(const {spawns} of room.waves){
+    for(const a of spawns){
+      const role=a.kind==='warden'&&counters.includes('sustain')?'screen':
+        a.kind==='barbel'&&counters.includes('close')?'bait':
+        a.kind==='harrier'&&(counters.includes('strafe')||priority&&counters.includes('sustain')&&
+          spawns.some(b=>b.kind==='caster'&&!b.affix&&!b.intent)&&!a.intent)?'crossfire':undefined;
+      if(!role)continue;
+      if(spawns.some(b=>b!==a&&b.kind===a.kind))stacked=true;
+      for(const b of spawns){
+        if(!(role==='screen'?['caster','harrier']:role==='bait'?['harrier','caster','diver','snapjaw']:['caster','lamprey']).includes(b.kind))continue;
+        if(priority&&role==='crossfire'&&!counters.includes('strafe')&&(b.kind!=='caster'||b.intent))continue;
+        nominal.add(role);
+        if(!ready.has(role)&&laneWitness(room,a,b,role))ready.add(role);
+      }
+    }
+  }
+  return {ready:[...ready],infeasible:nominal.size-ready.size,stacked};
+}
+export function formationCost(rooms:RoomPlan[],counters:Tactic[],priority=false):number {
+  const seen=new Set<PairRole>();
+  let cost=0;
+  for(const room of rooms){
+    const read=formationRead(room,counters,priority);
+    if(read.stacked)cost+=.015;
+    if(read.infeasible)cost+=.01;
+    if(read.ready.length)cost+=read.ready.every(role=>seen.has(role))?.01:-.035;
+    for(const role of read.ready)seen.add(role);
+  }
+  return cost/rooms.length;
+}
 export function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[]):number|null {
   for (let index=0;index<3;index++) {
     const room=stretch.rooms[index];
@@ -554,7 +716,7 @@ export function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[])
   const documented=w.mean*mean+w.worst*worst+w.repetition*repetition+w.noOpening*noOpening;
   if (req.experiment) return documented;
   // Share of each room's budget spent against the observed habits, weighted by how strong each habit is.
-  const weights=weightsFor(req.profile,req.build),top=Math.max(0,...counters.map(tactic => weights[tactic]));
+  const weights=counterWeights(req),top=Math.max(0,...counters.map(tactic => weights[tactic]));
   const credit=movesOn(req);
   const habitCoverage=top ? stretch.rooms.reduce((sum,room) => sum+Math.min(1,allSpawns(room).reduce((cost,spawn) =>
     cost+spawnCost(spawn)*(Math.max(0,...tags(spawn).filter(tactic => counters.includes(tactic)).map(tactic => weights[tactic]))+
@@ -563,7 +725,22 @@ export function stretchEnergy(stretch:Stretch,req:PlanRequest,counters:Tactic[])
   const moved=movesOn(req) ? stretch.rooms.reduce((sum,room) => sum+movedShare(room),0)/3 : 0;
   const offers=req.searchOffers ? STRIP_SETTINGS.offers.weight*(1-offerUtility(stretch,req)) : 0;
   const firm=liveStrip(req) ? STRIP_SETTINGS.director.firm : {counterShare:1,habit:1};
-  return documented+w.counterShare*firm.counterShare*Math.max(0,share-0.6)/0.4+w.habit*firm.habit*(1-habitCoverage)+offers+MOVE_COST*moved;
+  const evidence=liveStrip(req) && !req.noCounters ? req.counterEvidence : undefined;
+  let outcome=0;
+  if (evidence) for (const [index,room] of stretch.rooms.entries()) {
+    if (req.frozen[index] || fightDepth(req,index as 0|1|2)<=3) continue;
+    const budget=budgetFor(req,index as 0|1|2);
+    const credited=new Set<Kind>();
+    for (const spawn of allSpawns(room)) {
+      const value=outcomeValue(evidence,spawn.kind);
+      // Successful kinds earn credit once per room. Repeating a failed kind still costs search energy.
+      if (value>0 && credited.has(spawn.kind)) continue;
+      credited.add(spawn.kind);
+      outcome+=value*ENEMIES[spawn.kind].cost/budget;
+    }
+  }
+  const execution=req.executionPlan && liveStrip(req) && !req.noCounters ? formationCost(stretch.rooms,counters,req.reservePriority) : 0;
+  return execution+documented+w.counterShare*firm.counterShare*Math.max(0,share-0.6)/0.4+w.habit*firm.habit*(1-habitCoverage)+offers+MOVE_COST*moved-0.45*outcome/3;
 }
 function cloneRoom(room:RoomPlan):RoomPlan {
   return {...room,waves:room.waves.map(wave => ({...wave,spawns:wave.spawns.map(spawn => ({...spawn}))}))};
@@ -580,6 +757,8 @@ function promoteHunter(room:RoomPlan,affix:Affix,req:PlanRequest,rng:()=>number)
       if (extra<0 || extra>2) continue;
       const candidate=cloneRoom(room),spawns=allSpawns(candidate);
       Object.assign(spawns[target],{kind,affix});
+      const intent=combatIntent(kind,room.counters);
+      if (intent) spawns[target].intent=intent; else delete spawns[target].intent;
       if (!approachAllowed(kind,spawns[target].approach)) delete spawns[target].approach;
       // Pay the surcharge by replacing at most two points of other base enemies.
       // Sockets and body count stay fixed, preserving the authored weapon opening.
@@ -592,15 +771,36 @@ function promoteHunter(room:RoomPlan,affix:Affix,req:PlanRequest,rng:()=>number)
             const reduction=cost-ENEMIES[next].cost-(nextAffix ? AFFIXES[nextAffix].cost : 0);
             if (reduction<=0 || reduction>left) continue;
             Object.assign(spawns[index],{kind:next,affix:nextAffix});
+            const intent=combatIntent(next,[]);
+            if (intent) spawns[index].intent=intent; else delete spawns[index].intent;
             if (!approachAllowed(next,spawns[index].approach)) delete spawns[index].approach;
             if (pay(index+1,left-reduction)) return true;
             Object.assign(spawns[index],before);
+            if (!before.intent) delete spawns[index].intent;
             if (!before.approach) delete spawns[index].approach;
           }
         }
         return false;
       };
       if (pay(0,extra)) return stampRoom(candidate,req);
+      // A small budget sometimes needs a cost-neutral exchange: replace a weak
+      // counter body by a heavier neutral body, then pay for it elsewhere.
+      for (let index=0;index<spawns.length;index++) {
+        if (index===target) continue;
+        const before={...spawns[index]},cost=spawnCost(before);
+        for (const next of KINDS) {
+          const increase=ENEMIES[next].cost-cost;
+          if (increase!==1) continue;
+          Object.assign(spawns[index],{kind:next,affix:null});
+          const intent=combatIntent(next,[]);
+          if (intent) spawns[index].intent=intent; else delete spawns[index].intent;
+          if (!approachAllowed(next,spawns[index].approach)) delete spawns[index].approach;
+          if (pay(0,extra+increase)) return stampRoom(candidate,req);
+          Object.assign(spawns[index],before);
+          if (!before.intent) delete spawns[index].intent;
+          if (!before.approach) delete spawns[index].approach;
+        }
+      }
     }
   }
   return null;
@@ -611,7 +811,7 @@ function addHunters(req:PlanRequest,plan:StretchPlan):StretchPlan {
   if (!affix) return plan;
   const rng=makeRng(req.seed,'elite');
   const rooms=plan.rooms.map((room,index) => {
-    if (req.frozen[index] || fightDepth(req,index as 0|1|2)<2) return room;
+    if (req.frozen[index] || fightDepth(req,index as 0|1|2)<=3) return room;
     const promoted=promoteHunter(room,affix,req,rng);
     if (promoted) return promoted;
     // A search result can spend every spare point on cost-one bodies. Reserve the
@@ -626,9 +826,10 @@ function addHunters(req:PlanRequest,plan:StretchPlan):StretchPlan {
 function addLiveKinds(req:PlanRequest,plan:StretchPlan):StretchPlan {
   const ramp=STRIP_SETTINGS.director.liveKinds;
   if (!liveStrip(req) || req.noCounters || req.profile.rooms<ramp.fromRooms) return plan;
-  const rng=makeRng(req.seed,'liveKinds-'+req.revision),tactics=relevantTactics(req).slice(0,3),weights=weightsFor(req.profile,req.build);
+  const rng=makeRng(req.seed,'liveKinds-'+req.revision),tactics=relevantTactics(req).slice(0,3),weights=counterWeights(req);
+  const evidence=req.counterEvidence;
   const rooms=plan.rooms.map((room,index) => {
-    if (req.frozen[index]) return room;
+    if (req.frozen[index] || fightDepth(req,index as 0|1|2)<=3) return room;
     const candidate=cloneRoom(room),spawns=allSpawns(candidate),reserved=new Set<Spawn>();
     let swaps=0;
     for (const spawn of spawns) if (spawn.kind==='mudskipper' && reserved.size<2) reserved.add(spawn);
@@ -636,14 +837,19 @@ function addLiveKinds(req:PlanRequest,plan:StretchPlan):StretchPlan {
       const pool:Kind[]|undefined=tactic==='dodge' && req.profile.dodgeDir.toward<=0.4 ? ['netWeaver'] : LIVE_COUNTER_KINDS[tactic];
       if (!pool) continue;
       const kind=pool[Math.floor(rng()*pool.length)],count=weights[tactic]>0.5 ? 2 : 1;
+      if (evidence && outcomeValue(evidence,kind)<0) continue;
       const existing=spawns.filter(spawn => spawn.kind===kind);
       for (const spawn of existing) reserved.add(spawn);
       for (let added=existing.length;added<count;added++) {
         if (req.profile.rooms<ramp.fullRooms && swaps>=ramp.earlySwaps) break;
-        const choices=spawns.filter(spawn => !reserved.has(spawn) && ENEMIES[spawn.kind].cost===ENEMIES[kind].cost);
+        const choices=spawns.filter(spawn => !reserved.has(spawn) && ENEMIES[spawn.kind].cost===ENEMIES[kind].cost &&
+          (!evidence || outcomeValue(evidence,spawn.kind)<=outcomeValue(evidence,kind)));
         if (!choices.length) break;
         const source=choices[Math.floor(rng()*choices.length)];
-        source.kind=kind; reserved.add(source); swaps++;
+        source.kind=kind;
+        const intent=combatIntent(kind,room.counters);
+        if (intent) source.intent=intent; else delete source.intent;
+        reserved.add(source); swaps++;
         if (!approachAllowed(kind,source.approach)) delete source.approach;
       }
     }
@@ -695,13 +901,14 @@ export const planRules:Planner = req => {
 };
 export interface StretchProblem { key:string; counters:Tactic[]; initial:Stretch; fallback:boolean; mutable:number[];
   evaluate:(s:Stretch)=>number|null; propose:(s:Stretch,rng:()=>number,i:number)=>Stretch }
-export function stretchProblem(req:PlanRequest):StretchProblem {
+// The optional slot restricts mutations only for the offline horizon comparison.
+export function stretchProblem(req:PlanRequest,onlySlot?:number):StretchProblem {
   const kinds=liveStrip(req) ? LIVE_KINDS.filter(kind => kind!=='snapjaw' || req.profile.dodgeDir.toward>0.4) : KINDS;
-  const key=requestKey(req),counters=relevantTactics(req),mutable=[0,1,2].filter(index => !req.frozen[index]);
+  const key=requestKey(req),counters=relevantTactics(req),mutable=[0,1,2].filter(index => !req.frozen[index]&&(onlySlot===undefined||index===onlySlot));
   const {initial,fallback,repaired}=seedStretch(req,(slot,low,budget) => seedRoom(req,slot,counters,low,undefined,budget),counters);
   const pool=rewardPool(req.build);
   // Movement draws come from their own stream, so the shared proposal stream is untouched when moves are off.
-  const moves=movesOn(req) ? makeRng(parseInt(key,16),'moves') : null;
+  const moves=movesOn(req) ? makeRng(planningSeed(req,key),'moves') : null;
   const proposeMove=(current:Stretch,rng:()=>number):Stretch => {
     const pick=(count:number) => Math.floor(rng()*count),slot=mutable[pick(mutable.length)];
     const trial:Stretch={rooms:[...current.rooms],offers:[...current.offers]},room=cloneRoom(current.rooms[slot]);
@@ -714,18 +921,42 @@ export function stretchProblem(req:PlanRequest):StretchProblem {
     else if (wave.spawns.length) {
       const spawn=wave.spawns[pick(wave.spawns.length)],choice=APPROACHES[spawn.kind][pick(APPROACHES[spawn.kind].length)];
       if (choice==='chase') delete spawn.approach; else spawn.approach=choice;
+      if (liveStrip(req) && (spawn.kind==='warden' || spawn.kind==='harrier')) {
+        spawn.intent=spawn.kind==='warden' ? rng()<0.5 ? 'close' : 'sustain' : rng()<0.5 ? 'strafe' : 'static';
+        legality.delete(room);
+      }
     }
     return trial;
   };
-  const sanitize=(spawn:Spawn) => { if (!approachAllowed(spawn.kind,spawn.approach)) delete spawn.approach; };
+  const sanitize=(spawn:Spawn) => {
+    if (!approachAllowed(spawn.kind,spawn.approach)) delete spawn.approach;
+    if (liveStrip(req)) {
+      const intent=combatIntent(spawn.kind,counters);
+      if (intent) spawn.intent=intent; else delete spawn.intent;
+    }
+  };
   const propose=(current:Stretch,rng:()=>number):Stretch => {
     if (moves && moves()<MOVE_RATE) return proposeMove(current,moves);
-    const pick=(count:number) => Math.floor(rng()*count),move=pick(req.difficulty===2 ? 11 : 9),slot=mutable[pick(mutable.length)];
+    const pick=(count:number) => Math.floor(rng()*count),move=pick(req.difficulty===2 ? liveStrip(req) ? 12 : 11 : 9),slot=mutable[pick(mutable.length)];
     const trial:Stretch={rooms:[...current.rooms],offers:[...current.offers]};
     if (move===8) { trial.offers[pick(3)]=pool[pick(pool.length)]; return trial; }
     let room=cloneRoom(current.rooms[slot]); trial.rooms[slot]=room;
     const waveIndex=pick(room.waves.length),wave=room.waves[waveIndex],spawnIndex=pick(wave.spawns.length),spawn=wave.spawns[spawnIndex];
-    if (move===0 || move===1) {
+    if (move===11 && fightDepth(req,slot as 0|1|2)<=2) {
+      // Flip the introduction pair together so distinctness does not trap the search.
+      for (const index of mutable) {
+        if (fightDepth(req,index as 0|1|2)>2) continue;
+        const tutorial=index===slot ? room : cloneRoom(trial.rooms[index]);
+        const specialist=allSpawns(tutorial).find(spawn=>spawn.kind==='warden' || spawn.kind==='harrier');
+        if (specialist) {
+          tutorial.budget-=spawnCost(specialist);
+          specialist.kind=specialist.kind==='warden' ? 'harrier' : 'warden';
+          specialist.intent=combatIntent(specialist.kind,counters);
+          tutorial.budget+=spawnCost(specialist);
+          trial.rooms[index]=stampRoom(tutorial,req);
+        }
+      }
+    } else if (move===0 || move===1) {
       if (move===0) room.shell=SHELLS[pick(SHELLS.length)]; else room.cover=pick(3);
       const ground=layout(room.shell,room.cover); room.walls=ground.walls;
       for (const w of room.waves) w.altPads=ground.pads;
@@ -767,12 +998,27 @@ export function stretchProblem(req:PlanRequest):StretchProblem {
   const caps=initial.rooms.map(room => Math.max(SETTINGS.experiment.counterCap,counterShare(room))+1e-9);
   // v2 spends flexibly, within bounds around the slot's budget.
   const overspent=(room:RoomPlan,i:number) => {
+    if (liveStrip(req) && fightDepth(req,i as 0|1|2)<=2) return room.budget<4 || room.budget>6;
+    if (liveStrip(req) && fightDepth(req,i as 0|1|2)===3) return room.budget<6 || room.budget>7;
     const budget=budgetFor(req,i as 0|1|2),spend=STRIP_SETTINGS.spend;
     const low=liveStrip(req) ? spend.low : STRIP_SETTINGS.director.legacy.spendLow;
     return room.budget<Math.ceil(low*budget) || room.budget>Math.min(40,Math.floor(spend.high*budget));
   };
-  const evaluate=(candidate:Stretch) => candidate.rooms.some((room,i) => !req.frozen[i] &&
-    ((repaired.includes(i) && (room.budget!==initial.rooms[i].budget || (counters.length>0 && counterShare(room)===0))) ||
+  const openingInvalid=(room:RoomPlan,index:number) => {
+    const fight=fightDepth(req,index as 0|1|2);
+    if (!liveStrip(req) || fight>2) return false;
+    const spawns=allSpawns(room),specialists=spawns.filter(spawn=>spawn.kind==='warden' || spawn.kind==='harrier');
+    return spawns.length<3 || spawns.length>4 || specialists.length!==1 || spawns.some(spawn=>spawn.affix || (spawn.kind!=='mudskipper' && spawn!==specialists[0])) || !hasOpening(room,req.build.weapon);
+  };
+  const repeatedTutorial=(candidate:Stretch) => {
+    if (!liveStrip(req)) return false;
+    const first=candidate.rooms.find((_room,index)=>fightDepth(req,index as 0|1|2)===1);
+    if (!first) return false;
+    const specialist=allSpawns(first).find(spawn=>spawn.kind==='warden' || spawn.kind==='harrier')?.kind;
+    return candidate.rooms.some((room,index)=>fightDepth(req,index as 0|1|2)===2 && allSpawns(room).some(spawn=>spawn.kind===specialist));
+  };
+  const evaluate=(candidate:Stretch) => repeatedTutorial(candidate) || candidate.rooms.some((room,i) => !req.frozen[i] &&
+    (openingInvalid(room,i) || (repaired.includes(i) && (room.budget!==initial.rooms[i].budget || (counters.length>0 && counterShare(room)===0))) ||
       (req.experiment && counterShare(room)>caps[i]) || (req.difficulty===2 && !repaired.includes(i) && overspent(room,i))))
     ? null : stretchEnergy(candidate,req,counters);
   return {key,counters,initial,fallback,mutable,evaluate,propose};
@@ -780,10 +1026,27 @@ export function stretchProblem(req:PlanRequest):StretchProblem {
 export function planStretch(req:PlanRequest):StretchPlan {
   const {key,counters,initial,fallback,mutable,evaluate,propose}=stretchProblem(req);
   if (!mutable.length) return finish(req,key,initial,counters,fallback);
-  const result=hillClimb(initial,evaluate,propose,parseInt(key,16),SETTINGS.proposals);
+  const result=hillClimb(initial,evaluate,propose,planningSeed(req,key),SETTINGS.proposals);
   const best=result.best;
   const plan={key,depth:req.depth,revision:req.revision,rooms:best.rooms,offers:best.offers,energy:result.energy,
     proposals:result.proposals,legalProposals:result.legalProposals,fallback,uphill:result.meanUphill};
+  return req.experiment ? markExperimentPlan(plan) : addLiveKinds(req,addHunters(req,plan));
+}
+export function planBestOfRandomWalk(req:PlanRequest):StretchPlan {
+  const {key,counters,initial,fallback,mutable,evaluate,propose}=stretchProblem(req);
+  if (!mutable.length) return finish(req,key,initial,counters,fallback);
+  // Study 05: random walk through legal proposals, retaining the best visited plan.
+  const rng=makeRng(planningSeed(req,key),'proposals');
+  let parent=initial,best=initial,energy=evaluate(initial)!,legalProposals=0;
+  for(let i=0;i<SETTINGS.proposals;i++) {
+    const trial=propose(parent,rng,i),score=evaluate(trial);
+    if(score===null||!Number.isFinite(score)) continue;
+    parent=trial;
+    legalProposals++;
+    if(score<=energy) { best=trial; energy=score; }
+  }
+  const plan={key,depth:req.depth,revision:req.revision,rooms:best.rooms,offers:best.offers,energy,
+    proposals:SETTINGS.proposals,legalProposals,fallback,uphill:0};
   return req.experiment ? markExperimentPlan(plan) : addLiveKinds(req,addHunters(req,plan));
 }
 /** Catalog director: profile band picks pressure; shells are the first legal in a seeded order. */
@@ -807,4 +1070,3 @@ export const planPerformance:Planner = req => {
   return finish(req,key,initial,[],fallback);
 };
 export const DIRECTORS:Record<'A'|'B'|'C',Planner>={A:planPerformance,B:planRules,C:planStretch};
-
