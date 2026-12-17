@@ -1,0 +1,1588 @@
+{
+  "scope": {
+    "SEEDS": [
+      1001,
+      1002,
+      1003
+    ],
+    "WEAPONS": [
+      "echo",
+      "fan"
+    ],
+    "ALGORITHMS": [
+      "rules",
+      "hill",
+      "sa"
+    ],
+    "CHUNKS": 8,
+    "REACT_TICKS": 12,
+    "VIEW": 320
+  },
+  "rows": [
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "algorithm": "rules",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 2916,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "algorithm": "rules",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 2967,
+      "actions": {
+        "evaluated": 95,
+        "interventions": 37,
+        "firePauses": 37,
+        "dodges": 1
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.12
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "algorithm": "hill",
+      "policy": "mobile",
+      "died": true,
+      "stalled": false,
+      "ticks": 2120,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "algorithm": "hill",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3426,
+      "actions": {
+        "evaluated": 460,
+        "interventions": 385,
+        "firePauses": 385,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.1
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "algorithm": "sa",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 2636,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.14
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.12
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.1276595744680851
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "algorithm": "sa",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3028,
+      "actions": {
+        "evaluated": 246,
+        "interventions": 230,
+        "firePauses": 230,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.12
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.32
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "algorithm": "rules",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3227,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.1023454157782516
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.1258426966292135
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.208
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "algorithm": "rules",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3227,
+      "actions": {
+        "evaluated": 24,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.1023454157782516
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.1258426966292135
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.208
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "algorithm": "hill",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3643,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.26
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.175
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "algorithm": "hill",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3643,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.26
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.175
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "algorithm": "sa",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3439,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.10869565217391304
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.24
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "algorithm": "sa",
+      "policy": "reactive",
+      "died": false,
+      "stalled": true,
+      "ticks": 5899,
+      "actions": {
+        "evaluated": 4929,
+        "interventions": 4887,
+        "firePauses": 4887,
+        "dodges": 3
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "echo",
+      "algorithm": "rules",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3023,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.1
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "echo",
+      "algorithm": "rules",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3038,
+      "actions": {
+        "evaluated": 60,
+        "interventions": 34,
+        "firePauses": 34,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.1
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.125
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "echo",
+      "algorithm": "hill",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3249,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.16
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "echo",
+      "algorithm": "hill",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3227,
+      "actions": {
+        "evaluated": 101,
+        "interventions": 79,
+        "firePauses": 79,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.12
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "echo",
+      "algorithm": "sa",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3232,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.62
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "echo",
+      "algorithm": "sa",
+      "policy": "reactive",
+      "died": true,
+      "stalled": false,
+      "ticks": 3461,
+      "actions": {
+        "evaluated": 631,
+        "interventions": 588,
+        "firePauses": 588,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.62
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "fan",
+      "algorithm": "rules",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 2969,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.12
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "fan",
+      "algorithm": "rules",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 2969,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.12
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "fan",
+      "algorithm": "hill",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3268,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.05
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "fan",
+      "algorithm": "hill",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3268,
+      "actions": {
+        "evaluated": 12,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.05
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "weapon": "fan",
+      "algorithm": "sa",
+      "policy": "mobile",
+      "died": true,
+      "stalled": false,
+      "ticks": 832,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": []
+    },
+    {
+      "seed": 1002,
+      "weapon": "fan",
+      "algorithm": "sa",
+      "policy": "reactive",
+      "died": true,
+      "stalled": false,
+      "ticks": 832,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": []
+    },
+    {
+      "seed": 1003,
+      "weapon": "echo",
+      "algorithm": "rules",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3069,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.12
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "echo",
+      "algorithm": "rules",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3003,
+      "actions": {
+        "evaluated": 46,
+        "interventions": 31,
+        "firePauses": 31,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "echo",
+      "algorithm": "hill",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 2875,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "echo",
+      "algorithm": "hill",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3340,
+      "actions": {
+        "evaluated": 425,
+        "interventions": 424,
+        "firePauses": 424,
+        "dodges": 1
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "echo",
+      "algorithm": "sa",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3360,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.17391304347826086
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "echo",
+      "algorithm": "sa",
+      "policy": "reactive",
+      "died": true,
+      "stalled": false,
+      "ticks": 2183,
+      "actions": {
+        "evaluated": 104,
+        "interventions": 101,
+        "firePauses": 101,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.28
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "fan",
+      "algorithm": "rules",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 2976,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.12
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.1276595744680851
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.1
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "fan",
+      "algorithm": "rules",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 2976,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.12
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.1276595744680851
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.1
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "fan",
+      "algorithm": "hill",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3150,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "fan",
+      "algorithm": "hill",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3150,
+      "actions": {
+        "evaluated": 12,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.13043478260869565
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.12
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "fan",
+      "algorithm": "sa",
+      "policy": "mobile",
+      "died": false,
+      "stalled": false,
+      "ticks": 3684,
+      "actions": {
+        "evaluated": 0,
+        "interventions": 0,
+        "firePauses": 0,
+        "dodges": 0
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.19
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.3
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.3157894736842105
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0.14457831325301204
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0.18181818181818182
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "weapon": "fan",
+      "algorithm": "sa",
+      "policy": "reactive",
+      "died": false,
+      "stalled": false,
+      "ticks": 3324,
+      "actions": {
+        "evaluated": 184,
+        "interventions": 110,
+        "firePauses": 110,
+        "dodges": 2
+      },
+      "windows": [
+        {
+          "index": 0,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 1,
+          "target": 0.14,
+          "observed": 0.19
+        },
+        {
+          "index": 3,
+          "target": 0.11200000000000002,
+          "observed": 0.14
+        },
+        {
+          "index": 4,
+          "target": 0.14,
+          "observed": 0.2826086956521739
+        },
+        {
+          "index": 6,
+          "target": 0.11200000000000002,
+          "observed": 0
+        },
+        {
+          "index": 7,
+          "target": 0.14,
+          "observed": 0
+        }
+      ]
+    }
+  ]
+}

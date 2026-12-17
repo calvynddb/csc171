@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+rules reed dodgy seed 1001: 1.590 s
+rules reed dodgy seed 1006: 1.196 s
+rules reed dodgy seed 1012: 0.828 s
+rules reed dodgy seed 1024: 1.200 s

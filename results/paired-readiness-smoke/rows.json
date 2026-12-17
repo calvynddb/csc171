@@ -1,0 +1,7158 @@
+{
+  "kind": "developer-engine-smoke-not-participant-data",
+  "contentVersion": "strip-36+btb-1",
+  "rows": [
+    {
+      "seed": 1001,
+      "arm": "depth",
+      "reason": "defeat",
+      "status": "dead",
+      "tick": 5709,
+      "furthest": 9,
+      "hp": 0,
+      "windows": [
+        {
+          "index": 0,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.11200000000000002,
+          "predicted": 0.12470256444444444,
+          "observed": 0.14,
+          "entryHp": 100,
+          "hpAfter": 86,
+          "ticks": 637,
+          "endTick": 678,
+          "died": false,
+          "features": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.26799999999999996,
+            0,
+            0.25422222222222224,
+            0.22880000000000003,
+            0
+          ],
+          "predictionError": -0.015297435555555572,
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 6,
+              "warden": 2
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9984301412872841,
+            "weaponTriggers": 14
+          },
+          "healingTotal": 6,
+          "triggerTotal": 14
+        },
+        {
+          "index": 1,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.17500000000000002,
+          "predicted": 0.13397373090909093,
+          "observed": 0,
+          "entryHp": 92,
+          "hpAfter": 92,
+          "ticks": 602,
+          "endTick": 1320,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.344,
+            0,
+            0.2443636363636364,
+            0.26880000000000004,
+            0
+          ],
+          "predictionError": 0.13397373090909093,
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 4
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9368770764119602,
+            "weaponTriggers": 13
+          },
+          "healingTotal": 12,
+          "triggerTotal": 27
+        },
+        {
+          "index": 2,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.22750000000000004,
+          "predicted": 0.154404864,
+          "observed": 0,
+          "entryHp": 98,
+          "hpAfter": 98,
+          "ticks": 0,
+          "endTick": 1568,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4032,
+            0.256,
+            0.4032,
+            0.13440000000000002,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 12,
+          "triggerTotal": 27
+        },
+        {
+          "index": 3,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.16800000000000004,
+          "predicted": 0.15704210000000002,
+          "observed": 0,
+          "entryHp": 98,
+          "hpAfter": 98,
+          "ticks": 626,
+          "endTick": 2194,
+          "died": false,
+          "features": [
+            1,
+            0.796,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.2985,
+            0,
+            0.398,
+            0.47759999999999997,
+            0
+          ],
+          "predictionError": 0.15704210000000002,
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 5,
+              "lamprey": 1,
+              "caster": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.939297124600639,
+            "weaponTriggers": 14
+          },
+          "healingTotal": 14,
+          "triggerTotal": 41
+        },
+        {
+          "index": 4,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.24500000000000002,
+          "predicted": 0.15910953333333333,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 593,
+          "endTick": 2862,
+          "died": false,
+          "features": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.512888888888889,
+            0,
+            0.21066666666666667,
+            0.37920000000000004,
+            0
+          ],
+          "predictionError": 0.15910953333333333,
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 2,
+              "caster": 1,
+              "warden": 2,
+              "swarmling": 3
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9359190556492412,
+            "weaponTriggers": 14
+          },
+          "healingTotal": 14,
+          "triggerTotal": 55
+        },
+        {
+          "index": 5,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.31850000000000006,
+          "predicted": 0.209197696,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 0,
+          "endTick": 3087,
+          "died": false,
+          "features": [
+            1,
+            1.048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5688,
+            0.3,
+            0.6288,
+            0.2096,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 1
+          },
+          "healingTotal": 14,
+          "triggerTotal": 56
+        },
+        {
+          "index": 6,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.22400000000000003,
+          "predicted": 0.1725017577777778,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 574,
+          "endTick": 3661,
+          "died": false,
+          "features": [
+            1,
+            0.9380000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4344444444444445,
+            0,
+            0.41688888888888886,
+            0.37520000000000003,
+            0
+          ],
+          "predictionError": 0.1725017577777778,
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 3,
+              "siltMortar": 2,
+              "caster": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9337979094076655,
+            "weaponTriggers": 13
+          },
+          "healingTotal": 14,
+          "triggerTotal": 69
+        },
+        {
+          "index": 7,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.31500000000000006,
+          "predicted": 0.1706189777777778,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 878,
+          "endTick": 4586,
+          "died": false,
+          "features": [
+            1,
+            1.048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.35777777777777775,
+            0,
+            0.2328888888888889,
+            0.4192,
+            0
+          ],
+          "predictionError": 0.1706189777777778,
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "harrier": 2,
+              "warden": 2,
+              "mudskipper": 5
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9567198177676538,
+            "weaponTriggers": 19
+          },
+          "healingTotal": 14,
+          "triggerTotal": 88
+        },
+        {
+          "index": 8,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.4095000000000001,
+          "predicted": 0.23748809599999998,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 0,
+          "endTick": 4848,
+          "died": false,
+          "features": [
+            1,
+            1.248,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.6888,
+            0.3,
+            0.7488,
+            0.2496,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 14,
+          "triggerTotal": 88
+        },
+        {
+          "index": 9,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.25200000000000006,
+          "predicted": 0.194139496,
+          "observed": 1,
+          "entryHp": 100,
+          "hpAfter": 0,
+          "ticks": 861,
+          "endTick": 5709,
+          "died": true,
+          "features": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5088,
+            0.275,
+            0.5688,
+            0.18960000000000002,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {
+              "keeper": 100
+            },
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 1,
+            "weaponTriggers": 21
+          },
+          "healingTotal": 14,
+          "triggerTotal": 109
+        }
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.26799999999999996,
+            0,
+            0.25422222222222224,
+            0.22880000000000003,
+            0
+          ],
+          "predictedLoss": 0.12470256444444444,
+          "observedLoss": 0.14,
+          "clearTimeSec": 10.616666666666667,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 86,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 0,
+            "right": 4
+          },
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 6,
+              "warden": 2
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9984301412872841,
+            "weaponTriggers": 14
+          },
+          "predictionError": -0.015297435555555572
+        },
+        {
+          "room": 2,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.344,
+            0,
+            0.2443636363636364,
+            0.26880000000000004,
+            0
+          ],
+          "predictedLoss": 0.13397373090909093,
+          "observedLoss": 0,
+          "clearTimeSec": 10.033333333333333,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 92,
+          "hpAfter": 92,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 4
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9368770764119602,
+            "weaponTriggers": 13
+          },
+          "predictionError": 0.13397373090909093
+        },
+        {
+          "room": 3,
+          "profileBefore": {
+            "rooms": 1,
+            "skill": 1.0595618807237028,
+            "fireShare": 0.9984301412872841,
+            "range": {
+              "close": 0.8915094339622641,
+              "mid": 0.10849056603773585,
+              "far": 0
+            },
+            "meanRange": 64.382894542659,
+            "coverShare": 0.08333333333333333,
+            "bankShare": 0.19767441860465115,
+            "accuracy": 0.5714285714285714,
+            "dodgesPerMin": 28.2574568288854,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0.6,
+              "away": 0.4
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.19805144244343337,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.616666666666667,
+            "lossFraction": 0.14,
+            "bossReplies": {},
+            "bossDecisions": 0,
+            "fit": {
+              "scale": 1.0595618807237028,
+              "bias": 0.0015739832572351398
+            }
+          },
+          "planFeatures": [
+            1,
+            0.796,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.2985,
+            0,
+            0.398,
+            0.47759999999999997,
+            0
+          ],
+          "predictedLoss": 0.15704210000000002,
+          "observedLoss": 0,
+          "clearTimeSec": 10.433333333333334,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 98,
+          "hpAfter": 98,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 1,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 5,
+              "lamprey": 1,
+              "caster": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.939297124600639,
+            "weaponTriggers": 14
+          },
+          "predictionError": 0.15704210000000002
+        },
+        {
+          "room": 4,
+          "profileBefore": {
+            "rooms": 2,
+            "skill": 0.2301697070341472,
+            "fit": {
+              "scale": 0.2301697070341472,
+              "bias": -0.004908152272935314
+            },
+            "fireShare": 0.9768865685809207,
+            "range": {
+              "close": 0.700491770373344,
+              "mid": 0.20766425799545027,
+              "far": 0.09184397163120567
+            },
+            "meanRange": 118.97149543952736,
+            "coverShare": 0.17083333333333334,
+            "bankShare": 0.14598837209302323,
+            "accuracy": 0.5868131868131868,
+            "dodgesPerMin": 22.553393450403416,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0.74,
+              "away": 0.26
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.2670128502039032,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 9.1
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.4125,
+            "lossFraction": 0.09100000000000001,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.512888888888889,
+            0,
+            0.21066666666666667,
+            0.37920000000000004,
+            0
+          ],
+          "predictedLoss": 0.15910953333333333,
+          "observedLoss": 0,
+          "clearTimeSec": 9.883333333333333,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 2,
+              "caster": 1,
+              "warden": 2,
+              "swarmling": 3
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9359190556492412,
+            "weaponTriggers": 14
+          },
+          "predictionError": 0.15910953333333333
+        },
+        {
+          "room": 5,
+          "profileBefore": {
+            "rooms": 3,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": -0.010208205818348253
+            },
+            "fireShare": 0.9637302631878221,
+            "range": {
+              "close": 0.6142482221712451,
+              "mid": 0.22010081531609027,
+              "far": 0.16565096251266465
+            },
+            "meanRange": 162.2859626406474,
+            "coverShare": 0.14993055555555557,
+            "bankShare": 0.09489244186046511,
+            "accuracy": 0.5564285714285715,
+            "dodgesPerMin": 20.698044400909186,
+            "dodgeDir": {
+              "toward": 0.35,
+              "lateral": 0.481,
+              "away": 0.169
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.17796068728107936,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 5.915
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.419791666666667,
+            "lossFraction": 0.05915000000000001,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.9380000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4344444444444445,
+            0,
+            0.41688888888888886,
+            0.37520000000000003,
+            0
+          ],
+          "predictedLoss": 0.1725017577777778,
+          "observedLoss": 0,
+          "clearTimeSec": 9.566666666666666,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 1,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 3,
+              "siltMortar": 2,
+              "caster": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9337979094076655,
+            "weaponTriggers": 13
+          },
+          "predictionError": 0.1725017577777778
+        },
+        {
+          "room": 6,
+          "profileBefore": {
+            "rooms": 4,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": -0.014530945988011936
+            },
+            "fireShare": 0.9539963405493187,
+            "range": {
+              "close": 0.5632253083752733,
+              "mid": 0.27549796238789115,
+              "far": 0.16127672923683561
+            },
+            "meanRange": 166.45385593046925,
+            "coverShare": 0.09745486111111112,
+            "bankShare": 0.06168008720930233,
+            "accuracy": 0.6847554945054946,
+            "dodgesPerMin": 19.82809648285067,
+            "dodgeDir": {
+              "toward": 0.4608333333333333,
+              "lateral": 0.31265,
+              "away": 0.22651666666666667
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.1305067165623351,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 3.8447500000000003
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.23203125,
+            "lossFraction": 0.03844750000000001,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            1.048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.35777777777777775,
+            0,
+            0.2328888888888889,
+            0.4192,
+            0
+          ],
+          "predictedLoss": 0.1706189777777778,
+          "observedLoss": 0,
+          "clearTimeSec": 14.633333333333333,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "harrier": 2,
+              "warden": 2,
+              "mudskipper": 5
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9567198177676538,
+            "weaponTriggers": 19
+          },
+          "predictionError": 0.1706189777777778
+        }
+      ],
+      "behavior": [
+        {
+          "tick": 90,
+          "chunk": 0,
+          "shots": 1,
+          "firing": 49,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 49,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 180,
+          "chunk": 0,
+          "shots": 3,
+          "firing": 139,
+          "dodges": 1,
+          "range": {
+            "close": 79,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 270,
+          "chunk": 0,
+          "shots": 5,
+          "firing": 229,
+          "dodges": 2,
+          "range": {
+            "close": 169,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 360,
+          "chunk": 0,
+          "shots": 7,
+          "firing": 319,
+          "dodges": 2,
+          "range": {
+            "close": 259,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 450,
+          "chunk": 0,
+          "shots": 9,
+          "firing": 409,
+          "dodges": 3,
+          "range": {
+            "close": 349,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 540,
+          "chunk": 0,
+          "shots": 11,
+          "firing": 499,
+          "dodges": 4,
+          "range": {
+            "close": 439,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 630,
+          "chunk": 0,
+          "shots": 13,
+          "firing": 589,
+          "dodges": 5,
+          "range": {
+            "close": 523,
+            "mid": 66,
+            "far": 0
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 720,
+          "chunk": 1,
+          "shots": 0,
+          "firing": 2,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 2
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 810,
+          "chunk": 1,
+          "shots": 2,
+          "firing": 92,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 92
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 900,
+          "chunk": 1,
+          "shots": 4,
+          "firing": 182,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 53,
+            "far": 129
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 990,
+          "chunk": 1,
+          "shots": 6,
+          "firing": 272,
+          "dodges": 1,
+          "range": {
+            "close": 54,
+            "mid": 89,
+            "far": 129
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1080,
+          "chunk": 1,
+          "shots": 8,
+          "firing": 345,
+          "dodges": 1,
+          "range": {
+            "close": 77,
+            "mid": 139,
+            "far": 129
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1170,
+          "chunk": 1,
+          "shots": 10,
+          "firing": 415,
+          "dodges": 1,
+          "range": {
+            "close": 77,
+            "mid": 190,
+            "far": 148
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1260,
+          "chunk": 1,
+          "shots": 11,
+          "firing": 505,
+          "dodges": 2,
+          "range": {
+            "close": 159,
+            "mid": 198,
+            "far": 148
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1620,
+          "chunk": 3,
+          "shots": 1,
+          "firing": 52,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 52
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1710,
+          "chunk": 3,
+          "shots": 3,
+          "firing": 142,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 142
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1800,
+          "chunk": 3,
+          "shots": 6,
+          "firing": 232,
+          "dodges": 0,
+          "range": {
+            "close": 10,
+            "mid": 55,
+            "far": 167
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1890,
+          "chunk": 3,
+          "shots": 8,
+          "firing": 322,
+          "dodges": 1,
+          "range": {
+            "close": 91,
+            "mid": 64,
+            "far": 167
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1980,
+          "chunk": 3,
+          "shots": 10,
+          "firing": 412,
+          "dodges": 2,
+          "range": {
+            "close": 167,
+            "mid": 78,
+            "far": 167
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2070,
+          "chunk": 3,
+          "shots": 12,
+          "firing": 501,
+          "dodges": 3,
+          "range": {
+            "close": 256,
+            "mid": 78,
+            "far": 167
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2160,
+          "chunk": 3,
+          "shots": 13,
+          "firing": 555,
+          "dodges": 3,
+          "range": {
+            "close": 256,
+            "mid": 121,
+            "far": 178
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2340,
+          "chunk": 4,
+          "shots": 2,
+          "firing": 71,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 71
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2430,
+          "chunk": 4,
+          "shots": 4,
+          "firing": 161,
+          "dodges": 0,
+          "range": {
+            "close": 7,
+            "mid": 76,
+            "far": 78
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2520,
+          "chunk": 4,
+          "shots": 6,
+          "firing": 233,
+          "dodges": 1,
+          "range": {
+            "close": 35,
+            "mid": 119,
+            "far": 79
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2610,
+          "chunk": 4,
+          "shots": 8,
+          "firing": 304,
+          "dodges": 1,
+          "range": {
+            "close": 43,
+            "mid": 176,
+            "far": 85
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2700,
+          "chunk": 4,
+          "shots": 10,
+          "firing": 394,
+          "dodges": 2,
+          "range": {
+            "close": 133,
+            "mid": 176,
+            "far": 85
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2790,
+          "chunk": 4,
+          "shots": 12,
+          "firing": 484,
+          "dodges": 2,
+          "range": {
+            "close": 223,
+            "mid": 176,
+            "far": 85
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3150,
+          "chunk": 6,
+          "shots": 2,
+          "firing": 63,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 56,
+            "far": 7
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3240,
+          "chunk": 6,
+          "shots": 3,
+          "firing": 153,
+          "dodges": 1,
+          "range": {
+            "close": 74,
+            "mid": 72,
+            "far": 7
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3330,
+          "chunk": 6,
+          "shots": 5,
+          "firing": 243,
+          "dodges": 1,
+          "range": {
+            "close": 132,
+            "mid": 81,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3420,
+          "chunk": 6,
+          "shots": 7,
+          "firing": 333,
+          "dodges": 1,
+          "range": {
+            "close": 132,
+            "mid": 125,
+            "far": 76
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3510,
+          "chunk": 6,
+          "shots": 10,
+          "firing": 423,
+          "dodges": 2,
+          "range": {
+            "close": 203,
+            "mid": 144,
+            "far": 76
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3600,
+          "chunk": 6,
+          "shots": 11,
+          "firing": 476,
+          "dodges": 2,
+          "range": {
+            "close": 204,
+            "mid": 144,
+            "far": 128
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3780,
+          "chunk": 7,
+          "shots": 2,
+          "firing": 72,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 44,
+            "far": 28
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3870,
+          "chunk": 7,
+          "shots": 4,
+          "firing": 162,
+          "dodges": 0,
+          "range": {
+            "close": 47,
+            "mid": 87,
+            "far": 28
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3960,
+          "chunk": 7,
+          "shots": 6,
+          "firing": 252,
+          "dodges": 1,
+          "range": {
+            "close": 137,
+            "mid": 87,
+            "far": 28
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4050,
+          "chunk": 7,
+          "shots": 7,
+          "firing": 342,
+          "dodges": 2,
+          "range": {
+            "close": 227,
+            "mid": 87,
+            "far": 28
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4140,
+          "chunk": 7,
+          "shots": 9,
+          "firing": 432,
+          "dodges": 2,
+          "range": {
+            "close": 317,
+            "mid": 87,
+            "far": 28
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4230,
+          "chunk": 7,
+          "shots": 11,
+          "firing": 522,
+          "dodges": 3,
+          "range": {
+            "close": 407,
+            "mid": 87,
+            "far": 28
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4320,
+          "chunk": 7,
+          "shots": 12,
+          "firing": 575,
+          "dodges": 3,
+          "range": {
+            "close": 434,
+            "mid": 103,
+            "far": 38
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4410,
+          "chunk": 7,
+          "shots": 14,
+          "firing": 665,
+          "dodges": 3,
+          "range": {
+            "close": 434,
+            "mid": 144,
+            "far": 87
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4500,
+          "chunk": 7,
+          "shots": 17,
+          "firing": 755,
+          "dodges": 3,
+          "range": {
+            "close": 496,
+            "mid": 172,
+            "far": 87
+          },
+          "damageTaken": 0
+        }
+      ],
+      "events": {
+        "wave": 11,
+        "shot": 118,
+        "telegraph": 65,
+        "hit": 74,
+        "death": 28,
+        "block": 6,
+        "playerHit": 6,
+        "decision": 7
+      },
+      "stuck": "",
+      "reinforcements": [
+        {
+          "chunk": 1,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 883,
+            "toTick": 1064,
+            "counts": {
+              "ticks": 181,
+              "shots": 4,
+              "firing": 180,
+              "samples": 180,
+              "close": 77,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 2
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "chosen": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 1064,
+          "admitAfterTick": 1100,
+          "spawned": [
+            {
+              "tick": 1100,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -594
+            },
+            {
+              "tick": 1100,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -530
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 1100,
+          "lastSpawnTick": 1100
+        },
+        {
+          "chunk": 3,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 1883,
+            "toTick": 2070,
+            "counts": {
+              "ticks": 187,
+              "shots": 4,
+              "firing": 186,
+              "samples": 186,
+              "close": 165,
+              "far": 0,
+              "still": 0,
+              "dodges": 2,
+              "cover": 0,
+              "coverOpportunities": 4
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "caster"
+          ],
+          "chosen": [
+            "caster"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 2070,
+          "admitAfterTick": 2106,
+          "spawned": [
+            {
+              "tick": 2106,
+              "kind": "caster",
+              "x": 680,
+              "y": -1938
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 2106,
+          "lastSpawnTick": 2106
+        },
+        {
+          "chunk": 4,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 2314,
+            "toTick": 2503,
+            "counts": {
+              "ticks": 189,
+              "shots": 5,
+              "firing": 188,
+              "samples": 188,
+              "close": 35,
+              "far": 34,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 3
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "warden",
+            "swarmling"
+          ],
+          "chosen": [
+            "warden",
+            "swarmling"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 2503,
+          "admitAfterTick": 2539,
+          "spawned": [
+            {
+              "tick": 2539,
+              "kind": "warden",
+              "x": 680,
+              "y": -2610
+            },
+            {
+              "tick": 2539,
+              "kind": "swarmling",
+              "x": 680,
+              "y": -2546
+            }
+          ],
+          "scoreBefore": 2,
+          "scoreAfter": 2,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 2539,
+          "lastSpawnTick": 2539
+        },
+        {
+          "chunk": 6,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 3327,
+            "toTick": 3512,
+            "counts": {
+              "ticks": 185,
+              "shots": 5,
+              "firing": 184,
+              "samples": 184,
+              "close": 72,
+              "far": 49,
+              "still": 0,
+              "dodges": 1,
+              "cover": 2,
+              "coverOpportunities": 3
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "caster"
+          ],
+          "chosen": [
+            "caster"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 3512,
+          "admitAfterTick": 3548,
+          "spawned": [
+            {
+              "tick": 3548,
+              "kind": "caster",
+              "x": 680,
+              "y": -3506
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 3548,
+          "lastSpawnTick": 3548
+        },
+        {
+          "chunk": 7,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 4083,
+            "toTick": 4274,
+            "counts": {
+              "ticks": 191,
+              "shots": 4,
+              "firing": 190,
+              "samples": 190,
+              "close": 174,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 4
+            },
+            "habit": "close"
+          },
+          "baseline": [
+            "mudskipper",
+            "harrier"
+          ],
+          "chosen": [
+            "mudskipper",
+            "harrier"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 4274,
+          "admitAfterTick": 4310,
+          "spawned": [
+            {
+              "tick": 4310,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -3954
+            },
+            {
+              "tick": 4310,
+              "kind": "harrier",
+              "x": 120,
+              "y": -3890
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 4310,
+          "lastSpawnTick": 4310
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "arm": "adaptive",
+      "reason": "defeat",
+      "status": "dead",
+      "tick": 5589,
+      "furthest": 9,
+      "hp": 0,
+      "windows": [
+        {
+          "index": 0,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.11200000000000002,
+          "predicted": 0.12470256444444444,
+          "observed": 0.14,
+          "entryHp": 100,
+          "hpAfter": 86,
+          "ticks": 637,
+          "endTick": 678,
+          "died": false,
+          "features": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.26799999999999996,
+            0,
+            0.25422222222222224,
+            0.22880000000000003,
+            0
+          ],
+          "predictionError": -0.015297435555555572,
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 6,
+              "warden": 2
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9984301412872841,
+            "weaponTriggers": 14
+          },
+          "healingTotal": 6,
+          "triggerTotal": 14
+        },
+        {
+          "index": 1,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.17500000000000002,
+          "predicted": 0.13397373090909093,
+          "observed": 0,
+          "entryHp": 92,
+          "hpAfter": 92,
+          "ticks": 602,
+          "endTick": 1320,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.344,
+            0,
+            0.2443636363636364,
+            0.26880000000000004,
+            0
+          ],
+          "predictionError": 0.13397373090909093,
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 4
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9368770764119602,
+            "weaponTriggers": 13
+          },
+          "healingTotal": 12,
+          "triggerTotal": 27
+        },
+        {
+          "index": 2,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.22750000000000004,
+          "predicted": 0.154404864,
+          "observed": 0,
+          "entryHp": 98,
+          "hpAfter": 98,
+          "ticks": 0,
+          "endTick": 1568,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4032,
+            0.256,
+            0.4032,
+            0.13440000000000002,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 12,
+          "triggerTotal": 27
+        },
+        {
+          "index": 3,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.16800000000000004,
+          "predicted": 0.15073426666666667,
+          "observed": 0,
+          "entryHp": 98,
+          "hpAfter": 98,
+          "ticks": 670,
+          "endTick": 2238,
+          "died": false,
+          "features": [
+            1,
+            0.8200000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.40044444444444444,
+            0,
+            0.2733333333333334,
+            0.492,
+            0
+          ],
+          "predictionError": 0.15073426666666667,
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "barbel": 1,
+              "mudskipper": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9432835820895522,
+            "weaponTriggers": 15
+          },
+          "healingTotal": 14,
+          "triggerTotal": 42
+        },
+        {
+          "index": 4,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.24500000000000002,
+          "predicted": 0.15910953333333333,
+          "observed": 0.21,
+          "entryHp": 100,
+          "hpAfter": 79,
+          "ticks": 571,
+          "endTick": 2852,
+          "died": false,
+          "features": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.512888888888889,
+            0,
+            0.21066666666666667,
+            0.37920000000000004,
+            0
+          ],
+          "predictionError": -0.05089046666666666,
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 2,
+              "caster": 1,
+              "warden": 2,
+              "swarmling": 3
+            },
+            "damageTakenBy": {
+              "swarmling": 5,
+              "warden": 16
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9334500875656743,
+            "weaponTriggers": 14
+          },
+          "healingTotal": 20,
+          "triggerTotal": 56
+        },
+        {
+          "index": 5,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.31850000000000006,
+          "predicted": 0.05398819602845936,
+          "observed": 0,
+          "entryHp": 85,
+          "hpAfter": 85,
+          "ticks": 0,
+          "endTick": 3081,
+          "died": false,
+          "features": [
+            1,
+            1.205350220642438,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.8229723448013546,
+            0.8153502206424381,
+            0.8035668137616254,
+            0.2410700441284876,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 20,
+          "triggerTotal": 56
+        },
+        {
+          "index": 6,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.22400000000000003,
+          "predicted": 0.1769444,
+          "observed": 0,
+          "entryHp": 85,
+          "hpAfter": 85,
+          "ticks": 590,
+          "endTick": 3671,
+          "died": false,
+          "features": [
+            1,
+            0.944,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.45649999999999996,
+            0,
+            0.472,
+            0.3776,
+            0
+          ],
+          "predictionError": 0.1769444,
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "swarmling": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9355932203389831,
+            "weaponTriggers": 14
+          },
+          "healingTotal": 26,
+          "triggerTotal": 70
+        },
+        {
+          "index": 7,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.31500000000000006,
+          "predicted": 0.18719257777777776,
+          "observed": 0.15384615384615385,
+          "entryHp": 91,
+          "hpAfter": 77,
+          "ticks": 733,
+          "endTick": 4459,
+          "died": false,
+          "features": [
+            1,
+            1.192,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5213333333333334,
+            0,
+            0.26488888888888884,
+            0.4768,
+            0
+          ],
+          "predictionError": 0.0333464239316239,
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "diver": 1,
+              "mudskipper": 4,
+              "swarmling": 4
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9481582537517054,
+            "weaponTriggers": 16
+          },
+          "healingTotal": 32,
+          "triggerTotal": 86
+        },
+        {
+          "index": 8,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.4095000000000001,
+          "predicted": 0.17925751871842027,
+          "observed": 0,
+          "entryHp": 83,
+          "hpAfter": 83,
+          "ticks": 0,
+          "endTick": 4734,
+          "died": false,
+          "features": [
+            1,
+            1.4838682655858817,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.8620002864366011,
+            1.305551401879233,
+            0.989245510390588,
+            0.29677365311717635,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 32,
+          "triggerTotal": 86
+        },
+        {
+          "index": 9,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.25200000000000006,
+          "predicted": 0.05692883161907785,
+          "observed": 1,
+          "entryHp": 83,
+          "hpAfter": 0,
+          "ticks": 855,
+          "endTick": 5589,
+          "died": true,
+          "features": [
+            1,
+            1.1172601880691597,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.40831623291523816,
+            0.9872452160751448,
+            0.7448401253794399,
+            0.22345203761383195,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {
+              "keeper": 83
+            },
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 1,
+            "weaponTriggers": 20
+          },
+          "healingTotal": 32,
+          "triggerTotal": 106
+        }
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.26799999999999996,
+            0,
+            0.25422222222222224,
+            0.22880000000000003,
+            0
+          ],
+          "predictedLoss": 0.12470256444444444,
+          "observedLoss": 0.14,
+          "clearTimeSec": 10.616666666666667,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 86,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 0,
+            "right": 4
+          },
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 6,
+              "warden": 2
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9984301412872841,
+            "weaponTriggers": 14
+          },
+          "predictionError": -0.015297435555555572
+        },
+        {
+          "room": 2,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.344,
+            0,
+            0.2443636363636364,
+            0.26880000000000004,
+            0
+          ],
+          "predictedLoss": 0.13397373090909093,
+          "observedLoss": 0,
+          "clearTimeSec": 10.033333333333333,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 92,
+          "hpAfter": 92,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 4
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9368770764119602,
+            "weaponTriggers": 13
+          },
+          "predictionError": 0.13397373090909093
+        },
+        {
+          "room": 3,
+          "profileBefore": {
+            "rooms": 1,
+            "skill": 1.0595618807237028,
+            "fireShare": 0.9984301412872841,
+            "range": {
+              "close": 0.8915094339622641,
+              "mid": 0.10849056603773585,
+              "far": 0
+            },
+            "meanRange": 64.382894542659,
+            "coverShare": 0.08333333333333333,
+            "bankShare": 0.19767441860465115,
+            "accuracy": 0.5714285714285714,
+            "dodgesPerMin": 28.2574568288854,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0.6,
+              "away": 0.4
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.19805144244343337,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.616666666666667,
+            "lossFraction": 0.14,
+            "bossReplies": {},
+            "bossDecisions": 0,
+            "fit": {
+              "scale": 1.0595618807237028,
+              "bias": 0.0015739832572351398
+            }
+          },
+          "planFeatures": [
+            1,
+            0.8200000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.40044444444444444,
+            0,
+            0.2733333333333334,
+            0.492,
+            0
+          ],
+          "predictedLoss": 0.15073426666666667,
+          "observedLoss": 0,
+          "clearTimeSec": 11.166666666666666,
+          "counters": [
+            "bank",
+            "cover",
+            "dodge",
+            "sustain"
+          ],
+          "counterShare": 0.2857142857142857,
+          "hpBefore": 98,
+          "hpAfter": 98,
+          "died": false,
+          "approaches": {
+            "chase": 3,
+            "flank": 2
+          },
+          "entrySides": {
+            "left": 3,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "barbel": 1,
+              "mudskipper": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9432835820895522,
+            "weaponTriggers": 15
+          },
+          "predictionError": 0.15073426666666667
+        },
+        {
+          "room": 4,
+          "profileBefore": {
+            "rooms": 2,
+            "skill": 0.2301697070341472,
+            "fit": {
+              "scale": 0.2301697070341472,
+              "bias": -0.004908152272935314
+            },
+            "fireShare": 0.9768865685809207,
+            "range": {
+              "close": 0.700491770373344,
+              "mid": 0.20766425799545027,
+              "far": 0.09184397163120567
+            },
+            "meanRange": 118.97149543952736,
+            "coverShare": 0.17083333333333334,
+            "bankShare": 0.14598837209302323,
+            "accuracy": 0.5868131868131868,
+            "dodgesPerMin": 22.553393450403416,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0.74,
+              "away": 0.26
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.2670128502039032,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 9.1
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.4125,
+            "lossFraction": 0.09100000000000001,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.512888888888889,
+            0,
+            0.21066666666666667,
+            0.37920000000000004,
+            0
+          ],
+          "predictedLoss": 0.15910953333333333,
+          "observedLoss": 0.21,
+          "clearTimeSec": 9.516666666666666,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 79,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 2,
+              "caster": 1,
+              "warden": 2,
+              "swarmling": 3
+            },
+            "damageTakenBy": {
+              "swarmling": 5,
+              "warden": 16
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9334500875656743,
+            "weaponTriggers": 14
+          },
+          "predictionError": -0.05089046666666666
+        },
+        {
+          "room": 5,
+          "profileBefore": {
+            "rooms": 3,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": -0.009955892485014918
+            },
+            "fireShare": 0.9651255233089417,
+            "range": {
+              "close": 0.5489114228945723,
+              "mid": 0.27675391959577683,
+              "far": 0.17433465750965077
+            },
+            "meanRange": 165.5605188556957,
+            "coverShare": 0.11104166666666668,
+            "bankShare": 0.09489244186046511,
+            "accuracy": 0.5914285714285714,
+            "dodgesPerMin": 18.420899772612966,
+            "dodgeDir": {
+              "toward": 0.175,
+              "lateral": 0.6559999999999999,
+              "away": 0.169
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.2876526306502591,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 5.915
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.676458333333333,
+            "lossFraction": 0.05915000000000001,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.944,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.45649999999999996,
+            0,
+            0.472,
+            0.3776,
+            0
+          ],
+          "predictedLoss": 0.1769444,
+          "observedLoss": 0,
+          "clearTimeSec": 9.833333333333334,
+          "counters": [
+            "sustain"
+          ],
+          "counterShare": 0.375,
+          "hpBefore": 85,
+          "hpAfter": 85,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 3,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "swarmling": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9355932203389831,
+            "weaponTriggers": 14
+          },
+          "predictionError": 0.1769444
+        },
+        {
+          "room": 6,
+          "profileBefore": {
+            "rooms": 4,
+            "skill": 0.5137792308157192,
+            "fit": {
+              "scale": 0.5137792308157192,
+              "bias": 0.01768585128169846
+            },
+            "fireShare": 0.9540391207987982,
+            "range": {
+              "close": 0.5347473967388829,
+              "mid": 0.29480561996990035,
+              "far": 0.1704469832912167
+            },
+            "meanRange": 166.78160909801358,
+            "coverShare": 0.07217708333333334,
+            "bankShare": 0.06168008720930233,
+            "accuracy": 0.7075054945054946,
+            "dodgesPerMin": 18.593549825928726,
+            "dodgeDir": {
+              "toward": 0.3470833333333333,
+              "lateral": 0.42639999999999995,
+              "away": 0.22651666666666667
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.19085360877592558,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 3.8447500000000003,
+              "swarmling": 1.75,
+              "warden": 5.6
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.270531250000001,
+            "lossFraction": 0.1119475,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            1.192,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5213333333333334,
+            0,
+            0.26488888888888884,
+            0.4768,
+            0
+          ],
+          "predictedLoss": 0.18719257777777776,
+          "observedLoss": 0.15384615384615385,
+          "clearTimeSec": 12.216666666666667,
+          "counters": [
+            "dodge",
+            "sustain"
+          ],
+          "counterShare": 0.5,
+          "hpBefore": 91,
+          "hpAfter": 77,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 3,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "diver": 1,
+              "mudskipper": 4,
+              "swarmling": 4
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9481582537517054,
+            "weaponTriggers": 16
+          },
+          "predictionError": 0.0333464239316239
+        }
+      ],
+      "behavior": [
+        {
+          "tick": 90,
+          "chunk": 0,
+          "shots": 1,
+          "firing": 49,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 49,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 180,
+          "chunk": 0,
+          "shots": 3,
+          "firing": 139,
+          "dodges": 1,
+          "range": {
+            "close": 79,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 270,
+          "chunk": 0,
+          "shots": 5,
+          "firing": 229,
+          "dodges": 2,
+          "range": {
+            "close": 169,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 360,
+          "chunk": 0,
+          "shots": 7,
+          "firing": 319,
+          "dodges": 2,
+          "range": {
+            "close": 259,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 450,
+          "chunk": 0,
+          "shots": 9,
+          "firing": 409,
+          "dodges": 3,
+          "range": {
+            "close": 349,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 540,
+          "chunk": 0,
+          "shots": 11,
+          "firing": 499,
+          "dodges": 4,
+          "range": {
+            "close": 439,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 630,
+          "chunk": 0,
+          "shots": 13,
+          "firing": 589,
+          "dodges": 5,
+          "range": {
+            "close": 523,
+            "mid": 66,
+            "far": 0
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 720,
+          "chunk": 1,
+          "shots": 0,
+          "firing": 2,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 2
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 810,
+          "chunk": 1,
+          "shots": 2,
+          "firing": 92,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 92
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 900,
+          "chunk": 1,
+          "shots": 4,
+          "firing": 182,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 53,
+            "far": 129
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 990,
+          "chunk": 1,
+          "shots": 6,
+          "firing": 272,
+          "dodges": 1,
+          "range": {
+            "close": 54,
+            "mid": 89,
+            "far": 129
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1080,
+          "chunk": 1,
+          "shots": 8,
+          "firing": 345,
+          "dodges": 1,
+          "range": {
+            "close": 77,
+            "mid": 139,
+            "far": 129
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1170,
+          "chunk": 1,
+          "shots": 10,
+          "firing": 415,
+          "dodges": 1,
+          "range": {
+            "close": 77,
+            "mid": 190,
+            "far": 148
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1260,
+          "chunk": 1,
+          "shots": 11,
+          "firing": 505,
+          "dodges": 2,
+          "range": {
+            "close": 159,
+            "mid": 198,
+            "far": 148
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1620,
+          "chunk": 3,
+          "shots": 1,
+          "firing": 52,
+          "dodges": 0,
+          "range": {
+            "close": 27,
+            "mid": 25,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1710,
+          "chunk": 3,
+          "shots": 3,
+          "firing": 142,
+          "dodges": 0,
+          "range": {
+            "close": 44,
+            "mid": 25,
+            "far": 73
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1800,
+          "chunk": 3,
+          "shots": 6,
+          "firing": 232,
+          "dodges": 0,
+          "range": {
+            "close": 44,
+            "mid": 42,
+            "far": 146
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1890,
+          "chunk": 3,
+          "shots": 8,
+          "firing": 322,
+          "dodges": 0,
+          "range": {
+            "close": 68,
+            "mid": 77,
+            "far": 177
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1980,
+          "chunk": 3,
+          "shots": 10,
+          "firing": 412,
+          "dodges": 1,
+          "range": {
+            "close": 101,
+            "mid": 134,
+            "far": 177
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2070,
+          "chunk": 3,
+          "shots": 12,
+          "firing": 465,
+          "dodges": 1,
+          "range": {
+            "close": 101,
+            "mid": 157,
+            "far": 207
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2160,
+          "chunk": 3,
+          "shots": 13,
+          "firing": 555,
+          "dodges": 2,
+          "range": {
+            "close": 144,
+            "mid": 204,
+            "far": 207
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2340,
+          "chunk": 4,
+          "shots": 1,
+          "firing": 59,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 59
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2430,
+          "chunk": 4,
+          "shots": 4,
+          "firing": 149,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 70,
+            "far": 79
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2520,
+          "chunk": 4,
+          "shots": 6,
+          "firing": 233,
+          "dodges": 1,
+          "range": {
+            "close": 35,
+            "mid": 118,
+            "far": 80
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2610,
+          "chunk": 4,
+          "shots": 7,
+          "firing": 292,
+          "dodges": 1,
+          "range": {
+            "close": 35,
+            "mid": 170,
+            "far": 87
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2700,
+          "chunk": 4,
+          "shots": 10,
+          "firing": 382,
+          "dodges": 2,
+          "range": {
+            "close": 120,
+            "mid": 175,
+            "far": 87
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2790,
+          "chunk": 4,
+          "shots": 12,
+          "firing": 472,
+          "dodges": 2,
+          "range": {
+            "close": 210,
+            "mid": 175,
+            "far": 87
+          },
+          "damageTaken": 5
+        },
+        {
+          "tick": 3150,
+          "chunk": 6,
+          "shots": 2,
+          "firing": 69,
+          "dodges": 0,
+          "range": {
+            "close": 21,
+            "mid": 48,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3240,
+          "chunk": 6,
+          "shots": 3,
+          "firing": 159,
+          "dodges": 1,
+          "range": {
+            "close": 75,
+            "mid": 84,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3330,
+          "chunk": 6,
+          "shots": 5,
+          "firing": 249,
+          "dodges": 1,
+          "range": {
+            "close": 99,
+            "mid": 128,
+            "far": 22
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3420,
+          "chunk": 6,
+          "shots": 8,
+          "firing": 316,
+          "dodges": 1,
+          "range": {
+            "close": 107,
+            "mid": 187,
+            "far": 22
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3510,
+          "chunk": 6,
+          "shots": 10,
+          "firing": 392,
+          "dodges": 1,
+          "range": {
+            "close": 108,
+            "mid": 243,
+            "far": 41
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3600,
+          "chunk": 6,
+          "shots": 12,
+          "firing": 482,
+          "dodges": 2,
+          "range": {
+            "close": 193,
+            "mid": 248,
+            "far": 41
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3780,
+          "chunk": 7,
+          "shots": 1,
+          "firing": 54,
+          "dodges": 0,
+          "range": {
+            "close": 24,
+            "mid": 30,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3870,
+          "chunk": 7,
+          "shots": 4,
+          "firing": 144,
+          "dodges": 0,
+          "range": {
+            "close": 69,
+            "mid": 71,
+            "far": 4
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3960,
+          "chunk": 7,
+          "shots": 6,
+          "firing": 234,
+          "dodges": 1,
+          "range": {
+            "close": 159,
+            "mid": 71,
+            "far": 4
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4050,
+          "chunk": 7,
+          "shots": 7,
+          "firing": 287,
+          "dodges": 1,
+          "range": {
+            "close": 200,
+            "mid": 71,
+            "far": 16
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4140,
+          "chunk": 7,
+          "shots": 10,
+          "firing": 377,
+          "dodges": 1,
+          "range": {
+            "close": 234,
+            "mid": 122,
+            "far": 21
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4230,
+          "chunk": 7,
+          "shots": 11,
+          "firing": 467,
+          "dodges": 2,
+          "range": {
+            "close": 324,
+            "mid": 122,
+            "far": 21
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4320,
+          "chunk": 7,
+          "shots": 13,
+          "firing": 557,
+          "dodges": 3,
+          "range": {
+            "close": 414,
+            "mid": 122,
+            "far": 21
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4410,
+          "chunk": 7,
+          "shots": 15,
+          "firing": 647,
+          "dodges": 4,
+          "range": {
+            "close": 504,
+            "mid": 122,
+            "far": 21
+          },
+          "damageTaken": 14
+        }
+      ],
+      "events": {
+        "wave": 11,
+        "shot": 113,
+        "telegraph": 64,
+        "hit": 80,
+        "death": 34,
+        "block": 5,
+        "playerHit": 8,
+        "decision": 7
+      },
+      "stuck": "",
+      "reinforcements": [
+        {
+          "chunk": 1,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 883,
+            "toTick": 1064,
+            "counts": {
+              "ticks": 181,
+              "shots": 4,
+              "firing": 180,
+              "samples": 180,
+              "close": 77,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 2
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "chosen": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 1064,
+          "admitAfterTick": 1100,
+          "spawned": [
+            {
+              "tick": 1100,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -594
+            },
+            {
+              "tick": 1100,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -530
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 1100,
+          "lastSpawnTick": 1100
+        },
+        {
+          "chunk": 3,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 1823,
+            "toTick": 2003,
+            "counts": {
+              "ticks": 180,
+              "shots": 4,
+              "firing": 179,
+              "samples": 179,
+              "close": 57,
+              "far": 8,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 2
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "lamprey",
+            "mudskipper"
+          ],
+          "chosen": [
+            "lamprey",
+            "mudskipper"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 2003,
+          "admitAfterTick": 2039,
+          "spawned": [
+            {
+              "tick": 2039,
+              "kind": "lamprey",
+              "x": 680,
+              "y": -1938
+            },
+            {
+              "tick": 2039,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -1874
+            }
+          ],
+          "scoreBefore": 2,
+          "scoreAfter": 2,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 2039,
+          "lastSpawnTick": 2039
+        },
+        {
+          "chunk": 4,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 2326,
+            "toTick": 2515,
+            "counts": {
+              "ticks": 189,
+              "shots": 5,
+              "firing": 188,
+              "samples": 188,
+              "close": 35,
+              "far": 35,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 3
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "warden",
+            "swarmling"
+          ],
+          "chosen": [
+            "warden",
+            "swarmling"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 2515,
+          "admitAfterTick": 2551,
+          "spawned": [
+            {
+              "tick": 2551,
+              "kind": "warden",
+              "x": 680,
+              "y": -2610
+            },
+            {
+              "tick": 2551,
+              "kind": "swarmling",
+              "x": 680,
+              "y": -2546
+            }
+          ],
+          "scoreBefore": 2,
+          "scoreAfter": 2,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 2551,
+          "lastSpawnTick": 2551
+        },
+        {
+          "chunk": 6,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 3216,
+            "toTick": 3398,
+            "counts": {
+              "ticks": 182,
+              "shots": 4,
+              "firing": 181,
+              "samples": 181,
+              "close": 36,
+              "far": 22,
+              "still": 0,
+              "dodges": 0,
+              "cover": 0,
+              "coverOpportunities": 4
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "swarmling",
+            "mudskipper"
+          ],
+          "chosen": [
+            "swarmling",
+            "mudskipper"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 3398,
+          "admitAfterTick": 3434,
+          "spawned": [
+            {
+              "tick": 3434,
+              "kind": "swarmling",
+              "x": 120,
+              "y": -3506
+            },
+            {
+              "tick": 3434,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -3442
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 3434,
+          "lastSpawnTick": 3434
+        },
+        {
+          "chunk": 7,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 3816,
+            "toTick": 4002,
+            "counts": {
+              "ticks": 186,
+              "shots": 5,
+              "firing": 185,
+              "samples": 185,
+              "close": 164,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 5
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "mudskipper",
+            "mudskipper",
+            "swarmling"
+          ],
+          "chosen": [
+            "mudskipper",
+            "mudskipper",
+            "swarmling"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 4002,
+          "admitAfterTick": 4038,
+          "spawned": [
+            {
+              "tick": 4038,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -3954
+            },
+            {
+              "tick": 4038,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -3890
+            },
+            {
+              "tick": 4038,
+              "kind": "swarmling",
+              "x": 120,
+              "y": -3826
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 4038,
+          "lastSpawnTick": 4038
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "arm": "depth",
+      "reason": "defeat",
+      "status": "dead",
+      "tick": 5511,
+      "furthest": 9,
+      "hp": 0,
+      "windows": [
+        {
+          "index": 0,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.11200000000000002,
+          "predicted": 0.11694259,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 509,
+          "endTick": 550,
+          "died": false,
+          "features": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.261,
+            0,
+            0.14300000000000002,
+            0.11440000000000002,
+            0
+          ],
+          "predictionError": 0.11694259,
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "warden": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9980353634577603,
+            "weaponTriggers": 11
+          },
+          "healingTotal": 0,
+          "triggerTotal": 11
+        },
+        {
+          "index": 1,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.17500000000000002,
+          "predicted": 0.13255296000000003,
+          "observed": 0.14,
+          "entryHp": 100,
+          "hpAfter": 86,
+          "ticks": 513,
+          "endTick": 1095,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4066666666666666,
+            0,
+            0.22400000000000003,
+            0.26880000000000004,
+            0
+          ],
+          "predictionError": -0.007447039999999988,
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 3
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9259259259259259,
+            "weaponTriggers": 12
+          },
+          "healingTotal": 6,
+          "triggerTotal": 23
+        },
+        {
+          "index": 2,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.22750000000000004,
+          "predicted": 0.154404864,
+          "observed": 0,
+          "entryHp": 92,
+          "hpAfter": 92,
+          "ticks": 0,
+          "endTick": 1398,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4032,
+            0.256,
+            0.4032,
+            0.13440000000000002,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 6,
+          "triggerTotal": 23
+        },
+        {
+          "index": 3,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.16800000000000004,
+          "predicted": 0.1477859466666667,
+          "observed": 0,
+          "entryHp": 92,
+          "hpAfter": 92,
+          "ticks": 626,
+          "endTick": 2024,
+          "died": false,
+          "features": [
+            1,
+            0.796,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.286,
+            0,
+            0.26533333333333337,
+            0.47759999999999997,
+            0
+          ],
+          "predictionError": 0.1477859466666667,
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 1,
+              "lamprey": 1,
+              "caster": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.939297124600639,
+            "weaponTriggers": 15
+          },
+          "healingTotal": 12,
+          "triggerTotal": 38
+        },
+        {
+          "index": 4,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.24500000000000002,
+          "predicted": 0.164253908,
+          "observed": 0,
+          "entryHp": 98,
+          "hpAfter": 98,
+          "ticks": 772,
+          "endTick": 2921,
+          "died": false,
+          "features": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.3792,
+            0,
+            0.28440000000000004,
+            0.5688000000000001,
+            0
+          ],
+          "predictionError": 0.164253908,
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 3,
+              "caster": 1,
+              "warden": 2,
+              "swarmling": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9507772020725389,
+            "weaponTriggers": 17
+          },
+          "healingTotal": 14,
+          "triggerTotal": 55
+        },
+        {
+          "index": 5,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.31850000000000006,
+          "predicted": 0.215987392,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 0,
+          "endTick": 3153,
+          "died": false,
+          "features": [
+            1,
+            1.096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5831999999999999,
+            0.3,
+            0.6576000000000001,
+            0.2192,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 14,
+          "triggerTotal": 55
+        },
+        {
+          "index": 6,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.22400000000000003,
+          "predicted": 0.19016132000000002,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 592,
+          "endTick": 3745,
+          "died": false,
+          "features": [
+            1,
+            0.9380000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4502857142857143,
+            0,
+            0.67,
+            0.37520000000000003,
+            0
+          ],
+          "predictionError": 0.19016132000000002,
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "caster": 1,
+              "siltMortar": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9358108108108109,
+            "weaponTriggers": 13
+          },
+          "healingTotal": 14,
+          "triggerTotal": 68
+        },
+        {
+          "index": 7,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.31500000000000006,
+          "predicted": 0.18097747777777778,
+          "observed": 0.32,
+          "entryHp": 100,
+          "hpAfter": 68,
+          "ticks": 553,
+          "endTick": 4373,
+          "died": false,
+          "features": [
+            1,
+            1.1380000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.6184444444444445,
+            0,
+            0.2528888888888889,
+            0.45520000000000005,
+            0
+          ],
+          "predictionError": -0.13902252222222222,
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "siltMortar": 1,
+              "netWeaver": 1,
+              "mudskipper": 2,
+              "harrier": 1
+            },
+            "damageTakenBy": {
+              "netWeaver": 8,
+              "mudskipper": 14,
+              "harrier": 10
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9312839059674503,
+            "weaponTriggers": 12
+          },
+          "healingTotal": 20,
+          "triggerTotal": 80
+        },
+        {
+          "index": 8,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.4095000000000001,
+          "predicted": 0.24832999999999997,
+          "observed": 0,
+          "entryHp": 74,
+          "hpAfter": 74,
+          "ticks": 0,
+          "endTick": 4647,
+          "died": false,
+          "features": [
+            1,
+            1.3199999999999998,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.732,
+            0.31799999999999995,
+            0.7919999999999999,
+            0.26399999999999996,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 20,
+          "triggerTotal": 80
+        },
+        {
+          "index": 9,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.25200000000000006,
+          "predicted": 0.194139496,
+          "observed": 1,
+          "entryHp": 74,
+          "hpAfter": 0,
+          "ticks": 864,
+          "endTick": 5511,
+          "died": true,
+          "features": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5088,
+            0.275,
+            0.5688,
+            0.18960000000000002,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {
+              "keeper": 74
+            },
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 1,
+            "weaponTriggers": 21
+          },
+          "healingTotal": 20,
+          "triggerTotal": 101
+        }
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.261,
+            0,
+            0.14300000000000002,
+            0.11440000000000002,
+            0
+          ],
+          "predictedLoss": 0.11694259,
+          "observedLoss": 0,
+          "clearTimeSec": 8.483333333333333,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 0,
+            "right": 4
+          },
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "warden": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9980353634577603,
+            "weaponTriggers": 11
+          },
+          "predictionError": 0.11694259
+        },
+        {
+          "room": 2,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4066666666666666,
+            0,
+            0.22400000000000003,
+            0.26880000000000004,
+            0
+          ],
+          "predictedLoss": 0.13255296000000003,
+          "observedLoss": 0.14,
+          "clearTimeSec": 8.55,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 86,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 3
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9259259259259259,
+            "weaponTriggers": 12
+          },
+          "predictionError": -0.007447039999999988
+        },
+        {
+          "room": 3,
+          "profileBefore": {
+            "rooms": 1,
+            "skill": 0.223606797749979,
+            "fireShare": 0.9980353634577603,
+            "range": {
+              "close": 0.8267716535433071,
+              "mid": 0.1732283464566929,
+              "far": 0
+            },
+            "meanRange": 105.21289964263639,
+            "coverShare": 0,
+            "bankShare": 0,
+            "accuracy": 0.8181818181818182,
+            "dodgesPerMin": 21.21807465618861,
+            "dodgeDir": {
+              "toward": 0.3333333333333333,
+              "lateral": 0.6666666666666666,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.04310102719519608,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 8.483333333333333,
+            "lossFraction": 0,
+            "bossReplies": {},
+            "bossDecisions": 0,
+            "fit": {
+              "scale": 0.223606797749979,
+              "bias": -0.005229831614097743
+            }
+          },
+          "planFeatures": [
+            1,
+            0.796,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.286,
+            0,
+            0.26533333333333337,
+            0.47759999999999997,
+            0
+          ],
+          "predictedLoss": 0.1477859466666667,
+          "observedLoss": 0,
+          "clearTimeSec": 10.433333333333334,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 92,
+          "hpAfter": 92,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 1,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 1,
+              "lamprey": 1,
+              "caster": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.939297124600639,
+            "weaponTriggers": 15
+          },
+          "predictionError": 0.1477859466666667
+        },
+        {
+          "room": 4,
+          "profileBefore": {
+            "rooms": 2,
+            "skill": 0.4859726225234784,
+            "fit": {
+              "scale": 0.4859726225234784,
+              "bias": 0.01093271278983186
+            },
+            "fireShare": 0.9727970603216183,
+            "range": {
+              "close": 0.7112963116452549,
+              "mid": 0.2665984251968504,
+              "far": 0.022105263157894735
+            },
+            "meanRange": 120.03362826033589,
+            "coverShare": 0.05833333333333333,
+            "bankShare": 0.017499999999999998,
+            "accuracy": 0.7651515151515151,
+            "dodgesPerMin": 18.70402922827698,
+            "dodgeDir": {
+              "toward": 0.5666666666666667,
+              "lateral": 0.43333333333333335,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.10664200041228848,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 4.8999999999999995
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 8.506666666666666,
+            "lossFraction": 0.049,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.9480000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.3792,
+            0,
+            0.28440000000000004,
+            0.5688000000000001,
+            0
+          ],
+          "predictedLoss": 0.164253908,
+          "observedLoss": 0,
+          "clearTimeSec": 12.866666666666667,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 98,
+          "hpAfter": 98,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 3,
+              "caster": 1,
+              "warden": 2,
+              "swarmling": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9507772020725389,
+            "weaponTriggers": 17
+          },
+          "predictionError": 0.164253908
+        },
+        {
+          "room": 5,
+          "profileBefore": {
+            "rooms": 3,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": 0.0028347323651988195
+            },
+            "fireShare": 0.9610720828192755,
+            "range": {
+              "close": 0.5534140311408442,
+              "mid": 0.23876516685414323,
+              "far": 0.20782080200501252
+            },
+            "meanRange": 192.7009074542866,
+            "coverShare": 0.24791666666666665,
+            "bankShare": 0.011375,
+            "accuracy": 0.6606818181818181,
+            "dodgesPerMin": 14.170398551095692,
+            "dodgeDir": {
+              "toward": 0.36833333333333335,
+              "lateral": 0.6316666666666666,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.1063273453708258,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 3.1849999999999996
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 9.181,
+            "lossFraction": 0.03185,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.9380000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4502857142857143,
+            0,
+            0.67,
+            0.37520000000000003,
+            0
+          ],
+          "predictedLoss": 0.19016132000000002,
+          "observedLoss": 0,
+          "clearTimeSec": 9.866666666666667,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 1,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "caster": 1,
+              "siltMortar": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9358108108108109,
+            "weaponTriggers": 13
+          },
+          "predictionError": 0.19016132000000002
+        },
+        {
+          "room": 6,
+          "profileBefore": {
+            "rooms": 4,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": -0.004302370427840945
+            },
+            "fireShare": 0.9574688745579176,
+            "range": {
+              "close": 0.5833567224213853,
+              "mid": 0.27631452466772716,
+              "far": 0.1403287529108876
+            },
+            "meanRange": 168.14410404440525,
+            "coverShare": 0.18302083333333333,
+            "bankShare": 0.03471082317073171,
+            "accuracy": 0.6765020053475936,
+            "dodgesPerMin": 17.371380819870232,
+            "dodgeDir": {
+              "toward": 0.4494166666666667,
+              "lateral": 0.4105833333333333,
+              "away": 0.13999999999999999
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.08741979609827213,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 2.0702499999999997
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 10.470983333333333,
+            "lossFraction": 0.020702500000000002,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            1.1380000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.6184444444444445,
+            0,
+            0.2528888888888889,
+            0.45520000000000005,
+            0
+          ],
+          "predictedLoss": 0.18097747777777778,
+          "observedLoss": 0.32,
+          "clearTimeSec": 9.216666666666667,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 68,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 3
+          },
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "siltMortar": 1,
+              "netWeaver": 1,
+              "mudskipper": 2,
+              "harrier": 1
+            },
+            "damageTakenBy": {
+              "netWeaver": 8,
+              "mudskipper": 14,
+              "harrier": 10
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9312839059674503,
+            "weaponTriggers": 12
+          },
+          "predictionError": -0.13902252222222222
+        }
+      ],
+      "behavior": [
+        {
+          "tick": 90,
+          "chunk": 0,
+          "shots": 1,
+          "firing": 49,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 49,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 180,
+          "chunk": 0,
+          "shots": 3,
+          "firing": 139,
+          "dodges": 1,
+          "range": {
+            "close": 79,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 270,
+          "chunk": 0,
+          "shots": 5,
+          "firing": 229,
+          "dodges": 1,
+          "range": {
+            "close": 146,
+            "mid": 83,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 360,
+          "chunk": 0,
+          "shots": 7,
+          "firing": 319,
+          "dodges": 2,
+          "range": {
+            "close": 236,
+            "mid": 83,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 450,
+          "chunk": 0,
+          "shots": 8,
+          "firing": 409,
+          "dodges": 3,
+          "range": {
+            "close": 321,
+            "mid": 88,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 540,
+          "chunk": 0,
+          "shots": 10,
+          "firing": 499,
+          "dodges": 3,
+          "range": {
+            "close": 411,
+            "mid": 88,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 630,
+          "chunk": 1,
+          "shots": 1,
+          "firing": 48,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 18,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 720,
+          "chunk": 1,
+          "shots": 3,
+          "firing": 138,
+          "dodges": 0,
+          "range": {
+            "close": 12,
+            "mid": 96,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 810,
+          "chunk": 1,
+          "shots": 5,
+          "firing": 228,
+          "dodges": 1,
+          "range": {
+            "close": 74,
+            "mid": 124,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 900,
+          "chunk": 1,
+          "shots": 8,
+          "firing": 281,
+          "dodges": 1,
+          "range": {
+            "close": 78,
+            "mid": 173,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 990,
+          "chunk": 1,
+          "shots": 9,
+          "firing": 371,
+          "dodges": 2,
+          "range": {
+            "close": 132,
+            "mid": 209,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1080,
+          "chunk": 1,
+          "shots": 11,
+          "firing": 461,
+          "dodges": 2,
+          "range": {
+            "close": 222,
+            "mid": 209,
+            "far": 30
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 1440,
+          "chunk": 3,
+          "shots": 1,
+          "firing": 42,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 42
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1530,
+          "chunk": 3,
+          "shots": 3,
+          "firing": 132,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 132
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1620,
+          "chunk": 3,
+          "shots": 5,
+          "firing": 222,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 21,
+            "far": 201
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1710,
+          "chunk": 3,
+          "shots": 8,
+          "firing": 312,
+          "dodges": 0,
+          "range": {
+            "close": 38,
+            "mid": 53,
+            "far": 221
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1800,
+          "chunk": 3,
+          "shots": 9,
+          "firing": 365,
+          "dodges": 1,
+          "range": {
+            "close": 45,
+            "mid": 53,
+            "far": 267
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1890,
+          "chunk": 3,
+          "shots": 11,
+          "firing": 455,
+          "dodges": 1,
+          "range": {
+            "close": 45,
+            "mid": 85,
+            "far": 325
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1980,
+          "chunk": 3,
+          "shots": 13,
+          "firing": 545,
+          "dodges": 1,
+          "range": {
+            "close": 110,
+            "mid": 110,
+            "far": 325
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2160,
+          "chunk": 4,
+          "shots": 0,
+          "firing": 11,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 6,
+            "far": 5
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2250,
+          "chunk": 4,
+          "shots": 2,
+          "firing": 101,
+          "dodges": 1,
+          "range": {
+            "close": 30,
+            "mid": 66,
+            "far": 5
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2340,
+          "chunk": 4,
+          "shots": 4,
+          "firing": 191,
+          "dodges": 1,
+          "range": {
+            "close": 108,
+            "mid": 78,
+            "far": 5
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2430,
+          "chunk": 4,
+          "shots": 6,
+          "firing": 281,
+          "dodges": 2,
+          "range": {
+            "close": 173,
+            "mid": 103,
+            "far": 5
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2520,
+          "chunk": 4,
+          "shots": 8,
+          "firing": 371,
+          "dodges": 3,
+          "range": {
+            "close": 247,
+            "mid": 119,
+            "far": 5
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2610,
+          "chunk": 4,
+          "shots": 10,
+          "firing": 433,
+          "dodges": 3,
+          "range": {
+            "close": 247,
+            "mid": 181,
+            "far": 5
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2700,
+          "chunk": 4,
+          "shots": 12,
+          "firing": 514,
+          "dodges": 3,
+          "range": {
+            "close": 263,
+            "mid": 240,
+            "far": 11
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2790,
+          "chunk": 4,
+          "shots": 14,
+          "firing": 604,
+          "dodges": 4,
+          "range": {
+            "close": 341,
+            "mid": 252,
+            "far": 11
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2880,
+          "chunk": 4,
+          "shots": 16,
+          "firing": 694,
+          "dodges": 4,
+          "range": {
+            "close": 429,
+            "mid": 254,
+            "far": 11
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3240,
+          "chunk": 6,
+          "shots": 2,
+          "firing": 87,
+          "dodges": 0,
+          "range": {
+            "close": 7,
+            "mid": 72,
+            "far": 8
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3330,
+          "chunk": 6,
+          "shots": 4,
+          "firing": 177,
+          "dodges": 1,
+          "range": {
+            "close": 76,
+            "mid": 93,
+            "far": 8
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3420,
+          "chunk": 6,
+          "shots": 6,
+          "firing": 267,
+          "dodges": 2,
+          "range": {
+            "close": 166,
+            "mid": 93,
+            "far": 8
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3510,
+          "chunk": 6,
+          "shots": 8,
+          "firing": 357,
+          "dodges": 2,
+          "range": {
+            "close": 246,
+            "mid": 93,
+            "far": 18
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3600,
+          "chunk": 6,
+          "shots": 10,
+          "firing": 447,
+          "dodges": 2,
+          "range": {
+            "close": 246,
+            "mid": 102,
+            "far": 99
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3690,
+          "chunk": 6,
+          "shots": 12,
+          "firing": 500,
+          "dodges": 2,
+          "range": {
+            "close": 246,
+            "mid": 155,
+            "far": 99
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3870,
+          "chunk": 7,
+          "shots": 1,
+          "firing": 50,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 50
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3960,
+          "chunk": 7,
+          "shots": 3,
+          "firing": 140,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 35,
+            "far": 105
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4050,
+          "chunk": 7,
+          "shots": 5,
+          "firing": 230,
+          "dodges": 1,
+          "range": {
+            "close": 71,
+            "mid": 54,
+            "far": 105
+          },
+          "damageTaken": 8
+        },
+        {
+          "tick": 4140,
+          "chunk": 7,
+          "shots": 7,
+          "firing": 320,
+          "dodges": 1,
+          "range": {
+            "close": 161,
+            "mid": 54,
+            "far": 105
+          },
+          "damageTaken": 22
+        },
+        {
+          "tick": 4230,
+          "chunk": 7,
+          "shots": 8,
+          "firing": 373,
+          "dodges": 1,
+          "range": {
+            "close": 197,
+            "mid": 64,
+            "far": 112
+          },
+          "damageTaken": 22
+        },
+        {
+          "tick": 4320,
+          "chunk": 7,
+          "shots": 11,
+          "firing": 463,
+          "dodges": 1,
+          "range": {
+            "close": 240,
+            "mid": 111,
+            "far": 112
+          },
+          "damageTaken": 22
+        }
+      ],
+      "events": {
+        "wave": 11,
+        "shot": 111,
+        "hit": 74,
+        "telegraph": 49,
+        "death": 28,
+        "block": 2,
+        "playerHit": 8,
+        "decision": 7
+      },
+      "stuck": "",
+      "reinforcements": [
+        {
+          "chunk": 1,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 657,
+            "toTick": 845,
+            "counts": {
+              "ticks": 188,
+              "shots": 4,
+              "firing": 187,
+              "samples": 187,
+              "close": 78,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 4
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "chosen": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 845,
+          "admitAfterTick": 881,
+          "spawned": [
+            {
+              "tick": 881,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -370
+            },
+            {
+              "tick": 881,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -306
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 881,
+          "lastSpawnTick": 881
+        },
+        {
+          "chunk": 3,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 1533,
+            "toTick": 1718,
+            "counts": {
+              "ticks": 185,
+              "shots": 5,
+              "firing": 184,
+              "samples": 184,
+              "close": 45,
+              "far": 86,
+              "still": 0,
+              "dodges": 1,
+              "cover": 2,
+              "coverOpportunities": 3
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "caster"
+          ],
+          "chosen": [
+            "caster"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 1718,
+          "admitAfterTick": 1754,
+          "spawned": [
+            {
+              "tick": 1754,
+              "kind": "caster",
+              "x": 680,
+              "y": -1714
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 1754,
+          "lastSpawnTick": 1754
+        },
+        {
+          "chunk": 4,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 2389,
+            "toTick": 2583,
+            "counts": {
+              "ticks": 194,
+              "shots": 5,
+              "firing": 193,
+              "samples": 193,
+              "close": 101,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 5
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "swarmling",
+            "warden"
+          ],
+          "chosen": [
+            "swarmling",
+            "warden"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 2583,
+          "admitAfterTick": 2619,
+          "spawned": [
+            {
+              "tick": 2619,
+              "kind": "swarmling",
+              "x": 120,
+              "y": -2162
+            },
+            {
+              "tick": 2619,
+              "kind": "warden",
+              "x": 120,
+              "y": -2098
+            }
+          ],
+          "scoreBefore": 2,
+          "scoreAfter": 2,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 2619,
+          "lastSpawnTick": 2619
+        },
+        {
+          "chunk": 6,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 3438,
+            "toTick": 3628,
+            "counts": {
+              "ticks": 190,
+              "shots": 5,
+              "firing": 189,
+              "samples": 189,
+              "close": 62,
+              "far": 91,
+              "still": 0,
+              "dodges": 0,
+              "cover": 0,
+              "coverOpportunities": 1
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "siltMortar"
+          ],
+          "chosen": [
+            "siltMortar"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 3628,
+          "admitAfterTick": 3664,
+          "spawned": [
+            {
+              "tick": 3664,
+              "kind": "siltMortar",
+              "x": 680,
+              "y": -3058
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 3664,
+          "lastSpawnTick": 3664
+        },
+        {
+          "chunk": 7,
+          "wave": 1,
+          "arm": "depth",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 3985,
+            "toTick": 4177,
+            "counts": {
+              "ticks": 192,
+              "shots": 4,
+              "firing": 191,
+              "samples": 191,
+              "close": 191,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 4
+            },
+            "habit": "close"
+          },
+          "baseline": [
+            "mudskipper",
+            "harrier"
+          ],
+          "chosen": [
+            "mudskipper",
+            "harrier"
+          ],
+          "reason": "depth-control",
+          "announcedTick": 4177,
+          "admitAfterTick": 4213,
+          "spawned": [
+            {
+              "tick": 4213,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -3730
+            },
+            {
+              "tick": 4213,
+              "kind": "harrier",
+              "x": 680,
+              "y": -3666
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 4213,
+          "lastSpawnTick": 4213
+        }
+      ]
+    },
+    {
+      "seed": 1002,
+      "arm": "adaptive",
+      "reason": "defeat",
+      "status": "dead",
+      "tick": 5920,
+      "furthest": 9,
+      "hp": 0,
+      "windows": [
+        {
+          "index": 0,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.11200000000000002,
+          "predicted": 0.11694259,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 509,
+          "endTick": 550,
+          "died": false,
+          "features": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.261,
+            0,
+            0.14300000000000002,
+            0.11440000000000002,
+            0
+          ],
+          "predictionError": 0.11694259,
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "warden": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9980353634577603,
+            "weaponTriggers": 11
+          },
+          "healingTotal": 0,
+          "triggerTotal": 11
+        },
+        {
+          "index": 1,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.17500000000000002,
+          "predicted": 0.13255296000000003,
+          "observed": 0.14,
+          "entryHp": 100,
+          "hpAfter": 86,
+          "ticks": 513,
+          "endTick": 1095,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4066666666666666,
+            0,
+            0.22400000000000003,
+            0.26880000000000004,
+            0
+          ],
+          "predictionError": -0.007447039999999988,
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 3
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9259259259259259,
+            "weaponTriggers": 12
+          },
+          "healingTotal": 6,
+          "triggerTotal": 23
+        },
+        {
+          "index": 2,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.22750000000000004,
+          "predicted": 0.154404864,
+          "observed": 0,
+          "entryHp": 92,
+          "hpAfter": 92,
+          "ticks": 0,
+          "endTick": 1398,
+          "died": false,
+          "features": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4032,
+            0.256,
+            0.4032,
+            0.13440000000000002,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 6,
+          "triggerTotal": 23
+        },
+        {
+          "index": 3,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.16800000000000004,
+          "predicted": 0.15073426666666667,
+          "observed": 0,
+          "entryHp": 92,
+          "hpAfter": 92,
+          "ticks": 661,
+          "endTick": 2059,
+          "died": false,
+          "features": [
+            1,
+            0.8200000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.42266666666666663,
+            0,
+            0.2733333333333334,
+            0.492,
+            0
+          ],
+          "predictionError": 0.15073426666666667,
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "netWeaver": 1,
+              "mudskipper": 2,
+              "lamprey": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9425113464447806,
+            "weaponTriggers": 16
+          },
+          "healingTotal": 12,
+          "triggerTotal": 39
+        },
+        {
+          "index": 4,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.24500000000000002,
+          "predicted": 0.18120023999999998,
+          "observed": 0,
+          "entryHp": 98,
+          "hpAfter": 98,
+          "ticks": 547,
+          "endTick": 2741,
+          "died": false,
+          "features": [
+            1,
+            1.068,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4884444444444444,
+            0,
+            0.35600000000000004,
+            0.4272,
+            0
+          ],
+          "predictionError": 0.18120023999999998,
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "lamprey": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9305301645338209,
+            "weaponTriggers": 12
+          },
+          "healingTotal": 14,
+          "triggerTotal": 51
+        },
+        {
+          "index": 5,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.31850000000000006,
+          "predicted": 0.1375947305828842,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 0,
+          "endTick": 2973,
+          "died": false,
+          "features": [
+            1,
+            1.1798285917806959,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.7477360202514582,
+            1.047623986517538,
+            0.786552394520464,
+            0.23596571835613916,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 14,
+          "triggerTotal": 51
+        },
+        {
+          "index": 6,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.22400000000000003,
+          "predicted": 0.1809085866666667,
+          "observed": 0,
+          "entryHp": 100,
+          "hpAfter": 100,
+          "ticks": 824,
+          "endTick": 3797,
+          "died": false,
+          "features": [
+            1,
+            0.8960000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4395555555555556,
+            0,
+            0.5973333333333335,
+            0.35840000000000005,
+            0
+          ],
+          "predictionError": 0.1809085866666667,
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 5,
+              "snapjaw": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9538834951456311,
+            "weaponTriggers": 19
+          },
+          "healingTotal": 14,
+          "triggerTotal": 70
+        },
+        {
+          "index": 7,
+          "weapon": "echo",
+          "landmark": false,
+          "target": 0.31500000000000006,
+          "predicted": 0.16870913,
+          "observed": 0.22,
+          "entryHp": 100,
+          "hpAfter": 78,
+          "ticks": 967,
+          "endTick": 4809,
+          "died": false,
+          "features": [
+            1,
+            1.096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.48,
+            0,
+            0.137,
+            0.4384,
+            0
+          ],
+          "predictionError": -0.05129086999999999,
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 5,
+            "enemyAttacks": {
+              "mudskipper": 6,
+              "netWeaver": 1
+            },
+            "damageTakenBy": {
+              "mudskipper": 14,
+              "netWeaver": 8
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9607032057911065,
+            "weaponTriggers": 23
+          },
+          "healingTotal": 20,
+          "triggerTotal": 93
+        },
+        {
+          "index": 8,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.4095000000000001,
+          "predicted": 0.055941910527273,
+          "observed": 0,
+          "entryHp": 84,
+          "hpAfter": 84,
+          "ticks": 0,
+          "endTick": 5056,
+          "died": false,
+          "features": [
+            1,
+            1.4305897204623457,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.038237857430182,
+            1.2614588056850906,
+            0.9537264803082306,
+            0.28611794409246916,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0,
+            "weaponTriggers": 0
+          },
+          "healingTotal": 20,
+          "triggerTotal": 93
+        },
+        {
+          "index": 9,
+          "weapon": "echo",
+          "landmark": true,
+          "target": 0.25200000000000006,
+          "predicted": 0.03669451778108478,
+          "observed": 1,
+          "entryHp": 84,
+          "hpAfter": 0,
+          "ticks": 864,
+          "endTick": 5920,
+          "died": true,
+          "features": [
+            1,
+            1.0957545900037222,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.9421801789713349,
+            0.8176119363438445,
+            0.7305030600024816,
+            0.21915091800074443,
+            0
+          ],
+          "combat": {
+            "profileAtEntryRooms": 6,
+            "peakActiveEnemies": 0,
+            "enemyAttacks": {},
+            "damageTakenBy": {
+              "keeper": 84
+            },
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 1,
+            "weaponTriggers": 21
+          },
+          "healingTotal": 20,
+          "triggerTotal": 114
+        }
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.5720000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.261,
+            0,
+            0.14300000000000002,
+            0.11440000000000002,
+            0
+          ],
+          "predictedLoss": 0.11694259,
+          "observedLoss": 0,
+          "clearTimeSec": 8.483333333333333,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 0,
+            "right": 4
+          },
+          "combat": {
+            "profileAtEntryRooms": 0,
+            "peakActiveEnemies": 4,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "warden": 2
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9980353634577603,
+            "weaponTriggers": 11
+          },
+          "predictionError": 0.11694259
+        },
+        {
+          "room": 2,
+          "profileBefore": {
+            "rooms": 0,
+            "range": {
+              "close": 0,
+              "mid": 0,
+              "far": 0
+            },
+            "meanRange": 0,
+            "coverShare": null,
+            "bankShare": null,
+            "accuracy": null,
+            "dodgesPerMin": 0,
+            "dodgeDir": {
+              "toward": 0,
+              "lateral": 0,
+              "away": 0
+            },
+            "reactiveDodge": null,
+            "strafeCW": 0,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 0,
+            "lossFraction": 0,
+            "fireShare": 0.5,
+            "skill": 1,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.672,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4066666666666666,
+            0,
+            0.22400000000000003,
+            0.26880000000000004,
+            0
+          ],
+          "predictedLoss": 0.13255296000000003,
+          "observedLoss": 0.14,
+          "clearTimeSec": 8.55,
+          "counters": [],
+          "counterShare": 0,
+          "hpBefore": 100,
+          "hpAfter": 86,
+          "died": false,
+          "approaches": {
+            "chase": 4
+          },
+          "entrySides": {
+            "left": 2,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 1,
+            "peakActiveEnemies": 2,
+            "enemyAttacks": {
+              "harrier": 1,
+              "mudskipper": 3
+            },
+            "damageTakenBy": {
+              "mudskipper": 14
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9259259259259259,
+            "weaponTriggers": 12
+          },
+          "predictionError": -0.007447039999999988
+        },
+        {
+          "room": 3,
+          "profileBefore": {
+            "rooms": 1,
+            "skill": 0.223606797749979,
+            "fireShare": 0.9980353634577603,
+            "range": {
+              "close": 0.8267716535433071,
+              "mid": 0.1732283464566929,
+              "far": 0
+            },
+            "meanRange": 105.21289964263639,
+            "coverShare": 0,
+            "bankShare": 0,
+            "accuracy": 0.8181818181818182,
+            "dodgesPerMin": 21.21807465618861,
+            "dodgeDir": {
+              "toward": 0.3333333333333333,
+              "lateral": 0.6666666666666666,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.04310102719519608,
+            "stillFiring": 0,
+            "damageTakenBy": {},
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 8.483333333333333,
+            "lossFraction": 0,
+            "bossReplies": {},
+            "bossDecisions": 0,
+            "fit": {
+              "scale": 0.223606797749979,
+              "bias": -0.005229831614097743
+            }
+          },
+          "planFeatures": [
+            1,
+            0.8200000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.42266666666666663,
+            0,
+            0.2733333333333334,
+            0.492,
+            0
+          ],
+          "predictedLoss": 0.15073426666666667,
+          "observedLoss": 0,
+          "clearTimeSec": 11.016666666666666,
+          "counters": [
+            "bank",
+            "cover",
+            "dodge",
+            "sustain"
+          ],
+          "counterShare": 0.5714285714285714,
+          "hpBefore": 92,
+          "hpAfter": 92,
+          "died": false,
+          "approaches": {
+            "chase": 4,
+            "flank": 1
+          },
+          "entrySides": {
+            "left": 3,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 2,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "netWeaver": 1,
+              "mudskipper": 2,
+              "lamprey": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9425113464447806,
+            "weaponTriggers": 16
+          },
+          "predictionError": 0.15073426666666667
+        },
+        {
+          "room": 4,
+          "profileBefore": {
+            "rooms": 2,
+            "skill": 0.4859726225234784,
+            "fit": {
+              "scale": 0.4859726225234784,
+              "bias": 0.01093271278983186
+            },
+            "fireShare": 0.9727970603216183,
+            "range": {
+              "close": 0.7112963116452549,
+              "mid": 0.2665984251968504,
+              "far": 0.022105263157894735
+            },
+            "meanRange": 120.03362826033589,
+            "coverShare": 0.05833333333333333,
+            "bankShare": 0.017499999999999998,
+            "accuracy": 0.7651515151515151,
+            "dodgesPerMin": 18.70402922827698,
+            "dodgeDir": {
+              "toward": 0.5666666666666667,
+              "lateral": 0.43333333333333335,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.10664200041228848,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 4.8999999999999995
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 8.506666666666666,
+            "lossFraction": 0.049,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            1.068,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4884444444444444,
+            0,
+            0.35600000000000004,
+            0.4272,
+            0
+          ],
+          "predictedLoss": 0.18120023999999998,
+          "observedLoss": 0,
+          "clearTimeSec": 9.116666666666667,
+          "counters": [
+            "sustain",
+            "close"
+          ],
+          "counterShare": 0.4444444444444444,
+          "hpBefore": 98,
+          "hpAfter": 98,
+          "died": false,
+          "approaches": {
+            "chase": 4,
+            "hold": 1
+          },
+          "entrySides": {
+            "left": 4,
+            "right": 1
+          },
+          "combat": {
+            "profileAtEntryRooms": 3,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 4,
+              "lamprey": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 2,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9305301645338209,
+            "weaponTriggers": 12
+          },
+          "predictionError": 0.18120023999999998
+        },
+        {
+          "room": 5,
+          "profileBefore": {
+            "rooms": 3,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": 0.0027167995651988207
+            },
+            "fireShare": 0.9621970604647251,
+            "range": {
+              "close": 0.5606572093109887,
+              "mid": 0.310367628063346,
+              "far": 0.12897516262566527
+            },
+            "meanRange": 168.4993908413216,
+            "coverShare": 0.17791666666666664,
+            "bankShare": 0.011375,
+            "accuracy": 0.6942234848484848,
+            "dodgesPerMin": 15.970024444673532,
+            "dodgeDir": {
+              "toward": 0.5433333333333333,
+              "lateral": 0.45666666666666667,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.15377017835688156,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 3.1849999999999996
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 9.385166666666667,
+            "lossFraction": 0.03185,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            0.8960000000000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4395555555555556,
+            0,
+            0.5973333333333335,
+            0.35840000000000005,
+            0
+          ],
+          "predictedLoss": 0.1809085866666667,
+          "observedLoss": 0,
+          "clearTimeSec": 13.733333333333333,
+          "counters": [
+            "sustain",
+            "dodge"
+          ],
+          "counterShare": 0.5,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "died": false,
+          "approaches": {
+            "chase": 5
+          },
+          "entrySides": {
+            "left": 3,
+            "right": 2
+          },
+          "combat": {
+            "profileAtEntryRooms": 4,
+            "peakActiveEnemies": 3,
+            "enemyAttacks": {
+              "mudskipper": 5,
+              "snapjaw": 1
+            },
+            "damageTakenBy": {},
+            "healingDuring": 0,
+            "clearHealing": 0,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9538834951456311,
+            "weaponTriggers": 19
+          },
+          "predictionError": 0.1809085866666667
+        },
+        {
+          "room": 6,
+          "profileBefore": {
+            "rooms": 4,
+            "skill": 0.2,
+            "fit": {
+              "scale": 0.2,
+              "bias": -0.005074569947840944
+            },
+            "fireShare": 0.9511136468889085,
+            "range": {
+              "close": 0.5473348481346574,
+              "mid": 0.3392635161979529,
+              "far": 0.1134016356673897
+            },
+            "meanRange": 165.00173510131842,
+            "coverShare": 0.2556458333333333,
+            "bankShare": 0.00739375,
+            "accuracy": 0.713745265151515,
+            "dodgesPerMin": 14.987462872584414,
+            "dodgeDir": {
+              "toward": 0.3531666666666667,
+              "lateral": 0.6468333333333334,
+              "away": 0
+            },
+            "reactiveDodge": 1,
+            "strafeCW": -0.21824490455623685,
+            "stillFiring": 0,
+            "damageTakenBy": {
+              "mudskipper": 2.0702499999999997
+            },
+            "killOrder": 0,
+            "itemUses": {},
+            "clearTime": 9.291191666666666,
+            "lossFraction": 0.020702500000000002,
+            "bossReplies": {},
+            "bossDecisions": 0
+          },
+          "planFeatures": [
+            1,
+            1.096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.48,
+            0,
+            0.137,
+            0.4384,
+            0
+          ],
+          "predictedLoss": 0.16870913,
+          "observedLoss": 0.22,
+          "clearTimeSec": 16.116666666666667,
+          "counters": [
+            "sustain",
+            "dodge",
+            "close"
+          ],
+          "counterShare": 0.6,
+          "hpBefore": 100,
+          "hpAfter": 78,
+          "died": false,
+          "approaches": {
+            "chase": 6
+          },
+          "entrySides": {
+            "left": 5,
+            "right": 1
+          },
+          "combat": {
+            "profileAtEntryRooms": 5,
+            "peakActiveEnemies": 5,
+            "enemyAttacks": {
+              "mudskipper": 6,
+              "netWeaver": 1
+            },
+            "damageTakenBy": {
+              "mudskipper": 14,
+              "netWeaver": 8
+            },
+            "healingDuring": 0,
+            "clearHealing": 6,
+            "priorShrineHealing": 0,
+            "activeMods": [],
+            "firingShare": 0.9607032057911065,
+            "weaponTriggers": 23
+          },
+          "predictionError": -0.05129086999999999
+        }
+      ],
+      "behavior": [
+        {
+          "tick": 90,
+          "chunk": 0,
+          "shots": 1,
+          "firing": 49,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 49,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 180,
+          "chunk": 0,
+          "shots": 3,
+          "firing": 139,
+          "dodges": 1,
+          "range": {
+            "close": 79,
+            "mid": 60,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 270,
+          "chunk": 0,
+          "shots": 5,
+          "firing": 229,
+          "dodges": 1,
+          "range": {
+            "close": 146,
+            "mid": 83,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 360,
+          "chunk": 0,
+          "shots": 7,
+          "firing": 319,
+          "dodges": 2,
+          "range": {
+            "close": 236,
+            "mid": 83,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 450,
+          "chunk": 0,
+          "shots": 8,
+          "firing": 409,
+          "dodges": 3,
+          "range": {
+            "close": 321,
+            "mid": 88,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 540,
+          "chunk": 0,
+          "shots": 10,
+          "firing": 499,
+          "dodges": 3,
+          "range": {
+            "close": 411,
+            "mid": 88,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 630,
+          "chunk": 1,
+          "shots": 1,
+          "firing": 48,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 18,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 720,
+          "chunk": 1,
+          "shots": 3,
+          "firing": 138,
+          "dodges": 0,
+          "range": {
+            "close": 12,
+            "mid": 96,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 810,
+          "chunk": 1,
+          "shots": 5,
+          "firing": 228,
+          "dodges": 1,
+          "range": {
+            "close": 74,
+            "mid": 124,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 900,
+          "chunk": 1,
+          "shots": 8,
+          "firing": 281,
+          "dodges": 1,
+          "range": {
+            "close": 78,
+            "mid": 173,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 990,
+          "chunk": 1,
+          "shots": 9,
+          "firing": 371,
+          "dodges": 2,
+          "range": {
+            "close": 132,
+            "mid": 209,
+            "far": 30
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1080,
+          "chunk": 1,
+          "shots": 11,
+          "firing": 461,
+          "dodges": 2,
+          "range": {
+            "close": 222,
+            "mid": 209,
+            "far": 30
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 1440,
+          "chunk": 3,
+          "shots": 1,
+          "firing": 42,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 42
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1530,
+          "chunk": 3,
+          "shots": 3,
+          "firing": 132,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 0,
+            "far": 132
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1620,
+          "chunk": 3,
+          "shots": 5,
+          "firing": 222,
+          "dodges": 0,
+          "range": {
+            "close": 3,
+            "mid": 64,
+            "far": 155
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1710,
+          "chunk": 3,
+          "shots": 8,
+          "firing": 312,
+          "dodges": 1,
+          "range": {
+            "close": 70,
+            "mid": 87,
+            "far": 155
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1800,
+          "chunk": 3,
+          "shots": 10,
+          "firing": 388,
+          "dodges": 1,
+          "range": {
+            "close": 95,
+            "mid": 138,
+            "far": 155
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1890,
+          "chunk": 3,
+          "shots": 12,
+          "firing": 455,
+          "dodges": 1,
+          "range": {
+            "close": 95,
+            "mid": 156,
+            "far": 204
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 1980,
+          "chunk": 3,
+          "shots": 14,
+          "firing": 545,
+          "dodges": 2,
+          "range": {
+            "close": 162,
+            "mid": 179,
+            "far": 204
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2250,
+          "chunk": 4,
+          "shots": 1,
+          "firing": 56,
+          "dodges": 0,
+          "range": {
+            "close": 20,
+            "mid": 36,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2340,
+          "chunk": 4,
+          "shots": 3,
+          "firing": 146,
+          "dodges": 1,
+          "range": {
+            "close": 92,
+            "mid": 54,
+            "far": 0
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2430,
+          "chunk": 4,
+          "shots": 5,
+          "firing": 236,
+          "dodges": 1,
+          "range": {
+            "close": 160,
+            "mid": 54,
+            "far": 22
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2520,
+          "chunk": 4,
+          "shots": 7,
+          "firing": 326,
+          "dodges": 1,
+          "range": {
+            "close": 179,
+            "mid": 104,
+            "far": 43
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2610,
+          "chunk": 4,
+          "shots": 9,
+          "firing": 416,
+          "dodges": 2,
+          "range": {
+            "close": 230,
+            "mid": 143,
+            "far": 43
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 2700,
+          "chunk": 4,
+          "shots": 11,
+          "firing": 469,
+          "dodges": 2,
+          "range": {
+            "close": 249,
+            "mid": 177,
+            "far": 43
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3060,
+          "chunk": 6,
+          "shots": 2,
+          "firing": 87,
+          "dodges": 0,
+          "range": {
+            "close": 15,
+            "mid": 64,
+            "far": 8
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3150,
+          "chunk": 6,
+          "shots": 4,
+          "firing": 177,
+          "dodges": 1,
+          "range": {
+            "close": 105,
+            "mid": 64,
+            "far": 8
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3240,
+          "chunk": 6,
+          "shots": 6,
+          "firing": 267,
+          "dodges": 1,
+          "range": {
+            "close": 137,
+            "mid": 64,
+            "far": 66
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3330,
+          "chunk": 6,
+          "shots": 8,
+          "firing": 357,
+          "dodges": 1,
+          "range": {
+            "close": 137,
+            "mid": 99,
+            "far": 121
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3420,
+          "chunk": 6,
+          "shots": 10,
+          "firing": 447,
+          "dodges": 2,
+          "range": {
+            "close": 218,
+            "mid": 108,
+            "far": 121
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3510,
+          "chunk": 6,
+          "shots": 13,
+          "firing": 537,
+          "dodges": 2,
+          "range": {
+            "close": 308,
+            "mid": 108,
+            "far": 121
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3600,
+          "chunk": 6,
+          "shots": 14,
+          "firing": 590,
+          "dodges": 2,
+          "range": {
+            "close": 308,
+            "mid": 108,
+            "far": 174
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3690,
+          "chunk": 6,
+          "shots": 16,
+          "firing": 680,
+          "dodges": 3,
+          "range": {
+            "close": 337,
+            "mid": 156,
+            "far": 187
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3780,
+          "chunk": 6,
+          "shots": 19,
+          "firing": 770,
+          "dodges": 3,
+          "range": {
+            "close": 371,
+            "mid": 212,
+            "far": 187
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3870,
+          "chunk": 7,
+          "shots": 1,
+          "firing": 28,
+          "dodges": 0,
+          "range": {
+            "close": 0,
+            "mid": 14,
+            "far": 14
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 3960,
+          "chunk": 7,
+          "shots": 3,
+          "firing": 118,
+          "dodges": 0,
+          "range": {
+            "close": 38,
+            "mid": 66,
+            "far": 14
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4050,
+          "chunk": 7,
+          "shots": 5,
+          "firing": 208,
+          "dodges": 1,
+          "range": {
+            "close": 93,
+            "mid": 101,
+            "far": 14
+          },
+          "damageTaken": 0
+        },
+        {
+          "tick": 4140,
+          "chunk": 7,
+          "shots": 7,
+          "firing": 298,
+          "dodges": 1,
+          "range": {
+            "close": 163,
+            "mid": 110,
+            "far": 25
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4230,
+          "chunk": 7,
+          "shots": 9,
+          "firing": 388,
+          "dodges": 1,
+          "range": {
+            "close": 163,
+            "mid": 123,
+            "far": 102
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4320,
+          "chunk": 7,
+          "shots": 11,
+          "firing": 478,
+          "dodges": 2,
+          "range": {
+            "close": 220,
+            "mid": 156,
+            "far": 102
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4410,
+          "chunk": 7,
+          "shots": 13,
+          "firing": 568,
+          "dodges": 2,
+          "range": {
+            "close": 283,
+            "mid": 183,
+            "far": 102
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4500,
+          "chunk": 7,
+          "shots": 15,
+          "firing": 658,
+          "dodges": 3,
+          "range": {
+            "close": 352,
+            "mid": 204,
+            "far": 102
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4590,
+          "chunk": 7,
+          "shots": 18,
+          "firing": 711,
+          "dodges": 3,
+          "range": {
+            "close": 362,
+            "mid": 226,
+            "far": 123
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4680,
+          "chunk": 7,
+          "shots": 20,
+          "firing": 801,
+          "dodges": 3,
+          "range": {
+            "close": 362,
+            "mid": 251,
+            "far": 188
+          },
+          "damageTaken": 14
+        },
+        {
+          "tick": 4770,
+          "chunk": 7,
+          "shots": 22,
+          "firing": 891,
+          "dodges": 3,
+          "range": {
+            "close": 431,
+            "mid": 272,
+            "far": 188
+          },
+          "damageTaken": 22
+        }
+      ],
+      "events": {
+        "wave": 11,
+        "shot": 116,
+        "hit": 80,
+        "telegraph": 56,
+        "death": 29,
+        "block": 1,
+        "playerHit": 7,
+        "decision": 7
+      },
+      "stuck": "",
+      "reinforcements": [
+        {
+          "chunk": 1,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 657,
+            "toTick": 845,
+            "counts": {
+              "ticks": 188,
+              "shots": 4,
+              "firing": 187,
+              "samples": 187,
+              "close": 78,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 4
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "chosen": [
+            "mudskipper",
+            "mudskipper"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 845,
+          "admitAfterTick": 881,
+          "spawned": [
+            {
+              "tick": 881,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -370
+            },
+            {
+              "tick": 881,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -306
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 881,
+          "lastSpawnTick": 881
+        },
+        {
+          "chunk": 3,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 1593,
+            "toTick": 1787,
+            "counts": {
+              "ticks": 194,
+              "shots": 4,
+              "firing": 193,
+              "samples": 193,
+              "close": 95,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 1
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "lamprey",
+            "mudskipper"
+          ],
+          "chosen": [
+            "lamprey",
+            "mudskipper"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 1787,
+          "admitAfterTick": 1823,
+          "spawned": [
+            {
+              "tick": 1823,
+              "kind": "lamprey",
+              "x": 120,
+              "y": -1714
+            },
+            {
+              "tick": 1823,
+              "kind": "mudskipper",
+              "x": 120,
+              "y": -1650
+            }
+          ],
+          "scoreBefore": 2,
+          "scoreAfter": 2,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 1823,
+          "lastSpawnTick": 1823
+        },
+        {
+          "chunk": 4,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 2449,
+            "toTick": 2630,
+            "counts": {
+              "ticks": 181,
+              "shots": 4,
+              "firing": 180,
+              "samples": 180,
+              "close": 89,
+              "far": 2,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 2
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "lamprey"
+          ],
+          "chosen": [
+            "lamprey"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 2630,
+          "admitAfterTick": 2666,
+          "spawned": [
+            {
+              "tick": 2666,
+              "kind": "lamprey",
+              "x": 120,
+              "y": -2162
+            }
+          ],
+          "scoreBefore": 4,
+          "scoreAfter": 4,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 2666,
+          "lastSpawnTick": 2666
+        },
+        {
+          "chunk": 6,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 3318,
+            "toTick": 3511,
+            "counts": {
+              "ticks": 193,
+              "shots": 5,
+              "firing": 192,
+              "samples": 192,
+              "close": 171,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 1,
+              "coverOpportunities": 4
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ],
+          "chosen": [
+            "mudskipper",
+            "mudskipper",
+            "mudskipper"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 3511,
+          "admitAfterTick": 3547,
+          "spawned": [
+            {
+              "tick": 3547,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -3058
+            },
+            {
+              "tick": 3547,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -2994
+            },
+            {
+              "tick": 3547,
+              "kind": "mudskipper",
+              "x": 680,
+              "y": -2930
+            }
+          ],
+          "scoreBefore": 0,
+          "scoreAfter": 0,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 3547,
+          "lastSpawnTick": 3547
+        },
+        {
+          "chunk": 7,
+          "wave": 1,
+          "arm": "adaptive",
+          "trigger": "cleared",
+          "detection": {
+            "fromTick": 4352,
+            "toTick": 4533,
+            "counts": {
+              "ticks": 181,
+              "shots": 4,
+              "firing": 180,
+              "samples": 180,
+              "close": 110,
+              "far": 0,
+              "still": 0,
+              "dodges": 1,
+              "cover": 0,
+              "coverOpportunities": 2
+            },
+            "habit": "sustain"
+          },
+          "baseline": [
+            "netWeaver"
+          ],
+          "chosen": [
+            "netWeaver"
+          ],
+          "reason": "no-legal-improvement",
+          "announcedTick": 4533,
+          "admitAfterTick": 4569,
+          "spawned": [
+            {
+              "tick": 4569,
+              "kind": "netWeaver",
+              "x": 680,
+              "y": -3730
+            }
+          ],
+          "scoreBefore": 4,
+          "scoreAfter": 4,
+          "iterations": 0,
+          "evaluated": 0,
+          "firstSpawnTick": 4569,
+          "lastSpawnTick": 4569
+        }
+      ]
+    }
+  ]
+}

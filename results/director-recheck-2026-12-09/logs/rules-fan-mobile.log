@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+rules fan mobile seed 1001: 3.046 s
+rules fan mobile seed 1006: 2.420 s
+rules fan mobile seed 1012: 2.283 s
+rules fan mobile seed 1024: 2.057 s

@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+elites echo mobile seed 1001: 3.531 s
+elites echo mobile seed 1006: 3.243 s
+elites echo mobile seed 1012: 3.223 s
+elites echo mobile seed 1024: 2.625 s

@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+sa echo cover seed 1001: 2.644 s
+sa echo cover seed 1006: 1.777 s
+sa echo cover seed 1012: 7.464 s
+sa echo cover seed 1024: 3.770 s

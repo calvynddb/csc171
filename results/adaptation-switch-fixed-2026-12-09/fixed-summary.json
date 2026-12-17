@@ -1,0 +1,419 @@
+{
+  "qualification": [
+    {
+      "seed": 1001,
+      "support": false,
+      "change": true,
+      "completed": 6,
+      "telemetry": {
+        "fireBefore": 1,
+        "fireAfter": 0.5866983372921615,
+        "dodgesPerMinBefore": 0,
+        "dodgesPerMinAfter": 42.75534441805225
+      }
+    },
+    {
+      "seed": 1001,
+      "support": true,
+      "change": true,
+      "completed": 10,
+      "telemetry": {
+        "fireBefore": 1,
+        "fireAfter": 0.589541748664605,
+        "dodgesPerMinBefore": 0,
+        "dodgesPerMinAfter": 42.50773123418611
+      }
+    },
+    {
+      "seed": 1001,
+      "support": true,
+      "change": false,
+      "completed": 10,
+      "telemetry": {
+        "fireBefore": 1,
+        "fireAfter": 1,
+        "dodgesPerMinBefore": 0,
+        "dodgesPerMinAfter": 0
+      }
+    },
+    {
+      "seed": 1006,
+      "support": false,
+      "change": true,
+      "completed": 6,
+      "telemetry": {
+        "fireBefore": 1,
+        "fireAfter": 0.6004993757802747,
+        "dodgesPerMinBefore": 0,
+        "dodgesPerMinAfter": 44.9438202247191
+      }
+    },
+    {
+      "seed": 1006,
+      "support": true,
+      "change": true,
+      "completed": 10,
+      "telemetry": {
+        "fireBefore": 1,
+        "fireAfter": 0.6033646991730824,
+        "dodgesPerMinBefore": 0,
+        "dodgesPerMinAfter": 44.14029084687767
+      }
+    },
+    {
+      "seed": 1006,
+      "support": true,
+      "change": false,
+      "completed": 10,
+      "telemetry": {
+        "fireBefore": 1,
+        "fireAfter": 1,
+        "dodgesPerMinBefore": 0,
+        "dodgesPerMinAfter": 0
+      }
+    }
+  ],
+  "arms": [
+    {
+      "mode": "rules",
+      "change": true,
+      "n": 4,
+      "entered": 4,
+      "through7": 4,
+      "closed10": 4,
+      "onTime": 0,
+      "confirmedOnTime": 0,
+      "late": 4,
+      "deaths": 0,
+      "noOpening": 0,
+      "firstDodgeDetection": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "firstActualDodgePlan": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "fireBefore": 1,
+      "fireAfter": 0.6054251616786637,
+      "dodgesPerMin": 43.36305767926555,
+      "healthTopups": [
+        235.98000000000002,
+        441.22
+      ],
+      "sharesByFight": [
+        0,
+        0,
+        0.2222222222222222,
+        0.6,
+        0.2222222222222222,
+        0.6
+      ]
+    },
+    {
+      "mode": "hill",
+      "change": true,
+      "n": 4,
+      "entered": 4,
+      "through7": 4,
+      "closed10": 4,
+      "onTime": 0,
+      "confirmedOnTime": 0,
+      "late": 0,
+      "deaths": 0,
+      "noOpening": 0,
+      "firstDodgeDetection": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "firstActualDodgePlan": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "fireBefore": 1,
+      "fireAfter": 0.600054100835694,
+      "dodgesPerMin": 43.039323120230605,
+      "healthTopups": [
+        341.55,
+        403.75
+      ],
+      "sharesByFight": [
+        0,
+        0.07142857142857142,
+        0,
+        0.1,
+        0,
+        0.2
+      ]
+    },
+    {
+      "mode": "rules",
+      "change": false,
+      "n": 4,
+      "entered": 0,
+      "through7": 4,
+      "closed10": 4,
+      "onTime": 0,
+      "confirmedOnTime": 0,
+      "late": 0,
+      "deaths": 0,
+      "noOpening": 0,
+      "firstDodgeDetection": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "firstActualDodgePlan": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "fireBefore": 1,
+      "fireAfter": 1,
+      "dodgesPerMin": 0,
+      "healthTopups": [
+        214,
+        342.36
+      ],
+      "sharesByFight": [
+        0,
+        0,
+        0.2222222222222222,
+        0,
+        0.2222222222222222,
+        0
+      ]
+    },
+    {
+      "mode": "hill",
+      "change": false,
+      "n": 4,
+      "entered": 0,
+      "through7": 4,
+      "closed10": 4,
+      "onTime": 0,
+      "confirmedOnTime": 0,
+      "late": 0,
+      "deaths": 0,
+      "noOpening": 0,
+      "firstDodgeDetection": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "firstActualDodgePlan": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "fireBefore": 1,
+      "fireAfter": 1,
+      "dodgesPerMin": 0,
+      "healthTopups": [
+        238.94,
+        348.04
+      ],
+      "sharesByFight": [
+        0,
+        0.07142857142857142,
+        0.1111111111111111,
+        0.1,
+        0.16666666666666666,
+        0.05
+      ]
+    },
+    {
+      "mode": "static",
+      "change": true,
+      "n": 4,
+      "entered": 4,
+      "through7": 4,
+      "closed10": 4,
+      "onTime": 0,
+      "confirmedOnTime": 0,
+      "late": 0,
+      "deaths": 0,
+      "noOpening": 0,
+      "firstDodgeDetection": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "firstActualDodgePlan": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "fireBefore": 1,
+      "fireAfter": 0.6048718896414689,
+      "dodgesPerMin": 42.66587280399949,
+      "healthTopups": [
+        276,
+        385.70000000000005
+      ],
+      "sharesByFight": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "stale",
+      "change": true,
+      "n": 4,
+      "entered": 4,
+      "through7": 4,
+      "closed10": 4,
+      "onTime": 0,
+      "confirmedOnTime": 0,
+      "late": 0,
+      "deaths": 0,
+      "noOpening": 0,
+      "firstDodgeDetection": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "firstActualDodgePlan": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "fireBefore": 1,
+      "fireAfter": 0.6085122171830488,
+      "dodgesPerMin": 43.671038279898355,
+      "healthTopups": [
+        242.4,
+        284
+      ],
+      "sharesByFight": [
+        0,
+        0,
+        0.2222222222222222,
+        0,
+        0.2222222222222222,
+        0
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "hill",
+      "b": "rules",
+      "changeA": true,
+      "changeB": true,
+      "pairs": [
+        {
+          "seed": 1002,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.15978835978835979
+        },
+        {
+          "seed": 1003,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.2407407407407407
+        },
+        {
+          "seed": 1004,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.2074074074074074
+        },
+        {
+          "seed": 1005,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.2407407407407407
+        }
+      ],
+      "meanDelta": -0.21216931216931215
+    },
+    {
+      "a": "rules",
+      "b": "rules",
+      "changeA": true,
+      "changeB": false,
+      "pairs": [
+        {
+          "seed": 1002,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": 0.19999999999999998
+        },
+        {
+          "seed": 1003,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": 0.19999999999999998
+        },
+        {
+          "seed": 1004,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": 0.19999999999999998
+        },
+        {
+          "seed": 1005,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": 0.19999999999999998
+        }
+      ],
+      "meanDelta": 0.19999999999999998
+    },
+    {
+      "a": "hill",
+      "b": "hill",
+      "changeA": true,
+      "changeB": false,
+      "pairs": [
+        {
+          "seed": 1002,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.04074074074074074
+        },
+        {
+          "seed": 1003,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": 0
+        },
+        {
+          "seed": 1004,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.0037037037037037
+        },
+        {
+          "seed": 1005,
+          "prefix": 10,
+          "unmatchedBudget": 0,
+          "meanDelta": -0.04074074074074074
+        }
+      ],
+      "meanDelta": -0.021296296296296292
+    }
+  ]
+}

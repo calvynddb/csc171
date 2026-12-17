@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+perf reed close seed 1001: 2.343 s
+perf reed close seed 1006: 1.210 s
+perf reed close seed 1012: 1.562 s
+perf reed close seed 1024: 1.735 s

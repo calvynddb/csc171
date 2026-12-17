@@ -1,6 +1,6 @@
-# Development run logs · 6–17 December 2026
+# Development run logs · 5–17 December 2026
 
-The agent audit records development activity with pseudonymous session labels. The remaining 172 files preserve worker output, failures and line-delimited simulation records. Each NDJSON line represents a record. A record can describe a checkpoint or an arm within a run. Use the [experimental results](experimental-results.md) for the comparison units and denominators.
+The table covers 173 files. The agent audit records development activity with pseudonymous session labels. The other 172 files preserve worker output, failures and line-delimited simulation records. Each NDJSON line represents a record. A record can describe a checkpoint or an arm within a run. Use the [experimental results](experimental-results.md) for the comparison units and denominators.
 
 The 19:30 Manila snapshot captures work in progress on December 14. Its rows overlap the worker files. Do not pool them. Keep the two checkpoint batch versions separate. The full-descent workers measure continuous play. They answer a different question from the matched opening checks.
 
@@ -23,3 +23,7 @@ The 19:30 Manila snapshot captures work in progress on December 14. Its rows ove
 | [production/session-logs](../../production/session-logs/) | 1 | — |
 
 The repository retains summaries, run settings and logs. Per-seed replay dumps, temporary workspaces, empty streams and manuscript drafts stay local. Some reproduction scripts require those additional inputs. Published logs replace local account names in paths. Treat archived hashes as references to original files.
+
+## Earlier records
+
+The [results archive](../../results/) contains earlier reports, worker logs, room tables and planner traces. The [session log](../../production/session-logs/session-log.md) and [checkpoint](../../production/session-state/active.md) preserve the development timeline. Their commands, file paths and test counts describe earlier checkouts. See the [archive guide](archive-guide.md) for context.

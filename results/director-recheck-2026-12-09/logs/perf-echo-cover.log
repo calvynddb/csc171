@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+perf echo cover seed 1001: 1.650 s
+perf echo cover seed 1006: 2.387 s
+perf echo cover seed 1012: 4.535 s
+perf echo cover seed 1024: 4.924 s

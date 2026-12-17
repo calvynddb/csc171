@@ -1,0 +1,54 @@
+[
+  {
+    "algorithm": "elites",
+    "weapon": "echo",
+    "bot": "close",
+    "seed": 1001,
+    "absError": 0.10090890269151138,
+    "windows": 6,
+    "plannerP95Ms": 284.96590000000003,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 6
+  },
+  {
+    "algorithm": "elites",
+    "weapon": "echo",
+    "bot": "close",
+    "seed": 1006,
+    "absError": 0.11266666666666668,
+    "windows": 6,
+    "plannerP95Ms": 161.33130000000074,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 5
+  },
+  {
+    "algorithm": "elites",
+    "weapon": "echo",
+    "bot": "close",
+    "seed": 1012,
+    "absError": 0.15671274619100706,
+    "windows": 6,
+    "plannerP95Ms": 146.91340000000127,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 5
+  },
+  {
+    "algorithm": "elites",
+    "weapon": "echo",
+    "bot": "close",
+    "seed": 1024,
+    "absError": 0.10424584237165584,
+    "windows": 6,
+    "plannerP95Ms": 142.2464,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 4
+  }
+]

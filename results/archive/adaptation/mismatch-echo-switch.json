@@ -1,0 +1,707 @@
+[
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1001,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.07515408388520971,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 13.94120000000001
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1002,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.01,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.8249999999998181
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1003,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.17833333333333334,
+    "roomsClosed": 8,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5911000000000968
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1004,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.038526315789473686,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.9425000000001091
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1005,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": null,
+    "roomsClosed": 3,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.4952999999995882
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1006,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.05082278481012659,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.823500000000422
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1007,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.28268501330564033,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.7557999999999083
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1008,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.07227586206896552,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6081999999987602
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1009,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.028000000000000004,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5111999999990076
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1010,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.10724497393894267,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5823999999993248
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1011,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.05082278481012659,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.602999999999156
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1012,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.2672204641350211,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.4473999999991065
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1013,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.10362500000000001,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.519800000000032
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1014,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.012658227848101267,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5111000000015338
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1015,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.02947368421052631,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5380000000004657
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1016,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.10427074581913294,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 1.2379000000000815
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1017,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.061142857142857145,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5751999999993131
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1018,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.09938793354707082,
+    "roomsClosed": 6,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5406000000002678
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1019,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.012345679012345678,
+    "roomsClosed": 9,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 1.15139999999883
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1020,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.10106382978723404,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6919999999990978
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1021,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.06306306306306307,
+    "roomsClosed": 6,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5181999999986147
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1022,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.15851158645276292,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.610499999998865
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1023,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.0125,
+    "roomsClosed": 7,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.4992999999994936
+  },
+  {
+    "arm": "mismatch",
+    "weapon": "echo",
+    "bot": "switch",
+    "seed": 1024,
+    "trueHabit": "sustain",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0,
+    "roomsClosed": 10,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.6666666666666666,
+      0,
+      0.6666666666666666,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5083999999988009
+  }
+]

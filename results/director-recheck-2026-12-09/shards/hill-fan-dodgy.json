@@ -1,0 +1,54 @@
+[
+  {
+    "algorithm": "hill",
+    "weapon": "fan",
+    "bot": "dodgy",
+    "seed": 1001,
+    "absError": 0.13866666666666666,
+    "windows": 6,
+    "plannerP95Ms": 265.1766,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 6
+  },
+  {
+    "algorithm": "hill",
+    "weapon": "fan",
+    "bot": "dodgy",
+    "seed": 1006,
+    "absError": 0.12400000000000001,
+    "windows": 6,
+    "plannerP95Ms": 149.0657000000001,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 6
+  },
+  {
+    "algorithm": "hill",
+    "weapon": "fan",
+    "bot": "dodgy",
+    "seed": 1012,
+    "absError": 0.07133333333333335,
+    "windows": 6,
+    "plannerP95Ms": 112.01020000000062,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 5
+  },
+  {
+    "algorithm": "hill",
+    "weapon": "fan",
+    "bot": "dodgy",
+    "seed": 1024,
+    "absError": 0.09800000000000002,
+    "windows": 6,
+    "plannerP95Ms": 116.34010000000126,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 6
+  }
+]

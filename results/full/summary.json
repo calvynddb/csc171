@@ -1,0 +1,165 @@
+{
+  "label": "primary: fixed budgets, skill 1",
+  "quick": false,
+  "content_version": "btb-1",
+  "groups": 1944,
+  "groups_dropped_for_timeout": 57,
+  "directors": {
+    "A": {
+      "controlled_mae_pp": 42.47,
+      "mean_observed_pp": 58.75,
+      "mean_target_pp": 20.59,
+      "predictor_mae_pp": 24.92,
+      "counter_share": 0,
+      "room_death_rate_pp": 36.04,
+      "floor_completion_pp": 31.64,
+      "floor_death_rate_pp": 67.9,
+      "deaths_by_slot": [
+        173,
+        191,
+        76
+      ],
+      "floor_timeouts": 3,
+      "visited_mae_pp": 41.09,
+      "visited_n": 1401,
+      "plan_p50_ms": 1,
+      "plan_p95_ms": 2,
+      "latency_fallback_pp": 0,
+      "seed_fallback_pp": 0
+    },
+    "B": {
+      "controlled_mae_pp": 39.83,
+      "mean_observed_pp": 54.23,
+      "mean_target_pp": 20.59,
+      "predictor_mae_pp": 23.97,
+      "counter_share": 0.518,
+      "room_death_rate_pp": 32.43,
+      "floor_completion_pp": 43.06,
+      "floor_death_rate_pp": 53.24,
+      "deaths_by_slot": [
+        168,
+        120,
+        57
+      ],
+      "floor_timeouts": 24,
+      "visited_mae_pp": 38,
+      "visited_n": 1440,
+      "plan_p50_ms": 1,
+      "plan_p95_ms": 2,
+      "latency_fallback_pp": 0,
+      "seed_fallback_pp": 0
+    },
+    "C": {
+      "controlled_mae_pp": 38.99,
+      "mean_observed_pp": 54.74,
+      "mean_target_pp": 20.59,
+      "predictor_mae_pp": 24.17,
+      "counter_share": 0.171,
+      "room_death_rate_pp": 33.39,
+      "floor_completion_pp": 43.98,
+      "floor_death_rate_pp": 53.7,
+      "deaths_by_slot": [
+        183,
+        130,
+        35
+      ],
+      "floor_timeouts": 16,
+      "visited_mae_pp": 34.54,
+      "visited_n": 1415,
+      "plan_p50_ms": 49,
+      "plan_p95_ms": 77,
+      "latency_fallback_pp": 0,
+      "seed_fallback_pp": 0
+    }
+  },
+  "C_minus_B": {
+    "n": 1887,
+    "diff_pp": -0.84,
+    "ci95_pp": [
+      -1.61,
+      -0.08
+    ]
+  },
+  "C_minus_A": {
+    "n": 1887,
+    "diff_pp": -3.47,
+    "ci95_pp": [
+      -5.26,
+      -1.7
+    ]
+  },
+  "by_weapon": {
+    "echo": {
+      "mae_A_pp": 47.5,
+      "mae_B_pp": 48.01,
+      "mae_C_pp": 43.12,
+      "C_minus_B": {
+        "n": 608,
+        "diff_pp": -4.88,
+        "ci95_pp": [
+          -6.33,
+          -3.43
+        ]
+      },
+      "C_minus_A": {
+        "n": 608,
+        "diff_pp": -4.37,
+        "ci95_pp": [
+          -6.89,
+          -2.01
+        ]
+      }
+    },
+    "reed": {
+      "mae_A_pp": 42.5,
+      "mae_B_pp": 39.84,
+      "mae_C_pp": 39.64,
+      "C_minus_B": {
+        "n": 645,
+        "diff_pp": -0.2,
+        "ci95_pp": [
+          -1.77,
+          1.46
+        ]
+      },
+      "C_minus_A": {
+        "n": 645,
+        "diff_pp": -2.86,
+        "ci95_pp": [
+          -4.89,
+          -0.76
+        ]
+      }
+    },
+    "fan": {
+      "mae_A_pp": 37.62,
+      "mae_B_pp": 31.98,
+      "mae_C_pp": 34.37,
+      "C_minus_B": {
+        "n": 634,
+        "diff_pp": 2.39,
+        "ci95_pp": [
+          0.63,
+          3.95
+        ]
+      },
+      "C_minus_A": {
+        "n": 634,
+        "diff_pp": -3.24,
+        "ci95_pp": [
+          -5.86,
+          -0.68
+        ]
+      }
+    }
+  },
+  "worst_weapon_for_C": "echo",
+  "threshold_pp": 5,
+  "threshold_status": "proposed; awaiting user sign-off",
+  "verdict": "C vs B: does not meet the threshold. C vs A: does not meet the threshold.",
+  "host": {
+    "cpu": "Intel(R) Core(TM) i7-14700HX",
+    "node": "v24.16.0",
+    "wall_seconds": 4030
+  }
+}

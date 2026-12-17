@@ -1,0 +1,61 @@
+[
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "switch",
+    "seed": 1001,
+    "trueHabit": "cover",
+    "detectedHabits": null,
+    "reachedRoom3": false,
+    "loss4to8": null,
+    "roomsClosed": 1,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 14.006800000000027
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "switch",
+    "seed": 1002,
+    "trueHabit": "cover",
+    "detectedHabits": null,
+    "reachedRoom3": false,
+    "loss4to8": null,
+    "roomsClosed": 2,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 1.1023000000000138
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "switch",
+    "seed": 1003,
+    "trueHabit": "cover",
+    "detectedHabits": null,
+    "reachedRoom3": false,
+    "loss4to8": null,
+    "roomsClosed": 2,
+    "died": true,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0,
+      0
+    ],
+    "switchRoom": 5,
+    "adaptRooms": null,
+    "plannerP95Ms": 1.0541000000002896
+  }
+]

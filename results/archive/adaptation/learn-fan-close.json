@@ -1,0 +1,698 @@
+[
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1001,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.15204936155723608,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.42857142857142855,
+      0.375,
+      0.6,
+      0.5454545454545454
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 13.933899999999994
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1002,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.1248284975159479,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.9646999999999935
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1003,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.11653058954393772,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.8765999999995984
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1004,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.12813456493730432,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.8370999999997366
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1005,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.07617391304347826,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.788300000000163
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1006,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.14059744245524297,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0,
+      0.3
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.9710999999988417
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1007,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.10996310074591635,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0,
+      0.3
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6860999999989872
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1008,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.13918882978723404,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.8927999999996246
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1009,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.21649137336093854,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6099000000012893
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1010,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.1080421052631579,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5672000000013213
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1011,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.09511529993138937,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.6,
+      0.5454545454545454
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.7286999999996624
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1012,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.16453008103008102,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.55239999999867
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1013,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.16418130044687337,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.49100000000180444
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1014,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.12306382978723404,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6553999999996449
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1015,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.07698421055780588,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6001999999971304
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1016,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.12789022374777526,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.5454545454545454
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5565999999998894
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1017,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.08163191489361701,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5727999999980966
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1018,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.1438390804597701,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5815999999977066
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1019,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.10764769915883225,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0,
+      0,
+      0.3
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6843000000008033
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1020,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.072,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6090000000003783
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1021,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.07525393258426967,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.8473999999987427
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1022,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.2462683991601898,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6148000000030152
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1023,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 1.183499999999185
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "close",
+    "seed": 1024,
+    "trueHabit": "close",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.0839474216380182,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.5,
+      0.42857142857142855,
+      0.3333333333333333,
+      0.6
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.6352999999944586
+  }
+]

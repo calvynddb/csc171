@@ -1,0 +1,152 @@
+{
+  "folder": "results/archive/adaptation",
+  "summaries": [
+    {
+      "arm": "static",
+      "runs": 72,
+      "reached": 60,
+      "deadlineObserved": 51,
+      "complete": 50,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 72,
+      "deaths": 21
+    },
+    {
+      "arm": "learn",
+      "runs": 72,
+      "reached": 68,
+      "deadlineObserved": 65,
+      "complete": 65,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 29,
+      "never": 43,
+      "deaths": 5
+    },
+    {
+      "arm": "full",
+      "runs": 72,
+      "reached": 62,
+      "deadlineObserved": 61,
+      "complete": 58,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 6,
+      "never": 66,
+      "deaths": 12
+    },
+    {
+      "arm": "fullNoMoves",
+      "runs": 72,
+      "reached": 65,
+      "deadlineObserved": 63,
+      "complete": 61,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 11,
+      "never": 61,
+      "deaths": 10
+    },
+    {
+      "arm": "mismatch",
+      "runs": 72,
+      "reached": 65,
+      "deadlineObserved": 63,
+      "complete": 54,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 72,
+      "deaths": 17
+    }
+  ],
+  "pairedHillVsRules": {
+    "hillOnly": 0,
+    "rulesOnly": 0,
+    "both": 0,
+    "neither": 72
+  }
+}
+{
+  "folder": "results/adaptation-metric-recheck-2026-12-09",
+  "summaries": [
+    {
+      "arm": "static",
+      "runs": 12,
+      "reached": 0,
+      "deadlineObserved": 0,
+      "complete": 0,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 12,
+      "deaths": 12
+    },
+    {
+      "arm": "learn",
+      "runs": 12,
+      "reached": 0,
+      "deadlineObserved": 0,
+      "complete": 0,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 12,
+      "deaths": 12
+    },
+    {
+      "arm": "full",
+      "runs": 12,
+      "reached": 0,
+      "deadlineObserved": 0,
+      "complete": 0,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 12,
+      "deaths": 11
+    },
+    {
+      "arm": "fullNoMoves",
+      "runs": 12,
+      "reached": 0,
+      "deadlineObserved": 0,
+      "complete": 0,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 12,
+      "deaths": 11
+    },
+    {
+      "arm": "mismatch",
+      "runs": 0,
+      "reached": 0,
+      "deadlineObserved": 0,
+      "complete": 0,
+      "onTime": 0,
+      "immediate": 0,
+      "onTimeConfirmedToRoom10": 0,
+      "late": 0,
+      "never": 0,
+      "deaths": 0
+    }
+  ],
+  "pairedHillVsRules": {
+    "hillOnly": 0,
+    "rulesOnly": 0,
+    "both": 0,
+    "neither": 12
+  }
+}

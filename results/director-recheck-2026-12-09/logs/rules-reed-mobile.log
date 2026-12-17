@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+rules reed mobile seed 1001: 1.533 s
+rules reed mobile seed 1006: 1.186 s
+rules reed mobile seed 1012: 1.440 s
+rules reed mobile seed 1024: 1.284 s

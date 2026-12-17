@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+perf reed dodgy seed 1001: 1.752 s
+perf reed dodgy seed 1006: 1.815 s
+perf reed dodgy seed 1012: 1.512 s
+perf reed dodgy seed 1024: 1.295 s

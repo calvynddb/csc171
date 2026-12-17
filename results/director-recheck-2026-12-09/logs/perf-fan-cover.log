@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+perf fan cover seed 1001: 4.248 s
+perf fan cover seed 1006: 4.609 s
+perf fan cover seed 1012: 5.576 s
+perf fan cover seed 1024: 1.895 s
