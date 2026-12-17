@@ -1,5 +1,5 @@
 // Merge adaptation-study shards into a markdown report (spec: design/research/adaptation-study.md).
-// Usage: node scripts/adaptation-merge.ts --in results/adaptation --out results/adaptation-study.md [--final]
+// Usage: node scripts/adaptation-merge.ts --in research/results/adaptation --out research/results/adaptation-study.md [--final]
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -245,5 +245,5 @@ export function run(inDir: string, outPath: string, final = false): string {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const a = process.argv.slice(2);
   const arg = (k: string, d: string) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
-  run(arg('--in', 'results/adaptation'), arg('--out', 'results/adaptation-study.md'), a.includes('--final'));
+  run(arg('--in', 'research/results/adaptation'), arg('--out', 'research/results/adaptation-study.md'), a.includes('--final'));
 }

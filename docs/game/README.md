@@ -58,7 +58,7 @@ Open **Settings** on the title screen or pause menu. Choose **Brighter** lightin
 
 ## Supporting records
 
-- [Frozen exploratory results](../../results/two-timescale-exploratory.md): matched Fan bot tests, single-player paired observations and claim limits.
+- [Frozen exploratory results](../../research/results/two-timescale-exploratory.md): matched Fan bot tests, single-player paired observations and claim limits.
 
 - [Verification matrix](verification-matrix.md) maps gameplay changes to focused checks and evidence.
 - [Experimental results](experimental-results.md) summarizes what the scripted experiments measured and where their results fell short.

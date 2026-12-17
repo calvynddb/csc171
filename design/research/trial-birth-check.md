@@ -23,6 +23,6 @@ All eight replay hashes matched. Eight clears reached the cap. Every earlier exi
 
 103 focused tests passed including controlled live-input fixtures with constructed starts, paired rewards, defense, boss, timing, replay and version checks. Lint, isolated build and diff check passed. Chrome on isolated port 5206 resumed Reed 1001 and downloaded a two-manual-stop record accepted by reader 3. Production ignored the trial query. Chrome did not reach later rewards or the boss in this check.
 
-Launch Play Shared Descent.cmd and wait for Vite ready. If 5196 is busy leave its owner alone. Use a fresh profile at http://127.0.0.1:5196/?descentTrial=3&seed=1001 and pick Reed slot 1 (depth first) or 2 (full first). Compare both runs, recording chunk, warning, interruption and whether a flank actually opens. Stop with Escape and End this attempt early. Ctrl+C stops your own server.
+Launch launchers/Play Shared Descent.cmd and wait for Vite ready. If 5196 is busy leave its owner alone. Use a fresh profile at http://127.0.0.1:5196/?descentTrial=3&seed=1001 and pick Reed slot 1 (depth first) or 2 (full first). Compare both runs, recording chunk, warning, interruption and whether a flank actually opens. Stop with Escape and End this attempt early. Ctrl+C stops your own server.
 
 Not ready for a study switch. Verify human readability and natural joint delivery before claiming execution. Preserve all failures and require separate protocol approval. Controlled effects establish capability only.

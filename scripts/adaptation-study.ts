@@ -1,5 +1,5 @@
 // One serial shard of the adaptation study (spec: design/research/adaptation-study.md; rows are read by scripts/adaptation-merge.ts).
-// node scripts/adaptation-study.ts --arm learn --weapon echo --bot close --seeds 1001-1024 --out results/adaptation/learn-echo-close.json [--windows N] [--final]
+// node scripts/adaptation-study.ts --arm learn --weapon echo --bot close --seeds 1001-1024 --out research/results/adaptation/learn-echo-close.json [--windows N] [--final]
 // --windows = fight rooms to play (default 8, 10 for the switch bot); landmark chunks are added on top.
 // Seeds: 1001-1024 normally, 3001-3024 only with --final. Played outcomes are deterministic; only the planner times vary.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

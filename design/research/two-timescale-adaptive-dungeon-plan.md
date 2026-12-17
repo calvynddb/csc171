@@ -1,6 +1,6 @@
 # Habit-Aware Procedural Encounters with Two-Timescale Hill Climbing in a 2.5D Action Roguelike
 
-**Status:** Exploratory evidence frozen 11 December 2026 at `strip-47+btb-1` / paired `strip-47+btb-pair-director-14`. Further solo piloting and balance tuning are out of scope for the report. See [frozen results](../../results/two-timescale-exploratory.md).
+**Status:** Exploratory evidence frozen 11 December 2026 at `strip-47+btb-1` / paired `strip-47+btb-pair-director-14`. Further solo piloting and balance tuning are out of scope for the report. See [frozen results](../../research/results/two-timescale-exploratory.md).
 
 **Manuscript claim.** The director implemented and demonstrated room-to-room pressure adjustment and within-fight reinforcement responses. Evidence consists of archived scripted studies, a fixed-room Fan bot diagnostic, and single-player paired development observations. It does not establish population-level fairness, engagement, or superiority. The prospective confirmation methods and thresholds below are not completed results and do not amend earlier preregistrations.
 
@@ -94,7 +94,7 @@ Obtain institutional approval before recruitment. Enroll consenting participants
 
 ## 6. What the current evidence supports
 
-The frozen adaptive pilot recorded a 12-to-15 budget increase after a dominant clear and five coordinated attack releases. The fixed-room Fan diagnostic recorded cover warnings and handoffs without fewer first kills before a teammate warning. These results are reported in [the exploratory evidence record](../../results/two-timescale-exploratory.md); later subsections describe earlier checks and prospective confirmation, not unfinished prerequisites for this report.
+The frozen adaptive pilot recorded a 12-to-15 budget increase after a dominant clear and five coordinated attack releases. The fixed-room Fan diagnostic recorded cover warnings and handoffs without fewer first kills before a teammate warning. These results are reported in [the exploratory evidence record](../../research/results/two-timescale-exploratory.md); later subsections describe earlier checks and prospective confirmation, not unfinished prerequisites for this report.
 
 The previous equal-budget development diagnostic tested four Echo bot seeds with a scripted shift from sustained fire to repeated dodging. Both room planners detected Dodge when fight 5 closed. Fight 7 was the first committed fight explicitly targeting Dodge. Neither met the existing sustained-coverage deadline. Rules crossed half of the room budget at the end of all four runs; fixed-budget hill climbing did not reach the threshold in those runs. The bots needed health top-ups, the test used the experiment kit, and there was no real-time reinforcement arm. This points to look-ahead and inconsistent counter coverage in that setup. It does not establish how a player would experience the system, that the same delay holds in all modes, or that the proposed reinforcement layer works. [Existing methods and results](../../docs/game/director-evaluation-methods.md).
 

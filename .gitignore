@@ -1,10 +1,16 @@
 node_modules/
 dist/
-results/
-!/results/
-/results/*
-!/results/strip-layouts.md
-!/results/strip-directors.md
+# New experiment output stays local until reviewed.
+/results/
+/research/results/*
+!/research/results/strip-layouts.md
+!/research/results/strip-directors.md
+/research/encounter-diagnostic/bait/
+/research/encounter-diagnostic/crossfire/
+/research/encounter-diagnostic/*.log
+/research/encounter-diagnostic/progress*.json
+/research/proposal-cap-study/*.bin
+/research/shield-audit/raw-*.json
 
 # local tool and session files
 tsconfig.tsbuildinfo

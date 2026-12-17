@@ -1,0 +1,7 @@
+## Retrospective proposal-limit check
+
+Table IV is a follow-up on the 48 original firing-profile search requests from the existing 24-layout Shield sample. The encounter experiments retain K = 900. No experiment was redesigned or retuned. The historical record documents a common evaluation count. It contains no comparison establishing 900 as optimal. Earlier annealing or equal-time measurements do not estimate the current search latency.
+
+From the repository root, run `node research/proposal-cap-study/summary.mjs` to recompute the table from measurements.json. Native request captures (.bin, Node V8) stay local. Median and 95th percentile refer to the distribution of per-call medians. The latter is the nearest rank. Paired time increases are medians of differences. The objective is the original composite internal cost, not observed health loss.
+
+To rerun the bounded search check, restore the original captures in this directory. From the repository root run `node research/proposal-cap-study/bench.mjs`, then the summary script. The original development shards are required for archived comparisons. The harness reconstructs the planner and original mask and guided proposals from the firing setup. It verifies initial and returned plan hashes against the corresponding prefix of a longer run and checks 900-attempt wave types against archived coreAll. The per-call verification run warms the search before measurement. Timing is machine-dependent. The saved files are sufficient to recalculate descriptive quantities.

@@ -4,7 +4,7 @@
 
 ## Paired Study launcher
 
-Double-click [Play Paired Study.cmd](../../Play%20Paired%20Study.cmd). It builds the production director-20 app and opens [Paired Study](http://127.0.0.1:5197/paired-study). Keep the launcher window open and use the same browser profile to resume. Ctrl+C stops the server. Port 5197 conflicts stop startup. Shared Descent development stays on 5196.
+Double-click [Play Paired Study.cmd](../../launchers/Play%20Paired%20Study.cmd). It builds the production director-20 app and opens [Paired Study](http://127.0.0.1:5197/paired-study). Keep the launcher window open and use the same browser profile to resume. Ctrl+C stops the server. Port 5197 conflicts stop startup. Shared Descent development stays on 5196.
 
 Collection stays locked until freeze and collection authorization are recorded and the approved local schedule is installed. Put the approved manifest in `%LOCALAPPDATA%\BelowTheBell\approved-paired-schedule.json` after authorization. The manifest uses the scorer's existing `draft: "logged-v1"`, participant `code` and 48 `slots` entries with `slot` and `weapon` in approved play order. It also requires `protocol: 2`, `scoring: 1`, `contentVersion: "strip-51+btb-pair-director-20"` and `collectionAuthorized: true`. The launcher does not provision a manifest. It derives both arms from each slot using the existing allocator. It keeps the schedule and checkpoints in its own browser storage. A technical replacement still needs a documented, linked rerun under the approved protocol.
 

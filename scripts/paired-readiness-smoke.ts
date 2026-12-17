@@ -17,7 +17,7 @@ const enemyMoves=process.argv.includes('--enemy-moves');
 const tacticControl=enemyMoves||process.argv.includes('--tactic-control');
 const closeControl=tacticControl||process.argv.includes('--close-control');
 const modern=closeControl||process.argv.includes('--director-v2'), free=process.argv.includes('--free');
-const weapon=process.argv.includes('--fan')?'fan':'echo', seeds=modern?[1001,1002]:switched?[1001]:[1001,1002], out='results/paired-readiness-smoke';
+const weapon=process.argv.includes('--fan')?'fan':'echo', seeds=modern?[1001,1002]:switched?[1001]:[1001,1002], out='research/results/paired-readiness-smoke';
 const walk=(from:{x:number;y:number},point:{x:number;y:number}):Input=>({moveX:point.x-from.x,moveY:point.y-from.y});
 function play(seed:number,arm:PairedResearchArm) {
   const lobby=createDescent(seed,parseMeta(null)), rack=DESCENT_RACKS.find(r=>r.weapon===weapon)!;

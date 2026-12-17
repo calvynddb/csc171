@@ -1,5 +1,5 @@
 // One serial dev shard of the gated endless strip comparison.
-// node scripts/strip-directors.ts --algorithm hill --weapon echo --bot mobile --seeds 1001-1024 --out results/shards/hill-echo-mobile.json [--windows 8]
+// node scripts/strip-directors.ts --algorithm hill --weapon echo --bot mobile --seeds 1001-1024 --out research/results/shards/hill-echo-mobile.json [--windows 8]
 // Search matches the planner's fixed 900 attempted evaluations, with no wall-clock cutoff.
 // Measured p95 and 400 ms latency overruns vary by machine. Played outcomes are deterministic.
 import { mkdirSync, writeFileSync } from 'node:fs';

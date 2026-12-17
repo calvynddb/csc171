@@ -71,8 +71,8 @@ See [the environment composition pass](../design/art/environment-composition.md)
 
 - Algorithms: hill climbing for the encounter planner, minimax for the boss
   (`design/research/adaptation-study.md`). Simulated annealing and others are comparison arms only.
-- `results/strip-directors.md`: no search algorithm clearly beats the rules planner. Secondary finding.
-- `results/adaptation-study.md`: adaptation study output. Read it before quoting any result.
+- `research/results/strip-directors.md`: no search algorithm clearly beats the rules planner. Secondary finding.
+- `research/results/adaptation-study.md`: adaptation study output. Read it before quoting any result.
 - Human study: 3 blind sessions per player; plan in `design/research/human-study.md`.
 - The predictor weights predate the enemy revamp. Recalibrating needs the user's approval.
 - Before the study: play-test, then commit and freeze (user's call).

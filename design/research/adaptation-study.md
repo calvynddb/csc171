@@ -1,6 +1,6 @@
 # Adaptation study: does the dungeon learn the player and punish the habit?
 
-Status: approved by the author on 2026-12-06. Main experiment for the paper. It replaces story 006 as the headline; the earlier search-versus-rules comparison (`results/strip-directors.md`) stays as a secondary finding.
+Status: approved by the author on 2026-12-06. Main experiment for the paper. It replaces story 006 as the headline; the earlier search-versus-rules comparison (`research/results/strip-directors.md`) stays as a secondary finding.
 
 ## Claim to test
 
@@ -12,7 +12,7 @@ Two algorithms, both from the course list: **hill climbing** for the adaptive en
 
 - One encounter plan holds every decision for the next rooms: enemy kinds and count (budget), positions, entry side, wave timing, approach (chase, flank, hold, ambush), cover and layout, and the power-up offers.
 - One seeded hill climber edits any part of that plan (started from the rules plan) against one objective: difficulty (the predictor's distance from the target loss) + habit pressure (share of the room that counters the habits in the profile) + fairness (an opening in every room, no repeated rooms).
-- The profile is data for the objective, not an algorithm. The exact budgeted selection is only the starting plan. Annealing, genetic, PSO and MAP-Elites are not used: earlier dev-seed results showed no accuracy gain from them (results/strip-directors.md), and PSO and crossover fit discrete rooms poorly.
+- The profile is data for the objective, not an algorithm. The exact budgeted selection is only the starting plan. Annealing, genetic, PSO and MAP-Elites are not used: earlier dev-seed results showed no accuracy gain from them (research/results/strip-directors.md), and PSO and crossover fit discrete rooms poorly.
 - Minimax chooses boss attacks.
 
 ## Arms (ablations of the one objective)

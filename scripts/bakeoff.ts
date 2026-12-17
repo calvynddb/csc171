@@ -1,4 +1,4 @@
-// node scripts/bakeoff.ts [--quick | --played]. Writes results/bakeoff.md and .json.
+// node scripts/bakeoff.ts [--quick | --played]. Writes research/results/bakeoff.md and .json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { close, cover, dodgy, mobile } from '../src/crawler/bots.ts';
 import type { Weapon } from '../src/crawler/content.ts';
@@ -49,14 +49,14 @@ function write(data:{problems:number;table:ReturnType<typeof summarise>;played?:
     '| phase | algorithm | energy | minus SA [95%] | error | legal rate | ms p50 | ms p95 | cells | evaluations |','|---|---|---|---|---|---|---|---|---|---|',
     ...data.table.map(r => `| ${r.phase} | ${r.algorithm} | ${four(r.energy)} | ${interval(r.vsSa)} | ${four(r.error)} | ${r.legalRate === null ? '-' : r.legalRate.toFixed(3)} | ${r.p50.toFixed(1)} | ${r.p95.toFixed(1)} | ${r.cells === null ? '-' : r.cells.toFixed(1)} | ${r.evaluations.toFixed(0)} |`),
     ...(data.played ? ['','## Played (dev seeds, echo, rotating bots)','',...data.played] : [])];
-  mkdirSync('results',{recursive:true});
-  writeFileSync('results/bakeoff.json',JSON.stringify(data,null,2)+'\n');
-  writeFileSync('results/bakeoff.md',lines.join('\n')+'\n');
+  mkdirSync('research/results',{recursive:true});
+  writeFileSync('research/results/bakeoff.json',JSON.stringify(data,null,2)+'\n');
+  writeFileSync('research/results/bakeoff.md',lines.join('\n')+'\n');
   console.log(lines.join('\n'));
 }
 
 if (played) {
-  const data = JSON.parse(readFileSync('results/bakeoff.json','utf8'));
+  const data = JSON.parse(readFileSync('research/results/bakeoff.json','utf8'));
   const top = (data.table as ReturnType<typeof summarise>).filter(r => r.phase === 'A').sort((a,b) => a.energy-b.energy).slice(0,2).map(r => r.algorithm);
   const bots = [mobile,cover,close,dodgy];
   const runs = top.map(algorithm => STRIP_SETTINGS.seeds.dev.map((seed,i) =>

@@ -1,7 +1,7 @@
 // Summarizes the switch diagnostic without dropping early exits from the assigned denominator.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const dir=process.argv[2]??'results/adaptation-switch-fixed-2026-12-09';
+const dir=process.argv[2]??'research/results/adaptation-switch-fixed-2026-12-09';
 const qual=JSON.parse(readFileSync(dir+'/qualify.json','utf8'));
 const panel=JSON.parse(readFileSync(dir+'/'+(process.argv[3]??'compare')+'.json','utf8'));
 assert.ok(['compare','fixed'].includes(panel.stage));

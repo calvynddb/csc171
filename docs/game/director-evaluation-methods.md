@@ -1,6 +1,6 @@
 # Selecting and evaluating the encounter director
 
-The [strip-47 exploratory results](../../results/two-timescale-exploratory.md) include a one-player paired pilot against depth-only and a 36-pair Fan bot diagnostic per firing policy. The pilot's analysis unit is one player; its repeated rooms and earlier versions are not new participants. The bot test holds room and roster fixed and toggles teammate cover, not the full director. Count first-kill warnings and actual releases with their denominators, separately from planned selections and damage. The historical methods and registered bars below remain unchanged.
+The [strip-47 exploratory results](../../research/results/two-timescale-exploratory.md) include a one-player paired pilot against depth-only and a 36-pair Fan bot diagnostic per firing policy. The pilot's analysis unit is one player; its repeated rooms and earlier versions are not new participants. The bot test holds room and roster fixed and toggles teammate cover, not the full director. Count first-kill warnings and actual releases with their denominators, separately from planned selections and damage. The historical methods and registered bars below remain unchanged.
 
 ## Primary adaptability measure: time to counter the new habit
 
@@ -56,10 +56,10 @@ In this harness, detection was prompt; two preplanned fights delayed the first r
 Raw qualification, unconstrained comparison, and exact-budget comparison data are under the local results folder. To reproduce in a fresh output directory:
 
 ```powershell
-node scripts/director-switch-bench.ts qualify results/new-switch
-node scripts/director-switch-bench.ts compare results/new-switch
-node scripts/director-switch-bench.ts fixed results/new-switch
-node scripts/director-switch-summary.mjs results/new-switch fixed
+node scripts/director-switch-bench.ts qualify research/results/new-switch
+node scripts/director-switch-bench.ts compare research/results/new-switch
+node scripts/director-switch-bench.ts fixed research/results/new-switch
+node scripts/director-switch-summary.mjs research/results/new-switch fixed
 ```
 
 ## What similar work actually tested
@@ -80,9 +80,9 @@ Use fixed scripts as repeatable regression probes. Before calling an upgraded bo
 
 ## Computational comparison
 
-The December 17 retrospective cap check reused 48 firing-profile requests from 24 Shield layouts. Compared with 750 attempts, 900 reduced mean composite cost by 0.00643 and added 19.73 ms to the median paired time on the measurement machine. Higher caps reduced mean proxy cost further. The encounter diagnostics retain 900 attempts, the original common evaluation count. [Cap study methods](../../proposal-cap-study/notes.md) · [Cap study summary](../../proposal-cap-study/summary.json)
+The December 17 retrospective cap check reused 48 firing-profile requests from 24 Shield layouts. Compared with 750 attempts, 900 reduced mean composite cost by 0.00643 and added 19.73 ms to the median paired time on the measurement machine. Higher caps reduced mean proxy cost further. The encounter diagnostics retain 900 attempts, the original common evaluation count. [Cap study methods](../../research/proposal-cap-study/notes.md) · [Cap study summary](../../research/proposal-cap-study/summary.json)
 
-The December 17 encounter diagnostic compares matched openings at equal spend. It counts roster changes at first-wave birth and checks required roles and geometry separately at commitment and birth. The Shield audit reconstructs geometry on a 24-layout sample. The larger firing archive retains co-presence counts. Bootstrap resampling uses layouts because multiple scenarios can share one layout. [Encounter diagnostic](../../encounter-diagnostic/results.tex) · [Shield audit](../../shield-audit/README.md)
+The December 17 encounter diagnostic compares matched openings at equal spend. It counts roster changes at first-wave birth and checks required roles and geometry separately at commitment and birth. The Shield audit reconstructs geometry on a 24-layout sample. The larger firing archive retains co-presence counts. Bootstrap resampling uses layouts because multiple scenarios can share one layout. [Encounter diagnostic](../../research/encounter-diagnostic/results.tex) · [Shield audit](../../research/shield-audit/README.md)
 
 1. Use one build, matched `seed × weapon × policy` cases, the same start rules, and the same objective and legal moves for each search arm. Rules alone is the control. The performance catalog is contextual, not a search-only ablation. Give each optimizer the same proposal limit; measure an additional fixed wall-clock budget in a separate serial timing run if real-time cost is a decision criterion.
 2. Score realized calibration using the absolute difference between the actual room damage fraction and the committed target; average by run before pairing. A model prediction or improved planner score is not a realized outcome. Always report signed error, deaths and stalls, missing pairs, and variety separately. Do not fill missing errors with zero. Distinguish a diagnostic computed only on surviving or measurable runs from an all-run result.
@@ -103,7 +103,7 @@ Treat the scripted and human stages as complementary. The scripted stage can rej
 
 ## Same-request snapshot check
 
-The [snapshot benchmark](../../scripts/director-snapshot-bench.ts) compares five optimizers on the same 12 synthetic requests, using four development seeds and three representative profile/weapon combinations. Each search gets 900 proposals from the same rules seed. The [raw snapshot output](../../results/director-snapshot-2026-12-09/snapshot.json) records request keys, costs, legal proposal counts and predictions in the current live objective before the room shaper. These are estimated losses, not fights played. Timings were not used.
+The [snapshot benchmark](../../scripts/director-snapshot-bench.ts) compares five optimizers on the same 12 synthetic requests, using four development seeds and three representative profile/weapon combinations. Each search gets 900 proposals from the same rules seed. The [raw snapshot output](../../research/results/director-snapshot-2026-12-09/snapshot.json) records request keys, costs, legal proposal counts and predictions in the current live objective before the room shaper. These are estimated losses, not fights played. Timings were not used.
 
 | Search | Mean internal energy gain | Mean predicted absolute target error |
 | --- | ---: | ---: |
@@ -119,7 +119,7 @@ Annealing fit the model best on these requests. This is useful when debugging th
 
 The [reactive probe](../../scripts/director-reactive-probe.ts) ran 36 cases in the archived gated/tidal combat harness: three development seeds, Echo and Fan, rules/hill climbing/annealing, and either ordinary mobile input or the reactive wrapper. At about 200 ms after a nearby visible tell, the wrapper tries wall-valid escape directions and temporarily releases fire when it finds a safer move. It has exact engine coordinates and does not model all cues. It was not trained or validated on humans.
 
-On shared completed-fight prefixes, rules tracked the target better than either search method under both input policies. Relative to rules, the mean absolute target error rose 1.79 percentage points with hill climbing and 1.40 points with annealing using mobile input; with reactive input, those differences were 1.63 and 3.35 points. Hill had six measurable pairs per policy and annealing had five. Under reactive input, rules and hill each completed 36 fights with zero deaths; annealing completed 20, with three deaths and one stall among six runs. The small panel is a sensitivity check, not confirmation. Annealing also exposed a flaw in the wrapper: it suppressed firing for far more ticks than in the other arms. Do not interpret this as evidence that an actual player would be trapped or prefer the other method. See the [probe report and raw rows](../../results/reactive-director-probe-2026-12-09/README.md).
+On shared completed-fight prefixes, rules tracked the target better than either search method under both input policies. Relative to rules, the mean absolute target error rose 1.79 percentage points with hill climbing and 1.40 points with annealing using mobile input; with reactive input, those differences were 1.63 and 3.35 points. Hill had six measurable pairs per policy and annealing had five. Under reactive input, rules and hill each completed 36 fights with zero deaths; annealing completed 20, with three deaths and one stall among six runs. The small panel is a sensitivity check, not confirmation. Annealing also exposed a flaw in the wrapper: it suppressed firing for far more ticks than in the other arms. Do not interpret this as evidence that an actual player would be trapped or prefer the other method. See the [probe report and raw rows](../../research/results/reactive-director-probe-2026-12-09/README.md).
 
 
 ### Qualify a reactive policy before using it to rank planners
@@ -129,7 +129,7 @@ Check an identical set of encounters before the main comparison: a warning aimed
 
 ## Fresh matched combat rerun
 
-The [recheck report and reproducibility record](../../results/director-recheck-2026-12-09/report.md) cover 288 new simulations on four development seeds in the legacy gated/tidal harness. The fixed panel used Echo, Reed and Fan with four unchanged bot policies, and the same 900 attempted search evaluations as the prior benchmark. This was not current free play, a human comparison, or a held-out confirmation. The performance catalog is a contextual control rather than an optimizer.
+The [recheck report and reproducibility record](../../research/results/director-recheck-2026-12-09/report.md) cover 288 new simulations on four development seeds in the legacy gated/tidal harness. The fixed panel used Echo, Reed and Fan with four unchanged bot policies, and the same 900 attempted search evaluations as the prior benchmark. This was not current free play, a human comparison, or a held-out confirmation. The performance catalog is a contextual control rather than an optimizer.
 
 | Method | Measurable pairs of 48 | Change in mean absolute target error vs. rules (pp) | Paired 95% interval (pp) | Deaths of 48 |
 | --- | ---: | ---: | --- | ---: |
@@ -144,5 +144,5 @@ Negative changes favor the alternative. All five reported intervals include zero
 
 **Decision:** Keep habit-aware rules as the baseline and the lower-compute option when the primary goal is target tracking. Retain hill climbing as the main human-study challenger because it is already implemented and its marginal benefit can be tested directly, not because the benchmark established it as best. Annealing was best at fitting the proxy on fixed snapshots, but the small cue-aware stress test did not reproduce that advantage in played outcomes. No production planner was changed.
 
-The raw results under `results/` are local, Git-ignored outputs. Preserve the raw files and their provenance alongside the study materials if moving or sharing this guide.
+The raw results under `research/results/` are local, Git-ignored outputs. Preserve the raw files and their provenance alongside the study materials if moving or sharing this guide.
 

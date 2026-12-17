@@ -47,7 +47,7 @@ for (const seed of seeds) for (const weapon of weapons) for (const method of met
   const oldDrop = avg(pressure[0].sustain) - avg(pressure[1].sustain);
   rows.push({ seed, weapon, method, pressure, budgetMatched, newGain, oldDrop, shift: newGain + oldDrop });
 }
-const path = process.argv.slice(2).find(arg=>arg !== '--flex') ?? 'results/adaptation-metric-recheck-2026-12-09/snapshots';
+const path = process.argv.slice(2).find(arg=>arg !== '--flex') ?? 'research/results/adaptation-metric-recheck-2026-12-09/snapshots';
 mkdirSync(path, { recursive: true });
 writeFileSync(path+(flexible ? '/profile-swap.json' : '/profile-swap-fixed.json'), JSON.stringify({ seeds, weapons, methods, budget: SETTINGS.proposals, flexible,
   purpose: 'Synthetic current live planner request pairs, after planner postprocessing but before world-room shaping. Not behavior detection, adaptation latency, or played outcomes.',

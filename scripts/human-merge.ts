@@ -1,5 +1,5 @@
 // Merge human session logs into a markdown report. Pre-registered plan: design/research/human-study.md (do not weaken the bars).
-// Usage: node scripts/human-merge.ts --in <dir of session-log JSON> --out results/human-study.md
+// Usage: node scripts/human-merge.ts --in <dir of session-log JSON> --out research/results/human-study.md
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -167,5 +167,5 @@ export function run(inDir: string, outPath: string): string {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const a = process.argv.slice(2);
   const arg = (k: string, d: string) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
-  run(arg('--in', 'results/human-logs'), arg('--out', 'results/human-study.md'));
+  run(arg('--in', 'research/results/human-logs'), arg('--out', 'research/results/human-study.md'));
 }

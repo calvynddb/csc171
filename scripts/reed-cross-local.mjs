@@ -80,5 +80,5 @@ function scenario(id){
 for(const id of pilot?[0]:Array.from({length:16},(_,i)=>2402+i).filter(i=>process.argv[3]===undefined||i%6===Number(process.argv[3]))){
  const record=scenario(id);
  if(pilot){console.log(record.why,record.rows[0],record.rows.map(x=>[x.attempts,x.fireTicks,Math.round(x.pauseTravel),x.n,x.complete,x.ended]));}
- else{fs.writeFileSync('results/reed-cross-'+id+'.json',JSON.stringify(record),{flag:'wx'});console.log(id,record.why);}
+ else{fs.writeFileSync('research/results/reed-cross/reed-cross-'+id+'.json',JSON.stringify(record),{flag:'wx'});console.log(id,record.why);}
 }

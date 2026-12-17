@@ -44,9 +44,9 @@ test('only strip dev seeds are accepted and final mode is unavailable', () => {
   assert.deepEqual(parseSeeds('1024,1001,1001'),[1001,1024]);
   for (const value of ['1','13','18','1000','1025','3001','3024','1001,3001','1-99999999999999'])
     assert.throws(() => parseSeeds(value),/outside strip dev seeds/);
-  const args = ['--algorithm','rules','--weapon','echo','--bot','mobile','--seeds','1001','--out','results/shards/smoke.json'];
+  const args = ['--algorithm','rules','--weapon','echo','--bot','mobile','--seeds','1001','--out','research/results/shards/smoke.json'];
   assert.equal(parseArgs(args).windows,8);
   assert.throws(() => parseArgs([...args,'--final']),/Unknown option --final/);
   assert.throws(() => parseArgs([...args,'--windows','0']),/positive safe integer/);
-  assert.throws(() => parseArgs(args.map(value => value === 'results/shards/smoke.json' ? 'results/strip-directors.md' : value)),/\.json shard/);
+  assert.throws(() => parseArgs(args.map(value => value === 'research/results/shards/smoke.json' ? 'research/results/strip-directors.md' : value)),/\.json shard/);
 });

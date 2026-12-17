@@ -1,6 +1,6 @@
 # Plan: human study, per-room fitting and folder cleanup
 
-Written 2026-12-06. Replaces the bot-only adaptation study (design/research/adaptation-study.md) as the paper's main evidence. The bot pilot (results/adaptation-study.md) stays as a pre-check: the profile detects habits (M0 met), but the punishment, specificity and adaptation bars were missed on bots.
+Written 2026-12-06. Replaces the bot-only adaptation study (design/research/adaptation-study.md) as the paper's main evidence. The bot pilot (research/results/adaptation-study.md) stays as a pre-check: the profile detects habits (M0 met), but the punishment, specificity and adaptation bars were missed on bots.
 
 ## Decisions behind this plan
 
@@ -14,7 +14,7 @@ Written 2026-12-06. Replaces the bot-only adaptation study (design/research/adap
 
 1. Move the superseded planning documents from the root to `docs/archive/`: BELOW_THE_BELL_PLAN, ENDLESS_PLAN, PHASE1_SPEC, PHASE23_SPEC, PHASE_RESULTS, PIVOT_PLAN, STRIP_SPEC, THE_ARCHITECT_PLAN, CODEX_TASKS. Keep EXPERIMENT.md at the root (tests/experiment.test.ts reads it) and REDESIGN_TASKS.md (the epic links to it). Update the links in the story files.
 2. Remove bun.lock (the project uses npm), x.json (a stray test output; the study test is changed to write to a temp folder), `README (2).md`, `.pytest_cache` and `.venv`.
-3. Move `results/shards/` and `results/adaptation/` to `results/archive/` (ignored by git). The merged reports stay.
+3. Move `research/results/shards/` and `research/results/adaptation/` to `research/results/archive/` (ignored by git). The merged reports stay.
 4. Keep `tools/codex` (the author will use Codex again).
 5. Not touched, decision pending: the two stale agent worktrees under `.claude/worktrees/`, `my-game/`, `handoff/`, `metadata.json`, `dist/`.
 6. Commit the uncommitted work in logical groups before the cleanup commit (only on the author's instruction).

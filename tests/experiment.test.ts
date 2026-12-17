@@ -60,7 +60,7 @@ test('the scripted champion only picks ready, legal attacks', () => {
 });
 
 test('EXPERIMENT.md embeds the current settings', () => {
-  const text = readFileSync(new URL('../EXPERIMENT.md',import.meta.url),'utf8');
+  const text = readFileSync(new URL('../research/EXPERIMENT.md',import.meta.url),'utf8');
   const block = text.split('<!-- SETTINGS -->')[1].split('```json')[1].split('```')[0];
   assert.deepEqual(JSON.parse(block),JSON.parse(JSON.stringify(SETTINGS)));
 });

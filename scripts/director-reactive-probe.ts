@@ -15,7 +15,7 @@ const SEEDS = [1001,1002,1003] as const;
 const WEAPONS = ['echo','fan'] as const;
 const ALGORITHMS = ['rules','hill','sa'] as const;
 const CHUNKS = 8, REACT_TICKS = 12, VIEW = 320;
-const OUT = 'results/reactive-director-probe-2026-12-09';
+const OUT = 'research/results/reactive-director-probe-2026-12-09';
 const live = STRIP_SETTINGS.live;
 type Shape = {id:string; origin:Point; r:number; length?:number; angle?:number; imminent:boolean};
 

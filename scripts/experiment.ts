@@ -14,7 +14,7 @@ import type { Game } from '../src/crawler/simulation.ts';
 const args = process.argv.slice(2);
 if (args.includes('--print-settings')) { console.log(JSON.stringify(SETTINGS,null,2)); process.exit(0); }
 const quick = args.includes('--quick'), adapt = args.includes('--adapt');
-const out = args.includes('--out') ? args[args.indexOf('--out')+1] : `results/${new Date().toISOString().replace(/[:.]/g,'-')}`;
+const out = args.includes('--out') ? args[args.indexOf('--out')+1] : `research/results/${new Date().toISOString().replace(/[:.]/g,'-')}`;
 const E = SETTINGS.experiment, directors:Director[] = ['A','B','C'];
 const tactics:Record<string,Bot> = {mobile,cover,close};
 const seeds = SETTINGS.seeds.heldOut.slice(0,quick ? 3 : undefined);

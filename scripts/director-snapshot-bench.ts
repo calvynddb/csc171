@@ -45,7 +45,7 @@ const means=methods.map(method=>{
  const avg=(k:'gain'|'meanPredictedError'|'worstPredictedError')=>num(arm.reduce((s,r)=>s+r[k],0)/arm.length);
  return {method,requests:arm.length,meanEnergyImprovement:avg('gain'),meanPredictedError:avg('meanPredictedError'),meanWorstPredictedError:avg('worstPredictedError')};
 });
-const folder='results/director-snapshot-2026-12-09';
+const folder='research/results/director-snapshot-2026-12-09';
 mkdirSync(folder,{recursive:true});
 writeFileSync(folder+'/snapshot.json',JSON.stringify({node:process.version,purpose:'synthetic same-request plan selection, before live postprocessing; not played outcomes or measured wall-clock',seeds,budget:SETTINGS.proposals,rows,means},null,2)+'\n',{flag:'wx'});
 console.table(means);

@@ -1,0 +1,9 @@
+Implemented the sprite pack integration without changing Canvas 2D, simulation state, or `viewport.ts`. No commit was made.
+
+**Changed files:** [art.ts](../../../src/crawler/art.ts), [render.ts](../../../src/crawler/render.ts), [StripPlay.tsx](../../../src/crawler/StripPlay.tsx), [TitleScene.tsx](../../../src/game/scenes/TitleScene.tsx), [index.css](../../../src/index.css), [sprites.test.ts](../../../tests/sprites.test.ts), and [CREDITS.md](../../../public/CREDITS.md).
+
+The manifest loader fetches once, lazy-loads sheets, and draws snapped, anchored frames at 12 fps from fixed ticks, falling back to existing art while assets are unavailable. Player, all ten enemy kinds in the current roster, bosses and portraits, shopkeeper, rack, lobby props, weapons, projectiles, glyphs, tiles, gates, pedestal glow, and requested effects are mapped. The `title-scene` plate is used as the existing title screen background. Hunters keep their labels and rings above a larger base-enemy sprite. HUD frames and several existing overlays remain procedural; `siltMortar` uses its idle row because its walk row has zero frames.
+
+**Checks:** sprite tests pass (6/6); lint and build pass. The full suite reports **365 passed, 2 failed**: the Barnacle Pair damage assertion in `newperks.test.ts` and a shrine-offer expectation in `strip-gates.test.ts`. These concern gameplay files outside the sprite changes; no test expectations were changed.
+
+No browser was available, so visual rendering is unverified. In the browser, check sprite size, feet placement and facing; animation/state changes; Hunter overlays and hops; boss portraits; tile seams and tide alignment; gate transitions; effect placement and layering; slow-load fallbacks; shrine icons; and the title background. Existing profiling scripts don’t measure Canvas frame time, so I couldn’t report a rendering impact.

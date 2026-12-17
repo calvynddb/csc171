@@ -119,7 +119,7 @@ function run(seed:number, weapon:Weapon, mode:Mode, change:boolean, support:bool
     latency:start<0 ? null : start, onTime:start>=0 && start<=deadline-warm-1,
     survivedThroughDeadline:completed>=deadline, complete:completed>=length};
 }
-const args=process.argv.slice(2), stage=args[0], output=args[1]??'results/adaptation-switch-fixed-2026-12-09';
+const args=process.argv.slice(2), stage=args[0], output=args[1]??'research/results/adaptation-switch-fixed-2026-12-09';
 assert.ok(stage==='qualify'||stage==='compare'||stage==='fixed');
 if (stage!=='qualify') {
   const qualification=JSON.parse(readFileSync(output+'/qualify.json','utf8'));

@@ -15,9 +15,21 @@ Open [localhost:3000](http://localhost:3000/) and select **Descend**. Move with 
 
 | Windows launcher | Purpose |
 | --- | --- |
-| `Play Below the Bell.cmd` | Build and preview free play on port 5187. |
-| `Play Paired Study.cmd` | Launch the formal paired route at [127.0.0.1:5197/paired-study](http://127.0.0.1:5197/paired-study). |
-| `Play Shared Descent.cmd` | Open the development server for Trial 8 on port 5196. The development title screen's paired rehearsal uses Trial 10. |
+| `launchers/Play Below the Bell.cmd` | Build and preview free play on port 5187. |
+| `launchers/Play Paired Study.cmd` | Launch the formal paired route at [127.0.0.1:5197/paired-study](http://127.0.0.1:5197/paired-study). |
+| `launchers/Play Shared Descent.cmd` | Open the development server for Trial 8 on port 5196. The development title screen's paired rehearsal uses Trial 10. |
+
+## Repository map
+
+| Location | Contents |
+| --- | --- |
+| [launchers](launchers/) | Windows shortcuts for free play, paired study and development trials |
+| [src/crawler](src/crawler/) and [public](public/) | Game code, art and audio |
+| [tests](tests/) and [scripts](scripts/) | Regression tests, builds and experiment runners |
+| [research](research/) | Studies, diagnostics, measurements and archived runs |
+| [design](design/) | Game design, study protocols and frozen benchmark inputs |
+| [production](production/) | QA evidence, run logs and development records |
+| [docs/game](docs/game/) and [docs/archive](docs/archive/) | Current guides and earlier plans |
 
 ## Find the right guide
 

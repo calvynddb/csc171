@@ -8,7 +8,7 @@ The 19:30 Manila snapshot captures work in progress on December 14. Its rows ove
 | --- | ---: | ---: |
 | [design/research/counter-benchmark-dev-v10](../../design/research/counter-benchmark-dev-v10/) | 10 | — |
 | [design/research/counter-benchmark-dev-v9-weapons](../../design/research/counter-benchmark-dev-v9-weapons/) | 76 | — |
-| [encounter-diagnostic](../../encounter-diagnostic/) | 2 | — |
+| [encounter-diagnostic](../../research/encounter-diagnostic/) | 2 | — |
 | [production/qa/evidence](../../production/qa/evidence/) | 1 | — |
 | [production/qa/evidence/checkpoints-batch-5000-dev-v1](../../production/qa/evidence/checkpoints-batch-5000-dev-v1/) | 1 | 6 |
 | [production/qa/evidence/checkpoints-batch-5000-dev-v2](../../production/qa/evidence/checkpoints-batch-5000-dev-v2/) | 12 | 10,012 |
@@ -26,4 +26,4 @@ The repository retains summaries, run settings and logs. Per-seed replay dumps, 
 
 ## Earlier records
 
-The [results archive](../../results/) contains earlier reports, worker logs, room tables and planner traces. The [session log](../../production/session-logs/session-log.md) and [checkpoint](../../production/session-state/active.md) preserve the development timeline. Their commands, file paths and test counts describe earlier checkouts. See the [archive guide](archive-guide.md) for context.
+The [results archive](../../research/results/) contains earlier reports, worker logs, room tables and planner traces. The [session log](../../production/session-logs/session-log.md) and [checkpoint](../../production/session-state/active.md) preserve the development timeline. Their commands, file paths and test counts describe earlier checkouts. See the [archive guide](archive-guide.md) for context.

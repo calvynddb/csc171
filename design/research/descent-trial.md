@@ -24,7 +24,7 @@ Chrome on development seed 1001 with real keyboard and pointer events verified a
 
 ## Reproduction and reader v2
 
-Double-click Play Shared Descent.cmd in the checkout. Wait for Vite before opening the URL above. Stop with Ctrl+C. Use a new directory for each QA invocation. The runner checks eight original hashes and refuses to replace existing evidence.
+Double-click launchers/Play Shared Descent.cmd in the checkout. Wait for Vite before opening the URL above. Stop with Ctrl+C. Use a new directory for each QA invocation. The runner checks eight original hashes and refuses to replace existing evidence.
 
 trial-reproduction-v1 contains the same four assignments, raw exports and derived audit v2 files. No new sample. The reader checks endpoint counts, native Crossfire identities and chronology. A discarded draft is a fallback. An incidental label without actions is missing execution evidence.
 

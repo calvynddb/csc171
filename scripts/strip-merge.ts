@@ -1,5 +1,5 @@
 // Merge strip-directors shards into a paired-vs-rules markdown report.
-// Usage: node scripts/strip-merge.ts [--in results/shards] [--out results/strip-directors.md]
+// Usage: node scripts/strip-merge.ts [--in research/results/shards] [--out research/results/strip-directors.md]
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -148,5 +148,5 @@ export function run(inDir: string, outPath: string): string {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const a = process.argv.slice(2);
   const arg = (k: string, d: string) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
-  run(arg('--in', 'results/shards'), arg('--out', 'results/strip-directors.md'));
+  run(arg('--in', 'research/results/shards'), arg('--out', 'research/results/strip-directors.md'));
 }

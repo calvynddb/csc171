@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const cases=Array.from({length:16},(_,i)=>JSON.parse(fs.readFileSync('results/reed-cross-'+(2402+i)+'.json')));
+const cases=Array.from({length:16},(_,i)=>JSON.parse(fs.readFileSync('research/results/reed-cross/reed-cross-'+(2402+i)+'.json')));
 // The live counter resets on a clear. Use room log observed gross loss for all finished fights.
 for(const {rows} of cases)for(const x of rows)if(x.start)x.damage=x.loss*x.start[3];
 const good=cases.filter(x=>!x.why.length), A=good.map(x=>x.rows),n=A.length;
