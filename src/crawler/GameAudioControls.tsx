@@ -8,7 +8,7 @@ export function useCrawlerAudioMute() {
   useEffect(()=>{
     try {
       const saved=localStorage.getItem(MUTE_KEY);
-      if(saved!==null) setSoundMuted(saved==='1');
+      if(saved!==null) {setSoundMuted(saved==='1');unlockGameMusic();}
     } catch { /* Optional browser storage. */ }
   },[]);
 }
@@ -21,15 +21,20 @@ function useMuteToggle() {
   const toggle=()=>{
     const next=!muted;
     setSoundMuted(next); setMuted(next);
-    if(!next) unlockGameMusic();
+    unlockGameMusic();
     try { localStorage.setItem(MUTE_KEY,next?'1':'0'); } catch { /* Optional browser storage. */ }
   };
   return {muted,toggle};
 }
 
-export function TitleMuteButton() {
+export function TitleMuteButton({musicBlocked}:{musicBlocked:boolean}) {
   const {muted,toggle}=useMuteToggle();
-  return <button type="button" className="title-sound" onClick={toggle} aria-pressed={muted}>Mute all {muted?'on':'off'}</button>;
+  if(musicBlocked && !muted && getMusicVolume()>0) {
+    return <button key="play" type="button" className="title-sound"
+      onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}
+      onClick={unlockGameMusic}>Play menu music</button>;
+  }
+  return <button type="button" className="title-sound" onClick={toggle} aria-label="Game sound" aria-pressed={!muted}>Sound {muted?'off':'on'}</button>;
 }
 
 export function GameAudioControls() {
@@ -44,7 +49,7 @@ export function GameAudioControls() {
     <label><span>Sound effects</span><input type="range" min={0} max={100} value={Math.round(sfx*100)}
       aria-valuetext={`${Math.round(sfx*100)} percent`} onChange={event=>{const value=Number(event.currentTarget.value)/100; setSfxVolume(value); setSfx(value);}}/>
       <output aria-hidden="true">{Math.round(sfx*100)}%</output></label>
-    <button type="button" onClick={toggle} aria-pressed={muted}>Mute all {muted?'on':'off'}</button>
+    <button type="button" onClick={toggle} aria-label="Game sound" aria-pressed={!muted}>Sound {muted?'off':'on'}</button>
   </fieldset>;
 }
 

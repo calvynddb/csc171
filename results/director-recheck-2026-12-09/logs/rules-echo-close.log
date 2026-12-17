@@ -1,5 +1,0 @@
-Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
-rules echo close seed 1001: 2.580 s
-rules echo close seed 1006: 1.752 s
-rules echo close seed 1012: 1.760 s
-rules echo close seed 1024: 1.630 s

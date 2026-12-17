@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { WIDTH, HEIGHT, planStretch, requestKey, PREDICTOR_COEFFICIENTS, PREDICTOR_FEATURES } from './planner.ts';
 import { SETTINGS } from './difficulty.ts';
 import type { Planner, StretchPlan } from './planner.ts';
@@ -24,10 +24,6 @@ const seedText=query.get('seed') ?? '';
 const seed=/^\d{1,10}$/.test(seedText) ? Number(seedText)>>>0 : 171;
 const inspect=import.meta.env.DEV && query.has('inspect');
 const gallery=import.meta.env.DEV && query.has('gallery');
-const DescentArt=import.meta.env.DEV && location.pathname==='/descent-art' && (!location.search||location.search==='?art=v1'||location.search==='?art=v3'||location.search==='?art=v6'||location.search==='?art=v7'||location.search==='?art=v8'||location.search==='?art=v9')
-  ? lazy(()=>import('./dev/DescentArt.tsx')) : null;
-const ReedDemo=import.meta.env.DEV && location.pathname==='/reed-3d' && !location.search
-  ? lazy(()=>import('./dev/ReedDemo.tsx')) : null;
 const BEST_KEY='below-the-bell:best-depth';
 function bestDepth() { try { return Number(localStorage.getItem(BEST_KEY))||0; } catch { return 0; } }
 // Room rows from finished runs, kept so human play can be scored against the predictor.
@@ -99,8 +95,6 @@ export default function Crawler() {
     media.addEventListener('change',change);
     return ()=>media.removeEventListener('change',change);
   },[]);
-  if(DescentArt) return <Suspense fallback={<main className="crawler">Loading Cistern room &</main>}><DescentArt settings={settings.current}/></Suspense>;
-  if(ReedDemo) return <Suspense fallback={<main className="crawler">Loading Reed demo...</main>}><ReedDemo settings={settings.current}/></Suspense>;
   if(gallery) return <Gallery/>;
   return <StripPlay seed={seed} tide={query.get('tide')!=='0'} memory={query.get('memory')!=='0'} settings={settings.current} reduced={reduced}/>;
 }

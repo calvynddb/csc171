@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {finishTrial,trialOptions,readTrial} from '../src/crawler/descentTrial.ts';
 import {rehearsalPlan,exportRehearsal,readRehearsal,answerRehearsal,surveyIndex,complete,saveRehearsal,rehearsalKey} from '../src/crawler/pairedRehearsal.ts';
 
-const plan=rehearsalPlan(readFileSync('design/research/play-order-template.csv','utf8'));
+const plan=rehearsalPlan(readFileSync('src/crawler/play-order-template.csv','utf8'));
 function end(pair,i,reason='explicitEnd'){
   const ticks=reason==='timeLimit'?43200:20;
   return finishTrial(pair,i,{status:reason==='defeat'?'dead':'finished',reason,

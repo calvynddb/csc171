@@ -153,6 +153,12 @@ export interface PreparedOpening { signature:string; initial:StripCommit[]; expe
 export interface OpeningJob { opening:{seed:number; options:StripOptions; ticket:number} }
 export interface OpeningReply { opening:PreparedOpening; ticket:number }
 
+function integratedOptions(options:StripOptions) {
+  return options.hunterFirst && options.mods && options.gated && !options.experiment && !options.pairedResearch &&
+    !options.descentTrial && !options.devTripletPlanner && (!options.director || options.director==='adaptive')
+    ? {hunterFirst:true as const,...(options.rulesOnly?{rulesOnly:true as const}:{})} : {};
+}
+
 function openingRequest(seed:number,options:StripOptions):PlanRequest {
   const live=!!options.gated&&!options.experiment;
   return {
@@ -161,7 +167,7 @@ function openingRequest(seed:number,options:StripOptions):PlanRequest {
     profile:structuredClone(options.memory?.profile??EMPTY_PROFILE),frozen:[null,null,null],
     adaptiveBudget:true,budgetBias:0,difficulty:2,liveStrip:true,
     ...(options.experiment?{experiment:true}:options.simpleKit&&options.gated?{simpleKit:true as const}:{}),
-    ...(live?{elites:true as const}:{}),...(options.gated?{searchOffers:true as const}:{}),
+    ...integratedOptions(options),...(live?{elites:true as const}:{}),...(options.gated?{searchOffers:true as const}:{}),
   };
 }
 function openingSignature(req:PlanRequest,options:StripOptions) {
@@ -199,7 +205,7 @@ export function createStripController(seed:number, makeWorker?:(()=>PlanWorker|n
       profile:structuredClone(blind?EMPTY_PROFILE:run?.game.profile ?? options.memory?.profile ?? EMPTY_PROFILE),
       frozen:[null,null,null],adaptiveBudget:!blind,budgetBias:blind?0:run?.game.roomState.budgetBias ?? 0,difficulty:2,liveStrip:true,
       ...(options.experiment ? {experiment:true} : options.simpleKit && gated ? {simpleKit:true as const} : {}),
-      ...(gated && !options.experiment ? {elites:true as const} : {}),
+      ...integratedOptions(options),...(gated && !options.experiment ? {elites:true as const} : {}),
       ...(gated && (index === 0 || isShrine(index,gated)) && !isBoss(index,gated) ? {searchOffers:true as const} : {}),
       ...(options.executionPlan && options.rosterSafety && gated && !paired && !options.experiment && director==='adaptive' &&
         !isBoss(index,gated) && !isShrine(index,gated) ? {executionPlan:true as const,...(options.reservePriority?{reservePriority:true as const}:{})} : {}),

@@ -1,5 +1,0 @@
-Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
-sa echo mobile seed 1001: 3.903 s
-sa echo mobile seed 1006: 2.840 s
-sa echo mobile seed 1012: 3.141 s
-sa echo mobile seed 1024: 2.595 s

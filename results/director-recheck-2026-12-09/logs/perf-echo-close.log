@@ -1,5 +1,0 @@
-Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
-perf echo close seed 1001: 2.706 s
-perf echo close seed 1006: 1.488 s
-perf echo close seed 1012: 2.548 s
-perf echo close seed 1024: 1.487 s

@@ -1,8 +1,0 @@
-Introduction | The draft made a general improvement claim without defining a baseline. The revision starts with a repeated decision, separates composition from pressure, introduces the purpose-built game, then identifies two controls and three observable outcomes.
-Related Literature | Replaced a general survey with a comparison of what search controls, the selection problem in continuous play and the evidence needed for player experience. Retained all 17 sources.
-Framework | The first pass blurred costs, scoring and execution. Added a worked numerical example, the scope of legal edits and the separation of guided search from reserve behavior.
-Methods | The draft conflated a viable spawn with activation. The revision separates nominal roles, committed placement, retained placement and binding, plus the two costs, common eligibility, sampling and relief asymmetry.
-Results | Replaced the vague 'responded' with paired roster counts, distinct denominators for role presence and geometry, exact exclusions, and separate pressure outcomes. Independently recovered both new roster totals and checked all entry records.
-Discussion and limitations | Rejected a single terrain explanation and an unwarranted generic call for more data. Used a traced six-point counterexample and separated choice, staging, action assignment, calibration and experience.
-Conclusion | Removed an initial global claim about 'better adaptation.' Limited the finding to deployed mix and entry opportunities on the observed layouts.
-Abstract | Written last. Replaced an opening about the Shield audit with the planning problem, main paired estimate, bounded exploratory contrasts and the distinct spending comparison.

@@ -1,0 +1,2 @@
+# Optional soundtrack generation only. Install JavaScript dependencies with npm ci.
+numpy>=1.24

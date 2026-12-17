@@ -2,7 +2,7 @@ import { procession } from './bossFootwork.ts';
 import type { SpriteManifest } from './art.ts';
 import type { Game } from './simulation.ts';
 
-const preview = import.meta.env.DEV && typeof location !== 'undefined' && location.pathname === '/' ? location.search : '';
+const preview = import.meta.env?.DEV && typeof location !== 'undefined' && location.pathname === '/' ? location.search : '';
 export const practiceBoss=procession.find(name=>preview==='?art=14&boss='+name);
 export const art14 = preview==='?art=14'||!!practiceBoss;
 export const botCalibration = new URLSearchParams(preview).get('botCalibration') === '1';
@@ -11,7 +11,8 @@ export const art13 = art14 || preview === '?art=13' || botCalibration || botTrip
 export const art12 = art13 || preview === '?art=12';
 export const art11 = art12 || preview === '?art=11';
 export const art10 = art11 || preview === '?art=10';
-export const art10Root = art12 ? '/__art10/v12/' : '/__art10/';
+export const bundledArt = !art10 && typeof location!=='undefined' && !new URLSearchParams(location.search).has('art');
+export const art10Root = '/cistern/';
 export const art10Url = (file:string) => art10Root + file;
 
 interface Index {
@@ -26,12 +27,12 @@ let pending:Promise<void>|undefined;
 export function loadArt10(loadStock:()=>Promise<unknown>) {
   if(!pending) pending=Promise.all([loadStock(),readJson<Index>('index10.json')]).then(([,value])=>{
     if(value.version!==10||!value.files.length) throw new Error('Invalid Art 10 index');
-    const plates=art11?['cistern','market','archive','foundry','crypt','boiler'].flatMap(name=>[
+    const plates=art11||bundledArt?['cistern','market','archive','foundry','crypt','boiler'].flatMap(name=>[
       'revision/'+name+'.png','revision/'+name+'-cover.png',
     ]):[];
-    if(art11)plates.push('revision/channel.png');
+    if(art11||bundledArt)plates.push('revision/channel.png');
     value.files.push(...plates);
-    if(art12) {
+    if(art12||bundledArt) {
       // Let the original animated masonry and bell use their own frame anchors.
       delete value.sprites.gate;
       delete value.sprites['lobby-bell'];
@@ -47,7 +48,7 @@ export function loadArt10(loadStock:()=>Promise<unknown>) {
   }).catch(error=>{index=undefined;pending=undefined;throw error;});
   return pending;
 }
-export const art10Index=()=>art10 ? index : undefined;
+export const art10Index=()=>art10||bundledArt ? index : undefined;
 
 async function readJson<T>(file:string):Promise<T> {
   const response=await fetch(art10Url(file));
@@ -206,7 +207,7 @@ export function paintArt10RoomTile(c:Ink,key:string,x:number,y:number,w:number,h
 }
 
 export function paintArt10RoomObject(c:Ink,key:string,x:number,bottom:number,w:number,h:number,fit=false) {
-  if(art12&&(key.endsWith('.jamb')||key==='shared.open'))return false;
+  if((art12||bundledArt)&&(key.endsWith('.jamb')||key==='shared.open'))return false;
   const object=rooms?.cells[key],image=art10Image('rooms/objects.png');
   if(!object||!image||w<=0||h<=0)return false;
   const [left,top,right,base]=object.ink,sw=right-left,sh=base-top;

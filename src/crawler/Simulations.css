@@ -1,0 +1,42 @@
+.sim-room{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at top,#19393a 0%,#0c1e22 40%,#060e13 90%);color:#ecdfbb;font:15px/1.45 Georgia,serif;z-index:20}
+.sim-inner{max-width:1650px;margin:auto;padding:clamp(14px,3vw,52px)}
+.sim-room header,.sim-bar,.sim-bar>div,.sim-room article>div:first-child,.sim-room footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sim-room header{padding-bottom:16px;border-bottom:1px solid #ad915a77}
+.sim-room h1,.sim-room h2{margin:0;font-weight:normal;color:#ffe5aa}
+.sim-room h1{font-size:clamp(26px,3.6vw,54px);letter-spacing:.03em}
+.sim-room h2{font-size:clamp(16px,1.6vw,23px)}
+.sim-room label,.sim-room header span,.sim-room footer,.sim-room article span{font:12px/1.5 system-ui,sans-serif;letter-spacing:.04em;color:#acccc3}
+.sim-room label,.sim-room header span{text-transform:uppercase;letter-spacing:.15em}
+.sim-room button,.sim-room select{background:#0d2024;color:#f4e3bf;border:1px solid #846e47;border-radius:3px;padding:10px 16px;font:16px Georgia,serif;cursor:pointer}
+.sim-room button:hover,.sim-room select:hover,.sim-room button:focus-visible,.sim-room select:focus-visible{border-color:#ffe1a2;background:#294445}
+.sim-room button[aria-pressed=true]{background:#e2c389;color:#151e23;border-color:#ffe7b2}
+.sim-room button:disabled{opacity:.6;cursor:default}
+.sim-controls{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 16px}
+.sim-room label{flex:1 1 145px}
+.sim-room select{display:block;width:100%;margin-top:6px}
+.sim-bar,.sim-bar>div{flex-wrap:wrap}
+.sim-boards{display:flex;gap:14px;margin:22px auto;align-items:flex-start}
+.sim-room article{flex:1;min-width:0;background:#09181b;box-shadow:0 8px 24px #02080b66;border:1px solid #947948}
+.sim-room article>div:first-child,.sim-room footer{padding:10px 14px;flex-wrap:wrap}
+.sim-room footer b{text-transform:capitalize;color:#f1d69f}
+.sim-room canvas{width:100%;height:auto;position:static;display:block;image-rendering:pixelated;touch-action:none}
+.sim-stage{position:relative}
+.sim-stage strong{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#09171eed;border:1px solid #b4915c;padding:10px 20px;pointer-events:none;white-space:nowrap;font-weight:400}
+.sim-room progress{display:block;appearance:none;width:100%;height:3px;border:0;background:#1f3538}
+.sim-room progress::-webkit-progress-bar{background:#1f3538}
+.sim-room progress::-webkit-progress-value{background:#d5ae69}
+.sim-single{max-width:min(960px,max(650px,95vh))}
+.sim-room section{margin:14px auto;max-width:920px;text-align:center;color:#b0ccc4;font:14px/1.5 system-ui,sans-serif}
+.sim-room section p{margin:4px 0}
+@media(max-width:880px){.sim-boards{flex-direction:column}.sim-room article{width:100%}.sim-room header span{display:none}.sim-room button{padding:9px;font-size:14px}.sim-bar>div{gap:6px}.sim-room header{flex-wrap:wrap}}
+@media(min-width:881px) and (max-height:850px){
+  .sim-inner{padding:12px 3vw}
+  .sim-room h1{font-size:32px}
+  .sim-room header{padding-bottom:8px}
+  .sim-controls{margin:10px 0}
+  .sim-room button,.sim-room select{padding:7px 12px}
+  .sim-boards{margin:12px auto}
+  .sim-room article>div:first-child,.sim-room footer{padding:6px 12px}
+  .sim-single{max-width:clamp(460px,calc((100vh - 315px)*1.78),900px)}
+  .sim-room section{margin:8px auto;font-size:13px}
+}

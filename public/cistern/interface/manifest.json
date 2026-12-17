@@ -1,0 +1,1096 @@
+{
+ "perk-all": {
+  "file": "perk-all.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "secondEcho",
+   "quickRecovery",
+   "wakeStep",
+   "piercing",
+   "heavyShell",
+   "lanternHeart",
+   "undertow",
+   "riptide",
+   "brineSkin",
+   "echoMark",
+   "bellToll",
+   "stillWater",
+   "runningTide",
+   "shoalBite",
+   "ebbPact",
+   "backwash",
+   "heldBreath",
+   "pressureShell",
+   "huntersTally",
+   "skippingStone",
+   "bellDebt",
+   "saltCrust",
+   "secondTide",
+   "barnaclePlate",
+   "undercurrent",
+   "lodestone"
+  ],
+  "frames": {
+   "secondEcho": 1,
+   "quickRecovery": 1,
+   "wakeStep": 1,
+   "piercing": 1,
+   "heavyShell": 1,
+   "lanternHeart": 1,
+   "undertow": 1,
+   "riptide": 1,
+   "brineSkin": 1,
+   "echoMark": 1,
+   "bellToll": 1,
+   "stillWater": 1,
+   "runningTide": 1,
+   "shoalBite": 1,
+   "ebbPact": 1,
+   "backwash": 1,
+   "heldBreath": 1,
+   "pressureShell": 1,
+   "huntersTally": 1,
+   "skippingStone": 1,
+   "bellDebt": 1,
+   "saltCrust": 1,
+   "secondTide": 1,
+   "barnaclePlate": 1,
+   "undercurrent": 1,
+   "lodestone": 1
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "item-all": {
+  "file": "item-all.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "smokeLantern",
+   "tideWard",
+   "anchorMine",
+   "blinkShell",
+   "drowningBell",
+   "tideDraught",
+   "barnaclePair",
+   "lanternFish",
+   "cursedPearl",
+   "pearlMagnet"
+  ],
+  "frames": {
+   "smokeLantern": 1,
+   "tideWard": 1,
+   "anchorMine": 1,
+   "blinkShell": 1,
+   "drowningBell": 1,
+   "tideDraught": 1,
+   "barnaclePair": 1,
+   "lanternFish": 1,
+   "cursedPearl": 1,
+   "pearlMagnet": 1
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "affix": {
+  "file": "affix.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "armored",
+   "swift",
+   "deflecting",
+   "anchored",
+   "vengeful",
+   "splitting",
+   "tidebound",
+   "ripple",
+   "shellback"
+  ],
+  "frames": {
+   "armored": 1,
+   "swift": 1,
+   "deflecting": 1,
+   "anchored": 1,
+   "vengeful": 1,
+   "splitting": 1,
+   "tidebound": 1,
+   "ripple": 1,
+   "shellback": 1
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "status": {
+  "file": "status.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "health",
+   "lowHealth",
+   "ward",
+   "dodge",
+   "money",
+   "passage",
+   "interact",
+   "offer",
+   "forge",
+   "shrine",
+   "equipped",
+   "locked",
+   "active",
+   "return",
+   "objective",
+   "time",
+   "hit"
+  ],
+  "frames": {
+   "health": 1,
+   "lowHealth": 1,
+   "ward": 1,
+   "dodge": 1,
+   "money": 1,
+   "passage": 1,
+   "interact": 1,
+   "offer": 1,
+   "forge": 1,
+   "shrine": 1,
+   "equipped": 1,
+   "locked": 1,
+   "active": 1,
+   "return": 1,
+   "objective": 1,
+   "time": 1,
+   "hit": 1
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "relic": {
+  "file": "relic.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "deepBreath",
+   "mendingSalts",
+   "hardCoat",
+   "heavyStrike",
+   "lightBoots",
+   "quickStep",
+   "longStep",
+   "quietRest",
+   "forgeForce",
+   "forgeCadence",
+   "forgeTune",
+   "forgeUltimate",
+   "forgeEcho",
+   "forgeReed",
+   "forgeFan",
+   "forgeLance",
+   "forgeMortar",
+   "forgeDisk"
+  ],
+  "frames": {
+   "deepBreath": 1,
+   "mendingSalts": 1,
+   "hardCoat": 1,
+   "heavyStrike": 1,
+   "lightBoots": 1,
+   "quickStep": 1,
+   "longStep": 1,
+   "quietRest": 1,
+   "forgeForce": 1,
+   "forgeCadence": 1,
+   "forgeTune": 1,
+   "forgeUltimate": 1,
+   "forgeEcho": 1,
+   "forgeReed": 1,
+   "forgeFan": 1,
+   "forgeLance": 1,
+   "forgeMortar": 1,
+   "forgeDisk": 1
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "rack": {
+  "file": "rack.png",
+  "cell": [
+   64,
+   64
+  ],
+  "anchor": [
+   32,
+   58
+  ],
+  "facing": "front",
+  "rows": [
+   "unselected",
+   "selected"
+  ],
+  "frames": {
+   "unselected": 6,
+   "selected": 6
+  },
+  "baked": false
+ },
+ "items": {
+  "file": "items.png",
+  "cell": [
+   32,
+   32
+  ],
+  "anchor": [
+   16,
+   16
+  ],
+  "facing": "front",
+  "rows": [
+   "idle",
+   "active"
+  ],
+  "frames": {
+   "idle": 4,
+   "active": 4
+  },
+  "baked": false
+ },
+ "perks": {
+  "file": "perks.png",
+  "cell": [
+   32,
+   32
+  ],
+  "anchor": [
+   16,
+   16
+  ],
+  "facing": "front",
+  "rows": [
+   "tier1",
+   "tier2",
+   "tier3"
+  ],
+  "frames": {
+   "tier1": 4,
+   "tier2": 4,
+   "tier3": 4
+  },
+  "baked": false
+ },
+ "projectiles": {
+  "file": "projectiles.png",
+  "cell": [
+   24,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ],
+  "facing": "right",
+  "rows": [
+   "echoShot",
+   "reedBolt",
+   "fanPellet",
+   "brineLance",
+   "mortarShell",
+   "chakram",
+   "enemyBolt",
+   "enemyLob",
+   "casterBolt"
+  ],
+  "frames": {
+   "echoShot": 4,
+   "reedBolt": 4,
+   "fanPellet": 4,
+   "brineLance": 2,
+   "mortarShell": 4,
+   "chakram": 4,
+   "enemyBolt": 4,
+   "enemyLob": 4,
+   "casterBolt": 4
+  },
+  "baked": false
+ },
+ "pickups": {
+  "file": "pickups.png",
+  "cell": [
+   24,
+   24
+  ],
+  "anchor": [
+   12,
+   18
+  ],
+  "facing": "front",
+  "rows": [
+   "heart",
+   "shard",
+   "smallShard",
+   "largeShard",
+   "bellToken"
+  ],
+  "frames": {
+   "heart": 4,
+   "shard": 4,
+   "smallShard": 4,
+   "largeShard": 4,
+   "bellToken": 4
+  },
+  "baked": false
+ },
+ "pedestal-glow": {
+  "file": "pedestal-glow.png",
+  "cell": [
+   32,
+   32
+  ],
+  "anchor": [
+   16,
+   24
+  ],
+  "facing": "front",
+  "rows": [
+   "pulse"
+  ],
+  "frames": {
+   "pulse": 4
+  },
+  "baked": false
+ },
+ "lobby-bell": {
+  "file": "lobby-bell.png",
+  "cell": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   90
+  ],
+  "facing": "front",
+  "rows": [
+   "sway"
+  ],
+  "frames": {
+   "sway": 4
+  },
+  "baked": false
+ },
+ "lobby-boat": {
+  "file": "lobby-boat.png",
+  "cell": [
+   96,
+   64
+  ],
+  "anchor": [
+   48,
+   54
+  ],
+  "facing": "right",
+  "rows": [
+   "static"
+  ],
+  "frames": {
+   "static": 1
+  },
+  "baked": false
+ },
+ "gate": {
+  "file": "gate.png",
+  "cell": [
+   64,
+   48
+  ],
+  "anchor": [
+   32,
+   44
+  ],
+  "facing": "front",
+  "rows": [
+   "states"
+  ],
+  "frames": {
+   "states": 6
+  },
+  "baked": false
+ },
+ "relic-new": {
+  "file": "relic-new.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "anchorStep",
+   "falseFootfall",
+   "wakeGate",
+   "lowDoor",
+   "lastMeasure",
+   "witnessMark",
+   "borrowedShell",
+   "debtLantern",
+   "borrowedTrap",
+   "sluiceChalk",
+   "locksmithChalk",
+   "floodSalvage",
+   "undertone",
+   "sidelong",
+   "tailbeat",
+   "returningFavors",
+   "seamSpark",
+   "heldNote",
+   "undertowFuse",
+   "echoTally"
+  ],
+  "frames": {
+   "anchorStep": 1,
+   "falseFootfall": 1,
+   "wakeGate": 1,
+   "lowDoor": 1,
+   "lastMeasure": 1,
+   "witnessMark": 1,
+   "borrowedShell": 1,
+   "debtLantern": 1,
+   "borrowedTrap": 1,
+   "sluiceChalk": 1,
+   "locksmithChalk": 1,
+   "floodSalvage": 1,
+   "undertone": 1,
+   "sidelong": 1,
+   "tailbeat": 1,
+   "returningFavors": 1,
+   "seamSpark": 1,
+   "heldNote": 1,
+   "undertowFuse": 1,
+   "echoTally": 1
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "fx-splash": {
+  "file": "fx-splash.png",
+  "cell": [
+   48,
+   48
+  ],
+  "anchor": [
+   24,
+   40
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 5
+  },
+  "baked": false
+ },
+ "fx-hop-shadow": {
+  "file": "fx-hop-shadow.png",
+  "cell": [
+   48,
+   24
+  ],
+  "anchor": [
+   24,
+   12
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 5
+  },
+  "baked": false
+ },
+ "fx-landing-dust": {
+  "file": "fx-landing-dust.png",
+  "cell": [
+   48,
+   48
+  ],
+  "anchor": [
+   24,
+   34
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 5
+  },
+  "baked": false
+ },
+ "fx-hit-spark": {
+  "file": "fx-hit-spark.png",
+  "cell": [
+   24,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 4
+  },
+  "baked": false
+ },
+ "fx-hit-player": {
+  "file": "fx-hit-player.png",
+  "cell": [
+   48,
+   48
+  ],
+  "anchor": [
+   24,
+   24
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 4
+  },
+  "baked": false
+ },
+ "fx-muzzle": {
+  "file": "fx-muzzle.png",
+  "cell": [
+   24,
+   24
+  ],
+  "anchor": [
+   6,
+   12
+  ],
+  "facing": "right",
+  "rows": [
+   "echo",
+   "reed",
+   "fan",
+   "lance",
+   "mortar",
+   "chakram"
+  ],
+  "frames": {
+   "echo": 3,
+   "reed": 3,
+   "fan": 3,
+   "lance": 3,
+   "mortar": 3,
+   "chakram": 3
+  },
+  "baked": false
+ },
+ "fx-bell-toll": {
+  "file": "fx-bell-toll.png",
+  "cell": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   48
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 6
+  },
+  "baked": false
+ },
+ "fx-tide-front": {
+  "file": "fx-tide-front.png",
+  "cell": [
+   32,
+   48
+  ],
+  "anchor": [
+   16,
+   24
+  ],
+  "facing": "front",
+  "rows": [
+   "loop"
+  ],
+  "frames": {
+   "loop": 4
+  },
+  "baked": false
+ },
+ "fx-dissolve": {
+  "file": "fx-dissolve.png",
+  "cell": [
+   48,
+   48
+  ],
+  "anchor": [
+   24,
+   36
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 6
+  },
+  "baked": false
+ },
+ "fx-pickup": {
+  "file": "fx-pickup.png",
+  "cell": [
+   48,
+   48
+  ],
+  "anchor": [
+   24,
+   24
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 5
+  },
+  "baked": false
+ },
+ "fx-gate-open": {
+  "file": "fx-gate-open.png",
+  "cell": [
+   64,
+   48
+  ],
+  "anchor": [
+   32,
+   36
+  ],
+  "facing": "front",
+  "rows": [
+   "play"
+  ],
+  "frames": {
+   "play": 5
+  },
+  "baked": false
+ },
+ "actions": {
+  "file": "actions.png",
+  "cell": [
+   48,
+   48
+  ],
+  "rows": [
+   "dodge",
+   "ward",
+   "return",
+   "catch",
+   "transition",
+   "hit"
+  ],
+  "frames": {
+   "dodge": 6,
+   "ward": 6,
+   "return": 6,
+   "catch": 6,
+   "transition": 6,
+   "hit": 6
+  },
+  "anchor": [
+   24,
+   24
+  ]
+ },
+ "fx-impact": {
+  "file": "fx-impact.png",
+  "cell": [
+   48,
+   48
+  ],
+  "rows": [
+   "echo",
+   "reed",
+   "fan",
+   "lance",
+   "mortar",
+   "chakram"
+  ],
+  "frames": {
+   "echo": 6,
+   "reed": 6,
+   "fan": 6,
+   "lance": 6,
+   "mortar": 6,
+   "chakram": 6
+  },
+  "anchor": [
+   24,
+   24
+  ]
+ },
+ "fx-trail": {
+  "file": "fx-trail.png",
+  "cell": [
+   48,
+   48
+  ],
+  "rows": [
+   "echo",
+   "reed",
+   "fan",
+   "lance",
+   "mortar",
+   "chakram"
+  ],
+  "frames": {
+   "echo": 6,
+   "reed": 6,
+   "fan": 6,
+   "lance": 6,
+   "mortar": 6,
+   "chakram": 6
+  },
+  "anchor": [
+   24,
+   24
+  ]
+ },
+ "fx-brace": {
+  "file": "fx-brace.png",
+  "cell": [
+   48,
+   48
+  ],
+  "rows": [
+   "echo",
+   "reed",
+   "fan",
+   "lance",
+   "mortar",
+   "chakram"
+  ],
+  "frames": {
+   "echo": 6,
+   "reed": 6,
+   "fan": 6,
+   "lance": 6,
+   "mortar": 6,
+   "chakram": 6
+  },
+  "anchor": [
+   24,
+   24
+  ]
+ },
+ "props": {
+  "file": "props.png",
+  "cell": [
+   48,
+   48
+  ],
+  "anchor": [
+   24,
+   42
+  ],
+  "facing": "front",
+  "rows": [
+   "row1",
+   "row2"
+  ],
+  "frames": {
+   "row1": 8,
+   "row2": 8
+  },
+  "baked": false
+ },
+ "tiles-water": {
+  "file": "tiles-water.png",
+  "cell": [
+   32,
+   32
+  ],
+  "anchor": [
+   16,
+   16
+  ],
+  "facing": "front",
+  "rows": [
+   "deep",
+   "shallow",
+   "edgeLeft",
+   "edgeRight",
+   "lilyPads"
+  ],
+  "frames": {
+   "deep": 4,
+   "shallow": 4,
+   "edgeLeft": 4,
+   "edgeRight": 4,
+   "lilyPads": 4
+  },
+  "baked": false
+ },
+ "tiles-dungeon": {
+  "file": "tiles-dungeon.png",
+  "cell": [
+   32,
+   32
+  ],
+  "anchor": [
+   16,
+   16
+  ],
+  "facing": "front",
+  "rows": [
+   "floorVariants",
+   "puddlesAndWalls",
+   "wallFaces",
+   "wallShadows",
+   "extraA",
+   "extraB"
+  ],
+  "frames": {
+   "floorVariants": 8,
+   "puddlesAndWalls": 8,
+   "wallFaces": 8,
+   "wallShadows": 4,
+   "extraA": 0,
+   "extraB": 0
+  },
+  "baked": false
+ },
+ "tiles-cistern": {
+  "file": "tiles-cistern.png",
+  "cell": [
+   32,
+   32
+  ],
+  "rows": [
+   "floor",
+   "wall",
+   "water"
+  ],
+  "frames": {
+   "floor": 8,
+   "wall": 8,
+   "water": 8
+  },
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "shrine-stack": {
+  "file": "shrine-stack.png",
+  "cell": [
+   24,
+   24
+  ],
+  "rows": [
+   "levels"
+  ],
+  "frames": {
+   "levels": 24
+  },
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "hud": {
+  "file": "hud.png",
+  "cell": [
+   256,
+   128
+  ],
+  "anchor": [
+   128,
+   64
+  ],
+  "facing": "front",
+  "rows": [
+   "kit"
+  ],
+  "frames": {
+   "kit": 1
+  },
+  "baked": false
+ },
+ "portraits": {
+  "file": "portraits.png",
+  "cell": [
+   96,
+   96
+  ],
+  "rows": [
+   "player",
+   "shopkeeper"
+  ],
+  "frames": {
+   "player": 1,
+   "shopkeeper": 1
+  },
+  "anchor": [
+   48,
+   48
+  ]
+ },
+ "title": {
+  "file": "title.png",
+  "cell": [
+   480,
+   270
+  ],
+  "rows": [
+   "still"
+  ],
+  "frames": {
+   "still": 1
+  },
+  "anchor": [
+   240,
+   135
+  ]
+ },
+ "title-scene": {
+  "file": "title-scene.png",
+  "cell": [
+   800,
+   448
+  ],
+  "anchor": [
+   400,
+   224
+  ],
+  "facing": "front",
+  "rows": [
+   "plate"
+  ],
+  "frames": {
+   "plate": 1
+  },
+  "baked": false
+ },
+ "loading": {
+  "file": "loading.png",
+  "cell": [
+   480,
+   270
+  ],
+  "rows": [
+   "still"
+  ],
+  "frames": {
+   "still": 1
+  },
+  "anchor": [
+   240,
+   135
+  ]
+ },
+ "clear": {
+  "file": "clear.png",
+  "cell": [
+   480,
+   270
+  ],
+  "rows": [
+   "still"
+  ],
+  "frames": {
+   "still": 1
+  },
+  "anchor": [
+   240,
+   135
+  ]
+ },
+ "defeat": {
+  "file": "defeat.png",
+  "cell": [
+   480,
+   270
+  ],
+  "rows": [
+   "still"
+  ],
+  "frames": {
+   "still": 1
+  },
+  "anchor": [
+   240,
+   135
+  ]
+ },
+ "title-motion": {
+  "file": "title-motion.png",
+  "cell": [
+   480,
+   270
+  ],
+  "rows": [
+   "loop"
+  ],
+  "frames": {
+   "loop": 8
+  },
+  "anchor": [
+   240,
+   135
+  ]
+ },
+ "curtain": {
+  "file": "curtain.png",
+  "cell": [
+   240,
+   135
+  ],
+  "rows": [
+   "close"
+  ],
+  "frames": {
+   "close": 8
+  },
+  "anchor": [
+   120,
+   67
+  ]
+ }
+}

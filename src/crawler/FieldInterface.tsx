@@ -33,8 +33,8 @@ export function FieldDispatch({kind,title,detail,children}:DispatchProps) {
   </aside>;
 }
 
-export function FieldInteraction({name,detail,action,children}:{name?:string;detail?:string;action?:string;children?:ReactNode}) {
-  return <aside className="field-interaction" aria-live="polite">
+export function FieldInteraction({name,detail,action,children,above}:{above?:boolean;name?:string;detail?:string;action?:string;children?:ReactNode}) {
+  return <aside className="field-interaction" data-above={above} aria-live="polite">
     <div className="field-interaction-text">{name&&<strong>{name}</strong>}{detail&&<p>{detail}</p>}{children}</div>
     {action&&<span className="field-interaction-key"><kbd>E</kbd>{action}</span>}
   </aside>;

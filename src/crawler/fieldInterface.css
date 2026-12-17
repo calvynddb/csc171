@@ -35,6 +35,7 @@
 .field-dispatch p,.field-interaction p {font-size:clamp(17px,2.3cqw,21px);line-height:1.20;color:#d8e2d0;margin-top:4px;text-wrap:pretty;}
 .field-dispatch-seal {display:grid; place-items:center; width:39px; height:39px; flex:none;}
 .field-interaction {bottom:var(--field-context-bottom);display:flex;gap:12px;align-items:center;text-align:left;padding:8px 12px;width:max-content;max-width:min(90%,35rem);}
+.field-interaction[data-above] {top:clamp(10px,2cqw,22px);bottom:auto;max-width:65%;}
 .field-interaction-key {font-size:clamp(17px,2.25cqw,22px);padding-inline-start:12px;border-inline-start:2px solid #526869;display:flex;align-items:center;gap:6px;text-transform:capitalize;color:#ffe6ae;flex:none;}
 .field-interaction kbd {font:700 20px/1 var(--btb-ui);border:2px solid #977247;background:#2e332b;color:#fff2ca;padding:3px 6px;}
 .field-interaction-text .relic-offer-list {padding:0}

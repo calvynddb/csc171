@@ -7,7 +7,12 @@ import { art10, art11, art12, art13, art14, art10Url } from './art10.ts';
 const art='/title/bell-cistern.svg';
 const motionArt='/title/bell-cistern-motion.svg?v=ring';
 
-export default function TitleScreen({reduced,onStart,onSettings,onStudy}:{reduced:boolean;onStart:()=>void;onSettings?:()=>void;onStudy?:()=>void}) {
+export type FreePlanner = 'hill'|'rules'|'depth';
+export default function TitleScreen({musicBlocked,reduced,onStart,onSettings,planner,onPlanner,onSimulate}:{
+  musicBlocked:boolean;reduced:boolean;onStart:()=>void;onSettings?:()=>void;planner:FreePlanner;
+  onPlanner:(planner:FreePlanner)=>void;onSimulate:()=>void;
+}) {
+  const guide=useRef<HTMLDialogElement>(null);
   const button=useRef<HTMLButtonElement>(null);
   useEffect(()=>{
     button.current?.focus({preventScroll:true});
@@ -28,7 +33,7 @@ export default function TitleScreen({reduced,onStart,onSettings,onStudy}:{reduce
     <div className="title-cistern-shade" aria-hidden="true"/>
     <header className="title-cistern-header">
       <p>THE LOWER CISTERNS</p>
-      <TitleMuteButton/>
+      <TitleMuteButton musicBlocked={musicBlocked}/>
     </header>
     <div className="title-cistern-inner">
       <div className="title-cistern-intro">
@@ -36,24 +41,35 @@ export default function TitleScreen({reduced,onStart,onSettings,onStudy}:{reduce
         <p className="title-cistern-tagline">The water remembers every descent.</p>
       </div>
       <div className="title-cistern-actions">
+        <label className="planner-pick">
+          <span>Planner</span>
+          <select value={planner} onChange={event=>onPlanner(event.target.value as FreePlanner)}>
+            <option value="hill">Hill climbing</option>
+            <option value="rules">Rules only</option>
+            <option value="depth">Depth only</option>
+          </select>
+        </label>
         <div className="title-cistern-buttons">
           <button ref={button} type="button" className="title-cistern-start" onClick={onStart}>Descend <span aria-hidden="true">&#8595;</span></button>
+          <button type="button" className="title-cistern-settings" onClick={onSimulate}>Simulations</button>
           {onSettings && <button type="button" className="title-cistern-settings" onClick={onSettings}>Settings</button>}
         </div>
         {art10&&<a href="/">Exit Art {art14?14:art13?13:art12?12:art11?11:10} preview</a>}
-        {onStudy&&import.meta.env.DEV&&location.search===''&&<a className="title-cistern-settings" href="/?botTriplet=1">DEV Reed triplet</a>}
-        {onStudy&&<button type="button" className="title-cistern-settings" onClick={onStudy}>Paired study</button>}
         <p className="title-cistern-keyhint">Press <kbd>Enter</kbd> or <kbd>Space</kbd></p>
       </div>
-      <details className="title-cistern-help">
-        <summary>Controls</summary>
+      <button type="button" className="title-cistern-help" onClick={()=>guide.current?.showModal()}>How to play</button>
+      <dialog className="title-guide" ref={guide} aria-labelledby="guide-heading">
+        <h2 id="guide-heading">Your first descent</h2>
+        <p>Click a weapon rack to equip it, or walk up and press <kbd>E</kbd>. Head north past the bell to enter the dungeon.</p>
+        <p>Clear every wave to open the next gate. Watch for enemies that counter the way you fight.</p>
         <ul aria-label="Controls">
           <li><kbd>WASD</kbd> Move</li><li><kbd>Shift</kbd> Sprint</li>
           <li><kbd>Mouse</kbd> Aim</li><li><kbd>Left click</kbd> Attack</li>
           <li><kbd>Space</kbd> Dodge</li><li><kbd>E</kbd> Interact</li>
           <li><kbd>Q</kbd> Use item</li><li><kbd>Esc / P</kbd> Pause and audio</li>
         </ul>
-      </details>
+        <form method="dialog"><button className="title-cistern-settings">Back to title</button></form>
+      </dialog>
     </div>
   </main>;
 }

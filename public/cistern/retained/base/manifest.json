@@ -1,0 +1,46 @@
+{
+  "version": 8,
+  "columns": [
+    "echo",
+    "reed",
+    "fan",
+    "lance",
+    "mortar",
+    "chakram"
+  ],
+  "views": {
+    "ground": {
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "file": "ground.png"
+    },
+    "hud": {
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "file": "hud.png"
+    },
+    "shop": {
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "file": "shop.png"
+    }
+  }
+}

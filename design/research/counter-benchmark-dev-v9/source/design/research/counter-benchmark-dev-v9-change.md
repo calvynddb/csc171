@@ -1,7 +1,0 @@
-# Development benchmark revision 9
-
-Preserve the original matrix, interventions, execution definitions, stopping rules and engineering gates in counter-benchmark.md. V8 showed continuous close firing could overwhelm range evidence. Use the existing close detector over the most recent 90 ticks (15-tick sample grid). At strength >= 0.24 take the stronger current close signal and discount competing sustained fire by its overlap with close evidence. Keep a previously qualified fallback at 0.24. Mask the entire resulting vector in the control. No policy identity or future inputs enter ranking.
-
-Prefer a legal, stable pad pair with room for a compact move and 12 pixels of support range margin (+0.06). Keep the ordinary placement if none qualifies. No changes to costs, traversal, admission, attacks, counterplay or pressure. A separate game-only room objective recognizes a clear Harrier/Caster angle against sustained fire. The reserve ablation disables that objective in both arms.
-
-Secondary counts use one selected squad per run/room/wave, separating placement fallbacks from retained directives. Report all decisions, changed species multisets, evaluation-window decisions, and eligible target-family selections with warning, first birth, binding and independently verified execution separately. Include assigned runs with any selection and any fitting selection. Masking removes explicit tactic directives by design. Incidental executions still count. These process counts cannot replace the primary assigned-run endpoint or prove player benefit.

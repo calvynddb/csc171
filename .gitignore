@@ -1,16 +1,12 @@
 node_modules/
 dist/
-results/
-!/results/
-/results/*
-!/results/strip-layouts.md
-!/results/strip-directors.md
-
-# local tool and session files
-tsconfig.tsbuildinfo
-.claude/settings.local.json
-.claude/worktrees/
-**/production/session-logs/
-production/session-state/
+*.tsbuildinfo
 __pycache__/
-my-game/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+/.claude/
+/.agents/
+/my-game/
+/results/

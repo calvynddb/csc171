@@ -6,6 +6,7 @@ import { SETTINGS } from './difficulty.ts';
 import { markLegacyStripBosses, markLegacyStripGeometry } from './bosses.ts';
 
 import { PRIORITY_TRIAL_CONTENT, COORDINATED_TRIAL_CONTENT, KEEPER_POLICY_TRIAL_CONTENT, REPOSITION_TRIAL_CONTENT, PACE_TRIAL_CONTENT, ESCAPE_TRIAL_CONTENT, AREA_TRIAL_CONTENT, BIRTH_TRIAL_CONTENT, TOLL_TRIAL_CONTENT, TRIAL_CONTENT, assertTrialSeed } from './trialVersion.ts';
+export const INTEGRATED_CONTENT='strip-65+'+SETTINGS.contentVersion;
 export const PRIORITY_CONTENT='strip-64+'+SETTINGS.contentVersion;
 export const COORDINATED_CONTENT='strip-63+'+SETTINGS.contentVersion;
 export const PACE_CONTENT='strip-60+'+SETTINGS.contentVersion;
@@ -55,7 +56,7 @@ export interface StripReplay { version:1; mode:'strip'; contentVersion:string; s
 
 export function recordStrip({run,seed,initial,inputs,commits,options,deferred,replayAvailable}:StripController): StripReplay {
   if (!replayAvailable) throw new Error('Replay unavailable after the recording limit');
-  return {version:1,mode:'strip',...(options.rosterSafety?{rosterRooms:structuredClone(run.game.rosterRooms)}:{}),...(options.pressurePacing?{pacing:structuredClone(run.pacing)}:{}),contentVersion:options.priorityTrial?PRIORITY_TRIAL_CONTENT:options.reservePriority?PRIORITY_CONTENT:options.coordinatedTrial?COORDINATED_TRIAL_CONTENT:options.reserveCoordination?COORDINATED_CONTENT:run.game.keeperPolicy?KEEPER_POLICY_TRIAL_CONTENT:run.game.keeperReposition?REPOSITION_TRIAL_CONTENT:options.keeperPace?(options.descentTrial?PACE_TRIAL_CONTENT:PACE_CONTENT):options.keeperEscape?(options.descentTrial?ESCAPE_TRIAL_CONTENT:ESCAPE_CONTENT):options.keeperAreas?(options.descentTrial?AREA_TRIAL_CONTENT:AREA_CONTENT):options.birthBinding?BIRTH_TRIAL_CONTENT:options.keeperToll?(options.descentTrial?TOLL_TRIAL_CONTENT:TOLL_CONTENT):options.descentTrial?TRIAL_CONTENT:options.pressurePacing?PACING_CONTENT:options.executionPlan?EXECUTION_CONTENT:options.rosterSafety?ROSTER_CONTENT:options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,seed,initial,
+  return {version:1,mode:'strip',...(options.rosterSafety?{rosterRooms:structuredClone(run.game.rosterRooms)}:{}),...(options.pressurePacing?{pacing:structuredClone(run.pacing)}:{}),contentVersion:options.hunterFirst?INTEGRATED_CONTENT:options.priorityTrial?PRIORITY_TRIAL_CONTENT:options.reservePriority?PRIORITY_CONTENT:options.coordinatedTrial?COORDINATED_TRIAL_CONTENT:options.reserveCoordination?COORDINATED_CONTENT:run.game.keeperPolicy?KEEPER_POLICY_TRIAL_CONTENT:run.game.keeperReposition?REPOSITION_TRIAL_CONTENT:options.keeperPace?(options.descentTrial?PACE_TRIAL_CONTENT:PACE_CONTENT):options.keeperEscape?(options.descentTrial?ESCAPE_TRIAL_CONTENT:ESCAPE_CONTENT):options.keeperAreas?(options.descentTrial?AREA_TRIAL_CONTENT:AREA_CONTENT):options.birthBinding?BIRTH_TRIAL_CONTENT:options.keeperToll?(options.descentTrial?TOLL_TRIAL_CONTENT:TOLL_CONTENT):options.descentTrial?TRIAL_CONTENT:options.pressurePacing?PACING_CONTENT:options.executionPlan?EXECUTION_CONTENT:options.rosterSafety?ROSTER_CONTENT:options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,seed,initial,
     ...(options.nativeRoles?{nativeRecords:structuredClone(run.researchReinforcement?.records??[])}:{}),options:structuredClone(options),inputs:[...inputs],commits:[...commits],hash:stripHash(run),
     ...(deferred ? {deferred:true as const} : {})};
 }
@@ -66,7 +67,10 @@ export function replayStrip(record:StripReplay, onCommit?:(run:StripRun, commit:
   const legacyActions = record.contentVersion === 'strip-14+'+SETTINGS.contentVersion;
   const legacyGeometry = record.contentVersion === 'strip-15+'+SETTINGS.contentVersion;
   const priorityTrial=record.contentVersion===PRIORITY_TRIAL_CONTENT;
-  const priority=record.contentVersion===PRIORITY_CONTENT||priorityTrial&&record.options.pairedResearch==='adaptive';
+  const integrated=record.contentVersion===INTEGRATED_CONTENT;
+  if(integrated!==!!record.options.hunterFirst || (integrated && (!record.options.mods || record.options.pairedResearch)))
+    throw new Error('Incompatible Integrated director replay');
+  const priority=integrated||record.contentVersion===PRIORITY_CONTENT||priorityTrial&&record.options.pairedResearch==='adaptive';
   if(priorityTrial!==!!record.options.priorityTrial||priority!==!!record.options.reservePriority)
     throw new Error('Incompatible priority reserve replay');
   const coordinatedTrial=priorityTrial||record.contentVersion===COORDINATED_TRIAL_CONTENT;
@@ -78,7 +82,7 @@ export function replayStrip(record:StripReplay, onCommit?:(run:StripRun, commit:
   const reposition=keeperPolicy||record.contentVersion===REPOSITION_TRIAL_CONTENT;
   if(reposition!==!!record.options.keeperReposition)throw new Error('Incompatible Keeper reposition replay');
   const paceTrial=reposition||record.contentVersion===PACE_TRIAL_CONTENT;
-  const pace=paceTrial||record.contentVersion===PACE_CONTENT||record.contentVersion===COORDINATED_CONTENT||record.contentVersion===PRIORITY_CONTENT;
+  const pace=integrated||paceTrial||record.contentVersion===PACE_CONTENT||record.contentVersion===COORDINATED_CONTENT||record.contentVersion===PRIORITY_CONTENT;
   if(pace!==!!record.options.keeperPace)throw new Error('Incompatible Keeper pace replay');
   const escapeTrial=paceTrial||record.contentVersion===ESCAPE_TRIAL_CONTENT;
   const escape=pace||escapeTrial||record.contentVersion===ESCAPE_CONTENT;

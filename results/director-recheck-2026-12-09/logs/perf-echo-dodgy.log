@@ -1,5 +1,0 @@
-Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
-perf echo dodgy seed 1001: 2.681 s
-perf echo dodgy seed 1006: 1.524 s
-perf echo dodgy seed 1012: 2.008 s
-perf echo dodgy seed 1024: 1.564 s

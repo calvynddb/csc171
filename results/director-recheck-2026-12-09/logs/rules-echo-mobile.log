@@ -1,5 +1,0 @@
-Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
-rules echo mobile seed 1001: 1.794 s
-rules echo mobile seed 1006: 1.562 s
-rules echo mobile seed 1012: 1.138 s
-rules echo mobile seed 1024: 1.275 s

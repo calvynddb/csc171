@@ -1,8 +1,0 @@
-1 0 selected [ 'warden', 'siltMortar' ] [ [ 495.6749841177299, false ] ]
-1 0 birth [ 'warden', 'siltMortar', 'mudskipper' ] [ [ 495.6749841177299, false ] ]
-150 1 selected [ 'mudskipper', 'netWeaver', 'warden' ] [ [ 709.1076985421079, false ] ]
-150 1 birth [ 'mudskipper', 'netWeaver', 'warden' ] [ [ 709.1076985421079, false ] ]
-variant co-presence ordinary high adds drops 198 27 27 198
-rule co-presence ordinary high adds drops 1 0 0 1
-depth co-presence ordinary high adds drops 55 55 0 0
-native checks passed

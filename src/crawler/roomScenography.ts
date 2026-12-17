@@ -1,6 +1,6 @@
 import type {Rect} from './planner.ts';
 import {deck,water,masonry,rise} from './roomArt13.ts';
-import {art13,art11,art10Image,art10RoomRole,paintArt10RoomObject,paintArt10RoomTile} from './art10.ts';
+import {bundledArt,art13,art11,art10Image,art10RoomRole,paintArt10RoomObject,paintArt10RoomTile} from './art10.ts';
 import type {StripTheme} from './art.ts';
 import {paintRoomPatina,paintRoomSetpieces,roomSetLayout} from './roomSetpieces.ts';
 import type {LayoutContext} from './roomSetpieces.ts';
@@ -148,7 +148,7 @@ export function paintOpenSill(c:Ink,gate:Rect,theme:RoomArt) {
 }
 
 function coverRise(wall:Rect,theme:RoomArt) {
-  if(art13&&theme!=='descent')return rise;
+  if((art13||bundledArt)&&theme!=='descent')return rise;
   return Math.min(capHeight[detail(theme)],Math.round(Math.min(wall.w,wall.h)*.65+14));
 }
 /** The floor footprint never moves. Only the visual top projects toward the back of the room. */
@@ -159,7 +159,7 @@ export function dressedCoverBounds(wall:Rect,theme:RoomArt):Rect {
 /** Same polygon is used for the cover paint and the behind-cover mask. */
 export function traceDressedCover(p:Path2D,wall:Rect,theme:RoomArt) {
   const b=dressedCoverBounds(wall,theme),x=b.x,y=b.y,r=b.x+b.w,bottom=b.y+b.h;
-  if(art13&&theme!=='descent'){p.rect(x,y,b.w,b.h);return;}
+  if((art13||bundledArt)&&theme!=='descent'){p.rect(x,y,b.w,b.h);return;}
   const style=detail(theme),w=b.w;
   // The outer silhouette, not just a material swap, identifies the prop at game zoom.
   const profile:Record<StripTheme,number[][]>={
@@ -181,7 +181,7 @@ function dressedCover(c:Ink,wall:Rect,theme:RoomArt,i:number,dimensional=false) 
   const x=b.x,y=b.y,w=b.w,h=b.h,base=b.y+b.h;
   if(!dimensional) polygon(c,'#0a141a73',[[x+2,wall.y+3],[x+w+12,wall.y+3],[x+w+24,base+11],[x+13,base+11],[x,base]]);
   const p=new Path2D();traceDressedCover(p,wall,theme);c.save();c.clip(p);
-  const revised=art11&&art10Image('revision/'+style+'-cover.png');
+  const revised=(art11||bundledArt)&&art10Image('revision/'+style+'-cover.png');
   if(revised) {
     box(c,m.dark,x,y,w,h);
     c.imageSmoothingEnabled=false;
@@ -360,11 +360,11 @@ function roomComposition(c:Ink,theme:RoomArt,w:number,h:number,bank:number) {
 }
 
 export function paintedRoom(c:Ink,theme:RoomArt,w:number,h:number,bank:number,cover:readonly Rect[],seed:number,dimensional=false,context?:LayoutContext) {
-  const plateTheme=art11&&art10RoomRole(context?.forge?'forge':theme)?.[0];
+  const plateTheme=(art11||bundledArt)&&art10RoomRole(context?.forge?'forge':theme)?.[0];
   const plate=plateTheme&&art10Image('revision/'+plateTheme+'.png');
   if(plate) {
     c.save();c.imageSmoothingEnabled=false;
-    const fitted=art13&&theme!=='descent';
+    const fitted=(art13||bundledArt)&&theme!=='descent';
     if(fitted)deck(c,plate,h,bank,plateTheme==='cistern');
     else c.drawImage(plate,0,0,w,h);
     const channel=art10Image('revision/channel.png');

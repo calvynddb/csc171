@@ -30,7 +30,7 @@ import { readAttackEvidence } from './attackEvidence.ts';
 import { readFirstKillObservation } from './firstKillObservation.ts';
 import { capturePairedScreenshot } from './pairedStudyScreenshots.ts';
 import type { PairedScreenshot, PairedScreenshotMoment } from './pairedStudyScreenshots.ts';
-import { recordStrip, STRIP_CONTENT, DESCENT_CONTENT, ROSTER_CONTENT, EXECUTION_CONTENT, PRIORITY_CONTENT, COORDINATED_CONTENT, PACE_CONTENT, ESCAPE_CONTENT, AREA_CONTENT, TOLL_CONTENT, PACING_CONTENT } from './stripReplay.ts';
+import { recordStrip, INTEGRATED_CONTENT, STRIP_CONTENT, DESCENT_CONTENT, ROSTER_CONTENT, EXECUTION_CONTENT, PRIORITY_CONTENT, COORDINATED_CONTENT, PACE_CONTENT, ESCAPE_CONTENT, AREA_CONTENT, TOLL_CONTENT, PACING_CONTENT } from './stripReplay.ts';
 import { matchedDecisionOptions, PAIRED_TRACE_CONTENT, EIGHT_CLEAR_CONTENT, SIX_CLEAR_CONTENT, readDecisionTrace } from './decisionTrace.ts';
 import { freshMemory, parseStripMemory, rememberRun, MEMORY_KEY } from './stripMemory.ts';
 import { SHRINE_REACH, chosenOffering, chunkAt, chunkIndexAt, roomHeight, roomTop, roomPoint, isForgeStop, shrineOptions, shrineRelic, tideEnabled } from './strip.ts';
@@ -61,11 +61,10 @@ import { createAdaptationCueTracker } from './adaptationCue.ts';
 import type { AdaptationCue } from './adaptationCue.ts';
 import { FieldBoss, FieldDispatch, FieldInteraction, FieldTools } from './FieldInterface.tsx';
 import { RunHud } from './RunHud.tsx';
-import TitleScreen from './TitleScreen.tsx';
-import { art10, art11, art12, art13, art14, botCalibration, botTriplet, practiceBoss, art10Url, loadArt10 } from './art10.ts';
+import Simulations from './Simulations.tsx';
+import TitleScreen, { type FreePlanner } from './TitleScreen.tsx';
+import { bundledArt, art10, art11, art12, art13, art14, botCalibration, botTriplet, practiceBoss, art10Url, loadArt10 } from './art10.ts';
 import { useGameScore } from '../game/audio/music.ts';
-import { scoreCueFor } from '../game/audio/scoreData.ts';
-import { hasEnteredDungeon } from './vfx/roomArrival.ts';
 
 export function GameMenu({label,children}:{label:string;children:ReactNode}) {
   const panel=useRef<HTMLDivElement>(null);
@@ -132,7 +131,7 @@ import { downloadTriplet, loadTriplet, saveTripletArm, tripletLabels, tripletOrd
 import type { TripletAlgorithm, TripletArm } from './devTriplet.ts';
 import { exportTrial, finishTrial, loadTrial, saveTrial, trialOptions, trialContent } from './descentTrial.ts';
 const formal=import.meta.env.PROD&&import.meta.env.VITE_BTB_PAIRED_LAUNCHER==='1';
-import orderCsv from '../../design/research/play-order-template.csv?raw';
+import orderCsv from './play-order-template.csv?raw';
 import { rehearsalKey, rehearsalPlan, saveRehearsal, readRehearsal, exportRehearsal, surveyIndex, answerRehearsal, complete, archiveRehearsal } from './pairedRehearsal.ts';
 const rehearsal=import.meta.env.DEV&&!art10&&new URLSearchParams(location.search).get('pairedRehearsal')==='1';
 const trialId=rehearsal||botCalibration?'10':import.meta.env.DEV&&new URLSearchParams(location.search).get('descentTrial');
@@ -407,7 +406,7 @@ const WINDOW_KEY='btb-strip-windows';
 const logged=new WeakSet<StripRun>();
 function storedWindows():WindowLog[] { try { const rows=JSON.parse(localStorage.getItem(WINDOW_KEY)??'[]'); return Array.isArray(rows)?rows:[]; } catch { return []; } }
 function downloadWindows(run:StripRun) {
-  const data={version:1,strip:run.options.reservePriority?PRIORITY_CONTENT:run.options.reserveCoordination?COORDINATED_CONTENT:run.options.keeperPace?PACE_CONTENT:run.options.keeperEscape?ESCAPE_CONTENT:run.options.keeperAreas?AREA_CONTENT:run.options.keeperToll?TOLL_CONTENT:run.options.pressurePacing?PACING_CONTENT:run.options.executionPlan?EXECUTION_CONTENT:run.options.rosterSafety?ROSTER_CONTENT:run.options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,predictor:STRIP_SETTINGS.version,featureNames:PREDICTOR2_FEATURES,
+  const data={version:1,strip:run.options.hunterFirst?INTEGRATED_CONTENT:run.options.reservePriority?PRIORITY_CONTENT:run.options.reserveCoordination?COORDINATED_CONTENT:run.options.keeperPace?PACE_CONTENT:run.options.keeperEscape?ESCAPE_CONTENT:run.options.keeperAreas?AREA_CONTENT:run.options.keeperToll?TOLL_CONTENT:run.options.pressurePacing?PACING_CONTENT:run.options.executionPlan?EXECUTION_CONTENT:run.options.rosterSafety?ROSTER_CONTENT:run.options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,predictor:STRIP_SETTINGS.version,featureNames:PREDICTOR2_FEATURES,
     coefficients:STRIP_SETTINGS.predictor,windows:[...storedWindows(),...(logged.has(run)?[]:run.windows)]};
   const link=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   link.href=url; link.download='below-the-bell-windows.json'; link.click(); URL.revokeObjectURL(url);
@@ -432,7 +431,7 @@ interface PlaySession {
   lobby:Descent; controller:StripController|null; bossWon:boolean; log:SessionLog|null; studySetup:boolean; studyEnded:boolean;
   adaptation?:AdaptationCue; openedGate?:{room:number;until:number}; modRevealAt?:number;
   purchaseReceipt?:PurchaseReceipt;
-  dungeonScore?:boolean; pairedError?:string; retryPair?():void; backupPair?():void; finishPair?(reason:NonNullable<PairedStudyTelemetry['reason']>):void;
+  pairedError?:string; retryPair?():void; backupPair?():void; finishPair?(reason:NonNullable<PairedStudyTelemetry['reason']>):void;
   pickPairedReward?(picks:readonly string[]):void; continuePairedReward?():void;
   togglePause():void; leaveShop():void; purchase(id:Upgrade):void; descendAgain():void; continueNorth():void;
   pickForge(form:ForgeFormId,tune:ForgeTuneId):void; pickForgePath(picks:readonly [string,string]):void; leaveForge():void;
@@ -519,9 +518,11 @@ function DevTripletMenu(props:StripPlayProps&{prefs:GamePreferences;onPrefs:(val
 export default function StripPlay(props:StripPlayProps) {
   useCrawlerAudioMute();
   const [started,setStarted]=useState(false), [showSettings,setShowSettings]=useState(false);
-  const [artReady,setArtReady]=useState(!art10), [artError,setArtError]=useState(false);
+  const [planner,setPlanner]=useState<FreePlanner>('hill');
+  const [simulations,setSimulations]=useState(false);
+  const [artReady,setArtReady]=useState(!art10&&!bundledArt), [artError,setArtError]=useState(false);
   useEffect(()=>{
-    if(!art10) return;
+    if(!art10&&!bundledArt) return;
     let active=true;
     void loadArt10(loadSpriteManifest).then(()=>{if(active) setArtReady(true);},error=>{
       console.error(error);
@@ -535,14 +536,15 @@ export default function StripPlay(props:StripPlayProps) {
   Object.assign(settings.current,motionPreferences(prefs,props.reduced),lightingPreferences(prefs));
   useEffect(()=>{setRimStyle(prefs.contrast?'contrast':'material');},[prefs.contrast]);
   const update=(next:GamePreferences)=>{if(!art10)saveGamePreferences(next);setPrefs(next);};
-  useGameScore(formal||started||studyFromUrl() ? undefined : 'title',false,.64);
-  if(!artReady) return <main className="crawler"><img src={art10Url('interface/loading.png')} alt="" style={{width:'min(100%,480px)',imageRendering:'pixelated'}}/><p>{artError?'Preview art could not load.':'Loading preview art…'}</p><a href="/">Return to standard Descent</a></main>;
+  const titleBlocked=useGameScore(formal||started||simulations||studyFromUrl() ? undefined : 'title');
+  if(!artReady) return <main className="crawler"><img src={art10Url('interface/loading.png')} alt="" style={{width:'min(100%,480px)',imageRendering:'pixelated'}}/><p>{artError?'Game art could not load.':'Loading the cistern…'}</p><a href="/">Retry</a></main>;
   if(botTriplet) return <DevTripletMenu {...props} settings={settings.current} prefs={prefs} onPrefs={update}/>;
   if(formal&&!started) return <FormalPairedSetup onStart={pair=>{setInitialPair(pair);setStarted(true);}}/>;
   if(rehearsal&&!started)return <RehearsalMenu onPlay={pair=>{setInitialPair(pair);setStarted(true);}}/>;
   if(botCalibration&&!started)return <BotCalibrationMenu onPlay={pair=>{setInitialPair(pair);setStarted(true);}}/>;
-  return started ? <StripSession {...props} onRunSaved={()=>setStarted(false)} initialPair={initialPair} settings={settings.current} prefs={prefs} onPrefs={update}/> : <>
-    <TitleScreen reduced={props.reduced||!prefs.effects} onStart={()=>setStarted(true)} onSettings={()=>setShowSettings(true)} onStudy={art10?undefined:import.meta.env.DEV&&!trial?()=>location.assign('/?pairedRehearsal=1'):()=>setShowPaired(true)}/>
+  if(simulations) return <Simulations onBack={()=>setSimulations(false)} settings={settings.current}/>;
+  return started ? <StripSession {...props} freePlanner={planner} onRunSaved={()=>setStarted(false)} initialPair={initialPair} settings={settings.current} prefs={prefs} onPrefs={update}/> : <>
+    <TitleScreen musicBlocked={titleBlocked} reduced={props.reduced||!prefs.effects} onStart={()=>setStarted(true)} onSettings={()=>setShowSettings(true)} planner={planner} onPlanner={setPlanner} onSimulate={()=>setSimulations(true)}/>
     {showPaired&&<PairedSetup onStart={pair=>{setInitialPair(pair);setStarted(true);setShowPaired(false);}} onCancel={()=>setShowPaired(false)}/>}
     {showSettings&&createPortal(<div className="crawler play-settings-modal" onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();setShowSettings(false);}}}>
       <GameMenu label="Game settings"><h2>Settings</h2><button className="primary" onClick={()=>setShowSettings(false)}>Back to title</button>
@@ -552,7 +554,7 @@ export default function StripPlay(props:StripPlayProps) {
   </>;
 }
 
-function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPair,onRunSaved,devTriplet}:StripPlayProps&{onRunSaved:()=>void;prefs:GamePreferences;onPrefs:(value:GamePreferences)=>void;initialPair?:PairedStudy;devTriplet?:TripletRun}) {
+function StripSession({freePlanner,seed,tide,memory,settings,reduced,prefs,onPrefs,initialPair,onRunSaved,devTriplet}:StripPlayProps&{freePlanner?:FreePlanner;onRunSaved:()=>void;prefs:GamePreferences;onPrefs:(value:GamePreferences)=>void;initialPair?:PairedStudy;devTriplet?:TripletRun}) {
   const playPrefs=useRef(prefs); playPrefs.current=prefs;
   const canvas=useRef<HTMLCanvasElement>(null);
   const host=useRef<HTMLElement>(null);
@@ -604,7 +606,7 @@ function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPa
         ...(pairCombatContent===SPECIALIST_PAIRED_CONTENT&&stage.director==='adaptive'?{singleReinforcement:true as const,tacticalSquads:true as const,specialistSquads:true as const}:{}),
         ...(pairCombatContent===PAIRED_DIRECTOR_CONTENT&&stage.director==='adaptive'?CURRENT_ADAPTIVE_COMBAT:{})}:{})}
       : {tide:study?tide:false,living:true,gated:true,mods:true as const,memory:memory && !study ? parseStripMemory(stored) ?? freshMemory() : null,
-      ...(study ? {director} : {...(art14?{art14:true as const,practiceBoss}:art10?{}:{reserveCoordination:true as const,reservePriority:true as const}),...CURRENT_ADAPTIVE_COMBAT,keeperPace:true as const,keeperEscape:true as const,keeperAreas:true as const,keeperToll:true as const,pressurePacing:true as const,executionPlan:true as const,rosterSafety:true as const,nativeRoles:true as const,plantedScreen:true as const,counterLearning:true as const,roomier:true as const,hookDisk:true as const,combatPacing:true as const,keeperNavigation:true as const,warningCleanup:true as const,relics:true as const,simpleKit:true as const,dryRun:true as const,evolvedForge:true as const}),
+      ...(study ? {director} : {...(art14?{art14:true as const,practiceBoss}:art10?{}:{...(freePlanner==='depth'?{director:'neutral' as const}:{hunterFirst:true as const,...(freePlanner==='rules'?{rulesOnly:true as const}:{})}),reserveCoordination:true as const,reservePriority:true as const}),...CURRENT_ADAPTIVE_COMBAT,keeperPace:true as const,keeperEscape:true as const,keeperAreas:true as const,keeperToll:true as const,pressurePacing:true as const,executionPlan:true as const,rosterSafety:true as const,nativeRoles:true as const,plantedScreen:true as const,counterLearning:true as const,roomier:true as const,hookDisk:true as const,combatPacing:true as const,keeperNavigation:true as const,warningCleanup:true as const,relics:true as const,simpleKit:true as const,dryRun:true as const,evolvedForge:true as const}),
       ...(!study && new URLSearchParams(location.search).get('peakRelief')==='1' ? {peakRelief:true as const} : {})};
     const lobby=createDescent(stage?.seed??seed,pair?parseMeta(null):carried.current??loadMeta());
     let saved=false;
@@ -1076,10 +1078,6 @@ function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPa
           controller.step({...movement(),...(sprint ? {sprint:true} : {}),aimX:world?.x,aimY:world?.y,fire:mouseDown||fireTap,
             dodge:tapped.has('Space'),interact:tapped.has('KeyE')||keys.has('KeyE'),item:tapped.has('KeyQ')});
           if(!rewardOpen&&run.pairedRewards?.current) { clear(); repaint(); }
-          if(!study&&!session.dungeonScore&&hasEnteredDungeon(game.player.y,HEIGHT,!!run.descentOpen,false)) {
-            session.dungeonScore=true;
-            repaint();
-          }
           if(controller.inputCount>recorded) {
             events.push(...game.events);
             if(pair) {
@@ -1131,7 +1129,7 @@ function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPa
             session.controller=startDescent(lobby,options,takePlanner,undefined,prepared);
             if(session.controller) {
               session.log=createSessionLog({sessionId:crypto.randomUUID(),playerId:study?.playerId ?? playerId(),director,
-                weapon:session.controller.run.game.player.build!.weapon,seed,contentVersion:session.controller.run.options.reservePriority?PRIORITY_CONTENT:session.controller.run.options.reserveCoordination?COORDINATED_CONTENT:session.controller.run.options.keeperPace?PACE_CONTENT:session.controller.run.options.keeperEscape?ESCAPE_CONTENT:session.controller.run.options.keeperAreas?AREA_CONTENT:session.controller.run.options.keeperToll?TOLL_CONTENT:session.controller.run.options.pressurePacing?PACING_CONTENT:session.controller.run.options.executionPlan?EXECUTION_CONTENT:session.controller.run.options.rosterSafety?ROSTER_CONTENT:session.controller.run.options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,startedAt:Date.now(),
+                weapon:session.controller.run.game.player.build!.weapon,seed,contentVersion:session.controller.run.options.hunterFirst?INTEGRATED_CONTENT:session.controller.run.options.reservePriority?PRIORITY_CONTENT:session.controller.run.options.reserveCoordination?COORDINATED_CONTENT:session.controller.run.options.keeperPace?PACE_CONTENT:session.controller.run.options.keeperEscape?ESCAPE_CONTENT:session.controller.run.options.keeperAreas?AREA_CONTENT:session.controller.run.options.keeperToll?TOLL_CONTENT:session.controller.run.options.pressurePacing?PACING_CONTENT:session.controller.run.options.executionPlan?EXECUTION_CONTENT:session.controller.run.options.rosterSafety?ROSTER_CONTENT:session.controller.run.options.nativeRoles?DESCENT_CONTENT:STRIP_CONTENT,startedAt:Date.now(),
                 ...(options.peakRelief ? {peakRelief:true} : {})});
               persistLog(session.log);
               session.controller.onRoom=entry=>{
@@ -1235,14 +1233,7 @@ function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPa
   const forgeStop=!!(liveRelicStop&&here&&isForgeStop(here));
   const offered=liveRelicStop&&here&&run&&!forgeStop ? shrineOptions(run,here) : [];
   const near=here?.landmark==='shrine' && !here.used ? SHRINE_POINTS.findIndex(point=>{ const at=roomPoint(here,point); return Math.hypot(at.x-p!.x,at.y-p!.y)<SHRINE_REACH; }) : -1;
-  const dungeonScore=!!session?.dungeonScore||!!(paired&&run);
-  const scoreGate=dungeonScore&&run?.descentOpen ? false : here?.entered ? here.gateOpen : undefined;
-  useGameScore(!presentation ? undefined : scoreCueFor({
-    inRun:dungeonScore, landmark:here?.landmark,
-    roomTheme:here&&!here.landmark?(here.plan.theme??'cistern'):undefined,
-    gateOpen:scoreGate,
-    activeBoss:here?.landmark==='bell'&&!!game?.boss&&game.boss.hp>0, dead:game?.status==='dead', victory:bossWon||!!run?.finished||!!(paired&&!pairedStage),
-  }),!!game?.paused&&!shopping&&!result,result||here?.landmark==='bell'||scoreGate===false ? 1 : !dungeonScore ? .72 : .43);
+  useGameScore(presentation?(run?'combat':'descent'):undefined,!!game?.paused&&!shopping&&!result);
   const build=p?.build;
   const weaponDefs=game?.renewedKit?RENEWED_WEAPONS:WEAPONS;
   const hookDisk=!!game?.hookDiskKit || (!run&&!study);
@@ -1283,8 +1274,8 @@ function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPa
     {presentation&&game&&visible&&session&&<FieldTools fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} onPause={session.togglePause}/>}
     {presentation&&visible&&boss&&<FieldBoss name={BOSS_NAMES[boss.variant??boss.id]} hp={boss.hp} maxHp={boss.maxHp}/>}
     {!study&&visible&&!boss&&(gateNotice?<FieldDispatch kind="arrival" title="North gate open"/>:dominanceNotice?<FieldDispatch kind="adaptation" title="The dungeon pushes back" detail="A stronger reinforcement wave is coming."/>:cue?<FieldDispatch kind="adaptation" title={cue.title} detail={cue.detail}/>:null)}
-    {!study&&visible&&lobby&&!run&&(!atLobby&&!build?<FieldInteraction name="Choose a weapon" detail="Approach one of the racks."/>:
-      atLobby?.type==='weapon'?<FieldInteraction name={weaponDefs[atLobby.weapon].name} detail={build?.weapon===atLobby.weapon?'Equipped':undefined} action={build?.weapon===atLobby.weapon?undefined:'Equip'}/>:
+    {!study&&visible&&lobby&&!run&&(!atLobby&&!build?<FieldInteraction above name="Choose a weapon" detail="Click a rack or walk up with WASD and press E."/>:
+      atLobby?.type==='weapon'?<FieldInteraction name={weaponDefs[atLobby.weapon].name} detail={build?.weapon===atLobby.weapon?'Equipped. Head north past the bell.':weaponDefs[atLobby.weapon].description} action={build?.weapon===atLobby.weapon?undefined:'Equip'}/>:
       atLobby?.type==='shop'?<FieldInteraction name="The Lantern Shop" detail={lobby.meta.shards+' shards'} action="Browse"/>:
       build?<FieldInteraction name="Head north" detail="Follow the passage past the bell."/>:null)}
     {nearRelic&&visible&&<FieldInteraction name={shrineRelic(nearRelic).name} detail={shrineRelic(nearRelic).description} action="Claim"/>}
@@ -1385,7 +1376,10 @@ function StripSession({seed,tide,memory,settings,reduced,prefs,onPrefs,initialPa
       {study&&!paired&&session.log && <button onClick={()=>downloadLog(session.log!)}>Export study log</button>}
       {pairedStage&&!result&&<button onClick={()=>{if(window.confirm('End this paired study attempt early? The record will mark it as an early end.')) session.finishPair?.('explicitEnd');}}>End this attempt early</button>}
       {art10&&!botCalibration&&!devTriplet&&<a href="/">Exit Art {art14?14:art13?13:art12?12:art11?11:10} preview</a>}
-      {!art10&&!formal&&!run && <button onClick={session.openStudy}>Study session</button>}
+      {!art10&&!formal&&!run&&import.meta.env.MODE!=='portable' && <button onClick={session.openStudy}>Study session</button>}
+      {!study&&!devTriplet&&<button onClick={()=>{
+        if(!run||over||window.confirm('Return to the main menu? This will end your current run.')) onRunSaved();
+      }}>Return to main menu</button>}
       {!result && study && !paired && <div className="settings" aria-label="Game settings">
         <button onClick={()=>{ settings.flash=!settings.flash; refresh(n=>n+1); }} aria-pressed={settings.flash}>Flashing {settings.flash?'on':'off'}</button>
         <button disabled={reduced} onClick={()=>{ settings.motion=!settings.motion; refresh(n=>n+1); }} aria-pressed={settings.motion}>Motion {settings.motion?'on':'off'}</button>

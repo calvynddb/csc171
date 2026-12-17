@@ -1,6 +1,0 @@
-fan-1001-sustain-stay [ [ 'blind', 'defeat', 4, 0 ], [ 'aware', 'defeat', 4, 0 ] ]
-fan-1002-sustain-stay [ [ 'aware', 'timeLimit', 1, 0 ], [ 'blind', 'timeLimit', 1, 0 ] ]
-fan-1003-sustain-stay [ [ 'blind', 'timeLimit', 1, 0 ], [ 'aware', 'timeLimit', 1, 0 ] ]
-fan-1004-sustain-stay [ [ 'aware', 'timeLimit', 1, 0 ], [ 'blind', 'timeLimit', 1, 0 ] ]
-fan-1005-sustain-stay [ [ 'blind', 'timeLimit', 1, 0 ], [ 'aware', 'timeLimit', 1, 0 ] ]
-fan-1006-sustain-stay [ [ 'aware', 'timeLimit', 1, 0 ], [ 'blind', 'timeLimit', 1, 0 ] ]

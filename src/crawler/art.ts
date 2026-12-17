@@ -6,7 +6,7 @@ import { modsFor } from './mods.ts';
 import type { WeaponMod } from './mods.ts';
 import { MAX_BACKING_SCALE } from './viewport.ts';
 import { paintedRoom } from './roomScenography.ts';
-import { art11, art10Image, art10Index, paintArt10Base, paintArt10Keeper } from './art10.ts';
+import { bundledArt, art11, art10Image, art10Index, paintArt10Base, paintArt10Keeper } from './art10.ts';
 
 type Ink = CanvasRenderingContext2D;
 const dark = '#20242b', shadow = '#444849', brass = '#c89051', gold = '#f2c77a', tide = '#7ad1bf';
@@ -74,35 +74,9 @@ export function spriteAvailable(sheet:SpriteSheet|undefined,row:string,image:{co
 interface SpriteFrame { image:HTMLImageElement; sheet:SpriteSheet; sx:number; sy:number; index:number; rim?:HTMLCanvasElement[]; edge?:HTMLCanvasElement[]; flash?:HTMLCanvasElement[]; hurtFlash?:HTMLCanvasElement[]; inlays?:Map<number,HTMLCanvasElement> }
 let spriteManifest:SpriteManifest|undefined, manifestRequest:Promise<SpriteManifest|undefined>|undefined;
 const sheetFrames=new Map<string,Record<string,SpriteFrame[]>>();
-let artPreview:{manifest:SpriteManifest; images:Map<string,HTMLImageElement>}|undefined;
-
-export async function prepareArtPreview(manifest:SpriteManifest,sources:Record<string,string>,signal:AbortSignal) {
-  if(!import.meta.env.DEV) throw new Error('Art preview is development-only');
-  if(!await loadSpriteManifest()&&!await loadSpriteManifest()) throw new Error('Stock sprite manifest unavailable');
-  const images=new Map(await Promise.all(Object.entries(sources).map(async ([path,url])=>{
-    const image=new Image();
-    image.src=url;
-    await image.decode().catch(cause=>{ throw new Error(`Could not decode ${path}`,{cause}); });
-    return [path,image] as const;
-  })));
-  if(signal.aborted) return;
-  const preview={manifest,images};
-  function invalidate() {
-    for(const name of Object.keys(manifest)) sheetFrames.delete(name);
-    loadedTiles++;
-  }
-  artPreview=preview;
-  invalidate();
-  signal.addEventListener('abort',()=>{
-    if(artPreview!==preview) return;
-    artPreview=undefined;
-    invalidate();
-  },{once:true});
-}
-
-export function hasArtPreviewSprite(name:string) { return !!(artPreview?.manifest[name]??art10Index()?.sprites[name]); }
+export function hasArtPreviewSprite(name:string) { return !!(art10Index()?.sprites[name]); }
 /** Authored presentation height and hand anchors, independent of collision geometry. */
-export function spriteSheet(name:string) { return artPreview?.manifest[name]??art10Index()?.sprites[name]??spriteManifest?.[name]; }
+export function spriteSheet(name:string) { return art10Index()?.sprites[name]??spriteManifest?.[name]; }
 export function loadSpriteManifest():Promise<SpriteManifest|undefined> {
   if(!manifestRequest) manifestRequest=fetch((import.meta.env?.BASE_URL??'/')+'sprites/manifest.json')
     .then(response=>response.ok?response.json():undefined)
@@ -135,10 +109,10 @@ function spriteFrames(name:string,row:string) {
   const cacheKey=stagedImage?'art10:'+name:name;
   const cached=sheetFrames.get(cacheKey)?.[row];
   if(cached) return cached;
-  const sheet=(stagedImage?staged:artPreview?.manifest[name]??spriteManifest[name]);
+  const sheet=(stagedImage?staged:spriteManifest[name]);
   if(!sheet||spriteRow(sheet,row)<0) return;
   const key='sprites/'+sheet.file;
-  let img=stagedImage??artPreview?.images.get(key)??tiles.get(key);
+  let img=stagedImage??tiles.get(key);
   if(!img) {
     img=new Image(); tiles.set(key,img);
     img.onload=()=>{ loadedTiles++; };
@@ -176,7 +150,7 @@ export function drawSprite(c:Ink,name:string,row:string,frameIndex:number,x:numb
   const dir=sheet.dirs?spriteDirection(options?.angle??(options?.flip?Math.PI:0)):0, sy=frame.sy+dir*sheet.cell[1];
   c.save(); c.imageSmoothingEnabled=false; c.globalAlpha*=options?.alpha??1;
   c.translate(Math.round(x),Math.round(y)); if(flip) c.scale(-1,1);
-  if(art11&&(name==='snapjaw'||name==='choir'))c.scale(.84,.84);
+  if((art11||bundledArt)&&(name==='snapjaw'||name==='choir'))c.scale(.84,.84);
   if(options?.rim) {
     const contrast=rimStyle==='contrast', cache=contrast?(frame.rim??=[]):(frame.edge??=[]);
     let edge=cache[dir];
@@ -277,7 +251,7 @@ function renewedImage(name:string) {
   const staged=art10Index()?.renewed[name];
   if(staged) { const image=art10Image(staged); if(image) return image; }
   const key=`renewed:${name}`;
-  let img=artPreview?.images.get(`sprites/renewed/${name}.png`)??tiles.get(key);
+  let img=tiles.get(key);
   if(!img) {
     img=new Image(); tiles.set(key,img);
     img.onload=()=>{ loadedTiles++; };
