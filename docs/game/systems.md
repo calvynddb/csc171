@@ -16,7 +16,7 @@ Below the Bell runs a fixed-step TypeScript simulation in a React/Vite app and d
 
 ## Browser entry and frame loop
 
-[main.tsx](../../src/main.tsx) mounts [Crawler.tsx](../../src/crawler/Crawler.tsx), which reads the URL and hands control to [StripPlay.tsx](../../src/crawler/StripPlay.tsx). Plain localhost uses seed `171` and opens free play. `?gallery` opens the sprite gallery in development. Explicit participant links and the study menu select controlled session options. The older discrete Room component still lives in `Crawler.tsx`.
+[main.tsx](../../src/main.tsx) mounts [Crawler.tsx](../../src/crawler/Crawler.tsx), which reads the URL and hands control to [StripPlay.tsx](../../src/crawler/StripPlay.tsx). Plain localhost uses seed `171` and opens free play. `?gallery` opens the sprite gallery in development. The title’s **Paired study** button opens the development rehearsal in Vite. The Descent pause menu’s **Study session** button and explicit participant links open the earlier three-arm study. The dedicated formal production build opens its schedule launcher. The older discrete Room component still lives in `Crawler.tsx`.
 
 1. The browser collects held keys and buttons, queued taps, and the pointer position. On `requestAnimationFrame`, the loop adds elapsed time to an accumulator, capping a single frame contribution at 0.1 seconds.
 2. Every `1/60` second of accumulated time, the loop builds an input snapshot. In the dungeon it projects the pointer into world space using the current snapped camera. Held inputs persist across steps. One-shot inputs are consumed by the first step that sees them. The loop calls `stepDescent` in the lobby or the strip controller in the dungeon.

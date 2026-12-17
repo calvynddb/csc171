@@ -1,42 +1,31 @@
 # Below the Bell
 
-**Documentation:** [Player guide](docs/game/README.md) | [Game systems](docs/game/systems.md) | [Study and reproduction](docs/game/research-reproduction.md)
+Choose a weapon in the sewer landing, practice on the bell, then cross the north arch. The encounter director uses your combat habits to plan later rooms. This CSC171 project compares those decisions with rules and depth-only planning.
 
-Run `npm run dev` and open the local URL shown by Vite. Move with WASD, aim with the mouse, hold the left mouse button to fire, press Space to dodge, E to interact, and Esc to pause. Q uses the held item. In the seamless descent, clear every wave to open the north gate. A shrine follows every two regular fights, and a stronger Bell Keeper guards every tenth room. The descent continues until you die.
+## Play locally
 
-In Room descent, walk up to a rack to preview its firing pattern. Equip a weapon, try it on the practice bell, then cross the north arch. The opening uses seed `171`. To try a different layout, add `?seed=172` to the URL.
+Use Node.js 24. From the repository root, run the following commands.
 
-Run `npm test` with Node 24 to check the headless simulation and planners. Run `npm run build` for a production build.
+```sh
+npm ci
+npm run dev
+```
 
-# High Ground
+Open [localhost:3000](http://localhost:3000/) and select **Descend**. Move with WASD or the arrow keys, aim and fire with the mouse, dodge with Space and interact with E. Press P to pause. Free play starts with seed 171. Use [a fixed seed without saved director memory](http://localhost:3000/?seed=1001&memory=0) for a repeatable start.
 
-Same Rain, Different Damage: Using Particle Swarm Optimization to Discover Flood Vulnerabilities in Simulated Settlements
+| Windows launcher | Purpose |
+| --- | --- |
+| `Play Below the Bell.cmd` | Build and preview free play on port 5187. |
+| `Play Paired Study.cmd` | Launch the formal paired route at [127.0.0.1:5197/paired-study](http://127.0.0.1:5197/paired-study). |
+| `Play Shared Descent.cmd` | Open the development server for Trial 8 on port 5196. The development title screen's paired rehearsal uses Trial 10. |
 
-Run the game:
+## Find the right guide
 
-    .venv\Scripts\python -m highground.game
+- [Player guide](docs/game/README.md) covers controls, equipment and settings.
+- [Game systems](docs/game/systems.md) and [encounter director](docs/game/encounter-director.md) explain simulation and planning.
+- [Study and reproduction](docs/game/research-reproduction.md) distinguishes development rehearsal, paired runs and older study exports.
+- [Experimental results](docs/game/experimental-results.md) and [run logs](docs/game/run-logs.md) document the development evidence. A change in the enemy lineup alone does not establish a benefit for players.
+- [Development](docs/game/development.md) and [verification matrix](docs/game/verification-matrix.md) cover checks. Use `npm run lint` for type checking, `npm test` for the TypeScript suite and `npm run build` for the production bundle.
+- [Archive guide](docs/game/archive-guide.md) separates earlier designs and predecessor projects from current behavior.
 
-Play: pick a map, Play (preset town, short undefended intro, skippable) or Sandbox (free houses, no stars).
-On defend: "Challenge settlement" runs a PSO search (search effort 140 / 420 / 1120 simulations), then re-runs all saved storms on the current layout. "Retry same storm" replays the last storm. "Score my town" is the only way to earn stars.
-
-Run an experiment (writes `results/NAME/`; PSO per seed against the fixed 140-storm library, 2 maps x 2 layouts):
-
-    .venv\Scripts\python -m highground.experiments.run --maps riverside flat --layouts A B --seeds 5 --budget 140 --out results/NAME
-
-Analyze an experiment:
-
-    .venv\Scripts\python -m highground.experiments.analyze results/NAME
-
-Export a replay for the web viewer (file only, no viewer in this build):
-
-    .venv\Scripts\python -m highground.experiments.export --map riverside --layout A --layout B --storm FILE --out DIR
-
-Run tests:
-
-    .venv\Scripts\python -m pytest -q
-
-Notes:
-
-- The riverside river is fixed: the storm does not shift or rescale it (storm genes = 15, genome version 2).
-- Search is particle swarm optimization (20 particles). Budget must be at least 20.
-- Rainfall, defence, damage-curve, star-threshold and flood-depth values in `highground/engine/params.json` are unverified placeholders (see each entry's `source`).
+Keep strip seeds 3001–3024 reserved for the planned confirmation run. Use 1001–1024 for development.

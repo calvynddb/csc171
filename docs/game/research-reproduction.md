@@ -7,14 +7,20 @@
 | Surface | How to reach it | What it is for |
 | --- | --- | --- |
 | Free play | [Plain localhost](http://localhost:3000/) after `npm run dev` | Current adaptive rules, presentation, and Forge/shrine behavior; no pursuing tide. Optional saved director memory is on by default. |
-| Current paired pilot | Plain localhost:3000, Descend, Pause, Study session | Full adaptive versus depth-only with a matched starting weapon and seed. Paired freeze: `strip-47+btb-pair-director-14`. |
+| Development rehearsal | [Trial 10](http://localhost:3000/?pairedRehearsal=1) in the Vite development server | Practice the paired flow with development assignments. Keep rehearsal exports separate from participant records. |
+| Formal paired launcher | Run `Play Paired Study.cmd` and use [the paired route](http://127.0.0.1:5197/paired-study). | Use the assigned schedule and preserve the exported pair. |
+| Current paired pilot | Plain localhost:3000, Descend, Pause, Study session | Full adaptive versus depth-only with a matched starting weapon and seed. New pairs use `strip-51+btb-pair-director-20`. Saved pairs retain their protocol. |
 | Archived three-arm study UI | [Explicit archived test link](http://localhost:3000/?study=1&player=pilot-01&session=1) | Controlled study UI and options. The same pseudonymous ID maps to a stable order across session numbers 1–3. Do not use a game developer's test log as participant evidence. |
 | Scripted experiments | The targeted Node scripts below | Bot comparisons and ablations. An experiment flag and capture settings are not interchangeable with the browser's study menu or free play. |
 | Archived room/replay controls | [Room implementation](../../src/crawler/Crawler.tsx), [strip replay codec](../../src/crawler/stripReplay.ts), and [replay tests](../../tests/strip-replay.test.ts) | Kept for older experiments and compatibility checks. The default browser route does not launch the old discrete Room mode. A replay JSON is not a session log. |
 
-Study arms are **neutral** (rules, no individualized history or budget adjustment; weapon prior remains), **performance** (loss and clear-time bands select encounter pressure), and **adaptive** (habit profile and hill-climb encounter planning). Assignment comes from the participant ID, not the seed. Record the chosen seed and weapon; the study UI does not enforce a standardized weapon. Study does not use saved free-play director memory.
+The archived three-arm study conditions are **neutral** (rules, no individualized history or budget adjustment; weapon prior remains), **performance** (loss and clear-time bands select encounter pressure), and **adaptive** (habit profile and hill-climb encounter planning). Assignment comes from the participant ID, not the seed. Record the chosen seed and weapon; the study UI does not enforce a standardized weapon. Study does not use saved free-play director memory.
 
 ## Session exports
+
+A new paired pilot uses an assigned code and allocation slot. Each run ends after eight ordinary combat rooms, twelve active minutes, defeat, or manual stop. Run 2 repeats compatible shrine and Forge choices from run 1, including skips. The current paired export includes decision traces. Apply the paired analysis protocol to these exports. [Paired study codec](../../src/crawler/pairedStudy.ts) · [Decision trace codec](../../src/crawler/decisionTrace.ts)
+
+### Archived three-arm exports
 
 For an authorized study session, keep the same pseudonymous ID across its three session numbers. The run stops after eight logged fights or death, then presents two questions about perceived adaptation and fairness. Use **Export log** to download the versioned session JSON; the browser also saves the log locally. Keep participant exports private: the file identifies the study arm even though normal gameplay does not label it. Do not confuse the session log with the separate window-data export or recorded replay.
 

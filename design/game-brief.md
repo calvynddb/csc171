@@ -5,6 +5,8 @@ date: 2026-12-06
 ---
 # Game Brief: Below the Bell
 
+This dated design record preserves earlier intentions. See the [player guide](../docs/game/README.md) and [systems guide](../docs/game/systems.md) for the current build.
+
 > **Reverse-documented from implementation** by `/reverse-document` from `src/crawler/`
 > on 2026-12-05, at commit `5128c65`, then revised by the author's redesign on 2026-12-06.
 > Items marked `[ ]` are intent, not yet built. `INTENT UNKNOWN` is unconfirmed.

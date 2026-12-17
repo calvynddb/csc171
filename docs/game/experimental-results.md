@@ -56,7 +56,13 @@ Learn and fullNoMoves also met M0/M4 and missed M1–M3. Informational full−le
 
 **Result.** Mean objective **0.15192 → 0.10089** (about **33.6%** lower), **142/144** combat rooms changed and improved, two stayed fixed, all routes passed. Exposure **63.18% → 53.86%**, lanes **62.36% → 58.19%**, normalized cover distance **.64135 → .47290**. There were **192** timed planner requests: total p95 **52.78 ms**, max **72.52 ms**; all below the existing 400 ms guard on the measured Node 24.16.0 machine. There was no reported CI or player-effect threshold. Search improves the metric it optimizes; that cannot show better encounters, shorter clear times, or robust browser performance.
 
-## 6. Tuning and QA records: supporting context, not pooled evidence
+## 6. December 17 development diagnostics
+
+- At equal opening spend, higher firing evidence changed the deployed roster in 1,301 of 1,332 matched scenarios under hill climbing and 1,185 under habit-aware rules. The paired difference was 8.71 percentage points (95% layout bootstrap interval 5.52 to 12.63). Depth-only changed zero rosters. Close-range and circling comparisons used different qualifying subsets of the same development layouts. [Encounter diagnostic](../../encounter-diagnostic/results.tex)
+- No opening passed the full formation checks at commitment or birth for Shield (24 reconstructed layouts), Bait (1,492 matched scenarios), or Crossfire (1,484 matched scenarios). The zero counts leave relative feasibility unresolved. [Shield audit](../../shield-audit/README.md) · [Encounter diagnostic](../../encounter-diagnostic/results.tex)
+- In continuous bot play, eight rooms were cleared in 2,146 of 5,000 hill-climbing descents, 2,338 of 5,000 rules descents, and 2,897 of 5,000 depth-only descents. These are descriptive development outcomes under the locked batch protocol. [Worker log index](run-logs.md) · [Continuous-play results](../../encounter-diagnostic/results.tex) · [Run lock](../../production/qa/evidence/full-descents-5000-dev-v1/lock.json)
+
+## 7. Tuning and QA records: supporting context, not pooled evidence
 
 - [PB9 difficulty sweep](../../results/codex/pb9-report.md): 24 development seeds × Echo/Reed/Fan × mobile/close, completed fights only. Mean clear time **8.15 → 9.69 s** (still under the 18–30 s target); loss **11.34% → 18.36%**. Completed fights fell **534 → 458**; deaths rose **14 → 63**. The retained summary is descriptive, not a matched-survivor estimate or a blind study.
 - [PB10 tide and wave staging](../../results/codex/pb10-report.md): strip-9+ milestone, same 24 development seeds, Echo/mobile, up to six fights. Fight 4 among finishers went **11.84 → 19.05 s** (10 vs 8 samples), loss **37.6% → 40.3%**; no completed fights 5–6, deaths **14 → 16**. The temporary baseline was removed; do not recycle this as a general pacing benchmark.

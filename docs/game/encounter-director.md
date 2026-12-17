@@ -9,7 +9,8 @@ The director turns a snapshot of the build and recent play into a three-room pla
 | Entry point | Selection and pressure policy |
 | --- | --- |
 | Plain `http://localhost:3000/` | Adaptive `planStretch`, gated strip, current kit and dry run. Default-on saved director memory can carry a profile and side history across attempts. Same-run counter outcome evidence is enabled. The optional `peakRelief=1` query is an additional experimental switch in free play. |
-| Browser study | **Study session**, or `?study=1&player=pilot-01&session=1`. Hashing the participant ID selects one of six orders for the three session numbers. Saved director memory, same-run counter outcome evidence, and the free-play-only options are absent. Gated study uses the selected arm below. |
+| Browser study | **Study session** from the Descent pause menu, or `?study=1&player=pilot-01&session=1`. Hashing the participant ID selects one of six orders for the three session numbers. Saved director memory, same-run counter outcome evidence, and the free-play-only options are absent. Gated study uses the selected arm below. |
+| Paired rehearsal and formal paired | Vite’s title button opens the Descent Trial 10 rehearsal. The formal production build opens its authorized schedule and runs the matched-decision protocol. Both compare adaptive play against a depth-only arm. |
 | Scripted strip experiments | Harnesses select their planner, algorithm, flags and seeds explicitly. An experiment request selects legacy pressure/fit behavior, the documented four-term objective and experiment caps, and skips live-only enrichment. The algorithm benchmark uses the shared search problem. The standard comparison uses 900 attempted evaluations with no wall-clock cutoff and records overruns at 400 ms. |
 | Archived discrete Room and recorded Strip | Room retains its own game/planning path and supports the older predictor. Strip replay uses its versioned options, opening commitments, and recorded inputs; deferred worker runs also retain the commit schedule. |
 
@@ -17,7 +18,7 @@ The browser study arms are **neutral**, which calls `planRules` with the empty p
 
 ## Modular reinforcement squads
 
-Current Descent uses the `strip-47` squad policy. New paired adaptive runs use the attack evidence described below with the same admission safeguards. The [frozen exploratory results](../../results/two-timescale-exploratory.md) describe the behavior observed in the diagnostic and paired pilot. The older three-arm study is separate from this paired mode.
+Default Descent uses `strip-64+btb-1`. Alongside the squad system below, it enables native opening roles, roster safety, planned execution, pressure pacing, and reserve coordination and priority. The development rehearsal uses Descent Trial 10. The formal paired launcher uses `strip-51+btb-pair-director-20` for its current matched-decision protocol. The [frozen exploratory results](../../results/two-timescale-exploratory.md) describe the older `strip-47` diagnostic and paired pilot. [Live and paired options](../../src/crawler/StripPlay.tsx) · [Trial versions](../../src/crawler/trialVersion.ts) · [Replay versions](../../src/crawler/stripReplay.ts)
 
 A regular fight can have one opening group and at most one reinforcement wave. The four streak tiers can raise the next room's encounter budget by 25%, 50%, 100%, or 150%. Most bonus points go into the single reserve. The director uses recent fight behavior to draft Bait, Crossfire, Screen, Sweep or Split, or chooses the lower-pressure Open Gate lineup. Forge or shrine ownership alone never qualifies a matchup. Deep rooms can use Sluice Procession, where the Warden screens a ranged lead and a flanker waits until the lead threat resolves. Any squad must fit the current room and active limits. Deep boosted reserves leave some capacity for cheaper specialists; unmet budget is recorded rather than spent on extra bodies.
 
@@ -29,7 +30,7 @@ Study export distinguishes the chosen play, actual landing, roles and attack mil
 
 ## Paired attack evidence
 
-New paired attempts use `strip-49+btb-pair-director-17`. Both arms record attack evidence version 1 in ordinary rooms. Open-room evidence is included when a stage ends mid-fight. The adaptive arm can use burst for the next eligible reinforcement and in the cross-room plan. Split uses recent multi-target contacts. The same attack evidence is available in `strip-48+btb-pair-director-16`.
+The formal matched-decision protocol enables attack evidence and decision tracing in both arms. Attack evidence first appeared in `strip-48+btb-pair-director-16`. Both arms record attack evidence in ordinary rooms. Open-room evidence is included when a stage ends mid-fight. The adaptive arm can use burst for the next eligible reinforcement and in the cross-room plan. Split uses recent multi-target contacts.
 
 Fresh pairs offer Echo, Reed, Fan, Lance, Mortar, and Chakram. Each arm ends after six completed ordinary combat rooms, twelve active minutes, defeat, or an early end from the pause menu. Bosses, safe stops, and traversal do not count toward the six clears. Older paired checkpoints retain their versioned reward rules and eight-fight limit.
 

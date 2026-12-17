@@ -1,8 +1,15 @@
-# Handoff to Codex (2026-12-08)
+# Below the Bell handoff · 18 December 2026
+
+Use the [project README](../README.md) for launchers and the [development guide](game/development.md) for current checks. The game branch is `crawler-pivot`. Free play uses `strip-64+btb-1`. The development rehearsal uses Trial 10. The formal paired route has a separate [protocol and export format](game/research-reproduction.md).
+
+Read the [December findings](game/experimental-results.md) alongside the [run logs](game/run-logs.md). The development runs do not authorize a held-out run or a change to study thresholds. Keep the earlier replay versions readable.
+
+# Historical handoff · 8–9 December 2026
+
+The following notes describe the earlier checkout. Test counts, content versions, outstanding tasks and local setup refer to that checkpoint.
 
 ## Where things stand
 
-- Folder: `C:\Users\local-user\Desktop\CSC171\csc171 - Copy` (work here, not in the original).
 - Branch `crawler-pivot`; main is `main`. The work since `d368e29` was committed as a
   checkpoint on 2026-12-08, not pushed.
 - Latest full verification: 630/630 tests and production build. Plain localhost checks covered the animated title, centered health bar, popup interactions at 320px and desktop/fullscreen, actual adaptation feedback, and no tide in default free play. No held-out study simulations were run.

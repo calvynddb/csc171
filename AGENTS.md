@@ -42,7 +42,7 @@ node scripts/art/env/review-cistern.mjs   # fight-room still: production/qa/evid
 node scripts/art/rig3d/build.mjs <id...|all> --install   # rebuild character sprites
 ```
 
-The default URL starts free play. Start a study session from the menu or use `?mode=strip&player=test&session=1`. `?gallery` shows every sprite.
+The default URL starts free play. The development title screen opens a paired rehearsal. Use `Play Paired Study.cmd` for the formal route. The archived three-arm setup accepts `?study=1&player=test&session=1`. The sprite gallery uses `?gallery` in development.
 
 ## Code map (`src/crawler/`)
 

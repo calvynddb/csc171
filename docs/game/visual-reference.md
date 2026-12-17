@@ -1,6 +1,6 @@
 # Below the Bell: visual reference
 
-These captures show the current free-play presentation from the strip-36 live working tree based on commit `c203133`. They are game documentation, not screenshots from participant sessions or evidence for the archived algorithm comparison.
+These free-play reference captures were taken on the strip-36 working tree based on commit `c203133`. They illustrate the interface at that version.
 
 ## Descent and equipment
 
