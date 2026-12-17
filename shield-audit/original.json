@@ -1,0 +1,243 @@
+{
+  "malformed": 0,
+  "duplicate": 0,
+  "performance": {
+    "setups": 1667,
+    "matchedAcrossDirectors": 1610,
+    "distinctMatchedBaseLayouts": 24,
+    "arms": {
+      "relief": {
+        "attempted": 1667,
+        "technical": 0,
+        "unqualified": 56,
+        "withinDirector": {
+          "scorable": 1611,
+          "skipped": 843,
+          "harder": 565,
+          "easier": 750,
+          "both": 549,
+          "spend": [
+            19.43761638733706,
+            17.86530105524519,
+            14.819366852886406
+          ],
+          "loss": [
+            0.1910600002684282,
+            0.1660366910258368,
+            0.12272419620354823
+          ],
+          "reliefTriggered": 624
+        },
+        "strictCommon": {
+          "scorable": 1610,
+          "skipped": 842,
+          "harder": 565,
+          "easier": 750,
+          "both": 549,
+          "spend": [
+            19.434782608695652,
+            17.861490683229814,
+            14.813664596273291
+          ],
+          "loss": [
+            0.19087607512127847,
+            0.16583722345058607,
+            0.12249782645760045
+          ],
+          "reliefTriggered": 624
+        }
+      },
+      "rule": {
+        "attempted": 1667,
+        "technical": 0,
+        "unqualified": 56,
+        "withinDirector": {
+          "scorable": 1611,
+          "skipped": 843,
+          "harder": 691,
+          "easier": 722,
+          "both": 681,
+          "spend": [
+            16.858472998137803,
+            15.865921787709498,
+            14.675977653631286
+          ],
+          "loss": [
+            0.17069970798627557,
+            0.1405065154201284,
+            0.13439230422077425
+          ],
+          "reliefTriggered": 0
+        },
+        "strictCommon": {
+          "scorable": 1610,
+          "skipped": 842,
+          "harder": 691,
+          "easier": 722,
+          "both": 681,
+          "spend": [
+            16.859006211180123,
+            15.86583850931677,
+            14.675155279503105
+          ],
+          "loss": [
+            0.17080573264962107,
+            0.14059378654771854,
+            0.13447577770165672
+          ],
+          "reliefTriggered": 0
+        }
+      },
+      "depth": {
+        "attempted": 1666,
+        "technical": 0,
+        "unqualified": 56,
+        "withinDirector": {
+          "scorable": 1610,
+          "skipped": 842,
+          "harder": 0,
+          "easier": 0,
+          "both": 0,
+          "spend": [
+            13.57391304347826,
+            13.57391304347826,
+            13.57391304347826
+          ],
+          "loss": [
+            0.12226926166406281,
+            0.12226926166406281,
+            0.12226926166406281
+          ],
+          "reliefTriggered": 0
+        },
+        "strictCommon": {
+          "scorable": 1610,
+          "skipped": 842,
+          "harder": 0,
+          "easier": 0,
+          "both": 0,
+          "spend": [
+            13.57391304347826,
+            13.57391304347826,
+            13.57391304347826
+          ],
+          "loss": [
+            0.12226926166406281,
+            0.12226926166406281,
+            0.12226926166406281
+          ],
+          "reliefTriggered": 0
+        }
+      }
+    },
+    "updatedHillMinusRules": {
+      "harder": {
+        "estimate": -0.0782608695652174,
+        "layoutBootstrap95": [
+          -0.09703843730308759,
+          -0.06038200862600123
+        ]
+      },
+      "easier": {
+        "estimate": 0.017391304347826087,
+        "layoutBootstrap95": [
+          0.003787878787878788,
+          0.03505535055350553
+        ]
+      },
+      "both": {
+        "estimate": -0.08198757763975155,
+        "layoutBootstrap95": [
+          -0.10156739811912226,
+          -0.06296758104738155
+        ]
+      }
+    }
+  },
+  "tactics": {
+    "setups": 1667,
+    "matchedAcrossDirectors": 1332,
+    "distinctMatchedBaseLayouts": 24,
+    "arms": {
+      "variant": {
+        "attempted": 1667,
+        "technical": 0,
+        "unqualified": 184,
+        "withinDirector": {
+          "scorable": 1483,
+          "lineupChanged": 1449,
+          "wardenSustained": 464,
+          "wardenOrdinary": 1211,
+          "deploymentIncrease": -0.5037086985839514,
+          "detectedSustain": 1483
+        },
+        "strictCommon": {
+          "scorable": 1332,
+          "lineupChanged": 1301,
+          "wardenSustained": 414,
+          "wardenOrdinary": 1091,
+          "deploymentIncrease": -0.5082582582582582,
+          "detectedSustain": 1332
+        }
+      },
+      "rule": {
+        "attempted": 1667,
+        "technical": 0,
+        "unqualified": 219,
+        "withinDirector": {
+          "scorable": 1448,
+          "lineupChanged": 1274,
+          "wardenSustained": 38,
+          "wardenOrdinary": 919,
+          "deploymentIncrease": -0.6084254143646409,
+          "detectedSustain": 1448
+        },
+        "strictCommon": {
+          "scorable": 1332,
+          "lineupChanged": 1185,
+          "wardenSustained": 35,
+          "wardenOrdinary": 837,
+          "deploymentIncrease": -0.6021021021021021,
+          "detectedSustain": 1332
+        }
+      },
+      "depth": {
+        "attempted": 1666,
+        "technical": 0,
+        "unqualified": 0,
+        "withinDirector": {
+          "scorable": 1666,
+          "lineupChanged": 0,
+          "wardenSustained": 242,
+          "wardenOrdinary": 242,
+          "deploymentIncrease": 0,
+          "detectedSustain": 1666
+        },
+        "strictCommon": {
+          "scorable": 1332,
+          "lineupChanged": 0,
+          "wardenSustained": 212,
+          "wardenOrdinary": 212,
+          "deploymentIncrease": 0,
+          "detectedSustain": 1332
+        }
+      }
+    },
+    "updatedHillMinusRules": {
+      "actualLineupChange": {
+        "estimate": 0.08708708708708708,
+        "layoutBootstrap95": [
+          0.05524079320113314,
+          0.12629070691024621
+        ]
+      },
+      "wardenDeploymentIncrease": {
+        "estimate": 0.09384384384384384,
+        "layoutBootstrap95": [
+          -0.011067193675889328,
+          0.1896
+        ]
+      }
+    }
+  }
+}

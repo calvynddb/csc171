@@ -1,0 +1,5346 @@
+{
+  "summary": {
+    "reasons": {
+      "matched": 1332,
+      "variant.lowPresent/rule.lowPresent": 159,
+      "between.openingSpend": 95,
+      "rule.openingSpend": 55,
+      "variant.openingSpend": 20,
+      "variant.lowPresent/variant.openingSpend/rule.lowPresent": 1,
+      "variant.openingSpend/rule.openingSpend": 4,
+      "depth.missing": 1
+    },
+    "overallMismatch": [],
+    "legal": {
+      "true/true/true": 144
+    },
+    "selected": {
+      "n": 24,
+      "arms": [
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "contrast": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "equal": {
+      "n": 24,
+      "arms": [
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "contrast": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "birth": {
+      "n": 24,
+      "arms": [
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ordinary": 0,
+          "high": 0,
+          "adds": 0,
+          "drops": 0,
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "contrast": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "transitions": {
+      "0/0": 144
+    },
+    "warden": [
+      {
+        "ordinary": 1091,
+        "high": 414,
+        "adds": 82,
+        "drops": 759
+      },
+      {
+        "ordinary": 837,
+        "high": 35,
+        "adds": 0,
+        "drops": 802
+      },
+      {
+        "ordinary": 212,
+        "high": 212,
+        "adds": 0,
+        "drops": 0
+      }
+    ],
+    "roster": {
+      "1/1/0": 1182,
+      "1/0/0": 119,
+      "0/0/0": 28,
+      "0/1/0": 3
+    }
+  },
+  "audit": [
+    {
+      "id": 0,
+      "layout": 1001,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "layout": 1002,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "layout": 1004,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "layout": 1006,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "layout": 1008,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "layout": 1009,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "layout": 1010,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "layout": 1011,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "layout": 1012,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "layout": 1016,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "layout": 1017,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "layout": 1018,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "layout": 1020,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "layout": 1021,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "layout": 1022,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "layout": 1023,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "layout": 1024,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "layout": 1014,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "layout": 1019,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "layout": 1015,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "layout": 1013,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "layout": 1005,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 2,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 5,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "layout": 1007,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 1
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "layout": 1003,
+      "discrepancies": [],
+      "equalCost": true,
+      "cells": [
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 0,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        },
+        {
+          "coreLegal": true,
+          "selected": {
+            "cost": 6,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          },
+          "birth": {
+            "cost": 7,
+            "legal": true,
+            "match": 0,
+            "shields": 1,
+            "shooters": 0
+          }
+        }
+      ]
+    }
+  ],
+  "flags": [
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "variant.openingSpend",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend",
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.openingSpend",
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.openingSpend",
+      "rule.openingSpend"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend",
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.lowPresent",
+      "rule.lowPresent"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "rule.openingSpend"
+    ],
+    [
+      "rule.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [
+      "variant.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "between.openingSpend"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "depth.missing"
+    ]
+  ]
+}
