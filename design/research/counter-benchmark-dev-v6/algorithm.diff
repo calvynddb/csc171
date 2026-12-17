@@ -1,0 +1,241 @@
+diff --git a/design/research/counter-benchmark-dev-v5/source/src/crawler/shieldPilotHooks.ts b/design/research/counter-benchmark-dev-v6/source/src/crawler/shieldPilotHooks.ts
+index 2453281..f94cd08 100644
+--- a/design/research/counter-benchmark-dev-v5/source/src/crawler/shieldPilotHooks.ts
++++ b/design/research/counter-benchmark-dev-v6/source/src/crawler/shieldPilotHooks.ts
+@@ -16,6 +16,7 @@ export interface ShieldPilotHooks {
+   admit?(draft:SquadDraft,home:number):boolean;
+   baitReentry?:true;
+   harrierReacquire?:true;
++  reserveCoordinationV6?:true;
+   reseat?(attempt:{room:number;wave:number;tick:number;family:SquadRoles['family'];original:readonly Point[];
+     outcome:'reseated'|'pressure'|'no-legal-pads';replacement?:readonly Point[]}):void;
+   frame?(game:Game):void;
+diff --git a/design/research/counter-benchmark-dev-v5/source/src/crawler/strip.ts b/design/research/counter-benchmark-dev-v6/source/src/crawler/strip.ts
+index ea31697..74e29e7 100644
+--- a/design/research/counter-benchmark-dev-v5/source/src/crawler/strip.ts
++++ b/design/research/counter-benchmark-dev-v6/source/src/crawler/strip.ts
+@@ -460,7 +460,9 @@ export function bindSquad(run:StripRun,decision:ResearchReinforcementRecord):voi
+     const pilot=shieldPilotHooks.get(game);
+     const reacquire=native&&(mode==='reangle'&&(run.pacing||pilot?.harrierReacquire)||mode==='feint'&&pilot?.baitReentry);
+     const execution:ReinforcementMove={kind:mode==='feint'?'baitClose':waitForId?'flankFar':'shiftAngle',
+-      ...(native?{nativeRole:true as const}:{}),...(reacquire?{reacquire:true as const}:{}),squad:mode,stage:'pending',since:game.tick,fallbackEnabled:true,...(waitForId===undefined?{}:{waitForId})};
++      ...(native?{nativeRole:true as const}:{}),...(reacquire?{reacquire:true as const}:{}),
++      ...(native&&pilot?.reserveCoordinationV6&&['bait','crossfire'].includes(s.family)?{reserveCoordinationV6:true as const}:{}),
++      squad:mode,stage:'pending',since:game.tick,fallbackEnabled:true,...(waitForId===undefined?{}:{waitForId})};
+     e.reinforcementMove=execution;
+     s.actions!.push({slot,actorId:e.id,execution});
+   };
+@@ -712,7 +714,8 @@ function advanceEncounter(run:StripRun,input?:Input): void {
+     if(singleReinforcement(run,chunk)&&game.player.build){
+       const base=chunk.plan,streak=run.pacing&&game.player.hp<=.25*game.player.maxHp?0:run.dominanceStreak??0;
+       chunk.plan=stageSingleReinforcement(base,game.player.build,streak,activeBodyCap(run,chunk),
+-        (run.options.decisionTrace||run.options.tacticalSquads)&&chunk.index>=STRIP_SETTINGS.rooms.bossEvery?2:0);
++        (run.options.decisionTrace||run.options.tacticalSquads)&&chunk.index>=STRIP_SETTINGS.rooms.bossEvery?2:0,
++        shieldPilotHooks.get(game)?.reserveCoordinationV6===true&&stripFightDepth(chunk.index)>=3);
+       if(run.options.tacticalSquads&&dominanceBudget(base.budget,streak)>chunk.plan.budget)chunk.squadUnspent=dominanceBudget(base.budget,streak)-chunk.plan.budget;
+       if(run.pacing)run.pacing[chunk.index]={base:base.budget,staged:chunk.plan.budget,tier:streak};
+       if(chunk.plan.budget>base.budget)chunk.dominanceBoost={streak,baseBudget:base.budget,budget:chunk.plan.budget,appliedTick:game.tick};
+diff --git a/design/research/counter-benchmark-dev-v5/source/src/crawler/enemies.ts b/design/research/counter-benchmark-dev-v6/source/src/crawler/enemies.ts
+index b8c70ba..96d5bc9 100644
+--- a/design/research/counter-benchmark-dev-v5/source/src/crawler/enemies.ts
++++ b/design/research/counter-benchmark-dev-v6/source/src/crawler/enemies.ts
+@@ -29,8 +29,17 @@ function mayMend(game:Game,mender:Enemy):boolean {
+   return !!game.simpleKit && mender.scratch<MENDER_CASTS && game.tick>=(mender.mendReadyAt??0);
+ }
+ const canWarnWithoutSight=(kind:Kind)=>kind==='siltMortar'||kind==='shellDrake'||kind==='acolyte';
++const coordinatedReach=(enemy:Enemy,role:'feint'|'reangle')=>{
++  const action=enemy.reinforcementMove;
++  return action?.reserveCoordinationV6&&action.squad===role&&
++    (action.stage==='pending'||action.stage==='move'||action.windupTick!==undefined&&
++      (enemy.phase==='telegraph'||enemy.phase==='active'));
++};
++export const barbelReach=(enemy:Enemy)=>coordinatedReach(enemy,'feint')?88:live.barbel.reach;
++const liveAttackRange=(enemy:Enemy)=>enemy.kind==='harrier'&&coordinatedReach(enemy,'reangle')?296:
++  live.engage[enemy.kind]??live.engageDefault;
+ const inLiveAttackBand=(enemy:Enemy,player:Point,range=distance(enemy,player))=>
+-  Math.abs(enemy.y-player.y)<=live.view && range<=(live.engage[enemy.kind]??live.engageDefault);
++  Math.abs(enemy.y-player.y)<=live.view && range<=liveAttackRange(enemy);
+ 
+ /** Geometry and authored readiness for candidates waiting on the shared attack slot. */
+ function attackReach(game:Game,enemy:Enemy):number {
+@@ -43,9 +52,9 @@ function attackReach(game:Game,enemy:Enemy):number {
+     case 'lamprey': return 100;
+     case 'mender': return 240;
+     case 'swarmling': return 56;
+-    case 'barbel': return live.barbel.reach;
++    case 'barbel': return barbelReach(enemy);
+     case 'snapjaw': return live.snapjaw.reach;
+-    default: return live.engage[enemy.kind]??live.engageDefault;
++    default: return liveAttackRange(enemy);
+   }
+ }
+ function bellowsReady(enemy:Enemy,range:number,paced=false):boolean {
+@@ -420,6 +429,17 @@ function runSquadMove(game:Game,enemy:Enemy):boolean {
+     }
+     if(!completed){
+       delete enemy.pressureWait;
++      if(r.reserveCoordinationV6&&r.squad==='native')r.prepositionStart??=game.tick;
++      if(r.prepositionStart!==undefined&&game.tick-r.prepositionStart<60){
++        const side=unit(enemy.x-player.x,enemy.y-player.y);
++        const target=r.targetX===undefined||r.targetY===undefined?
++          {x:player.x+side.x*155,y:player.y+side.y*155}:{x:r.targetX,y:r.targetY};
++        if(distance(enemy,player)>161&&distance(target,player)>=80&&distance(enemy,target)>6&&
++          responseLane(game,enemy,target)&&lineOfSight(target,player,game.walls,game.zones)){
++          r.prepositionTick??=game.tick;
++          walk(game,enemy,target.x,target.y);
++        }
++      }
+       return true;
+     }
+     const waypoint=parent?.wickkeeper?.signalAt;
+@@ -501,12 +521,13 @@ function runSquadMove(game:Game,enemy:Enemy):boolean {
+     warn(game,enemy);
+     if(r.windupTick===game.tick)return true;
+   } else delete enemy.pressureWait;
+-  // Keep the feint honest: refusing to chase never grants Barbel a longer reach.
+   // Harrier waits just long enough for a legal turn; losing sight falls back to native pursuit.
+   // A live competing cast can outlast the compact re-angle. Keep the normal
+   // pressure queue until the existing squad timeout, never bypass attackTurn.
+   if(r.nativeRole&&!feint&&canTell())return true;
+   const end=(r.reachedTick??r.fallbackTick??r.startedTick!)+(feint?27:36);
++  if(feint&&r.reserveCoordinationV6&&r.reachedTick!==undefined&&game.tick>=end&&game.tick<end+24&&
++    enemy.pressureWait!==undefined&&enemy.pressureWait<end&&canTell())return true;
+   if(feint&&r.reacquire&&r.reachedTick!==undefined&&game.tick>=r.reachedTick+12&&game.tick<end){
+     // After the open beat, return to ordinary reach if the original window allows it.
+     const gap=distance(enemy,player),radial=unit(enemy.x-player.x,enemy.y-player.y);
+@@ -1018,8 +1039,8 @@ function idle(game:Game, enemy:Enemy): void {
+       break;
+     case 'barbel':
+       turnToward(enemy,angle,live.meleeTurn);
+-      if (range>live.barbel.reach || !visible) { const target=goal(game,enemy); if (target) walk(game,enemy,target.x,target.y); }
+-      ready=range<=live.barbel.reach;
++      if (range>barbelReach(enemy) || !visible) { const target=goal(game,enemy); if (target) walk(game,enemy,target.x,target.y); }
++      ready=range<=barbelReach(enemy);
+       break;
+     case 'snapjaw':
+       turnToward(enemy,angle,live.meleeTurn);
+@@ -1036,7 +1057,7 @@ function idle(game:Game, enemy:Enemy): void {
+       submerge(game,enemy);
+       return;
+   }
+-  if (game.liveKit && (Math.abs(player.y-enemy.y) > live.view || range > (live.engage[enemy.kind] ?? live.engageDefault))) ready = false;
++  if (game.liveKit && !inLiveAttackBand(enemy,player,range)) ready = false;
+   const hasAttackLane=visible||canWarnWithoutSight(enemy.kind)||enemy.kind==='mender'&&enemy.action==='mend';
+   if (game.tacticalKit && (!ready || !hasAttackLane)) delete enemy.pressureWait;
+   if (enemy.timer <= 0 && ready && hasAttackLane) warn(game,enemy);
+@@ -1135,7 +1156,7 @@ function active(game:Game, enemy:Enemy): void {
+       break;
+     case 'barbel':
+       enemy.angle+=live.meleeTurn*DT;
+-      reach=live.barbel.reach;
++      reach=barbelReach(enemy);
+       break;
+   }
+   const toward = unit(game.player.x-enemy.x,game.player.y-enemy.y);
+diff --git a/design/research/counter-benchmark-dev-v5/source/scripts/counter-benchmark.mjs b/design/research/counter-benchmark-dev-v6/source/scripts/counter-benchmark.mjs
+index 0c65960..81a9f32 100644
+--- a/design/research/counter-benchmark-dev-v5/source/scripts/counter-benchmark.mjs
++++ b/design/research/counter-benchmark-dev-v6/source/scripts/counter-benchmark.mjs
+@@ -23,10 +23,11 @@ const codeFiles=[
+   'scripts/counter-benchmark-placement.mjs','design/research/counter-benchmark-dev-v2-change.md',
+   'design/research/counter-benchmark-dev-v3-change.md',
+   'design/research/counter-benchmark-dev-v4-change.md','design/research/counter-benchmark-dev-v5-change.md',
++  'design/research/counter-benchmark-dev-v6-change.md',
+ ];
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const jsonify=value=>JSON.stringify(value);
+-const manifest={benchmark:'counter-dev',version:5,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
++const manifest={benchmark:'counter-dev',version:6,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
+   source:Object.fromEntries(codeFiles.map(path=>[path,hash(readFileSync(path))]))};
+ const [action,out,shardArg='0/1']=process.argv.slice(2);
+ if(!['--lock','--run','--verify','--report'].includes(action)||!out)throw Error('Use --lock, --run [INDEX/TOTAL], --verify or --report DIRECTORY');
+@@ -71,7 +72,7 @@ function runArm(pair,director,persona){
+     'reinforcementMoves','reinforcementFormations','executionPlan'])delete options[flag];
+   const controller=createStripController(pair.seed,undefined,undefined,options);
+   const {run}=controller,{game}=run,decisions=[],reseats=[],drive=policy(persona),obs=watch(),inputs=createHash('sha256');
+-  shieldPilotHooks.set(game,{frame:obs.frame,baitReentry:true,harrierReacquire:true,reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
++  shieldPilotHooks.set(game,{frame:obs.frame,baitReentry:true,harrierReacquire:true,reserveCoordinationV6:true,reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
+     const {place,...context}=request;
+     const select=makeSearch(request,placementPreference(run,request)),samples=drive.evidence(game.tick,request.room);
+     const clones=Object.fromEntries(Object.entries(vectors).map(([name,v])=>[name,select(v)]));
+diff --git a/design/research/counter-benchmark-dev-v5/source/tests/counter-benchmark.test.mjs b/design/research/counter-benchmark-dev-v6/source/tests/counter-benchmark.test.mjs
+index 30f85d3..29ce14f 100644
+--- a/design/research/counter-benchmark-dev-v5/source/tests/counter-benchmark.test.mjs
++++ b/design/research/counter-benchmark-dev-v6/source/tests/counter-benchmark.test.mjs
+@@ -4,7 +4,8 @@ import {trialOptions} from '../src/crawler/descentTrial.ts';
+ import {createStrip,stepStrip,stripHash} from '../src/crawler/strip.ts';
+ import {readDecisionTrace} from '../src/crawler/decisionTrace.ts';
+ import {shieldPilotHooks} from '../src/crawler/shieldPilotHooks.ts';
+-import {squadBudget} from '../src/crawler/singleReinforcement.ts';
++import {squadBudget,stageSingleReinforcement} from '../src/crawler/singleReinforcement.ts';
++import {barbelReach} from '../src/crawler/enemies.ts';
+ import {makeSearch,measure,policy,verifyWave,watch} from '../scripts/counter-benchmark-core.mjs';
+ import {placementPreference} from '../scripts/counter-benchmark-placement.mjs';
+ 
+@@ -24,10 +25,11 @@ function court(family){
+   return run;
+ }
+ 
+-function controlled(family,aware,answer='chase',baitReentry=false,harrierReacquire=false){
++function controlled(family,aware,answer='chase',baitReentry=false,harrierReacquire=false,reserveCoordinationV6=false){
+   const run=court(family), {game}=run, obs=watch();
+   let clones,record,displaced,atRecheck;
+-  shieldPilotHooks.set(game,{...obs,...(baitReentry?{baitReentry:true}:{}),...(harrierReacquire?{harrierReacquire:true}:{}),select(request){
++  shieldPilotHooks.set(game,{...obs,...(baitReentry?{baitReentry:true}:{}),...(harrierReacquire?{harrierReacquire:true}:{}),
++    ...(reserveCoordinationV6?{reserveCoordinationV6:true}:{}),select(request){
+     const score=makeSearch(request);
+     clones=[score({close:1}),score({sustain:1}),score({}),score({})];
+     return aware?clones[family==='bait'?0:1].selected:undefined;
+@@ -69,6 +71,39 @@ test('native reserve placements qualify Bait and Crossfire with equal evaluation
+   }
+ });
+ 
++test('V6 protects a starved reserve without changing the opening, wave count or pad cap',()=>{
++  const run=court('bait');
++  const base=structuredClone(run.chunks[0].plan);
++  base.waves[1].spawns[1].kind='lamprey';
++  base.budget=squadBudget(base.waves.flatMap(w=>w.spawns));
++  const stage=(cap,revised)=>stageSingleReinforcement(base,run.game.player.build,0,cap,0,revised);
++  const old=stage(2,false),revised=stage(2,true);
++  assert.equal(squadBudget(old.waves[1].spawns),4);
++  assert.equal(squadBudget(revised.waves[1].spawns),6);
++  assert.equal(revised.budget,old.budget+2);
++  assert.deepEqual(revised.waves[0],old.waves[0]);
++  assert.deepEqual(revised.waves[1].altPads,old.waves[1].altPads);
++  assert.equal(revised.waves.length,2);
++  assert.equal(revised.waves[1].spawns.length,2);
++  assert.deepEqual(stage(1,true),stage(1,false));
++});
++
++test('V6 reach and waiting-partner motion stay scoped and a retreat still denies the feint',()=>{
++  const role={kind:'baitClose',squad:'feint',stage:'move',since:0,reserveCoordinationV6:true};
++  assert.equal(barbelReach({reinforcementMove:role}),88);
++  assert.equal(barbelReach({reinforcementMove:{...role,stage:'aborted'}}),70);
++  assert.equal(barbelReach({reinforcementMove:{...role,reserveCoordinationV6:undefined}}),70);
++  for(const aware of [true,false]){
++    const revised=controlled('bait',aware,'hold',true,true,true);
++    const [lead,mate]=(revised.record.squad??revised.record.incidental).actions.map(x=>x.execution);
++    assert.equal(revised.event.status,'verified');
++    assert(mate.prepositionTick<lead.releaseTick,JSON.stringify({lead,mate}));
++    assert(mate.windupTick>=lead.releaseTick);
++    const retreat=controlled('bait',aware,'leave',true,true,true);
++    assert.notEqual(retreat.event.status,'verified');
++  }
++});
++
+ test('passive verifier credits ordinary native action and rejects missing release or interrupted response',()=>{
+   for(const family of ['bait','crossfire']){
+     for(const aware of [true,false]){
+diff --git a/design/research/counter-benchmark-dev-v6/source/design/research/counter-benchmark-dev-v6-change.md b/design/research/counter-benchmark-dev-v6/source/design/research/counter-benchmark-dev-v6-change.md
+new file mode 100644
+index 0000000..2bacd82
+--- /dev/null
++++ b/design/research/counter-benchmark-dev-v6/source/design/research/counter-benchmark-dev-v6-change.md
+@@ -0,0 +1,7 @@
++# Development benchmark revision 6
++
++The archived V5 matrix showed 225 of 306 fitted Crossfire assessments below six reserve points and 62 of 100 fitted Bait assessments below five. In the seed 1002 close-to-sustain trace, Harrier reached its lane and later had clear sight at 286 pixels, outside its 280-pixel firing band. In seed 1005, the Bait lead finished its retreat around 91 pixels from the player and later lost more ground. In seed 1008, a waiting partner was interrupted before its lead warned. These are distinct failures. Player movement or a kill can still defeat a response.
++
++From ordinary fight three, stage up to two extra reserve points toward six when the existing reserve can fit the points on its existing pads within the body cap. Keep the staged opening, warning, geometry and pressure gates. Coordinated Harrier can start its ordinary shot at up to 296 pixels, with existing view, line of sight and projectile behavior. The coordinated Barbel attack ring and collision share an 88-pixel reach. A waiting native partner can approach through a clear lane for 60 active ticks after its reveal and still waits for the lead's released attack and shared attack slot. A feint that has already entered the attack queue may wait up to 24 more ticks if it remains legal. Native damage, standard unbound attacks and interruption remain unchanged.
++
++Both revised ablation arms use these same rules. The masked arm receives no tactic signal at the reserve decision. Compare V6 with the archived V5 matrix as a combined mechanics and resources change. Compare revised aware and masked arms for conditioning only. Use the original 24 seeds, four policies, run order, stopping rules, independent verification and analysis. Preserve the original acceptance targets of +10 percentage points across all pairs and switch pairs, successful natural execution from both non-shield families, and the existing safety and reach guardrails. Do not promote from the offline benchmark to normal or paired play unless these gates pass and the user entry can be verified.

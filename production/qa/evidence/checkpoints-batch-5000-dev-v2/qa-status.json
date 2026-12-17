@@ -1,0 +1,27 @@
+{
+  "state": "complete",
+  "qa": true,
+  "startedAt": "2026-12-14T09:55:31.889Z",
+  "workers": {
+    "tactics:0": {
+      "suite": "tactics",
+      "uid": 0,
+      "n": 6,
+      "invalid": 0,
+      "done": true
+    },
+    "performance:0": {
+      "suite": "performance",
+      "uid": 0,
+      "n": 6,
+      "invalid": 0,
+      "done": true
+    }
+  },
+  "errors": [],
+  "totals": {
+    "performance": 6,
+    "tactics": 6
+  },
+  "completedAt": "2026-12-14T09:56:31.962Z"
+}

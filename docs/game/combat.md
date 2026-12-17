@@ -1,0 +1,74 @@
+# Combat and enemy field guide
+
+Open plain `http://localhost:3000/`, choose Descend, equip one rack weapon at Lantern Landing, and walk north. In the strip, WASD or the arrow keys move, Shift sprints, the mouse aims, left mouse attacks, Space dodges, E interacts and Escape pauses. Sprint can be held or toggled in preferences. Q uses an equipped item in builds that have one. In Landing, you can also click to walk to or interact with the racks and shop. Controls are sampled into fixed 60 Hz simulation steps. Default walk and sprint speeds are 166 and 215 world pixels/sec. Dodge uses a separate cooldown (1.45 s before modifiers), and ordinary damage respects dodge and post-hit invulnerability. [Input handling](../../src/crawler/StripPlay.tsx), [movement](../../src/crawler/simulation.ts), [damage](../../src/crawler/combat.ts).
+
+A base dodge moves at 510 world px/s for a 0.18-second timer and collides with solids. An armed net halves dodge travel. An ordinary landed hit grants 0.40 seconds of invulnerability. Escape exits fullscreen before pausing; **P** pauses without leaving fullscreen.
+
+## What each rack gives you
+
+The weapon ID is the stable code and replay key. Display names and stats come from the renewed table in standard free play. Values below are base values before perks, Forge, or hit-specific multipliers. [Weapon tables](../../src/crawler/content.ts), [firing rules](../../src/crawler/arsenal.ts), [windup frames](../../src/crawler/weaponMotion.ts).
+
+| Weapon | Base cadence and damage | How to use it |
+| --- | --- | --- |
+| Bell Sling (`echo`) | 0.70 s, 27 | Aim a bronze clapper at stone for a faster, harder first rebound. Allow the 17-tick windup. Use a bank to reach around cover or approach a guard from another direction. |
+| Bamboo Dart Pipe (`reed`) | 0.56 s, 26 | Hold attack across the firing cycle. A steady breath takes 0.44 s by default and gives the shot 25% more base damage. Firing spends the stored breath. |
+| Shell Rake (`fan`) | 0.68 s, 17 per pellet | Three short-lived pellets, with an 8-tick windup. Moving above 45 px/s opens the spread. A stationary rake groups the pellets for one close target. |
+| Sluice Pike (`lance`) | Charged 0.88 s, 56 | Tap and release to fire a short jab (21.6 raw damage and 0.34 s cadence in the base renewed kit). Hold at least 0.63 s and release for a long piercing surge. Charge and release are separate from ordinary hold-to-fire cadence. |
+| Clay Floodpot (`mortar`) | 1.12 s, 39 | Lob over cover to the aimed landing point and leave a shallow pool on impact. Base range is clamped to 108–260 px, and the perimeter can clip the landing point. The shot fails if that leaves less than the arming distance. Windup is 13 ticks. |
+| Hook Disc (`chakram`) | 1.60 s base, 28 raw before hit modifiers | Throw after a 9-tick base windup, move to shape the return, then catch to reset cooldown. One physical disc may be airborne at a time. |
+
+Ordinary windup attacks schedule a release tick as cooldown allows. Dodging cancels a pending windup. The Pike's hold state, Pipe's breath, and ordinary windup each have separate display inputs. Some Forge Forms replace the base input sequence. For example, Pendulum fires on release and Wallringer uses a fresh attack press to ring the clapper after it has lodged. [Arsenal](../../src/crawler/arsenal.ts), [charge visuals](../../src/crawler/vfx/weaponCharge.ts), [Forge Forms](progression.md#sewer-forge).
+
+## Following a Hook Disc throw
+
+1. Fire along an open aisle toward one side of an enemy. The disc curves outbound until it reaches its range, banks from stone or a shield, or is recalled by an applicable upgrade.
+2. Step sideways after the turn so that the return crosses the enemy. Collision sweeps along each fixed-tick segment and records hit IDs per leg, so one enemy can take an outbound and a return hit. A shield bank reserves the blocker on the next leg to avoid an immediate second hit inside the same collider.
+3. Catch the disc to ready another throw. With blocked sight the disc can seek a waypoint around cover before attempting a physical catch. If the disc leaves the active arena or times out, the safety recovery restores availability without an extra damage sweep.
+
+A shield bank leaves the disc player-owned. Wall Pin can lodge it in the first wall for manual recall with a new press after release. Orbit Hitch gives one side sweep when you begin a dodge near the returning disc. [Physical flight and catch](../../src/crawler/combat.ts), [input](../../src/crawler/arsenal.ts), [Hook Disc tests](../../tests/hook-disc.test.ts).
+
+A standard disc reaches 246 world pixels outbound, travels at 475 px/s out and 500 px/s back, and catches within 12 pixels. Its 204-tick timeout is a safety reset, not a successful catch. A normal returning hit uses a 1.30 multiplier. Wall Pin can stay lodged for up to 240 ticks. Orbit Hitch needs a dodge start within 160 pixels and lasts up to 22 ticks. Quick Catch adds eight pixels to the catch range. [Disc state and tuning](../../src/crawler/combat.ts)
+
+## Enemy tells and counterplay
+
+Use warning geometry to read where a committed attack will resolve. A lane, radius, or band and the actor's foot warning communicate timing and lock. On compatible attacks, the target can track during early windup and locks before activation. For example, the Net Weaver creates an owned, pending net during the tell. It arms on activation and lasts three seconds once deployed. Cleanup removes a pending cast when its source is interrupted or dies; killing the source after release does not retroactively erase the armed net. Geometry is simulated in the game and the renderer reads that state. [Enemy phases](../../src/crawler/enemies.ts), [warning paint](../../src/crawler/vfx/enemyWarning.ts), [warning regression cases](../../tests/enemy-warning.test.ts).
+
+| Enemy | Read and respond |
+| --- | --- |
+| Mudskipper, Lamprey, Swarmling | Mudskippers move in and commit to a rush or hop. Move off the line. Lampreys approach from the back and quickly pounce. Thin Swarmlings with spread or splash before they close as a group. |
+| Warden, Mirror Crab | Frontal guards reward crossing the aim line or attacking during recovery. Wardens can commit to a shove or straight charge. A Crab can answer stored impact with its own shot. Lob over a guard or use a clear side angle. |
+| Barbel, Snapjaw | Watch the melee commitment. Barbel threatens nearby standing positions and Snapjaw pressures dodge habits. Leave room to move away from the tell and punish recovery. |
+| Caster, Harrier | Ranged kiting and fan or aimed fire punish predictable lanes. Close along cover or cross the aim before lock, then use a direct burst. |
+| Silt Mortar, Shell Drake | Lob threats mark the floor and can clear cover. Change position after the landing tell and close on artillery during recovery. Shell Drake follows the first lob with another. |
+| Diver | Has submerged/reveal phases and a radial shot on surfacing. Reposition before it emerges and save shots for a hittable phase. |
+| Net Weaver | Move off the marked net and watch for its follow-up shot. The net slows movement and can catch a dodge landing. |
+| Bellows | Guarded approach and a radial burst. Blocks can speed up the burst. Use side or lob pressure and leave the burst space. |
+| Acolyte, Mender | Acolyte supports allies with an aura and can launch a homing orb. Mender restores eligible allies with a visible pulse and fires a backup shot when it can neither line up a heal nor reach an injured ally promptly. Prioritize the support enemy when allied defenses or healing are keeping a wave alive. |
+
+Enemy definitions pair tactics the director can counter with tools the enemy is weak to. Guard checks, contact and damage live in AI and combat code. Free-play pacing also adds wake, line-of-sight, range and role/attack-slot checks. A stranded ranged unit may advance to a valid engagement range. The affix catalogue includes Hunters such as Ripple, which targets a dodge landing, Tidebound, which leaves slowing rings, and Shellback, which resists sustained fire and rewards a pause. Affix availability and behavior vary by kit. [Enemy and affix table](../../src/crawler/content.ts), [AI and guards](../../src/crawler/enemies.ts), [encounter tuning](../../src/crawler/difficulty.ts).
+
+**Armor in normal free play.** The Warden can hard-block a frontal non-lob outside recovery. Bellows and Mirror Crab reduce a qualifying frontal hit rather than making it do zero damage. A Mirror Crab can store half the shot's damage for a telegraphed answer when struck from the front in idle, if it has no answer pending; boomerang hits do not trigger storage. This differs from the legacy hard-reflection path. An Acolyte aura separately reduces shots that hit an aura-protected enemy to 80% of their post-guard damage. [Front-guard and armor rules](../../src/crawler/enemies.ts) · [Shot multiplier order](../../src/crawler/arsenal.ts)
+
+**Mender example.** Let two ordinary enemies survive with missing HP and watch the green support warning. The committed pulse checks up to three eligible allies in the same chunk within 126 px of the pulse origin, with line of sight, lowest HP fraction first. Each receives up to 22% of maximum HP rounded, with a 4–20 HP nominal clamp and a cap at missing HP. An ally must be missing at least 4 HP; equal HP fractions break ties by ID. A Mender can spend two charges, with a 204-tick cooldown and 1.10-second recovery. The pulse locks its origin at wind-up and spends a charge at release even if every ally moved out. It can approach an eligible injured ally within 300 pixels before choosing a backup shot. It excludes itself, other Menders and ineligible arrival or submerged states. Cover between the locked pulse origin and its target can deny the heal. The Mender is gated by the simple kit. [Healing AI](../../src/crawler/enemies.ts), [healing cases](../../tests/mender.test.ts), [healing feedback](../../src/crawler/vfx/menderArt.ts).
+
+## Bells, boss phases and minimax
+
+Bell landmarks arrive every tenth passage. The boss families are Keeper, Matron and Choir. The gated adaptive strip cycles Keeper, Sluice Regent (Keeper rules with variant behavior), and Flood Smith (Matron rules with variant behavior) by depth. The Choir is implemented in the shared boss system and is available in room mode. HP scales with depth. Phase two latches at half health or from depth four onward.
+
+| Boss | Main reads |
+| --- | --- |
+| Bell Keeper and variants | Pulse has a gap, charge commits to a lane, and a stance can reduce frontal shot damage in the simple kit. Phase two adds toll and sweep. Live actions add quake and inward ring. Sluice Regent can sweep earlier; the adaptive variants can add pressure moves such as slam after misses. In the navigation kit the charge needs a clear lane and the Keeper moves around cover during recovery. |
+| Matron | Read volley, flood lanes and summon pads. Live actions add spit and riptide. Summon respects a living-add cap. |
+| Choir | The encounter tracks HP on three bodies. Living bodies change what actions are legal. Charge and pulse require at least two, full ensemble stance requires three, and live chord requires at least two. The center receives partial ranged protection during the full ensemble stance in the simple kit. |
+
+[Boss action state and collision](../../src/crawler/bosses.ts), [strip boss spawning](../../src/crawler/strip.ts), [Keeper navigation cases](../../tests/bell-keeper-navigation.test.ts).
+
+Boss decisions begin with legal actions and a snapshot of positions, walls, cooldowns, incoming shots and recent actions. The minimax policy evaluates feasible modeled replies such as standing, strafing, retreating, using cover or dodging when available. It chooses the action with the highest worst reply score, using fixed tie order. In phase two it can look one boss action further ahead at half weight, with deterministic pruning. These are modeled replies. The actual attack runs through telegraph, active and recovery, and the player can still leave the visible threat. The policy also exposes scripted and MCTS variants for comparisons. [Action timing, replies and search](../../src/crawler/champion.ts), [phase transitions and dispatch](../../src/crawler/bosses.ts).
+
+A separate live pacing rule can trigger a repulse after prolonged crowding or close burst damage. It waits for late recovery, braces at one fixed origin for 43 ticks, and releases a radius-112 shove that requires line of sight and a successful damage check. Exit the ring, break sight, or dodge the release. The trigger needs clear line of sight within 96 pixels and either 60 ticks of crowding or applied burst damage of at least max(30, 10% of boss maximum HP) across 42 ticks. It may start with at most 0.28 seconds of the old recovery left. Nearby damage is scaled to 65% during the brace. A successful release deals 15 damage and shoves up to 45 units; its release and recovery last 10 and 44 ticks, with a 330-tick cooldown. Check that dodging, breaking line of sight, or otherwise failing the damage check also prevents the shove. [Repulse implementation](../../src/crawler/bosses.ts), [repulse tests](../../tests/boss-repulse.test.ts).
+
+## Feedback and change checks
+
+The simulation emits shots, blocks, player hits, heal and warning events. Damage updates HP, source-attributed totals and flash state before presentation consumes those events. The live renderer uses a red enemy hit tint and flinch, and a player camera kick and edge cue. Hit feedback, warning progress and weapon charge art should leave simulation and RNG state untouched. Check readability with motion and flash disabled as well as with the defaults. [Damage events](../../src/crawler/combat.ts), [event effects](../../src/crawler/juice.ts), [Canvas renderer](../../src/crawler/render.ts), [visual reference](visual-reference.md).
+
+Tune base stats in [content](../../src/crawler/content.ts), ranges and pacing in [difficulty](../../src/crawler/difficulty.ts), and attack frame timing in [weapon motion](../../src/crawler/weaponMotion.ts). For a weapon change, equip it through its rack, check open-air commitment, then check the same attack against cover and a shield. For an enemy change, compare the tell and hit footprint, then interrupt a cast and confirm its pending zone clears. Use the focused [combat](../../tests/combat.test.ts), [pacing](../../tests/enemy-combat-pacing.test.ts), and [warning](../../tests/enemy-warning.test.ts) regressions. Free-play additions use kit flags set by [StripPlay](../../src/crawler/StripPlay.tsx). Replay version gates preserve Hook Disc from strip-28, combat pacing from strip-29, Keeper navigation from strip-35, and warning cleanup from strip-36 when the corresponding options are enabled. [Replay compatibility](../../src/crawler/stripReplay.ts).

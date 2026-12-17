@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+elites echo close seed 1001: 4.010 s
+elites echo close seed 1006: 3.928 s
+elites echo close seed 1012: 3.031 s
+elites echo close seed 1024: 3.048 s

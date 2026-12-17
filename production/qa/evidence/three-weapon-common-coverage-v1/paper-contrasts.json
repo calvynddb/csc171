@@ -1,0 +1,207 @@
+{
+  "scope": "Exploratory 10-layout development pilot. Same actual tactic within each pair. Roll overlap is descriptive, not a confirmed avoided hit. No additional simulation.",
+  "method": "All comparisons are matching minus stale, then hill minus walk on the common qualified setting. Means weight settings equally; intervals resample whole layout blocks.",
+  "combinedSha256": "114c7ffb57a1c34b07e9eccd778d045666224d530828913694a0fccaa766df71",
+  "lineup": {
+    "hill": {
+      "pairs": 60,
+      "changed": 58
+    },
+    "walk": {
+      "pairs": 57,
+      "changed": 57
+    }
+  },
+  "effects": {
+    "warningRollOverlap": {
+      "hill": {
+        "pairs": 60,
+        "layouts": 10,
+        "mean": 0.2833333333333333,
+        "interval95": [
+          -0.5,
+          1.1
+        ],
+        "greater": 31,
+        "equal": 6,
+        "lower": 23
+      },
+      "walk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 0.19298245614035087,
+        "interval95": [
+          -0.3269230769230769,
+          0.7719298245614035
+        ],
+        "greater": 24,
+        "equal": 9,
+        "lower": 24
+      },
+      "hillMinusWalk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 0.12280701754385964,
+        "interval95": [
+          -0.5892857142857143,
+          0.8947368421052632
+        ],
+        "greater": 26,
+        "equal": 4,
+        "lower": 27
+      }
+    },
+    "warningRollOverlapPerMinute": {
+      "hill": {
+        "pairs": 60,
+        "layouts": 10,
+        "mean": -0.16934203140512086,
+        "interval95": [
+          -3.0972902020334034,
+          2.7733310857383526
+        ],
+        "greater": 30,
+        "equal": 0,
+        "lower": 30
+      },
+      "walk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": -0.6400434628746371,
+        "interval95": [
+          -2.6153216203242122,
+          1.7159915323320267
+        ],
+        "greater": 30,
+        "equal": 0,
+        "lower": 27
+      },
+      "hillMinusWalk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 0.5452927958420268,
+        "interval95": [
+          -2.1516007218884163,
+          3.0916071474910485
+        ],
+        "greater": 29,
+        "equal": 0,
+        "lower": 28
+      }
+    },
+    "damagePct": {
+      "hill": {
+        "pairs": 60,
+        "layouts": 10,
+        "mean": -0.34846271979288357,
+        "interval95": [
+          -5.731984142141818,
+          4.369053650681435
+        ],
+        "greater": 23,
+        "equal": 11,
+        "lower": 26
+      },
+      "walk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 2.3549358645703635,
+        "interval95": [
+          -2.0717980767693054,
+          6.451915004787422
+        ],
+        "greater": 27,
+        "equal": 7,
+        "lower": 23
+      },
+      "hillMinusWalk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": -1.743181222636947,
+        "interval95": [
+          -9.73804039935544,
+          6.680184633111643
+        ],
+        "greater": 29,
+        "equal": 3,
+        "lower": 25
+      }
+    },
+    "clearPct": {
+      "hill": {
+        "pairs": 60,
+        "layouts": 10,
+        "mean": -1.6666666666666667,
+        "interval95": [
+          -5,
+          0
+        ],
+        "greater": 0,
+        "equal": 59,
+        "lower": 1
+      },
+      "walk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 0,
+        "interval95": [
+          -6.896551724137931,
+          7.017543859649122
+        ],
+        "greater": 2,
+        "equal": 53,
+        "lower": 2
+      },
+      "hillMinusWalk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": -1.7543859649122806,
+        "interval95": [
+          -11.666666666666666,
+          6.779661016949152
+        ],
+        "greater": 2,
+        "equal": 52,
+        "lower": 3
+      }
+    },
+    "fightSeconds": {
+      "hill": {
+        "pairs": 60,
+        "layouts": 10,
+        "mean": 1.7730555555555558,
+        "interval95": [
+          0.8005555555555557,
+          2.9794444444444452
+        ],
+        "greater": 36,
+        "equal": 0,
+        "lower": 24
+      },
+      "walk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 1.0330409356725143,
+        "interval95": [
+          -0.22283950617283943,
+          2.3278735632183905
+        ],
+        "greater": 32,
+        "equal": 0,
+        "lower": 25
+      },
+      "hillMinusWalk": {
+        "pairs": 57,
+        "layouts": 10,
+        "mean": 0.7701754385964911,
+        "interval95": [
+          -0.7418128654970765,
+          2.5675925925925926
+        ],
+        "greater": 33,
+        "equal": 0,
+        "lower": 24
+      }
+    }
+  }
+}

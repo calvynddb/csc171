@@ -1,0 +1,911 @@
+{
+  "id": "cf4477fe52238d6879b26feaee7251fff47cd0d2342d465e37e6460db8ad1b70",
+  "hashes": {
+    "reed-1001.json.gz": "381a47d0155c70507e4f670e77848d62e1464ddba808227eb72bfc7c4f462861",
+    "reed-1004.json.gz": "4912cc07080c87e9266c6d8aa092995f93470ee5e566fb6c37e4942b7eee5204",
+    "reed-1007.json.gz": "841361ff310caaebdb89ee45ed188d3b90c38174bbf560d6da15b1c7d29a1f3b",
+    "reed-1010.json.gz": "38feab7036d760ed79d60ec1159ffcbbbb1944de9352210b5ba7332d3296dd35",
+    "reed-1014.json.gz": "632d43bc9090e2ee90c261ffb2ac64280aa52456050e93b7a031a4b07f82bcd4",
+    "reed-1017.json.gz": "cf1f32c51e804c4be681db3e7b23c6c06e8b0bad6f11ec3aadad5cf510de62bc",
+    "reed-1020.json.gz": "89ce81c236ab5d5efc4c28b79267ce7558fdd6b7ccabb1bfe3692bb12af580bf",
+    "reed-1024.json.gz": "38423e21be011756939b9b7dc56987916fbe208f7a5e93244869b3dad552aef9"
+  },
+  "summary": [
+    {
+      "arm": "hill-fixed",
+      "reach": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cap": 7,
+      "deaths": 1,
+      "clears": 63,
+      "error": 0.19685319630806594,
+      "spent": 927,
+      "scheduled": 215,
+      "decisions": 48,
+      "proposals": 3060,
+      "legal": 3060,
+      "selected": 4,
+      "committed": 4,
+      "entered": 4,
+      "spawned": 4,
+      "exact": 4,
+      "bait": 0
+    },
+    {
+      "arm": "hill-flex",
+      "reach": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cap": 6,
+      "deaths": 2,
+      "clears": 62,
+      "error": 0.1915998493148764,
+      "spent": 915,
+      "scheduled": 219,
+      "decisions": 48,
+      "proposals": 1866,
+      "legal": 1859,
+      "selected": 6,
+      "committed": 6,
+      "entered": 6,
+      "spawned": 6,
+      "exact": 6,
+      "bait": 1
+    },
+    {
+      "arm": "depth-fixed",
+      "reach": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cap": 8,
+      "deaths": 0,
+      "clears": 64,
+      "error": 0.22956853025855034,
+      "spent": 588,
+      "scheduled": 136,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "selected": 0,
+      "committed": 0,
+      "entered": 0,
+      "spawned": 0,
+      "exact": 0,
+      "bait": 0
+    },
+    {
+      "arm": "walk-fixed",
+      "reach": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "cap": 8,
+      "deaths": 0,
+      "clears": 64,
+      "error": 0.19652365463085236,
+      "spent": 973,
+      "scheduled": 231,
+      "decisions": 48,
+      "proposals": 2913,
+      "legal": 2889,
+      "selected": 16,
+      "committed": 16,
+      "entered": 16,
+      "spawned": 16,
+      "exact": 16,
+      "bait": 1
+    }
+  ],
+  "rows": [
+    {
+      "seed": 1001,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.15159950947070788,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 566,
+      "legal": 566,
+      "scheduled": 26,
+      "spent": 117
+    },
+    {
+      "seed": 1001,
+      "arm": "hill-flex",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.17908333573312984,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 204,
+      "legal": 204,
+      "scheduled": 22,
+      "spent": 101
+    },
+    {
+      "seed": 1001,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.22763691683569984,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1001,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.19694174757281555,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 353,
+      "legal": 353,
+      "scheduled": 32,
+      "spent": 129
+    },
+    {
+      "seed": 1004,
+      "arm": "hill-flex",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.20687500000000003,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 288,
+      "legal": 281,
+      "scheduled": 30,
+      "spent": 122
+    },
+    {
+      "seed": 1004,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.22166666666666668,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 348,
+      "legal": 348,
+      "scheduled": 33,
+      "spent": 135
+    },
+    {
+      "seed": 1004,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.1918711180124224,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 358,
+      "legal": 358,
+      "scheduled": 24,
+      "spent": 107
+    },
+    {
+      "seed": 1004,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.19709662948069362,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1007,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.20297265625000005,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 419,
+      "legal": 411,
+      "scheduled": 34,
+      "spent": 143
+    },
+    {
+      "seed": 1007,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2505223880597015,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 77
+    },
+    {
+      "seed": 1007,
+      "arm": "hill-flex",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2273493595525889,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 212,
+      "legal": 212,
+      "scheduled": 29,
+      "spent": 119
+    },
+    {
+      "seed": 1007,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.22443072289156632,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 281,
+      "legal": 281,
+      "scheduled": 29,
+      "spent": 114
+    },
+    {
+      "seed": 1010,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2350641025641026,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1010,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.1983928571428572,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 328,
+      "legal": 328,
+      "scheduled": 33,
+      "spent": 138
+    },
+    {
+      "seed": 1010,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.16884493670886078,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 285,
+      "legal": 285,
+      "scheduled": 27,
+      "spent": 114
+    },
+    {
+      "seed": 1010,
+      "arm": "hill-flex",
+      "clears": 7,
+      "end": "defeat",
+      "error": 0.24357371794871796,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 135,
+      "legal": 135,
+      "scheduled": 30,
+      "spent": 132
+    },
+    {
+      "seed": 1014,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.15260822510822514,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 431,
+      "legal": 431,
+      "scheduled": 24,
+      "spent": 101
+    },
+    {
+      "seed": 1014,
+      "arm": "hill-flex",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.15630961691816955,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 196,
+      "legal": 196,
+      "scheduled": 30,
+      "spent": 112
+    },
+    {
+      "seed": 1014,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2350641025641026,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1014,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.16944216757741348,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 308,
+      "legal": 299,
+      "scheduled": 20,
+      "spent": 99
+    },
+    {
+      "seed": 1017,
+      "arm": "hill-flex",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.16252956551255943,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 314,
+      "legal": 314,
+      "scheduled": 28,
+      "spent": 121
+    },
+    {
+      "seed": 1017,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.19255000000000003,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 336,
+      "legal": 330,
+      "scheduled": 30,
+      "spent": 126
+    },
+    {
+      "seed": 1017,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.19069305694305697,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 351,
+      "legal": 351,
+      "scheduled": 29,
+      "spent": 126
+    },
+    {
+      "seed": 1017,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.20860000000000004,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1020,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.19755952380952385,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 440,
+      "legal": 439,
+      "scheduled": 30,
+      "spent": 124
+    },
+    {
+      "seed": 1020,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.24750000000000003,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1020,
+      "arm": "hill-flex",
+      "clears": 7,
+      "end": "defeat",
+      "error": 0.16357018744032478,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 161,
+      "legal": 161,
+      "scheduled": 25,
+      "spent": 106
+    },
+    {
+      "seed": 1020,
+      "arm": "hill-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2188141025641026,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 370,
+      "legal": 370,
+      "scheduled": 30,
+      "spent": 116
+    },
+    {
+      "seed": 1024,
+      "arm": "depth-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2350641025641026,
+      "reach": 8,
+      "decisions": 0,
+      "proposals": 0,
+      "legal": 0,
+      "scheduled": 17,
+      "spent": 73
+    },
+    {
+      "seed": 1024,
+      "arm": "hill-fixed",
+      "clears": 7,
+      "end": "defeat",
+      "error": 0.24641597833158893,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 375,
+      "legal": 375,
+      "scheduled": 20,
+      "spent": 108
+    },
+    {
+      "seed": 1024,
+      "arm": "walk-fixed",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.2222115384615385,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 424,
+      "legal": 424,
+      "scheduled": 25,
+      "spent": 103
+    },
+    {
+      "seed": 1024,
+      "arm": "hill-flex",
+      "clears": 8,
+      "end": "limit",
+      "error": 0.19350801141352067,
+      "reach": 8,
+      "decisions": 6,
+      "proposals": 356,
+      "legal": 356,
+      "scheduled": 25,
+      "spent": 102
+    }
+  ],
+  "details": [
+    {
+      "seed": 1001,
+      "arm": "hill-fixed",
+      "index": 7,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        211,
+        212
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1001,
+      "arm": "walk-fixed",
+      "index": 4,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        76,
+        77
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1001,
+      "arm": "walk-fixed",
+      "index": 7,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        171,
+        172
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1001,
+      "arm": "walk-fixed",
+      "index": 10,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        271,
+        272
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1001,
+      "arm": "walk-fixed",
+      "index": 11,
+      "family": "bait",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        341,
+        342
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1004,
+      "arm": "hill-flex",
+      "index": 10,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        264,
+        265
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1004,
+      "arm": "hill-flex",
+      "index": 11,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        317,
+        318
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1004,
+      "arm": "walk-fixed",
+      "index": 10,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        237,
+        238
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1004,
+      "arm": "walk-fixed",
+      "index": 11,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        299,
+        300
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1004,
+      "arm": "hill-fixed",
+      "index": 4,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        77,
+        78
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1007,
+      "arm": "walk-fixed",
+      "index": 7,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        154,
+        155
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1007,
+      "arm": "walk-fixed",
+      "index": 10,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        291,
+        292
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1010,
+      "arm": "hill-flex",
+      "index": 6,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        128,
+        129
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1014,
+      "arm": "walk-fixed",
+      "index": 10,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        210,
+        211
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1014,
+      "arm": "walk-fixed",
+      "index": 11,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        235,
+        236
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1017,
+      "arm": "hill-flex",
+      "index": 7,
+      "family": "bait",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        143,
+        144
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1017,
+      "arm": "walk-fixed",
+      "index": 6,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        101,
+        102
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1017,
+      "arm": "walk-fixed",
+      "index": 7,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        154,
+        155
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1017,
+      "arm": "hill-fixed",
+      "index": 6,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        141,
+        142
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1020,
+      "arm": "walk-fixed",
+      "index": 4,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        70,
+        71
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1020,
+      "arm": "walk-fixed",
+      "index": 6,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        126,
+        127
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1020,
+      "arm": "walk-fixed",
+      "index": 7,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        160,
+        161
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1020,
+      "arm": "walk-fixed",
+      "index": 11,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        372,
+        373
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1024,
+      "arm": "hill-fixed",
+      "index": 6,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        123,
+        124
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1024,
+      "arm": "hill-flex",
+      "index": 4,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        69,
+        70
+      ],
+      "exact": true
+    },
+    {
+      "seed": 1024,
+      "arm": "hill-flex",
+      "index": 10,
+      "family": "crossfire",
+      "committed": true,
+      "entered": true,
+      "spawned": true,
+      "ids": [
+        239,
+        240
+      ],
+      "exact": true
+    }
+  ]
+}

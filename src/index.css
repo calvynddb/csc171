@@ -272,6 +272,9 @@ body,
   justify-content: center;
   gap: 20px;
   padding: 40px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .title-heading {

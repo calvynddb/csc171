@@ -1,0 +1,34 @@
+[
+  {
+    "pid": 33864,
+    "first": 1001,
+    "last": 1006,
+    "started": "2026-12-14T01:51:56.6676613+08:00",
+    "stdout": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1001-1006.log",
+    "stderr": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1001-1006.err.log"
+  },
+  {
+    "pid": 17008,
+    "first": 1007,
+    "last": 1012,
+    "started": "2026-12-14T01:51:56.7007399+08:00",
+    "stdout": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1007-1012.log",
+    "stderr": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1007-1012.err.log"
+  },
+  {
+    "pid": 12716,
+    "first": 1013,
+    "last": 1018,
+    "started": "2026-12-14T01:51:56.7179907+08:00",
+    "stdout": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1013-1018.log",
+    "stderr": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1013-1018.err.log"
+  },
+  {
+    "pid": 40532,
+    "first": 1019,
+    "last": 1024,
+    "started": "2026-12-14T01:51:56.7371523+08:00",
+    "stdout": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1019-1024.log",
+    "stderr": "C:\\Users\\local-user\\Desktop\\CSC171\\csc171 - Copy\\production\\qa\\evidence\\three-weapon-director-dev-v1\\worker-1019-1024.err.log"
+  }
+]

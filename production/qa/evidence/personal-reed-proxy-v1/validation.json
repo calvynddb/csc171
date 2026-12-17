@@ -1,0 +1,105 @@
+{
+  "reruns": 2,
+  "selection": {
+    "selected": "cooldown-only",
+    "qualified": true,
+    "base": {
+      "policy": "generic",
+      "clears": 16,
+      "error": 0.1653375301006289,
+      "technical": 0
+    },
+    "candidates": [
+      {
+        "policy": "cooldown-only",
+        "clears": 15,
+        "error": 0.010740436922926144,
+        "technical": 0
+      },
+      {
+        "policy": "cooldown-and-pause",
+        "clears": 15,
+        "error": 0.04264846240448206,
+        "technical": 0
+      }
+    ]
+  },
+  "summary": [
+    {
+      "policy": "generic",
+      "runs": 4,
+      "tallies": {
+        "rooms": 26,
+        "ticks": 13470,
+        "firing": 10257,
+        "triggers": 332,
+        "ready": 951,
+        "readinessRooms": 26,
+        "fireShare": 0.7614699331848552,
+        "triggersPerMinute": 88.73051224944321,
+        "readyPerTrigger": 2.8644578313253013
+      },
+      "reach": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "ends": {
+        "defeat": 2,
+        "clears": 2,
+        "time": 0,
+        "technical": 0
+      },
+      "calibrationError": 0.127146534735826,
+      "transferError": 0.03272615877341012
+    },
+    {
+      "policy": "cooldown-only",
+      "runs": 4,
+      "tallies": {
+        "rooms": 31,
+        "ticks": 16516,
+        "firing": 10172,
+        "triggers": 414,
+        "ready": 1123,
+        "readinessRooms": 31,
+        "fireShare": 0.6158876241220634,
+        "triggersPerMinute": 90.23976749818358,
+        "readyPerTrigger": 2.71256038647343
+      },
+      "reach": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "ends": {
+        "defeat": 1,
+        "clears": 3,
+        "time": 0,
+        "technical": 0
+      },
+      "calibrationError": 0.03349534211777924,
+      "transferError": 0.1633598667153344
+    }
+  ],
+  "runHashes": [
+    "0f8371c0997266500367ae45900ec7cbb066f03883a76a0d23d8bf5f444218d3",
+    "fd82bfe24cf6b9aac029e4709c31a28f0c57369b51d243f55da11cef41ea2cce",
+    "63215ad84ad5ba95da0e9c69d3b2bf3d3a84c7657916c0535ee59eef458a2534",
+    "fda61b520f6d5db27b6668a46b1d65e6015e8cf122e18d4deb8c9fbc89c95ed5",
+    "9d021b6badc0b643caed15707cbe364512b0bfc014ce70d9c1aad1401060918a",
+    "f428fa842bc7f5045488b284f26d41f89f70196eb403cc3af0e1a7b0d8accb1d",
+    "2278d58926bd18dd2be38ee7370ae66a7dad1fac6eb6fbc4581b052074371b73",
+    "b36a03b161578777de64ab071dc8e034a5fc2692deb5a47a2bb1357ede6d6b9f"
+  ]
+}

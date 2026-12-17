@@ -1,0 +1,403 @@
+{
+  "content": "strip-64+btb-trial-10",
+  "trainSeed": 1001,
+  "smokeSeed": 1006,
+  "activeCap": 43200,
+  "clearCap": 8,
+  "node": "v24.16.0",
+  "source": "18e141d22bd45a662f17baa037315160beb40dcca7285c9be77b15d647467a74",
+  "scope": "Qualification only. Generic first arm and profiled first arm on the same layout; one complete Reed integration pair.",
+  "training": {
+    "echo": {
+      "filename": "below-the-bell-DEV-bot-calibration-echo-1001-DEV-01-0.json",
+      "sourceHash": "9d53c7e2a82faaa46248d4266136ff9d7e43b34a815348715c170d9cca2ae1ba",
+      "duplicateExcluded": false,
+      "target": {
+        "rooms": 16,
+        "ticks": 18214,
+        "firing": 15258,
+        "triggers": 373,
+        "ready": 949,
+        "readinessRooms": 16,
+        "fireShare": 0.8377072581530691,
+        "triggersPerMinute": 73.72350938838257,
+        "readyPerTrigger": 2.544235924932976,
+        "ranges": 14520,
+        "close": 6777,
+        "closeShare": 0.46673553719008265,
+        "coverShots": 10,
+        "coverOpportunities": 108,
+        "dodges": 52,
+        "bouncedDamage": null
+      },
+      "profile": {
+        "hold": 41,
+        "wait": 1,
+        "closeRange": null,
+        "bank": true,
+        "track": false
+      },
+      "arms": [
+        {
+          "director": "depth",
+          "metrics": {
+            "rooms": 8,
+            "ticks": 7150,
+            "firing": 5476,
+            "triggers": 138,
+            "ready": 623,
+            "readinessRooms": 8,
+            "fireShare": 0.7658741258741258,
+            "triggersPerMinute": 69.48251748251748,
+            "readyPerTrigger": 4.5144927536231885,
+            "ranges": 5090,
+            "close": 2157,
+            "closeShare": 0.4237721021611002,
+            "coverShots": 7,
+            "coverOpportunities": 42,
+            "dodges": 16,
+            "bouncedDamage": null
+          },
+          "bouncedWindows": 0,
+          "counters": {
+            "ordinaryRooms": 8,
+            "observedDecisions": 8,
+            "observedTacticQualification": 8,
+            "loggedQualifiedLegalAlternatives": 0,
+            "comparableLegalOpportunityDenominator": null,
+            "detectorCoverageMissing": 0,
+            "anyReserveAdmitted": 8,
+            "choiceFamilies": [],
+            "selectedAdmissions": [],
+            "incidentalBindings": [],
+            "verifiedNativeEvents": [],
+            "hasVerifiedNativeEvent": false,
+            "compatibleHistoricalFitAndExecution": null,
+            "statuses": {
+              "no-observed-effect": 8
+            }
+          }
+        },
+        {
+          "director": "adaptive",
+          "metrics": {
+            "rooms": 8,
+            "ticks": 11064,
+            "firing": 9782,
+            "triggers": 235,
+            "ready": 326,
+            "readinessRooms": 8,
+            "fireShare": 0.8841287057122198,
+            "triggersPerMinute": 76.46420824295011,
+            "readyPerTrigger": 1.3872340425531915,
+            "ranges": 9430,
+            "close": 4620,
+            "closeShare": 0.4899257688229056,
+            "coverShots": 3,
+            "coverOpportunities": 66,
+            "dodges": 36,
+            "bouncedDamage": null
+          },
+          "bouncedWindows": 3,
+          "counters": {
+            "ordinaryRooms": 8,
+            "observedDecisions": 8,
+            "observedTacticQualification": 8,
+            "loggedQualifiedLegalAlternatives": 1,
+            "comparableLegalOpportunityDenominator": null,
+            "detectorCoverageMissing": 0,
+            "anyReserveAdmitted": 8,
+            "choiceFamilies": [
+              "bait",
+              "crossfire",
+              "sweep"
+            ],
+            "selectedAdmissions": [
+              "bait",
+              "crossfire",
+              "sweep"
+            ],
+            "incidentalBindings": [],
+            "verifiedNativeEvents": [
+              {
+                "room": 6,
+                "tick": 6054,
+                "family": "crossfire",
+                "type": "both-released",
+                "observedTacticOverlap": true
+              }
+            ],
+            "hasVerifiedNativeEvent": true,
+            "compatibleHistoricalFitAndExecution": null,
+            "statuses": {
+              "no-observed-effect": 7,
+              "effect-only": 1
+            }
+          }
+        }
+      ]
+    },
+    "fan": {
+      "filename": "below-the-bell-DEV-bot-calibration-fan-1001-DEV-01-0.json",
+      "sourceHash": "1e777d1bc6c6e52d0758e77e8a335a80b0a43568968dfe1eb67934f7f6cab2fd",
+      "duplicateExcluded": false,
+      "target": {
+        "rooms": 16,
+        "ticks": 13142,
+        "firing": 6645,
+        "triggers": 224,
+        "ready": 1377,
+        "readinessRooms": 16,
+        "fireShare": 0.5056308020088267,
+        "triggersPerMinute": 61.360523512402985,
+        "readyPerTrigger": 6.147321428571429,
+        "ranges": 6034,
+        "close": 5046,
+        "closeShare": 0.8362611866092144,
+        "coverShots": 18,
+        "coverOpportunities": 303,
+        "dodges": 41,
+        "bouncedDamage": null
+      },
+      "profile": {
+        "hold": 30,
+        "wait": 2,
+        "closeRange": 140,
+        "bank": false,
+        "track": false
+      },
+      "arms": [
+        {
+          "director": "depth",
+          "metrics": {
+            "rooms": 8,
+            "ticks": 5564,
+            "firing": 1956,
+            "triggers": 80,
+            "ready": 673,
+            "readinessRooms": 8,
+            "fireShare": 0.3515456506110712,
+            "triggersPerMinute": 51.76132278936017,
+            "readyPerTrigger": 8.4125,
+            "ranges": 1637,
+            "close": 1480,
+            "closeShare": 0.9040928527794746,
+            "coverShots": 0,
+            "coverOpportunities": 108,
+            "dodges": 17,
+            "bouncedDamage": null
+          },
+          "bouncedWindows": 0,
+          "counters": {
+            "ordinaryRooms": 8,
+            "observedDecisions": 8,
+            "observedTacticQualification": 7,
+            "loggedQualifiedLegalAlternatives": 0,
+            "comparableLegalOpportunityDenominator": null,
+            "detectorCoverageMissing": 0,
+            "anyReserveAdmitted": 8,
+            "choiceFamilies": [],
+            "selectedAdmissions": [],
+            "incidentalBindings": [],
+            "verifiedNativeEvents": [],
+            "hasVerifiedNativeEvent": false,
+            "compatibleHistoricalFitAndExecution": null,
+            "statuses": {
+              "no-observed-effect": 8
+            }
+          }
+        },
+        {
+          "director": "adaptive",
+          "metrics": {
+            "rooms": 8,
+            "ticks": 7578,
+            "firing": 4689,
+            "triggers": 144,
+            "ready": 704,
+            "readinessRooms": 8,
+            "fireShare": 0.6187648456057007,
+            "triggersPerMinute": 68.40855106888361,
+            "readyPerTrigger": 4.888888888888889,
+            "ranges": 4397,
+            "close": 3566,
+            "closeShare": 0.8110075051171253,
+            "coverShots": 18,
+            "coverOpportunities": 195,
+            "dodges": 24,
+            "bouncedDamage": null
+          },
+          "bouncedWindows": 0,
+          "counters": {
+            "ordinaryRooms": 8,
+            "observedDecisions": 8,
+            "observedTacticQualification": 7,
+            "loggedQualifiedLegalAlternatives": 0,
+            "comparableLegalOpportunityDenominator": null,
+            "detectorCoverageMissing": 0,
+            "anyReserveAdmitted": 8,
+            "choiceFamilies": [
+              "crossfire",
+              "crossfire",
+              "bait"
+            ],
+            "selectedAdmissions": [
+              "crossfire",
+              "crossfire",
+              "bait"
+            ],
+            "incidentalBindings": [],
+            "verifiedNativeEvents": [
+              {
+                "room": 10,
+                "tick": 8868,
+                "family": "bait",
+                "type": "paired-bait-release",
+                "observedTacticOverlap": true
+              }
+            ],
+            "hasVerifiedNativeEvent": true,
+            "compatibleHistoricalFitAndExecution": null,
+            "statuses": {
+              "no-observed-effect": 7,
+              "effect-only": 1
+            }
+          }
+        }
+      ]
+    },
+    "reed": {
+      "filename": "below-the-bell-DEV-bot-calibration-reed-1001-DEV-01-0.json",
+      "sourceHash": "73c77e82389704260879c3ff308c70151f62c5b3c29fe8b3d925ede4515927a2",
+      "duplicateExcluded": true,
+      "target": {
+        "rooms": 16,
+        "ticks": 15326,
+        "firing": 9168,
+        "triggers": 350,
+        "ready": 3103,
+        "readinessRooms": 16,
+        "fireShare": 0.5981991387185176,
+        "triggersPerMinute": 82.21323241550307,
+        "readyPerTrigger": 8.865714285714287,
+        "ranges": 8725,
+        "close": 5021,
+        "closeShare": 0.5754727793696275,
+        "coverShots": 3,
+        "coverOpportunities": 72,
+        "dodges": 51,
+        "bouncedDamage": null
+      },
+      "profile": {
+        "hold": 26,
+        "wait": 2,
+        "closeRange": null,
+        "bank": false,
+        "track": true
+      },
+      "arms": [
+        {
+          "director": "depth",
+          "metrics": {
+            "rooms": 8,
+            "ticks": 6205,
+            "firing": 3120,
+            "triggers": 127,
+            "ready": 1822,
+            "readinessRooms": 8,
+            "fireShare": 0.5028203062046737,
+            "triggersPerMinute": 73.68251410153103,
+            "readyPerTrigger": 14.346456692913385,
+            "ranges": 2943,
+            "close": 1412,
+            "closeShare": 0.4797825348284064,
+            "coverShots": 1,
+            "coverOpportunities": 23,
+            "dodges": 11,
+            "bouncedDamage": null
+          },
+          "bouncedWindows": 0,
+          "counters": {
+            "ordinaryRooms": 8,
+            "observedDecisions": 8,
+            "observedTacticQualification": 8,
+            "loggedQualifiedLegalAlternatives": 0,
+            "comparableLegalOpportunityDenominator": null,
+            "detectorCoverageMissing": 0,
+            "anyReserveAdmitted": 8,
+            "choiceFamilies": [],
+            "selectedAdmissions": [],
+            "incidentalBindings": [],
+            "verifiedNativeEvents": [],
+            "hasVerifiedNativeEvent": false,
+            "compatibleHistoricalFitAndExecution": null,
+            "statuses": {
+              "no-observed-effect": 8
+            }
+          }
+        },
+        {
+          "director": "adaptive",
+          "metrics": {
+            "rooms": 8,
+            "ticks": 9121,
+            "firing": 6048,
+            "triggers": 223,
+            "ready": 1281,
+            "readinessRooms": 8,
+            "fireShare": 0.6630851880276285,
+            "triggersPerMinute": 88.01666483938165,
+            "readyPerTrigger": 5.744394618834081,
+            "ranges": 5782,
+            "close": 3609,
+            "closeShare": 0.6241784849533033,
+            "coverShots": 2,
+            "coverOpportunities": 49,
+            "dodges": 40,
+            "bouncedDamage": null
+          },
+          "bouncedWindows": 0,
+          "counters": {
+            "ordinaryRooms": 8,
+            "observedDecisions": 8,
+            "observedTacticQualification": 8,
+            "loggedQualifiedLegalAlternatives": 3,
+            "comparableLegalOpportunityDenominator": null,
+            "detectorCoverageMissing": 0,
+            "anyReserveAdmitted": 8,
+            "choiceFamilies": [
+              "crossfire",
+              "crossfire",
+              "crossfire",
+              "crossfire",
+              "bait"
+            ],
+            "selectedAdmissions": [
+              "crossfire",
+              "crossfire",
+              "crossfire",
+              "crossfire",
+              "bait"
+            ],
+            "incidentalBindings": [],
+            "verifiedNativeEvents": [
+              {
+                "room": 4,
+                "tick": 3082,
+                "family": "crossfire",
+                "type": "both-released",
+                "observedTacticOverlap": true
+              }
+            ],
+            "hasVerifiedNativeEvent": true,
+            "compatibleHistoricalFitAndExecution": null,
+            "statuses": {
+              "no-observed-effect": 7,
+              "effect-only": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

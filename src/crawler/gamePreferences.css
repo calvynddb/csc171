@@ -1,0 +1,26 @@
+.play-preferences { display:grid; gap:.65rem; width:min(100%,28rem); margin:.7rem auto 0; color:#e2ece3; text-align:left; font-size:clamp(.82rem,1.35cqw,1rem); }
+.play-preferences fieldset { min-width:0; display:grid; gap:.36rem; width:100%; margin:0; padding:.52rem .77rem .65rem; border:1px solid #587378; }
+.play-preferences legend { padding:0 .38rem; color:#f0cf9b; }
+.play-preferences fieldset>label:not(.play-shake) { display:flex; align-items:center; gap:.48rem; min-height:1.6rem; }
+.play-preferences input[type=checkbox] { margin:0; inline-size:1.05rem; block-size:1.05rem; accent-color:#9bd8c5; flex:none; }
+.play-preferences p { color:#b7ccbf; font-size:.91em; margin:0; }
+.play-preferences fieldset>.play-lighting {display:grid;grid-template-columns:1fr minmax(8rem,auto);gap:8px}
+.play-lighting select {font:inherit;min-width:0;color:#ffebba;background:#273e43;border:2px solid #7f6946;padding:5px 8px}
+.play-shake { display:grid; grid-template-columns:auto minmax(2rem,1fr) 2.9rem; align-items:center; gap:.55rem; }
+.play-shake input { min-width:0; width:100%; accent-color:#9bd8c5; }
+.play-shake output { text-align:right; }
+.play-preferences .play-credits { text-align:center; }
+.play-preferences .play-credits a { color:#eed6ae; text-underline-offset:.14em; }
+.play-preferences .play-reset { justify-self:center; padding:.46rem .65rem; font-size:inherit; }
+.play-preferences .audio-settings { width:100%; font-size:inherit; }
+.play-settings-modal .dialog { font-family:inherit; }
+.play-settings-summary { font-weight:600; color:#f0cf9b; cursor:pointer; padding:.45rem; }
+
+
+.play-settings-modal { position:fixed; inset:0; z-index:80; }
+.play-settings-modal .veil { overflow:auto; }
+.play-settings-modal .dialog { width:min(93vw,32rem); max-height:94dvh; }
+.play-settings-modal .dialog h2 { font-size:clamp(1.45rem,4cqw,2.3rem); }
+.play-settings-modal .dialog>.primary { min-width:10rem; font-size:clamp(.87rem,1.7cqw,1.05rem); }
+.play-preferences :focus-visible,.play-settings-summary:focus-visible { outline:2px solid #f8d68e; outline-offset:3px; }
+

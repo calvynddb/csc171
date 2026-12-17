@@ -1,0 +1,1017 @@
+{
+  "lock": "c0a6869576809ebfceaf93345b2e71a0310401927ec09f3961b1140c11b643a6",
+  "assignedPairs": 144,
+  "fixedMissing": [
+    "73101-reed"
+  ],
+  "fixed": {
+    "primary": {
+      "n": 143,
+      "seedBlocks": 48,
+      "estimate": 0.0007094814245111542,
+      "ci95": [
+        -0.0005678147638430112,
+        0.0021187123127079997
+      ],
+      "definedReplicates": 10000,
+      "wins": 61,
+      "ties": 31,
+      "losses": 51,
+      "median": 0
+    },
+    "radiusThree": {
+      "n": 143,
+      "seedBlocks": 48,
+      "estimate": 0.000850674701769213,
+      "ci95": [
+        -0.00046884182615997345,
+        0.0022907326764801147
+      ],
+      "definedReplicates": 10000,
+      "wins": 57,
+      "ties": 33,
+      "losses": 53,
+      "median": 0
+    },
+    "rawEnergy": {
+      "n": 143,
+      "seedBlocks": 48,
+      "estimate": -0.22530328636940744,
+      "ci95": [
+        -0.2431298501541077,
+        -0.20759741627261272
+      ],
+      "definedReplicates": 10000
+    },
+    "postSearchEnergy": {
+      "n": 143,
+      "seedBlocks": 48,
+      "estimate": -0.22530328636940744,
+      "ci95": [
+        -0.2431298501541077,
+        -0.20759741627261272
+      ],
+      "definedReplicates": 10000,
+      "wins": 143,
+      "ties": 0,
+      "losses": 0,
+      "median": -0.2006709664272398
+    },
+    "searches": {
+      "hill": {
+        "initialMean": 0.5895889391901986,
+        "emittedMean": 0.17343151836254253,
+        "rawSlotMean": 0.15369898062677229,
+        "searchEnergyMean": 0.2451390810581312,
+        "minimumUnique": 519,
+        "totals": {
+          "evaluations": 128843,
+          "attempts": 128700,
+          "valid": 97803,
+          "invalid": 30897,
+          "unique": 84308,
+          "uniqueLegal": 53683,
+          "duplicateEvaluations": 44535,
+          "strictBest": 4296,
+          "bestTies": 64886
+        },
+        "searchMs": {
+          "median": 109.7054000000062,
+          "p95": 129.9751000000033
+        },
+        "preSearchFallbacks": 0,
+        "roomFallbacks": 0,
+        "layoutInputReuse": 1
+      },
+      "random": {
+        "initialMean": 0.5895889391901986,
+        "emittedMean": 0.17272203693803156,
+        "rawSlotMean": 0.16200854409310697,
+        "searchEnergyMean": 0.47044236742753853,
+        "minimumUnique": 304,
+        "totals": {
+          "evaluations": 128843,
+          "attempts": 128700,
+          "valid": 99297,
+          "invalid": 29403,
+          "unique": 50560,
+          "uniqueLegal": 33390,
+          "duplicateEvaluations": 78283,
+          "strictBest": 582,
+          "bestTies": 1032
+        },
+        "searchMs": {
+          "median": 100.80509999999776,
+          "p95": 116.6536999999953
+        },
+        "preSearchFallbacks": 0,
+        "roomFallbacks": 0,
+        "layoutInputReuse": 12
+      },
+      "radius3": {
+        "initialMean": 0.5895889391901986,
+        "emittedMean": 0.17258084366077348,
+        "rawSlotMean": 0.16201517244368507,
+        "searchEnergyMean": 0.4442305383761101,
+        "minimumUnique": 404,
+        "totals": {
+          "evaluations": 128843,
+          "attempts": 128700,
+          "valid": 99325,
+          "invalid": 29375,
+          "unique": 66560,
+          "uniqueLegal": 43486,
+          "duplicateEvaluations": 62283,
+          "strictBest": 709,
+          "bestTies": 1088
+        },
+        "searchMs": {
+          "median": 100.94190000000526,
+          "p95": 116.73610000003828
+        },
+        "preSearchFallbacks": 0,
+        "roomFallbacks": 0,
+        "layoutInputReuse": 12
+      }
+    }
+  },
+  "live": {
+    "assignedPairs": 144,
+    "completionDelta": {
+      "n": 144,
+      "seedBlocks": 48,
+      "estimate": 0.020833333333333332,
+      "ci95": [
+        -0.05555555555555555,
+        0.09722222222222222
+      ],
+      "definedReplicates": 10000
+    },
+    "assignedMissingBounds": [
+      0.020833333333333332,
+      0.020833333333333332
+    ],
+    "rewards": {
+      "compatible": 144,
+      "shared": 401,
+      "divergent": 0,
+      "firstOnly": 12,
+      "secondOnly": 17
+    },
+    "arms": {
+      "hill": {
+        "runs": 144,
+        "upgraded": 144,
+        "outcomes": {
+          "limit": 65,
+          "defeat": 78,
+          "timeLimit": 1,
+          "technical": 0
+        },
+        "averageClears": 6.805555555555555,
+        "endHpMean": 18.28831018518517,
+        "clearedByOrdinal": [
+          144,
+          144,
+          144,
+          141,
+          136,
+          125,
+          81,
+          65
+        ],
+        "reachedByOrdinal": [
+          144,
+          144,
+          144,
+          144,
+          141,
+          136,
+          97,
+          81
+        ],
+        "observedErrorClosures": 1030,
+        "deathClosures": 50,
+        "closureMeanAbsoluteError": 0.20333690267741653,
+        "costPerEnteredRoom": {
+          "planned": 11.78952473326867,
+          "staged": 14.612997090203686,
+          "spent": 14.384093113482056,
+          "nativeBirths": 6.889427740058196
+        }
+      },
+      "random": {
+        "runs": 144,
+        "upgraded": 144,
+        "outcomes": {
+          "limit": 62,
+          "defeat": 81,
+          "timeLimit": 1,
+          "technical": 0
+        },
+        "averageClears": 6.923611111111111,
+        "endHpMean": 19.356759259259242,
+        "clearedByOrdinal": [
+          144,
+          144,
+          144,
+          143,
+          140,
+          136,
+          84,
+          62
+        ],
+        "reachedByOrdinal": [
+          144,
+          144,
+          144,
+          144,
+          143,
+          140,
+          95,
+          84
+        ],
+        "observedErrorClosures": 1037,
+        "deathClosures": 40,
+        "closureMeanAbsoluteError": 0.1875680497351984,
+        "costPerEnteredRoom": {
+          "planned": 10.436416184971097,
+          "staged": 13.15028901734104,
+          "spent": 13.059730250481696,
+          "nativeBirths": 6.648362235067437
+        }
+      }
+    }
+  },
+  "weapon": {
+    "echo": {
+      "fixed": {
+        "n": 48,
+        "seedBlocks": 48,
+        "estimate": -0.0007644351416131217,
+        "ci95": [
+          -0.0021718770197436134,
+          0.0005595959281356443
+        ],
+        "definedReplicates": 10000,
+        "wins": 22,
+        "ties": 6,
+        "losses": 20,
+        "median": 0
+      },
+      "live": {
+        "assignedPairs": 48,
+        "completionDelta": {
+          "n": 48,
+          "seedBlocks": 48,
+          "estimate": -0.0625,
+          "ci95": [
+            -0.25,
+            0.125
+          ],
+          "definedReplicates": 10000
+        },
+        "assignedMissingBounds": [
+          -0.0625,
+          -0.0625
+        ],
+        "rewards": {
+          "compatible": 48,
+          "shared": 137,
+          "divergent": 0,
+          "firstOnly": 2,
+          "secondOnly": 5
+        },
+        "arms": {
+          "hill": {
+            "runs": 48,
+            "upgraded": 48,
+            "outcomes": {
+              "limit": 23,
+              "defeat": 25,
+              "timeLimit": 0,
+              "technical": 0
+            },
+            "averageClears": 7.145833333333333,
+            "endHpMean": 17.257777777777758,
+            "clearedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              46,
+              34,
+              23
+            ],
+            "reachedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              42,
+              34
+            ],
+            "observedErrorClosures": 364,
+            "deathClosures": 21,
+            "closureMeanAbsoluteError": 0.20653710470502645,
+            "costPerEnteredRoom": {
+              "planned": 11.958791208791208,
+              "staged": 14.346153846153847,
+              "spent": 14.07967032967033,
+              "nativeBirths": 6.892857142857143
+            }
+          },
+          "random": {
+            "runs": 48,
+            "upgraded": 48,
+            "outcomes": {
+              "limit": 26,
+              "defeat": 21,
+              "timeLimit": 1,
+              "technical": 0
+            },
+            "averageClears": 7.104166666666667,
+            "endHpMean": 20.745347222222204,
+            "clearedByOrdinal": [
+              48,
+              48,
+              48,
+              47,
+              46,
+              44,
+              34,
+              26
+            ],
+            "reachedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              47,
+              46,
+              41,
+              34
+            ],
+            "observedErrorClosures": 359,
+            "deathClosures": 18,
+            "closureMeanAbsoluteError": 0.19142130721101805,
+            "costPerEnteredRoom": {
+              "planned": 10.636111111111111,
+              "staged": 12.575,
+              "spent": 12.402777777777779,
+              "nativeBirths": 6.344444444444444
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "fixed": {
+        "n": 48,
+        "seedBlocks": 48,
+        "estimate": -0.00040290070576441597,
+        "ci95": [
+          -0.0025703119023980296,
+          0.001945513183381517
+        ],
+        "definedReplicates": 10000,
+        "wins": 29,
+        "ties": 4,
+        "losses": 15,
+        "median": -0.0005093390435578216
+      },
+      "live": {
+        "assignedPairs": 48,
+        "completionDelta": {
+          "n": 48,
+          "seedBlocks": 48,
+          "estimate": 0.020833333333333332,
+          "ci95": [
+            -0.041666666666666664,
+            0.08333333333333333
+          ],
+          "definedReplicates": 10000
+        },
+        "assignedMissingBounds": [
+          0.020833333333333332,
+          0.020833333333333332
+        ],
+        "rewards": {
+          "compatible": 48,
+          "shared": 126,
+          "divergent": 0,
+          "firstOnly": 6,
+          "secondOnly": 10
+        },
+        "arms": {
+          "hill": {
+            "runs": 48,
+            "upgraded": 48,
+            "outcomes": {
+              "limit": 2,
+              "defeat": 46,
+              "timeLimit": 0,
+              "technical": 0
+            },
+            "averageClears": 5.666666666666667,
+            "endHpMean": 0.8588888888888837,
+            "clearedByOrdinal": [
+              48,
+              48,
+              48,
+              47,
+              42,
+              34,
+              3,
+              2
+            ],
+            "reachedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              47,
+              42,
+              10,
+              3
+            ],
+            "observedErrorClosures": 294,
+            "deathClosures": 22,
+            "closureMeanAbsoluteError": 0.20503273464765112,
+            "costPerEnteredRoom": {
+              "planned": 11.183673469387756,
+              "staged": 13.387755102040817,
+              "spent": 13.098639455782314,
+              "nativeBirths": 6.489795918367347
+            }
+          },
+          "random": {
+            "runs": 48,
+            "upgraded": 48,
+            "outcomes": {
+              "limit": 1,
+              "defeat": 47,
+              "timeLimit": 0,
+              "technical": 0
+            },
+            "averageClears": 5.979166666666667,
+            "endHpMean": 0.6041666666666666,
+            "clearedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              46,
+              44,
+              4,
+              1
+            ],
+            "reachedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              46,
+              7,
+              4
+            ],
+            "observedErrorClosures": 297,
+            "deathClosures": 10,
+            "closureMeanAbsoluteError": 0.1764421448824097,
+            "costPerEnteredRoom": {
+              "planned": 9.417508417508417,
+              "staged": 11.498316498316498,
+              "spent": 11.424242424242424,
+              "nativeBirths": 6.090909090909091
+            }
+          }
+        }
+      }
+    },
+    "reed": {
+      "fixed": {
+        "n": 47,
+        "seedBlocks": 47,
+        "estimate": 0.0033508077527492942,
+        "ci95": [
+          0.00028856199733943267,
+          0.007021323452467137
+        ],
+        "definedReplicates": 10000,
+        "wins": 10,
+        "ties": 21,
+        "losses": 16,
+        "median": 0
+      },
+      "live": {
+        "assignedPairs": 48,
+        "completionDelta": {
+          "n": 48,
+          "seedBlocks": 48,
+          "estimate": 0.10416666666666667,
+          "ci95": [
+            -0.0625,
+            0.25
+          ],
+          "definedReplicates": 10000
+        },
+        "assignedMissingBounds": [
+          0.10416666666666667,
+          0.10416666666666667
+        ],
+        "rewards": {
+          "compatible": 48,
+          "shared": 138,
+          "divergent": 0,
+          "firstOnly": 4,
+          "secondOnly": 2
+        },
+        "arms": {
+          "hill": {
+            "runs": 48,
+            "upgraded": 48,
+            "outcomes": {
+              "limit": 40,
+              "defeat": 7,
+              "timeLimit": 1,
+              "technical": 0
+            },
+            "averageClears": 7.604166666666667,
+            "endHpMean": 36.74826388888886,
+            "clearedByOrdinal": [
+              48,
+              48,
+              48,
+              46,
+              46,
+              45,
+              44,
+              40
+            ],
+            "reachedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              46,
+              46,
+              45,
+              44
+            ],
+            "observedErrorClosures": 372,
+            "deathClosures": 7,
+            "closureMeanAbsoluteError": 0.19886526789972997,
+            "costPerEnteredRoom": {
+              "planned": 12.101876675603217,
+              "staged": 15.839142091152816,
+              "spent": 15.694369973190348,
+              "nativeBirths": 7.201072386058981
+            }
+          },
+          "random": {
+            "runs": 48,
+            "upgraded": 48,
+            "outcomes": {
+              "limit": 35,
+              "defeat": 13,
+              "timeLimit": 0,
+              "technical": 0
+            },
+            "averageClears": 7.6875,
+            "endHpMean": 36.720763888888875,
+            "clearedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              46,
+              35
+            ],
+            "reachedByOrdinal": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              47,
+              46
+            ],
+            "observedErrorClosures": 381,
+            "deathClosures": 12,
+            "closureMeanAbsoluteError": 0.19261023951855444,
+            "costPerEnteredRoom": {
+              "planned": 11.041994750656167,
+              "staged": 14.981627296587927,
+              "spent": 14.955380577427821,
+              "nativeBirths": 7.3700787401574805
+            }
+          }
+        }
+      }
+    }
+  },
+  "style": {
+    "close-stay": {
+      "fixed": {
+        "n": 71,
+        "seedBlocks": 48,
+        "estimate": 0.0001875876995156819,
+        "ci95": [
+          -0.002277507871574133,
+          0.0029955336122475273
+        ],
+        "definedReplicates": 10000,
+        "wins": 33,
+        "ties": 12,
+        "losses": 26,
+        "median": 0
+      },
+      "live": {
+        "assignedPairs": 72,
+        "completionDelta": {
+          "n": 72,
+          "seedBlocks": 48,
+          "estimate": -0.027777777777777776,
+          "ci95": [
+            -0.136986301369863,
+            0.0945945945945946
+          ],
+          "definedReplicates": 10000
+        },
+        "assignedMissingBounds": [
+          -0.027777777777777776,
+          -0.027777777777777776
+        ],
+        "rewards": {
+          "compatible": 72,
+          "shared": 204,
+          "divergent": 0,
+          "firstOnly": 7,
+          "secondOnly": 5
+        },
+        "arms": {
+          "hill": {
+            "runs": 72,
+            "upgraded": 72,
+            "outcomes": {
+              "limit": 34,
+              "defeat": 37,
+              "timeLimit": 1,
+              "technical": 0
+            },
+            "averageClears": 6.847222222222222,
+            "endHpMean": 19.265694444444424,
+            "clearedByOrdinal": [
+              72,
+              72,
+              72,
+              70,
+              70,
+              65,
+              38,
+              34
+            ],
+            "reachedByOrdinal": [
+              72,
+              72,
+              72,
+              72,
+              70,
+              70,
+              48,
+              38
+            ],
+            "observedErrorClosures": 513,
+            "deathClosures": 20,
+            "closureMeanAbsoluteError": 0.19899891737989672,
+            "costPerEnteredRoom": {
+              "planned": 10.937743190661479,
+              "staged": 13.93579766536965,
+              "spent": 13.67704280155642,
+              "nativeBirths": 6.719844357976654
+            }
+          },
+          "random": {
+            "runs": 72,
+            "upgraded": 72,
+            "outcomes": {
+              "limit": 36,
+              "defeat": 36,
+              "timeLimit": 0,
+              "technical": 0
+            },
+            "averageClears": 7.111111111111111,
+            "endHpMean": 22.5883796296296,
+            "clearedByOrdinal": [
+              72,
+              72,
+              72,
+              72,
+              72,
+              69,
+              47,
+              36
+            ],
+            "reachedByOrdinal": [
+              72,
+              72,
+              72,
+              72,
+              72,
+              72,
+              52,
+              47
+            ],
+            "observedErrorClosures": 531,
+            "deathClosures": 19,
+            "closureMeanAbsoluteError": 0.18598299002997187,
+            "costPerEnteredRoom": {
+              "planned": 9.713747645951036,
+              "staged": 12.591337099811676,
+              "spent": 12.47834274952919,
+              "nativeBirths": 6.435028248587571
+            }
+          }
+        }
+      }
+    },
+    "sustain-stay": {
+      "fixed": {
+        "n": 72,
+        "seedBlocks": 48,
+        "estimate": 0.001224126625548356,
+        "ci95": [
+          0.0003019109955662782,
+          0.002232955402955755
+        ],
+        "definedReplicates": 10000,
+        "wins": 28,
+        "ties": 19,
+        "losses": 25,
+        "median": 0
+      },
+      "live": {
+        "assignedPairs": 72,
+        "completionDelta": {
+          "n": 72,
+          "seedBlocks": 48,
+          "estimate": 0.06944444444444445,
+          "ci95": [
+            -0.041666666666666664,
+            0.1780821917808219
+          ],
+          "definedReplicates": 10000
+        },
+        "assignedMissingBounds": [
+          0.06944444444444445,
+          0.06944444444444445
+        ],
+        "rewards": {
+          "compatible": 72,
+          "shared": 197,
+          "divergent": 0,
+          "firstOnly": 5,
+          "secondOnly": 12
+        },
+        "arms": {
+          "hill": {
+            "runs": 72,
+            "upgraded": 72,
+            "outcomes": {
+              "limit": 31,
+              "defeat": 41,
+              "timeLimit": 0,
+              "technical": 0
+            },
+            "averageClears": 6.763888888888889,
+            "endHpMean": 17.310925925925915,
+            "clearedByOrdinal": [
+              72,
+              72,
+              72,
+              71,
+              66,
+              60,
+              43,
+              31
+            ],
+            "reachedByOrdinal": [
+              72,
+              72,
+              72,
+              72,
+              71,
+              66,
+              49,
+              43
+            ],
+            "observedErrorClosures": 517,
+            "deathClosures": 30,
+            "closureMeanAbsoluteError": 0.20764132522601855,
+            "costPerEnteredRoom": {
+              "planned": 12.636363636363637,
+              "staged": 15.286266924564798,
+              "spent": 15.087040618955513,
+              "nativeBirths": 7.058027079303675
+            }
+          },
+          "random": {
+            "runs": 72,
+            "upgraded": 72,
+            "outcomes": {
+              "limit": 26,
+              "defeat": 45,
+              "timeLimit": 1,
+              "technical": 0
+            },
+            "averageClears": 6.736111111111111,
+            "endHpMean": 16.125138888888888,
+            "clearedByOrdinal": [
+              72,
+              72,
+              72,
+              71,
+              68,
+              67,
+              37,
+              26
+            ],
+            "reachedByOrdinal": [
+              72,
+              72,
+              72,
+              72,
+              71,
+              68,
+              43,
+              37
+            ],
+            "observedErrorClosures": 506,
+            "deathClosures": 21,
+            "closureMeanAbsoluteError": 0.18923142266696713,
+            "costPerEnteredRoom": {
+              "planned": 11.193293885601578,
+              "staged": 13.735700197238659,
+              "spent": 13.668639053254438,
+              "nativeBirths": 6.871794871794871
+            }
+          }
+        }
+      }
+    }
+  },
+  "compositionChanges": 143,
+  "sha256": {
+    "73101-echo.json.gz": "9182d2021af4903b5e02a260411a6479cf2e573c6e6f33fdba084d8cf9eb0fcb",
+    "73101-fan.json.gz": "a45ea8e1cec94902c3f3f67884a2aef82078528a11fcd5fa7e3218b24764b177",
+    "73101-reed.json.gz": "8c4664388d49499b66dca1b45e272169a47c73d48cbc5ea624e823f7cdf0a8d9",
+    "73102-echo.json.gz": "639f5d286bef8f9bdf0f06da0fcce8d13f3493d4a4055948f86e5321b335832c",
+    "73102-fan.json.gz": "89a805c2904e1824dc8dee6d1865a42e2d64ba21a4fbcc68a69912254c74c353",
+    "73102-reed.json.gz": "62bf63597df7ce84adf71304d7cd331db39d48bd9a2ace927b94735f9d22c4b6",
+    "73103-echo.json.gz": "264f408d72dc6acc2cdd9860b906f12ac080663a8a547c567a557edc301bd7c6",
+    "73103-fan.json.gz": "5eb8b1a839889052b126eedf6805fc2826e5d3aa7619781e021ebc44119d39df",
+    "73103-reed.json.gz": "381131fe7f5e0f32791dfbd668d8018a8590bf4856027b7314094dff6088921a",
+    "73104-echo.json.gz": "deb4de3e94c403af8b6fb427f05275c7ef8b05380e0b0464f20bc8117976dfeb",
+    "73104-fan.json.gz": "8bfccab414047f371d6dfffc5944e19c3a7634de37b0125dc81ee75003bbc3a2",
+    "73104-reed.json.gz": "b600a1febd585b511a3e82efbbd4da41c06a8c2812354544a0932735a71531f5",
+    "73105-echo.json.gz": "9dfeedbfb3a82b1307cef769bdc7e7a84ab4ce6d484f3796977807cff37c730c",
+    "73105-fan.json.gz": "e57e6a9e43708fc5529b8f78c19443f05639b0dafd81044971b12c434d572a6d",
+    "73105-reed.json.gz": "8b7cfd80eef18a12324a7bb1f1d2c5fcda33e517a4f1d69de452c42a65856cf0",
+    "73106-echo.json.gz": "39591654d897aa7c4b8fde0d5589966714d9addcdcea68d626392e749f7a4690",
+    "73106-fan.json.gz": "9fe01a1b2ae121d54e66aabb5f209a578a0f404cba198708f3fd78189e52ba15",
+    "73106-reed.json.gz": "1b2cfb8f366b8dbc3794ca5ef05e06180771062da2ef37497490652cb1bf5bb9",
+    "73107-echo.json.gz": "2174652676a0d2e821cc6c74d1e8dd28f0f56ff82d92d864c52c1e8c9a8f6774",
+    "73107-fan.json.gz": "f1e8d14dedeef010079e3346fefdb1dc4a41f1baee5b1ef7e6cdf602de67aab0",
+    "73107-reed.json.gz": "c00695b793d13e48aabc059f8bd2ef994579b2a35cc4f0227fce09ea426c5411",
+    "73108-echo.json.gz": "3193e0511e384104efce1082913e6f7571b826ed5a3ca0437762749c5d0a6239",
+    "73108-fan.json.gz": "4c74e2f5cf3fe65106a9e2b0d42b74ae6e23f6e6b3c4f2f1b759a51312b0e6c2",
+    "73108-reed.json.gz": "ac6343cde175565c182277d9b35c8a79dd7841f86010507e4d8907c3eb0f3902",
+    "73109-echo.json.gz": "2a0b748eb53ac78f01024a50aa0ba394218d74d491d6af84361d3916715017bf",
+    "73109-fan.json.gz": "d7775c039eb0d3eff91675cdafa6626f070d8fd3ca96498385974657ff8657a2",
+    "73109-reed.json.gz": "8e844078c02527400d2dbaa3f51212b6dedf90959afbae6f1b061fe00d026b7b",
+    "73110-echo.json.gz": "5b1cb659cb3bb03e06602e5e513aa861702207d0ef2bf5fe65610da54013c52c",
+    "73110-fan.json.gz": "13864566d2d04bd08bf29a37984c5087df3e95e9f661386e7f3a3534b70ad7ab",
+    "73110-reed.json.gz": "9d58cd10a08625bc05bcf7f199083977498a96cdd23ad92f76cf824680901724",
+    "73111-echo.json.gz": "36b598ae00a61e685cb9f829dd3ac6b4109c6052276c9ca7a14039e38917cdf8",
+    "73111-fan.json.gz": "44515a80ef96936ed6e326e5e2035049d8c03c287c921aab6427258b883df4c0",
+    "73111-reed.json.gz": "c2534274ad0c0f2ef6bbf57e6fadd4910abd79256bb315aa5339ceb491426dad",
+    "73112-echo.json.gz": "1e89f020e3a77224915f7bf8b6045ca7d575b9165ab08b32a574fd31b998eb96",
+    "73112-fan.json.gz": "4382852bdd7e40f862cda3c9423bf1e3a0d24d532c39f79f0a752cfe5afa882e",
+    "73112-reed.json.gz": "e356cd2293b1bc0aaaadf38a73fd9d0392d4700f18b3c0c5f93dfca5318005dc",
+    "73113-echo.json.gz": "591d961b984250477282dd7b0d4b598c26a0e0e624f8659a2613cec5b1dc0697",
+    "73113-fan.json.gz": "180f72c87b4f37a68e2aa082aec1ce335136bae457fe7ad37e44ba4714373d59",
+    "73113-reed.json.gz": "05c94c6b5ae510e8ca78163e5bdc250f041db222b4c81dc034799e64eddd0879",
+    "73114-echo.json.gz": "63eec6f8d64449567efc4597fc4ba14f909ad9e1d233898774fe4ceb035534e1",
+    "73114-fan.json.gz": "aa71095accee2fd647c0db20508d4f7a7c85c1fdb20cbbee001ecd46b68ff4ec",
+    "73114-reed.json.gz": "3699d391f61e750ce1602c209cc4df0cc85b9f59aa6777f8a0820a3d817a452c",
+    "73115-echo.json.gz": "ad8bc84affde2e6796de521cbae97fe089ae4cecac70266be8c64d353faa678d",
+    "73115-fan.json.gz": "69cacfbcd3acdbd56199a1323498f32e331d122758e6e5b98ee302a24521dfb9",
+    "73115-reed.json.gz": "c53f87c12bd566c03a0b4a2361105c5348e64d0c7862bb40470756604227cbf0",
+    "73116-echo.json.gz": "30caac4829228ed56f2e4151d299a9a3a55934902fa1a3524b8cb700ec6282ca",
+    "73116-fan.json.gz": "49e6034952a3c2b9ea049f9c81d3f8d3c724274b29e917bc2afbeb753223c3e5",
+    "73116-reed.json.gz": "bab7a651d13c3ea7db5dbdc91057c74da98116d13ca58b5ac1cb2b9f0bad3b11",
+    "73117-echo.json.gz": "743dc9b703bf6286b35a75ca0ea4fa9b120494090d4a800fbd2dca3ee759059d",
+    "73117-fan.json.gz": "ee2d73f3b5e5541e7e35a39a11b06bed15e3964e22dd282f977232df995ef995",
+    "73117-reed.json.gz": "31fe1ae80f62f084b9895a0231db8c5cb5ec00663af9ecb395c757838c2d3ac2",
+    "73118-echo.json.gz": "d0d0c3999ebfec836c6232e29086c0a18445fa371b9fe92e0d0c03f267e0402f",
+    "73118-fan.json.gz": "00301b68a88d084767851a7ec14b1a8d83bd95127dd955791185b0124ec79295",
+    "73118-reed.json.gz": "a7b2d6ef2beb207148a66fa8721a574610b2c9896208e34ad92fa1ed24e58e20",
+    "73119-echo.json.gz": "21d6721782a7b2e6c85a94f595a858ecd3ae5670ceed9e94be7b8fdf6633c269",
+    "73119-fan.json.gz": "1935b54e22b09a35090ba732148f2110ae40070cd9740445da0915c4e20cee5c",
+    "73119-reed.json.gz": "d27c74e4a29a006cdfe3551ac62c88baef24fa4de5a8be55e4213b9f43e591c7",
+    "73120-echo.json.gz": "6a3ebbe969f910b12ea714da004771c4a4668d3ed36d6d968b874bbede96fa8c",
+    "73120-fan.json.gz": "1abcb6b3011e89064dc400558fa3b9d441c11435064bdbb73ca4e4985e5ef778",
+    "73120-reed.json.gz": "f4ef0371e87264f4764ce47d6a64ccf281c29c787d29488fb66bfa219c147992",
+    "73121-echo.json.gz": "1493e14d8439e85fdbee1007a6e031d0ffa337fb62b2b5b5e57f85fb08787a69",
+    "73121-fan.json.gz": "68e2eea0d2c3e874d751cc824e4896b74e627d921fe872fc461de931747fe557",
+    "73121-reed.json.gz": "87813762e1cdafee2fad7b99161949dde099cf27af0bbe0f3b05eb02d650ed5d",
+    "73122-echo.json.gz": "7acc3de3fa39c1ae5220444d081c8214b1e3629648473141dce388aca06b8f45",
+    "73122-fan.json.gz": "fcf12a191b3dc0286058986599d258eb6cd13e0a38512d973212241105a12114",
+    "73122-reed.json.gz": "5e05ec2bbe6dd0084825283da5d9bd4768c9b6fc6878828a8d0bbf9c41615a6c",
+    "73123-echo.json.gz": "3803943beb85accf5f3dc34d227f6369f8db3bbe439276f58c4f885aa787bece",
+    "73123-fan.json.gz": "6986c6b167e4f0e3747cb1a61d4f6ab80bd91585a0e9c89dd5122f53b38a2e06",
+    "73123-reed.json.gz": "597f1f243a4fd4a7b2f170542758475b73a638deb76e1b3e6072593c5fe43f0d",
+    "73124-echo.json.gz": "2a770f839d6367b754129049ed718c36cc152e78077ab2449f73632f04ca6ac3",
+    "73124-fan.json.gz": "1269ecc6cef69d9194613cbde35b5d435f30643253dc8d1c81e8165f2455c37b",
+    "73124-reed.json.gz": "92028b9d0cfa229e7b54e229fd0b02ffaf47aca864655b3745dce4685a439bfc",
+    "73125-echo.json.gz": "eaf4630cc450b61f9cee2eb9149c995beea705e3d53dc346cd34aee11cf4e67c",
+    "73125-fan.json.gz": "e90272b70e2ee6e7a2f64d8ff19bd9a5c56c04bd085beb496707dbf6517686fb",
+    "73125-reed.json.gz": "13a3883df88364d5fd780b9efe879e711dbfc79a698aa5c53045f93f8e119e2f",
+    "73126-echo.json.gz": "720e8561d7baed04f21d4d1f0db036d79bc601880d0ef59b6252dd4a423e9164",
+    "73126-fan.json.gz": "d2a864754493dcb1063527803a8b77ae89489d12efa1f43f7fc058ba33a587a2",
+    "73126-reed.json.gz": "854d87e25dc5f50fa9f5b8d5e4fd1a809171e2cfbef79185171712aafa4b4321",
+    "73127-echo.json.gz": "0478105a777995585dcc454b58507dc44e4c4b14193417b1137761f2031e9b43",
+    "73127-fan.json.gz": "e5e27b117f5cfd427d1c1eaca5848911f5eaf1ef8e28be29b198000238d880ed",
+    "73127-reed.json.gz": "ea07231c86ba1c303f5ce73898403788e4b840318fcbbb1d66d1dd40c68e7b3d",
+    "73128-echo.json.gz": "c1f054698760067b8811dab67210a05d064d8ee5392f5d04477d0c57b1262b2c",
+    "73128-fan.json.gz": "f80574a77cacca8cf68480387c09ac4410cec176de82afb54c7498414ef01d0a",
+    "73128-reed.json.gz": "d57aaa385602b43c31a6199f75675d61c1413588eb3ba978ce3520f5fbae28c6",
+    "73129-echo.json.gz": "2985a3a1349396e9b560f9afba17d65d25a9dd65969cea6167e4977487f25404",
+    "73129-fan.json.gz": "1d92f8a2379b0ce0a728784945f67820457dea18608d1e98543fa6e441188345",
+    "73129-reed.json.gz": "ac27f3a77b28077c808952a01626497f6f0cb3c2f076b3b556b7adecc3aae4e6",
+    "73130-echo.json.gz": "83d8bbe5e172667443c4cde202a7c5379e8e976042eaae20ce2e86cc8c1c3358",
+    "73130-fan.json.gz": "6cfda945a4952a240654ae73a7a4a2118cfe7820b810c109cf3a51b1081d88da",
+    "73130-reed.json.gz": "269f9ce561aff05c6bc643208cfcffeda749e120ce41e610825733a939371b3c",
+    "73131-echo.json.gz": "0555c5622f7fdee58c99e59a36b6e2e5e056d01f5b53f6232b39153565d6a03c",
+    "73131-fan.json.gz": "6ff50cfb6411ac0529e83d4f14e8eab2db9249994d60bdf3cfd821b05bb19e7e",
+    "73131-reed.json.gz": "65329f5dbf6c400d1b254b8534bdf44b1bc61817730d7fb40beab0bd48e9de96",
+    "73132-echo.json.gz": "17c65c861c256e7626c7e1b93618b181d0b531ba6959ead62ee6de5e24717960",
+    "73132-fan.json.gz": "2ff9afd11ea4a29493177eda7af1cc055b65fe83774cf12dad5d374c98841c91",
+    "73132-reed.json.gz": "250dc35d1323a6caee1be25a67d9c3b0fdcc13f1fd6b71af3941b60088cef3e7",
+    "73133-echo.json.gz": "4277d7a400c1b6ce061b3fff7d506948c1848a343d061abc9b5a50762239c678",
+    "73133-fan.json.gz": "798fad0c65783ff4f37d4be907f69afca73dd081e7177d5fb58c6b2f1265d60a",
+    "73133-reed.json.gz": "eb9b810a14ff7ec1c93167c81baeac4837c2799b884ddfb1919ee658217b20f5",
+    "73134-echo.json.gz": "3696faa6256c80097e030a51fc886ead80d7e8142a236020ed0db3a92936e0b2",
+    "73134-fan.json.gz": "0f54240975079f07d8218c3ed130dce373615ecafaa339001a4c6487bb722786",
+    "73134-reed.json.gz": "7d1be7054752e8e295a63817fc942b1ef60ad514783c8572c2aac7f065c28b2c",
+    "73135-echo.json.gz": "99d6e336bdaf77db298b3dcdfbe8c22c3273f70534273b3bbf96b2b8a24d23b4",
+    "73135-fan.json.gz": "60df52a6c26b3a088af297166a68ae172beb076b18cd5a21e81988f8334a11ce",
+    "73135-reed.json.gz": "8af618837a78b9360440be55cd16a05ff8dbca6e7543020aaafa69b4105eb2cc",
+    "73136-echo.json.gz": "07fd75405832a9dda8c756e842fc43f8816d592b68bf7141decb299f3a28b22c",
+    "73136-fan.json.gz": "9230b5b34685f6455b467d56e3850418b7f72a0f6a6fe2490ea6df6131e85ef1",
+    "73136-reed.json.gz": "5cf394c93b4463255e1acaf688372c96c7dd5b495247215017bce94e41329d70",
+    "73137-echo.json.gz": "c87b60f86df3fff55a22d9ca87a1c255f6f2a91c96e1182c60f0250bd7cf3fd0",
+    "73137-fan.json.gz": "c26ad402af14e93b10a51a7f4440af16d4fc7a4571a4e4c51e5a5645076ccba1",
+    "73137-reed.json.gz": "7a3c275096f79cb91f9dfe74bd261ec4cb7d700dbf6e519b54e347a0a9f26929",
+    "73138-echo.json.gz": "5c1ef575ba16d2c3c6f18ca63fe9f6907d4a457b311facd1eff1f87bd9255bf5",
+    "73138-fan.json.gz": "c8aef284e5ea1a7f852988c3436e001d2293547c58be568b42351698a107eee7",
+    "73138-reed.json.gz": "032fa881d334facbf2f3c05ec12823460d01d67f5266c4a427b8d26e55f812b7",
+    "73139-echo.json.gz": "8edf8e7acbef6567127b1b90f6775511824751d41a32b0ff37541308cae1da03",
+    "73139-fan.json.gz": "31579112013df9c6bd94c7475d6f52fde49c71cc89bc2dfb355de82fda9466ed",
+    "73139-reed.json.gz": "9f790a0bcfafc12b695d0e3e93604ad12dd80a7b5e2fb19776b578c0d6cf3ac5",
+    "73140-echo.json.gz": "08cc51fe15ec227a4d5f6d7e5d4c97b67811465c709a92f6d39368d4a572a49e",
+    "73140-fan.json.gz": "e6f5d93debf650f1572c7f48335a3c4a141732ab9062bda3205c017d8ad08fa8",
+    "73140-reed.json.gz": "79b01312c8a66072578b5406269f0cac8d9225448204941879223f1ee41ae6c6",
+    "73141-echo.json.gz": "a677dc9b1444fcd6d273020cd2a089784b7800d1ee9b513e4d6f8e78a4f09722",
+    "73141-fan.json.gz": "2b1bbe47097518f52de43f3bcc04dd69893e4c532a79191521a047497ebbe1ea",
+    "73141-reed.json.gz": "d8d70b752c4afd09299772ca47ad126e8af2c12733dab7e7b0e02ab42bf8f88b",
+    "73142-echo.json.gz": "2195c272e21011438901f8bbd3a60d551f5e56e1de0368979aea5f7f6debd655",
+    "73142-fan.json.gz": "b3a7a45eca3e82065afb5a934d5e35644fb26543ae7af8258c931b3a166451d5",
+    "73142-reed.json.gz": "cd1cb2159191ee0812496dfe09734ee7913f6b5ed8c38ac66ef502b285a2aa75",
+    "73143-echo.json.gz": "55dc10fed0d2d1cee3e159fd46c0ee46d6c6e96dbe14383fd16e2399daebb54c",
+    "73143-fan.json.gz": "56925ed8ea3bd8342c2f5b50f633f395d47930fbcaf67c202cf19bae51d5f858",
+    "73143-reed.json.gz": "6c9c1e2ede25f34ca793b7640dbb526cbef2c7dc1c0083f51c2043d008c17062",
+    "73144-echo.json.gz": "334e3008f6d7e10afe83fc88ac5ce2562f1a3315b81d79c5a8c2fbf6fe176aac",
+    "73144-fan.json.gz": "edd992040242b634767a06f77c62d11087a8167a04ec30909ea62d9eb7e589fa",
+    "73144-reed.json.gz": "591cb5b035b68c9fb9b6da4c7b741eba2da9baec13880426ec1994239df058ef",
+    "73145-echo.json.gz": "fc4459b0627e5f120f5bbc292d4bf495164c099533481f17c6f15ca3007486ea",
+    "73145-fan.json.gz": "b7d76b6a0b1d6c598a4d2015ea2d25e0f7ddbaa40d006a221ce008c19f67668f",
+    "73145-reed.json.gz": "de8717e63f85fc5feace049006652f6382b22757b1c9072e97d25c56295c737c",
+    "73146-echo.json.gz": "422818d610c0f769e7bb2100576e9b6094ca3fbda00b62d5a44e4667c7b817f5",
+    "73146-fan.json.gz": "3cd7dd4c14afe23fadf90cbd27e0854fa2d36f04e1195b0b9768c9fe4ded0c8a",
+    "73146-reed.json.gz": "476309850dbd8a152a7fe058f6746d7dae71ffb3a26a13147ae2586e37fdd12e",
+    "73147-echo.json.gz": "2435f1192fdad1bdade63953d27681276826cec4b277f5a543d669f4bd3b484c",
+    "73147-fan.json.gz": "da532ba2e14a1eced6f70422b975f163b1e99d34585da09498e3691bde900984",
+    "73147-reed.json.gz": "78904b527a38317ae6ab66327c9fbccf9ab88bfe65de5e5351b6bb282fe3b9b9",
+    "73148-echo.json.gz": "d9d5d04716c9e5ff6976925e7b09ad7938423cd724c69e62e4271ae1a834f513",
+    "73148-fan.json.gz": "4ba6577b389cb4dd38b7c2c748965522efb0ec413b6f8db615242da04f878928",
+    "73148-reed.json.gz": "1edf8c2ea821b3ef5fb690340959e19b4ddeb495e81ad2a3bec2164e607288a1"
+  }
+}

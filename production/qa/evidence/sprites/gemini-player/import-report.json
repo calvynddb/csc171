@@ -1,0 +1,697 @@
+{
+  "id": "player",
+  "commonScale": 0.17301038062283736,
+  "referenceEyeSeparation": 21.507729989672743,
+  "height": 52,
+  "colors": 31,
+  "alpha": [
+    0,
+    255
+  ],
+  "magentaPixels": 0,
+  "poses": {
+    "idle": [
+      {
+        "file": "idle/frames/idle_1_exhale.png",
+        "sourceGroundY": 381,
+        "sourceHoodX": 242.36,
+        "feature": "eye separation",
+        "scaleCorrection": 1,
+        "scale": 0.173,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 52,
+        "lift": 0,
+        "hand": [
+          12,
+          -19
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.261
+      },
+      {
+        "file": "idle/frames/idle_2_rise.png",
+        "sourceGroundY": 381,
+        "sourceHoodX": 244.156,
+        "feature": "eye separation",
+        "scaleCorrection": 0.986,
+        "scale": 0.171,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 52,
+        "lift": 0,
+        "hand": [
+          13,
+          -19
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.314
+      },
+      {
+        "file": "idle/frames/idle_3_inhale.png",
+        "sourceGroundY": 381,
+        "sourceHoodX": 227.077,
+        "feature": "eye separation",
+        "scaleCorrection": 0.991,
+        "scale": 0.171,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 53,
+        "lift": 0,
+        "hand": [
+          15,
+          -23
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.253
+      },
+      {
+        "file": "idle/frames/idle_4_sink.png",
+        "sourceGroundY": 381,
+        "sourceHoodX": 246.168,
+        "feature": "eye separation",
+        "scaleCorrection": 0.982,
+        "scale": 0.17,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 52,
+        "lift": 0,
+        "hand": [
+          14,
+          -22
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.298
+      }
+    ],
+    "walk": [
+      {
+        "file": "run/frames/run_1_contact_l.png",
+        "sourceGroundY": 368,
+        "sourceHoodX": 252.657,
+        "feature": "eye separation",
+        "scaleCorrection": 1.112,
+        "scale": 0.192,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 52,
+        "lift": 0,
+        "hand": [
+          9,
+          -26
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.175
+      },
+      {
+        "file": "run/frames/run_2_down_l.png",
+        "sourceGroundY": 368,
+        "sourceHoodX": 270.591,
+        "feature": "eye separation",
+        "scaleCorrection": 1.089,
+        "scale": 0.188,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 45,
+        "lift": 0,
+        "hand": [
+          6,
+          -20
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.341
+      },
+      {
+        "file": "run/frames/run_3_up_l.png",
+        "sourceGroundY": 368,
+        "sourceHoodX": 254.625,
+        "feature": "eye separation",
+        "scaleCorrection": 1.078,
+        "scale": 0.186,
+        "groundY": 89,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 55,
+        "lift": 1,
+        "hand": [
+          7,
+          -27
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.134
+      },
+      {
+        "file": "run/frames/run_4_contact_r.png",
+        "sourceGroundY": 336,
+        "sourceHoodX": 273.115,
+        "feature": "eye separation",
+        "scaleCorrection": 1.097,
+        "scale": 0.19,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 51,
+        "lift": 0,
+        "hand": [
+          5,
+          -24
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.253
+      },
+      {
+        "file": "run/frames/run_5_down_r.png",
+        "sourceGroundY": 336,
+        "sourceHoodX": 274.919,
+        "feature": "eye separation",
+        "scaleCorrection": 1.071,
+        "scale": 0.185,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 47,
+        "lift": 0,
+        "hand": [
+          4,
+          -21
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.195
+      },
+      {
+        "file": "run/frames/run_6_up_r.png",
+        "sourceGroundY": 336,
+        "sourceHoodX": 253.496,
+        "feature": "eye separation",
+        "scaleCorrection": 1.114,
+        "scale": 0.193,
+        "groundY": 89,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 59,
+        "lift": 1,
+        "hand": [
+          10,
+          -35
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.474
+      }
+    ],
+    "dodge": [
+      {
+        "file": "dodge/frames/dodge_1_anticipation.png",
+        "sourceGroundY": 365,
+        "sourceHoodX": 239.856,
+        "feature": "eye separation",
+        "scaleCorrection": 0.925,
+        "scale": 0.16,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 45,
+        "lift": 0,
+        "hand": [
+          7,
+          -19
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.597
+      },
+      {
+        "file": "dodge/frames/dodge_2_launch.png",
+        "sourceGroundY": 365,
+        "sourceHoodX": 379.01,
+        "feature": "eye separation",
+        "scaleCorrection": 0.884,
+        "scale": 0.153,
+        "groundY": 86,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 43,
+        "lift": 4,
+        "hand": [
+          14,
+          -19
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.343
+      },
+      {
+        "file": "dodge/frames/dodge_3_smear.png",
+        "sourceGroundY": 365,
+        "sourceHoodX": 353.399,
+        "feature": "eye separation",
+        "scaleCorrection": 0.814,
+        "scale": 0.141,
+        "groundY": 83,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 38,
+        "lift": 7,
+        "hand": [
+          -6,
+          -18
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.632
+      },
+      {
+        "file": "dodge/frames/dodge_4_unroll.png",
+        "sourceGroundY": 333,
+        "sourceHoodX": 347.441,
+        "feature": "eye separation",
+        "scaleCorrection": 0.924,
+        "scale": 0.16,
+        "groundY": 87,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 50,
+        "lift": 3,
+        "hand": [
+          9,
+          -10
+        ],
+        "handOnBody": true,
+        "snapDrift": 9.157
+      },
+      {
+        "file": "dodge/frames/dodge_5_settle.png",
+        "sourceGroundY": 333,
+        "sourceHoodX": 275.985,
+        "feature": "eye separation",
+        "scaleCorrection": 0.979,
+        "scale": 0.169,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 52,
+        "lift": 0,
+        "hand": [
+          13,
+          -23
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.966
+      }
+    ],
+    "fire": [
+      {
+        "file": "aim_fire/frames/aim_1_raise.png",
+        "sourceGroundY": 590,
+        "sourceHoodX": 246.56,
+        "feature": "eye separation",
+        "scaleCorrection": 0.904,
+        "scale": 0.156,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 58,
+        "lift": 0,
+        "hand": [
+          12,
+          -36
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.336
+      },
+      {
+        "file": "aim_fire/frames/aim_2_hold.png",
+        "sourceGroundY": 590,
+        "sourceHoodX": 214.675,
+        "feature": "eye separation",
+        "scaleCorrection": 0.908,
+        "scale": 0.157,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 58,
+        "lift": 0,
+        "hand": [
+          14,
+          -40
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.148
+      },
+      {
+        "file": "aim_fire/frames/aim_3_recoil.png",
+        "sourceGroundY": 590,
+        "sourceHoodX": 222.143,
+        "feature": "eye separation",
+        "scaleCorrection": 0.938,
+        "scale": 0.162,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 60,
+        "lift": 0,
+        "hand": [
+          15,
+          -49
+        ],
+        "handOnBody": true,
+        "snapDrift": 7.996
+      },
+      {
+        "file": "aim_fire/frames/aim_4_settle.png",
+        "sourceGroundY": 590,
+        "sourceHoodX": 227.672,
+        "feature": "eye separation",
+        "scaleCorrection": 0.913,
+        "scale": 0.158,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 57,
+        "lift": 0,
+        "hand": [
+          12,
+          -31
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.46
+      }
+    ],
+    "hit": [
+      {
+        "file": "hit/frames/hit_1_impact.png",
+        "sourceGroundY": 600,
+        "sourceHoodX": 191.287,
+        "feature": "eye separation",
+        "scaleCorrection": 0.728,
+        "scale": 0.126,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 55,
+        "lift": 0,
+        "hand": [
+          18,
+          -34
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.611
+      },
+      {
+        "file": "hit/frames/hit_2_knockback.png",
+        "sourceGroundY": 600,
+        "sourceHoodX": 166.906,
+        "feature": "eye separation",
+        "scaleCorrection": 0.775,
+        "scale": 0.134,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 62,
+        "lift": 0,
+        "hand": [
+          14,
+          -33
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.38
+      },
+      {
+        "file": "hit/frames/hit_3_rebound.png",
+        "sourceGroundY": 600,
+        "sourceHoodX": 268.803,
+        "feature": "eye separation",
+        "scaleCorrection": 0.782,
+        "scale": 0.135,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 57,
+        "lift": 0,
+        "hand": [
+          7,
+          -31
+        ],
+        "handOnBody": true,
+        "snapDrift": 8.584
+      },
+      {
+        "file": "hit/frames/hit_4_settle.png",
+        "sourceGroundY": 602,
+        "sourceHoodX": 220.468,
+        "feature": "eye separation",
+        "scaleCorrection": 0.815,
+        "scale": 0.141,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 54,
+        "lift": 0,
+        "hand": [
+          13,
+          -32
+        ],
+        "handOnBody": true,
+        "snapDrift": 9.062
+      }
+    ],
+    "death": [
+      {
+        "file": "death/frames/death_1_struck.png",
+        "sourceGroundY": 557,
+        "sourceHoodX": 181.849,
+        "feature": "eye separation",
+        "scaleCorrection": 0.853,
+        "scale": 0.148,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 59.917,
+        "height": 65,
+        "lift": 0,
+        "hand": [
+          16,
+          -40
+        ],
+        "handOnBody": true,
+        "snapDrift": 9.269
+      },
+      {
+        "file": "death/frames/death_2_buckle.png",
+        "sourceGroundY": 557,
+        "sourceHoodX": 204.37,
+        "feature": "eye separation",
+        "scaleCorrection": 0.905,
+        "scale": 0.157,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": 60,
+        "height": 56,
+        "lift": 0,
+        "hand": [
+          5,
+          -21
+        ],
+        "handOnBody": true,
+        "snapDrift": 9.304
+      },
+      {
+        "file": "death/frames/death_3_fall.png",
+        "sourceGroundY": 557,
+        "sourceHoodX": 220.15,
+        "feature": "eye separation",
+        "scaleCorrection": 0.922,
+        "scale": 0.16,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": null,
+        "height": 62,
+        "lift": 0,
+        "hand": [
+          6,
+          -8
+        ],
+        "handOnBody": true,
+        "snapDrift": 10.123
+      },
+      {
+        "file": "death/frames/death_4_impact.png",
+        "sourceGroundY": 557,
+        "sourceHoodX": 227,
+        "feature": "pauldron area",
+        "scaleCorrection": 0.884,
+        "scale": 0.153,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": null,
+        "height": 43,
+        "lift": 0,
+        "hand": [
+          5,
+          -1
+        ],
+        "handOnBody": true,
+        "snapDrift": 9.85
+      },
+      {
+        "file": "death/frames/death_5_rest.png",
+        "sourceGroundY": 557,
+        "sourceHoodX": 210,
+        "feature": "pauldron area",
+        "scaleCorrection": 0.926,
+        "scale": 0.16,
+        "groundY": 90,
+        "hoodX": 60,
+        "rasterEyeCentreX": null,
+        "height": 19,
+        "lift": 0,
+        "hand": [
+          7,
+          -1
+        ],
+        "handOnBody": true,
+        "snapDrift": 9.415
+      }
+    ]
+  },
+  "holds": {
+    "idle": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "walk": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5,
+      5,
+      5
+    ],
+    "dodge": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "fire": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "hit": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "death": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4
+    ]
+  },
+  "registration": "Ground y is measured from exported alpha. Hood x is the source eye-pair midpoint mapped into the atlas; rasterEyeCentreX independently measures the exported cyan eye pixels (null when absent). Only run up poses have a 1px lift; dodge has an explicit 0,4,7,3,0px arc.",
+  "weaponGrips": {
+    "echo": [
+      12,
+      25
+    ],
+    "reed": [
+      12,
+      25
+    ],
+    "fan": [
+      11,
+      25
+    ],
+    "lance": [
+      15,
+      25
+    ],
+    "mortar": [
+      17,
+      35
+    ],
+    "chakram": [
+      10,
+      25
+    ]
+  },
+  "weaponChecks": {
+    "weapons": [
+      "echo",
+      "reed",
+      "fan",
+      "lance",
+      "mortar",
+      "chakram"
+    ],
+    "facings": [
+      "right",
+      "left"
+    ],
+    "rows": [
+      "idle",
+      "walk",
+      "fire",
+      "hit"
+    ],
+    "maxPivotRoundingError": 0.458,
+    "preview": "preview.html"
+  },
+  "warnings": [
+    "All six run frames lead with the same leg. A clean opposite step requires repainting; the cycle is retained without mirrored armour.",
+    "The source action sheets change body proportions. Eye/pauldron registration preserves these authored poses rather than scaling each pose to a fixed height."
+  ]
+}

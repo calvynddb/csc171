@@ -1,0 +1,72 @@
+{
+  "state": "complete",
+  "qa": false,
+  "workerLimit": 5,
+  "overlap": true,
+  "startedAt": "2026-12-14T10:11:08.265Z",
+  "workers": {
+    "0": {
+      "i": 0,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "1": {
+      "i": 1,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "2": {
+      "i": 2,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "3": {
+      "i": 3,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "4": {
+      "i": 4,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "5": {
+      "i": 5,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "6": {
+      "i": 6,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "7": {
+      "i": 7,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "8": {
+      "i": 8,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    },
+    "9": {
+      "i": 9,
+      "n": 500,
+      "technical": 0,
+      "done": true
+    }
+  },
+  "errors": [],
+  "total": 5000,
+  "completedAt": "2026-12-14T16:36:43.841Z"
+}

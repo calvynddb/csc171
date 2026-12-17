@@ -1,0 +1,115 @@
+diff --git a/design/research/counter-benchmark-dev-v4/source/src/crawler/strip.ts b/design/research/counter-benchmark-dev-v5/source/src/crawler/strip.ts
+index 9c38cc6..1a66984 100644
+--- a/design/research/counter-benchmark-dev-v4/source/src/crawler/strip.ts
++++ b/design/research/counter-benchmark-dev-v5/source/src/crawler/strip.ts
+@@ -457,7 +457,8 @@ export function bindSquad(run:StripRun,decision:ResearchReinforcementRecord):voi
+       return;
+     }
+     const mode=native&&screened?'native':e.kind==='harrier'&&s.family!=='open-gate'?'reangle':e.kind==='barbel'&&s.family==='bait'?'feint':'native';
+-    const reacquire=native&&(mode==='reangle'&&run.pacing||mode==='feint'&&shieldPilotHooks.get(game)?.baitReentry);
++    const pilot=shieldPilotHooks.get(game);
++    const reacquire=native&&(mode==='reangle'&&(run.pacing||pilot?.harrierReacquire)||mode==='feint'&&pilot?.baitReentry);
+     const execution:ReinforcementMove={kind:mode==='feint'?'baitClose':waitForId?'flankFar':'shiftAngle',
+       ...(native?{nativeRole:true as const}:{}),...(reacquire?{reacquire:true as const}:{}),squad:mode,stage:'pending',since:game.tick,fallbackEnabled:true,...(waitForId===undefined?{}:{waitForId})};
+     e.reinforcementMove=execution;
+diff --git a/design/research/counter-benchmark-dev-v4/source/src/crawler/shieldPilotHooks.ts b/design/research/counter-benchmark-dev-v5/source/src/crawler/shieldPilotHooks.ts
+index f2979f8..f68317d 100644
+--- a/design/research/counter-benchmark-dev-v4/source/src/crawler/shieldPilotHooks.ts
++++ b/design/research/counter-benchmark-dev-v5/source/src/crawler/shieldPilotHooks.ts
+@@ -15,6 +15,7 @@ export interface ShieldPilotHooks {
+   select(request:PilotRequest):SquadDraft|undefined;
+   admit?(draft:SquadDraft,home:number):boolean;
+   baitReentry?:true;
++  harrierReacquire?:true;
+   reseat?(attempt:{room:number;wave:number;tick:number;family:SquadRoles['family'];original:readonly Point[];
+     outcome:'reseated'|'pressure'|'no-legal-pads';replacement?:readonly Point[]}):void;
+   frame?(game:Game):void;
+diff --git a/design/research/counter-benchmark-dev-v4/source/scripts/counter-benchmark.mjs b/design/research/counter-benchmark-dev-v5/source/scripts/counter-benchmark.mjs
+index 5885dfb..0c65960 100644
+--- a/design/research/counter-benchmark-dev-v4/source/scripts/counter-benchmark.mjs
++++ b/design/research/counter-benchmark-dev-v5/source/scripts/counter-benchmark.mjs
+@@ -22,11 +22,11 @@ const codeFiles=[
+   'tests/counter-benchmark.test.mjs','design/research/counter-benchmark.md',
+   'scripts/counter-benchmark-placement.mjs','design/research/counter-benchmark-dev-v2-change.md',
+   'design/research/counter-benchmark-dev-v3-change.md',
+-  'design/research/counter-benchmark-dev-v4-change.md',
++  'design/research/counter-benchmark-dev-v4-change.md','design/research/counter-benchmark-dev-v5-change.md',
+ ];
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const jsonify=value=>JSON.stringify(value);
+-const manifest={benchmark:'counter-dev',version:4,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
++const manifest={benchmark:'counter-dev',version:5,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
+   source:Object.fromEntries(codeFiles.map(path=>[path,hash(readFileSync(path))]))};
+ const [action,out,shardArg='0/1']=process.argv.slice(2);
+ if(!['--lock','--run','--verify','--report'].includes(action)||!out)throw Error('Use --lock, --run [INDEX/TOTAL], --verify or --report DIRECTORY');
+@@ -71,7 +71,7 @@ function runArm(pair,director,persona){
+     'reinforcementMoves','reinforcementFormations','executionPlan'])delete options[flag];
+   const controller=createStripController(pair.seed,undefined,undefined,options);
+   const {run}=controller,{game}=run,decisions=[],reseats=[],drive=policy(persona),obs=watch(),inputs=createHash('sha256');
+-  shieldPilotHooks.set(game,{frame:obs.frame,baitReentry:true,reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
++  shieldPilotHooks.set(game,{frame:obs.frame,baitReentry:true,harrierReacquire:true,reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
+     const {place,...context}=request;
+     const select=makeSearch(request,placementPreference(run,request)),samples=drive.evidence(game.tick,request.room);
+     const clones=Object.fromEntries(Object.entries(vectors).map(([name,v])=>[name,select(v)]));
+diff --git a/design/research/counter-benchmark-dev-v4/source/tests/counter-benchmark.test.mjs b/design/research/counter-benchmark-dev-v5/source/tests/counter-benchmark.test.mjs
+index a2751d0..30f85d3 100644
+--- a/design/research/counter-benchmark-dev-v4/source/tests/counter-benchmark.test.mjs
++++ b/design/research/counter-benchmark-dev-v5/source/tests/counter-benchmark.test.mjs
+@@ -24,10 +24,10 @@ function court(family){
+   return run;
+ }
+ 
+-function controlled(family,aware,answer='chase',baitReentry=false){
++function controlled(family,aware,answer='chase',baitReentry=false,harrierReacquire=false){
+   const run=court(family), {game}=run, obs=watch();
+-  let clones,record;
+-  shieldPilotHooks.set(game,{...obs,...(baitReentry?{baitReentry:true}:{}),select(request){
++  let clones,record,displaced,atRecheck;
++  shieldPilotHooks.set(game,{...obs,...(baitReentry?{baitReentry:true}:{}),...(harrierReacquire?{harrierReacquire:true}:{}),select(request){
+     const score=makeSearch(request);
+     clones=[score({close:1}),score({sustain:1}),score({}),score({})];
+     return aware?clones[family==='bait'?0:1].selected:undefined;
+@@ -36,6 +36,11 @@ function controlled(family,aware,answer='chase',baitReentry=false){
+   for(let i=0;i<395;i++){
+     const a=record?.squad?.actions?.[0]??record?.incidental?.actions?.[0];
+     const enemy=game.enemies.find(e=>e.id===a?.actorId);
++    if(answer==='lose-lane'&&!displaced&&enemy&&a.execution.startedTick!==undefined){
++      Object.assign(game.player,{x:enemy.x-300,y:enemy.y,vx:0,vy:0});
++      displaced=game.tick;
++    }
++    if(enemy&&game.tick===a.execution.reachedTick+20)atRecheck={x:enemy.x,y:enemy.y};
+     const reacting=family==='bait'&&answer!=='hold'&&enemy&&a.execution.reachedTick!==undefined&&a.execution.windupTick===undefined;
+     const direction=answer==='leave'?-1:1;
+     const adjust=family==='crossfire'&&i>=50&&i<76;
+@@ -44,7 +49,7 @@ function controlled(family,aware,answer='chase',baitReentry=false){
+     record=run.researchReinforcement.records[0];
+   }
+   const wave=readDecisionTrace(game).rooms[0].waves[1];
+-  return {clones,record,wave,frames:obs.frames,hash:stripHash(run),event:verifyWave(record,wave,obs.frames)};
++  return {clones,record,wave,atRecheck,frames:obs.frames,hash:stripHash(run),event:verifyWave(record,wave,obs.frames)};
+ }
+ 
+ test('native reserve placements qualify Bait and Crossfire with equal evaluations and masked control',()=>{
+@@ -89,6 +94,22 @@ test('Bait can re-enter ordinary reach within its own window and an ordinary ret
+   }
+ });
+ 
++test('Crossfire Harrier may resume ordinary movement after losing its firing lane in either arm',()=>{
++  for(const aware of [true,false]){
++    const original=controlled('crossfire',aware,'lose-lane');
++    const updated=controlled('crossfire',aware,'lose-lane',false,true);
++    const lead=({record})=>(record.squad??record.incidental).actions[0].execution;
++    assert.equal(lead(original).pursuitTick,undefined);
++    const e=lead(updated);
++    assert(e.pursuitTick>=e.reachedTick&&e.pursuitTick<e.reachedTick+36,JSON.stringify(e));
++    assert(original.atRecheck && updated.atRecheck);
++    assert(Math.hypot(original.atRecheck.x-updated.atRecheck.x,original.atRecheck.y-updated.atRecheck.y)>5);
++    if(e.windupTick!==undefined)assert(e.windupTick<e.readyTick+175,JSON.stringify(e));
++    else assert(e.abortTick<=e.readyTick+175,JSON.stringify(e));
++    assert.equal(updated.wave.actualCost,original.wave.actualCost);
++  }
++});
++
+ test('ordinary policies separate distance and sustained fire before proceeding',()=>{
+   for(const style of ['sustain','close']){
+     const run=court('bait'), drive=policy(style+'-stay');

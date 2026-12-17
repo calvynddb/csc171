@@ -1,0 +1,82 @@
+\section{Results}
+\subsection{Changes in the opening lineup}
+In the firing comparison, hill climbing changed the deployed roster in 1,301 of 1,332 matched scenarios (97.7\%) and rules changed it in 1,185 (89.0\%). Depth-only planning kept the same roster in every pair (Fig.~\ref{fig:profiles}). Both adaptive directors changed the roster in 1,182 scenarios. Hill climbing alone changed it in 119, rules alone in three, and neither in 28. The paired difference was 8.71 percentage points (pp), with a 95\% layout bootstrap interval of 5.52 to 12.63 pp.
+
+@@0@@
+
+Of the 1,666 common assignments, both adaptive directors recognized sustained fire even at the lower share in 160 cases. Within-director opening costs differed across reports in 25 cases under hill climbing and 59 under rules. Four failed both cost checks, and one hill-climbing cost failure also failed recognition. A further 95 differed in cost across directors. These overlapping reasons account for all 334 exclusions.
+
+The two exploratory comparisons also favored hill climbing on roster responsiveness (Table~\ref{tab:profiles}). Of 1,666 common assignments per cue, 174 close-range and 182 circling scenarios failed the opening cost match. All remaining sets matched at commitment as well. All 20,000 new condition records had complete opening births, matching checkpoint and entry hashes, and agreement between recorded and reconstructed spawn costs.
+
+\begin{table}[ht]
+\centering
+\caption{Deployed Roster Changes by Reported Tactic}
+\label{tab:profiles}
+\footnotesize
+\begin{tabular}{lrrrr}
+\hline
+Cue & Matched & Search & Rules & Difference (95\% interval)\\
+\hline
+Firing & 1,332 & 1,301 & 1,185 & 8.71 [5.52, 12.63]\\
+Close range & 1,492 & 1,420 & 1,163 & 17.23 [9.22, 24.95]\\
+Circling & 1,484 & 1,281 & 1,114 & 11.25 [2.22, 20.72]\\
+\hline
+\end{tabular}
+
+\begin{minipage}{.97\columnwidth}\footnotesize
+Search denotes hill climbing after rules. Differences are paired percentage points. Depth-only planning changed zero rosters for each cue. The two exploratory comparisons reuse the development layouts.
+\end{minipage}
+\end{table}
+
+Omitting one layout at a time left the difference between 15.66 and 18.06 pp for close range and between 9.03 and 12.84 pp for circling. The three comparisons used different qualifying subsets.
+
+\subsection{From a proposed pair to a feasible opening}
+Table~\ref{tab:roles} counts committed plans containing the required roles before the placement checks. The search output could change during preparation. Under the higher reports, the first wave returned by hill climbing contained the two enemy types for Bait in one case and for Crossfire in three. None of those pairs remained together as eligible partners in the committed opening.
+
+\begin{table}[ht]
+\centering
+\caption{Committed Openings Containing Both Required Roles}
+\label{tab:roles}
+\footnotesize
+\begin{tabular}{lrrrr}
+\hline
+Formation & Per report & Hill climbing & Rules & Depth only\\
+\hline
+Shield & 24 & 1 / 1 & 0 / 0 & 0 / 0\\
+Bait & 1,492 & 37 / 0 & 0 / 0 & 58 / 58\\
+Crossfire & 1,484 & 0 / 0 & 0 / 0 & 27 / 27\\
+\hline
+\end{tabular}
+
+\begin{minipage}{.97\columnwidth}\footnotesize
+Each cell gives baseline / higher-report counts for the same scenarios. Role presence precedes the geometry check. Shield covers only the reconstruction sample.
+\end{minipage}
+\end{table}
+
+For Bait, all 37 baseline pairs under hill climbing disappeared under the higher close-range report. Twelve of the 37 met the angle and separation requirements at baseline. None passed the remaining engagement and escape checks. Under depth-only planning, 24 of 58 passed the first geometric check for Bait. None of the 27 Crossfire pairs passed it. Rules produced neither pair under either report.
+
+The 24 Shield replays reproduced all archived comparison fields. A Warden accompanied a Net Weaver under the ordinary report and a Silt Mortar on another layout under sustained fire. Terrain blocked both shooters' sight of the player. Across the larger 1,332-case archive, a shield and an eligible shooter spawned together in 198 ordinary and 27 sustained openings under hill climbing, one and zero under rules, and 55 under each report with depth-only planning. Their positions cannot be inferred from those counts.
+
+All 144 reconstructed Shield conditions, 8,952 Bait conditions and 8,904 Crossfire conditions passed the initial room legality and opening space checks. Actual opening cost exceeded committed cost in 120, 7,338 and 7,308 conditions respectively. The increase was shared across the six conditions of each affected scenario.
+
+No director had a feasible formation under either report at commitment or at birth in the audited samples. There were no feasible additions, removals or retained pairs. The first eligible checkpoint on each of the 24 layouts gave the same finding for Bait and Crossfire. Every layout resample and omission gave a zero difference. Such an interval cannot establish equivalence when there are no positive observations.
+
+\subsection{Spending after reported health loss}
+Of 1,666 common assignments, 56 ended before the measured fight. Both adaptive directors skipped the update in 842 of the remaining 1,610 cases. Hill climbing applied its additional relief cap in 624 struggling histories.
+
+Mean spending rose from 17.86 points after normal play to 19.43 after strong play under hill climbing and from 15.87 to 16.86 under rules (Fig.~\ref{fig:costs}). Yet hill climbing raised spending in fewer scenarios, 565 compared with 691 under rules. The difference was $-7.83$ pp (95\% interval $-9.70$ to $-6.04$).
+
+@@1@@
+
+After a struggle, hill climbing cut spending in 750 cases and rules in 722, a difference of 1.74 pp (95\% interval 0.38 to 3.51). The mean cuts across all 1,610 scenarios were 3.05 and 1.19 points respectively. Depth-only spending averaged 13.57 points under every history.
+
+Rules raised spending more often with each weapon (Fig.~\ref{fig:spending}). The opportunity to update varied. Both directors skipped 443 of 557 Reed cases, 269 of 512 Shell Fan cases and 130 of 541 Echo Bell cases. Hill climbing cut spending more often with the latter two weapons. Rules made one more cut with the Reed.
+
+@@2@@
+
+In the same scenario, spending rose after strong play and fell after a struggle in 549 cases under hill climbing and 681 under rules. The paired difference was $-8.20$ pp (95\% interval $-10.16$ to $-6.30$). Figure~\ref{fig:effects} compares these response rates with the original firing result.
+
+@@3@@
+
+\subsection{Continuous play}
+Among bots reaching the fourth ordinary room with nonempty openings, hill climbing differed from rules in 4,695 of 4,979 pairs and from depth-only planning in 4,907 of 4,984. A bot could qualify for one comparison and miss the other. Of 5,000 assigned descents per director, 2,146 cleared eight rooms under hill climbing, 2,338 under rules and 2,897 under depth-only planning.

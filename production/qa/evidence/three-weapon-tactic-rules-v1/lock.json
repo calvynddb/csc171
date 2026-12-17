@@ -1,0 +1,65 @@
+{
+  "fingerprint": "bbd4d593ebc580f027e3caa99137137e58232a01205bf98a723efd66ef5b41a0",
+  "design": {
+    "layouts": [
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020
+    ],
+    "focus": 4,
+    "weapons": [
+      "reed",
+      "fan",
+      "echo"
+    ],
+    "styles": [
+      "close",
+      "sustain"
+    ],
+    "arms": [
+      [
+        "hill",
+        "matching"
+      ],
+      [
+        "rule",
+        "matching"
+      ],
+      [
+        "depth",
+        "blind"
+      ]
+    ],
+    "vectors": {
+      "close": {
+        "range": {
+          "close": 0.8,
+          "mid": 0.14,
+          "far": 0.06
+        },
+        "fireShare": 0.78
+      },
+      "sustain": {
+        "range": {
+          "close": 0.2,
+          "mid": 0.74,
+          "far": 0.06
+        },
+        "fireShare": 0.87
+      }
+    },
+    "node": "v24.16.0",
+    "sourceHash": "70fc35612409d5f45ed002ce1e3b3348ae41b4fcd51ffe1bf956b052b97185c7",
+    "common": "Within weapon/layout all runs execute the same hill warm-up and policy; only the focus decision changes. Entry, prefix inputs, RNG stream, build, shell and state must match exactly before the focus bot acts.",
+    "signal": "Controlled profile vectors; same actual focal tactic for matching/stale; behavior-blind depth neutralizes both planning and shape. Other profile components held fixed.",
+    "metric": "Native births vs intended per slot; possession of qualifying tactic independent of planner; exact factual input replay. Damage, clear, attempts, executed dodges, and warning overlap as descriptive distinct outcomes, not confirmed avoids.",
+    "gate": "Separate matched pilot; no retuning after outcomes. Exact starts and full same-input replay; no threshold relaxation. Same per-focus spend ceiling and hill fixed to its seeded room cost. Tactic-aware uses native constructor and lookup tables (planRules); blind depth uses same constructor with neutral input. Neither rule searches over goal scores. Report native spawn composition and warning-followed-by-roll as a proxy, not evidence of prevented hits. Retain all unqualified cases."
+  }
+}

@@ -1,0 +1,41 @@
+Record of the 900-attempt cap | archival excerpts. The initial documented setting is not a derivation. No comparison choosing 900 against nearby limits was found in the project records reviewed.
+ead9ada 2026-12-05 Add Below the Bell crawler, experiment harness and pivot plan
+c203133 2026-12-08 chore: checkpoint live-strip overhaul and rig3d art before Codex handoff
+ead9ada:EXPERIMENT.md
+- **C, annealing.** Starts from B's plan and searches 900 proposals.
+ead9ada:PIVOT_PLAN.md
+- One shared description of 2 to 3 unseen chunks, same starting plan, same scoring, 900 attempted evaluations each, plus an equal-time run.
+ead9ada:src/crawler/difficulty.ts
+  contentVersion:'btb-1', proposals:900,
+docs/archive/PHASE23_SPEC.md
+- `EXPERIMENT.md`: planner p95 is 77 ms for C at 900 proposals.
+**Phase A (equal evaluations):** `{evaluations:900, ms:Infinity}`.
+1. **`every algorithm stops at exactly 900 attempted evaluations, rules at 0`**: wrap `evaluate` with a counter.
+results/bakeoff.md (historical timings only)
+# Bake-off (216 problems)
+
+Phase A: 900 attempted evaluations, reproducible. Phase B: equal time (SA Phase A ms per problem), machine-dependent and NOT reproducible.
+Error is the mean room |predicted - target| over unfrozen rooms. Differences are paired, bootstrapped by seed.
+
+| phase | algorithm | energy | minus SA [95%] | error | legal rate | ms p50 | ms p95 | cells | evaluations |
+|---|---|---|---|---|---|---|---|---|---|
+| A | rules | 0.1423 | 0.0926 [0.0922, 0.0930] | 0.0790 | - | 0.0 | 0.1 | - | 0 |
+| A | random | 0.1017 | 0.0521 [0.0492, 0.0551] | 0.0379 | 0.761 | 106.3 | 161.5 | - | 900 |
+| A | hill | 0.0494 | -0.0002 [-0.0009, 0.0005] | 0.0014 | 0.780 | 94.4 | 133.3 | - | 900 |
+| A | sa | 0.0496 | 0.0000 [0.0000, 0.0000] | 0.0016 | 0.778 | 98.2 | 136.6 | - | 900 |
+src/crawler/planner.ts lines 409-423
+export function hillClimb<T>(initial:T,evaluate:(candidate:T)=>number|null,propose:(current:T,rng:()=>number,iteration:number)=>T,seed:number,proposals:number=SETTINGS.proposals,ms:number=Infinity) {
+  const proposal=makeRng(seed,'proposals');
+  let best=initial,energy=evaluate(initial);
+  if (energy===null) throw new Error('Hill climbing requires a legal fallback');
+  let legalProposals=0,index=0;
+  const from=Number.isFinite(ms) ? performance.now() : 0;
+  for (;index<proposals;index++) {
+    if (Number.isFinite(ms) && performance.now()-from>=ms) break;
+    const trial=propose(best,proposal,index),score=evaluate(trial);
+    if (score===null || !Number.isFinite(score)) continue;
+    legalProposals++;
+    if (score<=energy) { best=trial; energy=score; }
+  }
+  return {best,energy,proposals:index,legalProposals,meanUphill:0};
+}

@@ -1,0 +1,1814 @@
+[
+  {
+    "seed": 1004,
+    "ordinal": 7,
+    "persona": "sustain",
+    "arm": "aware",
+    "initial": {
+      "hash": "f2c7001d",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "limit",
+    "steps": 9000,
+    "tick": 8994,
+    "ordinaryClears": 8,
+    "hp": 12.659999999999904,
+    "hash": "62e77baf",
+    "inputs": "2a7e01108e6649184d37c7ef3423272eb65a2206b7626d18860e0295b2958c0e",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "undertow",
+            "piercing",
+            "pearlMagnet"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 1081,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1081,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1081
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 2758,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 2758,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 2758
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "saltCrust"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 4725,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 4725,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 4725
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 438,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1243,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 1972,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 2920,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 4062,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 10,
+          "tick": 7577,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 11,
+          "tick": 8211,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 1593,
+      "readyCharge": 1509,
+      "readyPause": 0,
+      "releases": 84,
+      "shots": 107,
+      "pauses": 0,
+      "completedPauses": 0
+    },
+    "counts": {
+      "decisions": 8,
+      "pressure": 1,
+      "reserveBelowFive": 4,
+      "detected": 7,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 0
+  },
+  {
+    "seed": 1004,
+    "ordinal": 7,
+    "persona": "sustain",
+    "arm": "blind",
+    "initial": {
+      "hash": "f2c7001d",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "limit",
+    "steps": 9055,
+    "tick": 9052,
+    "ordinaryClears": 8,
+    "hp": 8.07999999999993,
+    "hash": "6fd3c8fb",
+    "inputs": "f5e546a17443074f4a1ce5e4e96a63cea99dc01096ad2b2637b484c41c0f1cc4",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "undertow",
+            "piercing",
+            "pearlMagnet"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 1081,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1081,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1081
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 2758,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 2758,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 2758
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "saltCrust"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 4826,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 4826,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 4826
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 438,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1243,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 1972,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 2920,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 4062,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 10,
+          "tick": 7637,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 11,
+          "tick": 8313,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 1668,
+      "readyCharge": 1585,
+      "readyPause": 0,
+      "releases": 83,
+      "shots": 105,
+      "pauses": 0,
+      "completedPauses": 0
+    },
+    "counts": {
+      "decisions": 8,
+      "pressure": 2,
+      "reserveBelowFive": 4,
+      "detected": 7,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 1
+  },
+  {
+    "seed": 1004,
+    "ordinal": 6,
+    "persona": "burst",
+    "arm": "blind",
+    "initial": {
+      "hash": "f2c7001d",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "defeat",
+    "steps": 6319,
+    "tick": 6313,
+    "ordinaryClears": 6,
+    "hp": 0,
+    "hash": "e8749939",
+    "inputs": "bca6b48eeac621d61537d3b91e0e543753cafc81d43871f64b32f0a20cf374bc",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "undertow",
+            "piercing",
+            "pearlMagnet"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 1233,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1233,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1233
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 3118,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 3118,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 3118
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "saltCrust"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 4841,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 4841,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 4841
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 438,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1395,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2233,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 3280,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 4056,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 1735,
+      "readyCharge": 1424,
+      "readyPause": 264,
+      "releases": 47,
+      "shots": 63,
+      "pauses": 26,
+      "completedPauses": 22
+    },
+    "counts": {
+      "decisions": 6,
+      "pressure": 0,
+      "reserveBelowFive": 4,
+      "detected": 3,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 0
+  },
+  {
+    "seed": 1004,
+    "ordinal": 6,
+    "persona": "burst",
+    "arm": "aware",
+    "initial": {
+      "hash": "f2c7001d",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "defeat",
+    "steps": 6316,
+    "tick": 6313,
+    "ordinaryClears": 6,
+    "hp": 0,
+    "hash": "dc2689f4",
+    "inputs": "1d835084e0d7052fa7b738431e5878e21e19bb63dff6906da31749595eadb1e7",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "undertow",
+            "piercing",
+            "pearlMagnet"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 1233,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1233,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1233
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 3118,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 3118,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 3118
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "saltCrust"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 4841,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 4841,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 4841
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 438,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1395,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2233,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 3280,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 4056,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 1735,
+      "readyCharge": 1424,
+      "readyPause": 264,
+      "releases": 47,
+      "shots": 63,
+      "pauses": 26,
+      "completedPauses": 22
+    },
+    "counts": {
+      "decisions": 6,
+      "pressure": 0,
+      "reserveBelowFive": 4,
+      "detected": 3,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 1
+  },
+  {
+    "seed": 1005,
+    "ordinal": 8,
+    "persona": "sustain",
+    "arm": "blind",
+    "initial": {
+      "hash": "f59abfbd",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "limit",
+    "steps": 8354,
+    "tick": 8348,
+    "ordinaryClears": 8,
+    "hp": 66,
+    "hash": "8b6e4ddf",
+    "inputs": "9dbfdf987ac8b8479c4bddc718c5e6de2c89bda08e9213321927673e72f97640",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "backwash"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 1391,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1391,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1391
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 2866,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 2866,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 2866
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "wakeStep",
+            "stillWater",
+            "tideDraught"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 4590,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 4590,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 4590
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 718,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1553,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2271,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 3028,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 3729,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 10,
+          "tick": 7128,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 11,
+          "tick": 7769,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 1821,
+      "readyCharge": 1738,
+      "readyPause": 0,
+      "releases": 83,
+      "shots": 101,
+      "pauses": 0,
+      "completedPauses": 0
+    },
+    "counts": {
+      "decisions": 8,
+      "pressure": 0,
+      "reserveBelowFive": 4,
+      "detected": 6,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 0
+  },
+  {
+    "seed": 1005,
+    "ordinal": 8,
+    "persona": "sustain",
+    "arm": "aware",
+    "initial": {
+      "hash": "f59abfbd",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "limit",
+    "steps": 8351,
+    "tick": 8348,
+    "ordinaryClears": 8,
+    "hp": 66,
+    "hash": "58ed59cc",
+    "inputs": "d1ddcb570243832c7a6957f6a0cc1e22d34dbf4bfad9f186173467364c75b0ee",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "backwash"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 1391,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1391,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1391
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 2866,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 2866,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 2866
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "wakeStep",
+            "stillWater",
+            "tideDraught"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 4590,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 4590,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 4590
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 718,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1553,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2271,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 3028,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 3729,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 10,
+          "tick": 7128,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 11,
+          "tick": 7769,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 1821,
+      "readyCharge": 1738,
+      "readyPause": 0,
+      "releases": 83,
+      "shots": 101,
+      "pauses": 0,
+      "completedPauses": 0
+    },
+    "counts": {
+      "decisions": 8,
+      "pressure": 0,
+      "reserveBelowFive": 4,
+      "detected": 6,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 1
+  },
+  {
+    "seed": 1005,
+    "ordinal": 9,
+    "persona": "burst",
+    "arm": "aware",
+    "initial": {
+      "hash": "f59abfbd",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "defeat",
+    "steps": 9750,
+    "tick": 9744,
+    "ordinaryClears": 7,
+    "hp": 0,
+    "hash": "4091dc67",
+    "inputs": "6283eed830378dcabc0676e09fff6a40a4802c06a880aa05cbd1fcaff0accd3f",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "backwash"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 1414,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1414,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1414
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 2808,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 2808,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 2808
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "wakeStep",
+            "stillWater",
+            "tideDraught"
+          ],
+          "picks": [],
+          "status": "chosen",
+          "openedTick": 5055,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 5055,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 5055
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 780,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1576,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2210,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 2970,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 3786,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 10,
+          "tick": 8402,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 11,
+          "tick": 9143,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 2982,
+      "readyCharge": 2390,
+      "readyPause": 516,
+      "releases": 76,
+      "shots": 110,
+      "pauses": 48,
+      "completedPauses": 43
+    },
+    "counts": {
+      "decisions": 8,
+      "pressure": 2,
+      "reserveBelowFive": 4,
+      "detected": 3,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 0
+  },
+  {
+    "seed": 1005,
+    "ordinal": 9,
+    "persona": "burst",
+    "arm": "blind",
+    "initial": {
+      "hash": "f59abfbd",
+      "hp": 100,
+      "ordinaryLimit": 8,
+      "build": {
+        "weapon": "lance",
+        "perks": {},
+        "item": null,
+        "maxHp": 100,
+        "renewed": true
+      }
+    },
+    "reason": "defeat",
+    "steps": 9747,
+    "tick": 9744,
+    "ordinaryClears": 7,
+    "hp": 0,
+    "hash": "076146fc",
+    "inputs": "e55934b4a17ad0ba84f56ca248c51499c350e06219740501ab12ed7f7446f74f",
+    "rewardLedger": {
+      "version": 1,
+      "entries": [
+        {
+          "milestone": "shrine-2",
+          "offered": [
+            "echoMark",
+            "piercing",
+            "backwash"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 1414,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 1414,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 1414
+        },
+        {
+          "milestone": "forge-5",
+          "offered": [
+            "stock-0-0",
+            "stock-0-1",
+            "stock-0-2",
+            "stock-0-3"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 2808,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 2808,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 2808
+        },
+        {
+          "milestone": "shrine-8",
+          "offered": [
+            "wakeStep",
+            "stillWater",
+            "tideDraught"
+          ],
+          "picks": [],
+          "status": "matched",
+          "openedTick": 5055,
+          "before": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "appliedTick": 5055,
+          "after": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          },
+          "continuedTick": 5055
+        }
+      ],
+      "fights": [
+        {
+          "chunk": 0,
+          "tick": 0,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 1,
+          "tick": 780,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 3,
+          "tick": 1576,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 4,
+          "tick": 2210,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 6,
+          "tick": 2970,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 7,
+          "tick": 3786,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 10,
+          "tick": 8402,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        },
+        {
+          "chunk": 11,
+          "tick": 9143,
+          "build": {
+            "weapon": "lance",
+            "maxHp": 100,
+            "perks": {},
+            "item": null,
+            "forgeRank": 0
+          }
+        }
+      ],
+      "notReached": []
+    },
+    "cadence": {
+      "ready": 2982,
+      "readyCharge": 2390,
+      "readyPause": 516,
+      "releases": 76,
+      "shots": 110,
+      "pauses": 48,
+      "completedPauses": 43
+    },
+    "counts": {
+      "decisions": 8,
+      "pressure": 2,
+      "reserveBelowFive": 4,
+      "detected": 3,
+      "strictGeometry": 0,
+      "reachableGeometry": 0,
+      "opportunities": 0,
+      "eligible": 0,
+      "selected": 0,
+      "fallback": 0,
+      "compatibleBirths": 0,
+      "bound": 0,
+      "engaged": 0,
+      "contacts": 0,
+      "verified": 0,
+      "unverified": 0,
+      "executedEligible": 0
+    },
+    "index": 1
+  }
+]

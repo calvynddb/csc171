@@ -1,0 +1,32 @@
+diff --git a/design/research/counter-benchmark-dev-v9/source/scripts/counter-benchmark-core.mjs b/design/research/counter-benchmark-dev-v10/source/scripts/counter-benchmark-core.mjs
+index 66a6667..23a85c5 100644
+--- a/design/research/counter-benchmark-dev-v9/source/scripts/counter-benchmark-core.mjs
++++ b/design/research/counter-benchmark-dev-v10/source/scripts/counter-benchmark-core.mjs
+@@ -20,7 +20,7 @@ export function bearings(player,a,b){
+   return cosine(from(player,a),from(player,b));
+ }
+ 
+-export function makeSearch(request,stablePlacement,consolidate=false){
++export function makeSearch(request,stablePlacement,consolidate=false,balanceRange=false){
+   const {start,player}=request, cost=squadBudget(start), stash=new Map();
+   const packs=ss=>ss.filter(s=>s.kind==='swarmling'||s.affix==='splitting').length;
+   const baselinePacks=packs(start), guards=start.filter(s=>s.kind==='warden').length;
+@@ -46,6 +46,18 @@ export function makeSearch(request,stablePlacement,consolidate=false){
+           if(!pads)continue;
+           if(request.ready){
+             const pick=rankPads(request,spawns,roles,fits,pads,stablePlacement);
++            // V10 tie-break. Avoid isolating the lead a full body ahead of its partner.
++            if(balanceRange&&pick.bonus===.06){
++              const balanced=p=>Math.abs(distance(player,p[lead])-distance(player,p[partner]))<=
++                ENEMIES[a.kind].radius+ENEMIES[b.kind].radius;
++              if(!balanced(pick.pads)){
++                const ready=p=>balanced(p)&&fits(p)&&request.ready(spawns,roles,p)&&
++                  (!stablePlacement||stablePlacement(spawns,roles,p));
++                const alternative=request.place(spawns,roles,ready);
++                // The bounded solver checks the role slots before placing filler enemies.
++                if(alternative&&ready(alternative))pick.pads=alternative;
++              }
++            }
+             offers[family]??={...roles,spawns,pads};
+             if(pick.bonus){
+               offers[family]={...roles,spawns,pads:pick.pads,forecastStable:true,bonus:pick.bonus};

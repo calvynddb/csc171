@@ -20,7 +20,7 @@ export function TitleScene({ onStartSiege, onStartClassic, onOpenDiorama }: Titl
   }, [onStartSiege]);
 
   return (
-    <div className="title-screen">
+    <div className="title-screen" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}sprites/title-scene.png")` }}>
       <div className="title-sprite-strip" aria-hidden="true">
         <PixelSpriteBadge kind="house" size={36} />
         <PixelSpriteBadge kind="barrier" size={36} />

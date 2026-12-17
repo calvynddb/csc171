@@ -5,12 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "experiment": "node scripts/experiment.ts",
+    "calibrate": "node scripts/calibrate-predictor.ts",
+    "champion": "node scripts/champion-check.ts",
+    "shots": "node scripts/screenshot.ts"
   },
   "dependencies": {
     "@types/three": "^0.187.0",
+    "pixelfx": "github:patch-gg/pixelfx",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.187.0"
@@ -19,6 +25,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.65.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }

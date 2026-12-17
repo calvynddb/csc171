@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+hill reed close seed 1001: 3.080 s
+hill reed close seed 1006: 1.935 s
+hill reed close seed 1012: 2.876 s
+hill reed close seed 1024: 2.481 s

@@ -1,0 +1,160 @@
+[
+  {
+    "name": "1004-sustain-aware",
+    "arm": "aware",
+    "persona": "sustain",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noLegalPlacementOrApproach": 2,
+      "noRoleRosterInNeighborhood": 1,
+      "pressure": 1
+    },
+    "thresholdHits": 7,
+    "clears": 8,
+    "readyTicks": 1593,
+    "readyPause": 0,
+    "completedPauses": 0,
+    "liveNonScreen": [
+      {
+        "room": 7,
+        "tick": 4227,
+        "from": [
+          "swarmling",
+          "shellDrake"
+        ],
+        "to": [
+          "barbel",
+          "caster"
+        ]
+      }
+    ],
+    "matchedRewards": 0,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1004-sustain-blind",
+    "arm": "blind",
+    "persona": "sustain",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noLegalPlacementOrApproach": 2,
+      "pressure": 2
+    },
+    "thresholdHits": 7,
+    "clears": 8,
+    "readyTicks": 1668,
+    "readyPause": 0,
+    "completedPauses": 0,
+    "liveNonScreen": [],
+    "matchedRewards": 3,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1004-burst-blind",
+    "arm": "blind",
+    "persona": "burst",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noLegalPlacementOrApproach": 2
+    },
+    "thresholdHits": 3,
+    "clears": 6,
+    "readyTicks": 1735,
+    "readyPause": 264,
+    "completedPauses": 22,
+    "liveNonScreen": [],
+    "matchedRewards": 0,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1004-burst-aware",
+    "arm": "aware",
+    "persona": "burst",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noLegalPlacementOrApproach": 2
+    },
+    "thresholdHits": 3,
+    "clears": 6,
+    "readyTicks": 1735,
+    "readyPause": 264,
+    "completedPauses": 22,
+    "liveNonScreen": [],
+    "matchedRewards": 3,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1005-sustain-blind",
+    "arm": "blind",
+    "persona": "sustain",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noRoleRosterInNeighborhood": 2,
+      "noLegalPlacementOrApproach": 2
+    },
+    "thresholdHits": 6,
+    "clears": 8,
+    "readyTicks": 1821,
+    "readyPause": 0,
+    "completedPauses": 0,
+    "liveNonScreen": [],
+    "matchedRewards": 0,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1005-sustain-aware",
+    "arm": "aware",
+    "persona": "sustain",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noRoleRosterInNeighborhood": 2,
+      "noLegalPlacementOrApproach": 2
+    },
+    "thresholdHits": 6,
+    "clears": 8,
+    "readyTicks": 1821,
+    "readyPause": 0,
+    "completedPauses": 0,
+    "liveNonScreen": [],
+    "matchedRewards": 3,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1005-burst-aware",
+    "arm": "aware",
+    "persona": "burst",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noRoleRosterInNeighborhood": 1,
+      "noLegalPlacementOrApproach": 1,
+      "pressure": 2
+    },
+    "thresholdHits": 3,
+    "clears": 7,
+    "readyTicks": 2982,
+    "readyPause": 516,
+    "completedPauses": 43,
+    "liveNonScreen": [],
+    "matchedRewards": 0,
+    "unresolvedRewards": 0
+  },
+  {
+    "name": "1005-burst-blind",
+    "arm": "blind",
+    "persona": "burst",
+    "failures": {
+      "reserveBelowFive": 4,
+      "noRoleRosterInNeighborhood": 1,
+      "noLegalPlacementOrApproach": 1,
+      "pressure": 2
+    },
+    "thresholdHits": 3,
+    "clears": 7,
+    "readyTicks": 2982,
+    "readyPause": 516,
+    "completedPauses": 43,
+    "liveNonScreen": [],
+    "matchedRewards": 3,
+    "unresolvedRewards": 0
+  }
+]

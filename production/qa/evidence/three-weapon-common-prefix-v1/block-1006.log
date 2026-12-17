@@ -1,0 +1,23 @@
+1006 reed close hill matching 377.03198009159166 -1345.8282306604967 9
+1006 reed close hill stale 377.03198009159166 -1345.8282306604967 11
+1006 reed close walk matching 377.03198009159166 -1345.8282306604967 9
+1006 reed close walk stale 377.03198009159166 -1345.8282306604967 9
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Tactic qualification 1006 reed close depth blind
+
+undefined !== 4
+
+    at block (file:///C:/Users/local-user/Desktop/CSC171/csc171%20-%20Copy/scripts/scheduled/tactic-gate/common/adaptive-difficulty-scheduled-pilot.mjs:135:14)
+    at file:///C:/Users/local-user/Desktop/CSC171/csc171%20-%20Copy/scripts/scheduled/tactic-gate/common/adaptive-difficulty-scheduled-pilot.mjs:167:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 4,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

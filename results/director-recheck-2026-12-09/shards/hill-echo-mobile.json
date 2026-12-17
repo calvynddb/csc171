@@ -1,0 +1,54 @@
+[
+  {
+    "algorithm": "hill",
+    "weapon": "echo",
+    "bot": "mobile",
+    "seed": 1001,
+    "absError": 0.12133333333333333,
+    "windows": 3,
+    "plannerP95Ms": 207.62610000000006,
+    "timeouts": 0,
+    "died": true,
+    "stalled": false,
+    "encounterVariety": 4
+  },
+  {
+    "algorithm": "hill",
+    "weapon": "echo",
+    "bot": "mobile",
+    "seed": 1006,
+    "absError": 0.12231372549019608,
+    "windows": 6,
+    "plannerP95Ms": 116.55960000000005,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 3
+  },
+  {
+    "algorithm": "hill",
+    "weapon": "echo",
+    "bot": "mobile",
+    "seed": 1012,
+    "absError": 0.08766666666666667,
+    "windows": 6,
+    "plannerP95Ms": 102.09950000000026,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 3
+  },
+  {
+    "algorithm": "hill",
+    "weapon": "echo",
+    "bot": "mobile",
+    "seed": 1024,
+    "absError": 0.142,
+    "windows": 6,
+    "plannerP95Ms": 98.59879999999976,
+    "timeouts": 0,
+    "died": false,
+    "stalled": false,
+    "encounterVariety": 5
+  }
+]

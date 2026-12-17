@@ -1,0 +1,63 @@
+{
+  "version": 8,
+  "blind": {
+    "runs": 96,
+    "any": 0,
+    "anyFitting": 0,
+    "anyRetained": 0,
+    "all": 0,
+    "fallbacks": 0,
+    "retained": 0,
+    "evaluation": 0,
+    "changedSpecies": 0,
+    "eligible": 116,
+    "fitting": 0,
+    "fittingRetained": 0,
+    "warned": 0,
+    "started": 0,
+    "bound": 0,
+    "executed": 0,
+    "byFamily": {
+      "crossfire": {
+        "eligible": 95,
+        "fitting": 0,
+        "executed": 0
+      },
+      "bait": {
+        "eligible": 21,
+        "fitting": 0,
+        "executed": 0
+      }
+    }
+  },
+  "aware": {
+    "runs": 96,
+    "any": 92,
+    "anyFitting": 50,
+    "anyRetained": 91,
+    "all": 219,
+    "fallbacks": 19,
+    "retained": 200,
+    "evaluation": 219,
+    "changedSpecies": 200,
+    "eligible": 123,
+    "fitting": 102,
+    "fittingRetained": 94,
+    "warned": 94,
+    "started": 94,
+    "bound": 94,
+    "executed": 21,
+    "byFamily": {
+      "crossfire": {
+        "eligible": 100,
+        "fitting": 96,
+        "executed": 18
+      },
+      "bait": {
+        "eligible": 23,
+        "fitting": 6,
+        "executed": 3
+      }
+    }
+  }
+}

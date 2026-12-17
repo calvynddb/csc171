@@ -1,0 +1,319 @@
+{
+  "generic": {
+    "weapon": "fan",
+    "arm": "depth",
+    "reason": "defeat",
+    "ordinaryClears": 6,
+    "tick": 10352,
+    "hp": 0,
+    "steps": 10358,
+    "bankFrames": 0,
+    "trackingFrames": 0,
+    "inputHash": "70c7d198d197277491055a0f1c6c52d4303f5bd1d273c28aba86e4f92900e020",
+    "endHash": "e68acc41",
+    "metrics": {
+      "rooms": 6,
+      "ticks": 4907,
+      "firing": 2907,
+      "triggers": 84,
+      "ready": 36,
+      "readinessRooms": 6,
+      "fireShare": 0.5924189932749134,
+      "triggersPerMinute": 61.6262482168331,
+      "readyPerTrigger": 0.42857142857142855,
+      "ranges": 2907,
+      "close": 2227,
+      "closeShare": 0.7660818713450293,
+      "coverShots": 12,
+      "coverOpportunities": 126,
+      "dodges": 31,
+      "bouncedDamage": 0
+    },
+    "rooms": [
+      {
+        "room": 1,
+        "died": false,
+        "ticks": 631,
+        "firing": 423,
+        "triggers": 12,
+        "ready": 5,
+        "range": {
+          "close": 353,
+          "mid": 69,
+          "far": 1
+        },
+        "rangeSamples": 423,
+        "dodges": 4,
+        "coverShots": 3,
+        "coverOpportunities": 33,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 2,
+        "died": false,
+        "ticks": 847,
+        "firing": 546,
+        "triggers": 15,
+        "ready": 10,
+        "range": {
+          "close": 369,
+          "mid": 177,
+          "far": 0
+        },
+        "rangeSamples": 546,
+        "dodges": 6,
+        "coverShots": 0,
+        "coverOpportunities": 27,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 3,
+        "died": false,
+        "ticks": 863,
+        "firing": 509,
+        "triggers": 15,
+        "ready": 6,
+        "range": {
+          "close": 410,
+          "mid": 98,
+          "far": 1
+        },
+        "rangeSamples": 509,
+        "dodges": 6,
+        "coverShots": 6,
+        "coverOpportunities": 24,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 4,
+        "died": false,
+        "ticks": 1037,
+        "firing": 628,
+        "triggers": 17,
+        "ready": 6,
+        "range": {
+          "close": 493,
+          "mid": 135,
+          "far": 0
+        },
+        "rangeSamples": 628,
+        "dodges": 7,
+        "coverShots": 0,
+        "coverOpportunities": 9,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 5,
+        "died": false,
+        "ticks": 763,
+        "firing": 424,
+        "triggers": 12,
+        "ready": 4,
+        "range": {
+          "close": 314,
+          "mid": 110,
+          "far": 0
+        },
+        "rangeSamples": 424,
+        "dodges": 5,
+        "coverShots": 0,
+        "coverOpportunities": 6,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 6,
+        "died": false,
+        "ticks": 766,
+        "firing": 377,
+        "triggers": 13,
+        "ready": 5,
+        "range": {
+          "close": 288,
+          "mid": 89,
+          "far": 0
+        },
+        "rangeSamples": 377,
+        "dodges": 3,
+        "coverShots": 3,
+        "coverOpportunities": 27,
+        "bouncedDamage": 0
+      }
+    ],
+    "rewards": [
+      {
+        "milestone": "shrine-2",
+        "picks": [],
+        "status": "chosen"
+      },
+      {
+        "milestone": "forge-5",
+        "picks": [],
+        "status": "chosen"
+      },
+      {
+        "milestone": "shrine-8",
+        "picks": [],
+        "status": "chosen"
+      }
+    ]
+  },
+  "profiled": {
+    "weapon": "fan",
+    "arm": "depth",
+    "reason": "defeat",
+    "ordinaryClears": 6,
+    "tick": 11859,
+    "hp": 0,
+    "steps": 11865,
+    "bankFrames": 0,
+    "trackingFrames": 0,
+    "inputHash": "09b8fda205b48021646d91a7e2c4030014b778869a1099692526019c1e970ee5",
+    "endHash": "a5e657f4",
+    "metrics": {
+      "rooms": 6,
+      "ticks": 7059,
+      "firing": 2411,
+      "triggers": 88,
+      "ready": 991,
+      "readinessRooms": 6,
+      "fireShare": 0.3415497945884686,
+      "triggersPerMinute": 44.8788780280493,
+      "readyPerTrigger": 11.261363636363637,
+      "ranges": 2411,
+      "close": 2353,
+      "closeShare": 0.9759435918705931,
+      "coverShots": 6,
+      "coverOpportunities": 129,
+      "dodges": 46,
+      "bouncedDamage": 0
+    },
+    "rooms": [
+      {
+        "room": 1,
+        "died": false,
+        "ticks": 852,
+        "firing": 421,
+        "triggers": 15,
+        "ready": 79,
+        "range": {
+          "close": 417,
+          "mid": 4,
+          "far": 0
+        },
+        "rangeSamples": 421,
+        "dodges": 6,
+        "coverShots": 0,
+        "coverOpportunities": 33,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 2,
+        "died": false,
+        "ticks": 866,
+        "firing": 335,
+        "triggers": 13,
+        "ready": 90,
+        "range": {
+          "close": 329,
+          "mid": 5,
+          "far": 1
+        },
+        "rangeSamples": 335,
+        "dodges": 3,
+        "coverShots": 6,
+        "coverOpportunities": 24,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 3,
+        "died": false,
+        "ticks": 1280,
+        "firing": 462,
+        "triggers": 16,
+        "ready": 174,
+        "range": {
+          "close": 450,
+          "mid": 11,
+          "far": 1
+        },
+        "rangeSamples": 462,
+        "dodges": 9,
+        "coverShots": 0,
+        "coverOpportunities": 9,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 4,
+        "died": false,
+        "ticks": 1776,
+        "firing": 555,
+        "triggers": 20,
+        "ready": 296,
+        "range": {
+          "close": 530,
+          "mid": 25,
+          "far": 0
+        },
+        "rangeSamples": 555,
+        "dodges": 16,
+        "coverShots": 0,
+        "coverOpportunities": 18,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 5,
+        "died": false,
+        "ticks": 1219,
+        "firing": 343,
+        "triggers": 12,
+        "ready": 226,
+        "range": {
+          "close": 336,
+          "mid": 7,
+          "far": 0
+        },
+        "rangeSamples": 343,
+        "dodges": 6,
+        "coverShots": 0,
+        "coverOpportunities": 9,
+        "bouncedDamage": 0
+      },
+      {
+        "room": 6,
+        "died": false,
+        "ticks": 1066,
+        "firing": 295,
+        "triggers": 12,
+        "ready": 126,
+        "range": {
+          "close": 291,
+          "mid": 3,
+          "far": 1
+        },
+        "rangeSamples": 295,
+        "dodges": 6,
+        "coverShots": 0,
+        "coverOpportunities": 36,
+        "bouncedDamage": 0
+      }
+    ],
+    "rewards": [
+      {
+        "milestone": "shrine-2",
+        "picks": [],
+        "status": "chosen"
+      },
+      {
+        "milestone": "forge-5",
+        "picks": [],
+        "status": "chosen"
+      },
+      {
+        "milestone": "shrine-8",
+        "picks": [],
+        "status": "chosen"
+      }
+    ]
+  },
+  "repeatVerified": true
+}

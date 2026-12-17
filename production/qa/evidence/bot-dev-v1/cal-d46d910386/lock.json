@@ -1,0 +1,51 @@
+{
+  "scope": "development-only",
+  "source": "d46d9103865eefa3ba74c1e51e61a2ad0a6db89f1b811c9bc3e265da64bb0b94",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "cases": [
+    [
+      "echo",
+      "survival"
+    ],
+    [
+      "reed",
+      "survival"
+    ],
+    [
+      "fan",
+      "survival"
+    ],
+    [
+      "lance",
+      "survival"
+    ],
+    [
+      "mortar",
+      "survival"
+    ],
+    [
+      "chakram",
+      "survival"
+    ],
+    [
+      "reed",
+      "sustain"
+    ],
+    [
+      "reed",
+      "burst"
+    ]
+  ],
+  "content": "strip-51+btb-pair-director-20",
+  "protocol": 3,
+  "attempts": 1,
+  "ordinary": 8,
+  "seconds": 720,
+  "guard": 45000,
+  "targets": "survival >= 36/48 reach six clears, >=24/48 reach eight, zero technical exits; intended tactic observed >=6/8 runs per Reed specialist"
+}

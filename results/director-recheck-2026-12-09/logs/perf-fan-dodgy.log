@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+perf fan dodgy seed 1001: 2.234 s
+perf fan dodgy seed 1006: 1.622 s
+perf fan dodgy seed 1012: 1.572 s
+perf fan dodgy seed 1024: 1.947 s

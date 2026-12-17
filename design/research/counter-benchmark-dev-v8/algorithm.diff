@@ -1,0 +1,155 @@
+--- a/src/crawler/enemies.ts
++++ b/src/crawler/enemies.ts
+@@ -435,13 +435,19 @@
+   if(r.waitForId!==undefined&&r.readyTick===undefined){
+     const parent=game.enemies.find(e=>e.id===r.waitForId&&e.homeChunk===enemy.homeChunk);
+     const completed=squadBeat(game,parent);
+-    if(completed===null||game.tick-r.since>=240){
++    // A committed feint may finish its visible windup and active frames.
++    // Anchor grace to the first warning. Waiting and slot contention cannot renew it.
++    const turn=parent?.reinforcementMove, cutoff=r.since+240;
++    const warning=coordinated&&turn?.squad==='feint'?turn.windupTick:undefined;
++    const deadline=warning!==undefined&&warning<cutoff?Math.max(cutoff,warning+60):cutoff;
++    if(completed===null||game.tick>=deadline){
+       stopResponseMove(game,enemy,'interrupted',completed===null?'lead-lost':'handoff-timeout');return false;
+     }
++    if(game.tick===cutoff)shieldPilotHooks.get(game)?.roleEvent?.(game,enemy,'committed-handoff');
+     if(!completed){
+       delete enemy.pressureWait;
+       // Keep the supporting lane live until the lead recovers. The original
+-      // timeout, slot queue, range and LOS still govern the actual cast.
++      // slot queue, range and LOS still govern the actual cast.
+       if(coordinated&&(enemy.kind==='caster'||enemy.kind==='harrier')){
+         r.prepositionStart??=game.tick;
+         const x=enemy.x,y=enemy.y;
+--- a/scripts/counter-benchmark.mjs
++++ b/scripts/counter-benchmark.mjs
+@@ -26,10 +26,11 @@
+   'design/research/counter-benchmark-dev-v4-change.md','design/research/counter-benchmark-dev-v5-change.md',
+   'design/research/counter-benchmark-dev-v6-change.md','scripts/counter-lifecycle.mjs',
+   'design/research/counter-benchmark-dev-v7-change.md',
++  'design/research/counter-benchmark-dev-v8-change.md','tests/reserve-coordination-v6.test.ts',
+ ];
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const jsonify=value=>JSON.stringify(value);
+-const manifest={benchmark:'counter-dev',version:7,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
++const manifest={benchmark:'counter-dev',version:8,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
+   source:Object.fromEntries(codeFiles.map(path=>[path,hash(readFileSync(path))]))};
+ const [action,out,shardArg='0/1']=process.argv.slice(2);
+ if(!['--lock','--run','--verify','--report','--diagnose-v6'].includes(action)||!out)throw Error('Use --lock, --run [INDEX/TOTAL], --verify or --report DIRECTORY');
+--- a/design/research/counter-benchmark-dev-v8-change.md
++++ b/design/research/counter-benchmark-dev-v8-change.md
+@@ -0,0 +1,5 @@
++# Development benchmark revision 8
++
++V7 cleared the locked engineering gates. One remaining timing defect affected seed 1005 sustain-close in room 11. The lead warned at 7598 and released at 7632. Its living partner timed out at 7642, three ticks before the attack slot cleared. Permit a committed feint to finish within one second of the original warning, only if that warning predates the ordinary 240-tick cutoff. The limit cannot refresh. Keep the existing shared slot, low-health gate, cancellation, range, aim and LOS checks. A late recovery may still fail the independent verifier.
++
++Repeat exactly the same development assignments, policies, observations, masks, gates and scoring. No adjustment to signal priority, resources, timing of player damage or between-room planning. This estimates the reserve ablation on reused development seeds. Any integration with other families or the full Descent planner requires separate validation.
+--- a/tests/reserve-coordination-v6.test.ts
++++ b/tests/reserve-coordination-v6.test.ts
+@@ -0,0 +1,105 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { ENEMY_AI, attackPressure } from '../src/crawler/enemies.ts';
++import { shieldPilotHooks } from '../src/crawler/shieldPilotHooks.ts';
++import { createStrip } from '../src/crawler/strip.ts';
++import { trialOptions } from '../src/crawler/descentTrial.ts';
++import type { RoomPlan } from '../src/crawler/planner.ts';
++
++function court() {
++  const seed = 1004;
++  const plan: RoomPlan = {
++    shell: 'court', cover: 0, walls: [], budget: 5, target: 0.1, predictedLoss: 0.1,
++    opportunity: '', counters: [], score: 0, fallback: false,
++    waves: [{ trigger: 'entry', at: 0, altPads: [], spawns: [
++      { kind: 'barbel', x: 295, y: 224, affix: null },
++      { kind: 'caster', x: 505, y: 224, affix: null },
++    ] }],
++  };
++  const { game } = createStrip(seed, [{ index: 0, key: 'reserve-slot-fixture', plan }],
++    { ...trialOptions('adaptive', { ordinaryLimit: 8 }, seed, 8), weapon: 'reed' });
++  const [lead, mate] = game.enemies;
++  for (const enemy of [lead, mate]) {
++    delete enemy.entry;
++    Object.assign(enemy, { phase: 'idle', timer: 0, stun: 0 });
++  }
++  Object.assign(game.player, { x: 365, y: 224 });
++  lead.reinforcementMove = {
++    kind: 'baitClose', squad: 'feint', nativeRole: true, reserveCoordinationV6: true,
++    stage: 'move', since: 0, readyTick: 80, startedTick: 88, reachedTick: 100, fallbackEnabled: true,
++  };
++  return { game, lead, mate };
++}
++
++test('a legal queued feint waits for a real pressure slot and gives up after its grace', () => {
++  for (const freeSlot of [true, false]) {
++    const { game, lead, mate } = court();
++    mate.phase = 'telegraph';
++    game.tick = 126;
++    ENEMY_AI.barbel.update(game, lead);
++    assert.equal(lead.pressureWait, 126);
++    game.tick = 127;
++    ENEMY_AI.barbel.update(game, lead);
++    assert.equal(lead.reinforcementMove?.windupTick, undefined);
++    assert.equal(lead.reinforcementMove?.stage, 'move');
++    assert.deepEqual([...attackPressure(game).keys()], [mate.id]);
++
++    game.tick = freeSlot ? 128 : 151;
++    if (freeSlot) mate.phase = 'recover';
++    ENEMY_AI.barbel.update(game, lead);
++    assert.equal(lead.reinforcementMove?.stage, freeSlot ? 'windup' : 'aborted');
++    assert.equal(lead.reinforcementMove?.windupTick, freeSlot ? 128 : undefined);
++    assert.equal(lead.reinforcementMove?.reason, freeSlot ? undefined : 'expired');
++  }
++});
++
++test('a native partner falls back when its feint lead is killed before the handoff', () => {
++  const { game, lead, mate } = court();
++  mate.reinforcementMove = {
++    kind: 'flankFar', squad: 'native', nativeRole: true, reserveCoordinationV6: true,
++    stage: 'pending', since: 0, fallbackEnabled: true, waitForId: lead.id,
++  };
++  game.tick = 120;
++  ENEMY_AI.caster.update(game, mate);
++  assert.equal(mate.reinforcementMove?.windupTick, undefined);
++
++  game.tick = 121;
++  lead.hp = 0;
++  ENEMY_AI.barbel.onDeath?.(game, lead);
++  ENEMY_AI.caster.update(game, mate);
++  assert.equal(mate.reinforcementMove?.stage, 'aborted');
++  assert.equal(mate.reinforcementMove?.reason, 'interrupted');
++  assert.equal(mate.reinforcementMove?.windupTick, undefined);
++  assert.equal(mate.phase, 'telegraph', 'any subsequent warning belongs to ordinary fallback');
++});
++
++test('committed feint gets one bounded handoff, with no grace for death or an idle lead', () => {
++  for (const outcome of ['recover', 'killed', 'stuck', 'idle', 'legacy']) {
++    const { game, lead, mate } = court();
++    const events: string[] = [];
++    shieldPilotHooks.set(game, { select: () => undefined, reserveCoordinationV7: outcome !== 'legacy',
++      roleEvent: (_, actor, reason) => { if (actor === mate) events.push(reason); } });
++    mate.reinforcementMove = {
++      kind: 'flankFar', squad: 'native', nativeRole: true, reserveCoordinationV6: true,
++      stage: 'pending', since: 0, fallbackEnabled: true, waitForId: lead.id,
++    };
++    if (outcome !== 'idle') {
++      lead.phase = 'active';
++      Object.assign(lead.reinforcementMove!, { stage: 'released', windupTick: 196, releaseTick: 230 });
++    }
++    game.tick = 240;
++    ENEMY_AI.caster.update(game, mate);
++    if (outcome === 'idle' || outcome === 'legacy') {
++      assert.ok(events.includes('handoff-timeout'));
++      continue;
++    }
++    assert.ok(events.includes('committed-handoff'));
++    assert.equal(mate.reinforcementMove.windupTick, undefined);
++    game.tick = outcome === 'stuck' ? 256 : 243;
++    if (outcome === 'killed') lead.hp = 0;
++    if (outcome === 'recover') lead.phase = 'recover';
++    ENEMY_AI.caster.update(game, mate);
++    if (outcome === 'recover') assert.equal(mate.reinforcementMove.windupTick, 243);
++    else assert.ok(events.includes(outcome === 'killed' ? 'lead-lost' : 'handoff-timeout'));
++  }
++});

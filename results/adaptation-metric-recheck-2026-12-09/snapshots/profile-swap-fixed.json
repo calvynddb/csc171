@@ -1,0 +1,4285 @@
+{
+  "seeds": [
+    1001,
+    1006,
+    1012,
+    1024
+  ],
+  "weapons": [
+    "echo",
+    "reed",
+    "fan"
+  ],
+  "methods": [
+    "rules",
+    "hill",
+    "sa",
+    "genetic",
+    "elites"
+  ],
+  "budget": 900,
+  "flexible": false,
+  "purpose": "Synthetic current live planner request pairs, after planner postprocessing but before world-room shaping. Not behavior detection, adaptation latency, or played outcomes.",
+  "rows": [
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.3684210526315789,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.2631578947368421,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22892300194931772,
+      "oldDrop": 0.12999512670565302,
+      "shift": 0.35891812865497075
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.4375,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.3684210526315789,
+            0.5555555555555556
+          ],
+          "dodge": [
+            0.375,
+            0.21052631578947367,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2692495126705653,
+      "oldDrop": -0.03240740740740744,
+      "shift": 0.23684210526315785
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.375,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.5
+          ],
+          "dodge": [
+            0.1875,
+            0.21052631578947367,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2437865497076023,
+      "oldDrop": 0.010233918128654984,
+      "shift": 0.2540204678362573
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.3684210526315789,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0.15789473684210525,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.3125,
+            0.42105263157894735,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22892300194931775,
+      "oldDrop": 0.07443957115009747,
+      "shift": 0.3033625730994152
+    },
+    {
+      "seed": 1001,
+      "weapon": "echo",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.3684210526315789,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0,
+            0.16666666666666666
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.4375,
+            0.10526315789473684,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.15789473684210525,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.13827972709551656,
+      "oldDrop": 0.12012670565302144,
+      "shift": 0.25840643274853803
+    },
+    {
+      "seed": 1001,
+      "weapon": "reed",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.19249512670565302,
+      "oldDrop": 0.04361598440545805,
+      "shift": 0.23611111111111108
+    },
+    {
+      "seed": 1001,
+      "weapon": "reed",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.375,
+            0.3684210526315789,
+            0.2777777777777778
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.3403996101364523,
+      "oldDrop": -0.018518518518518545,
+      "shift": 0.32188109161793377
+    },
+    {
+      "seed": 1001,
+      "weapon": "reed",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.21052631578947367,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.75,
+            0.631578947368421,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.26461988304093564,
+      "oldDrop": -0.3672027290448342,
+      "shift": -0.10258284600389855
+    },
+    {
+      "seed": 1001,
+      "weapon": "reed",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.25,
+            0.2631578947368421,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.24512670565302142,
+      "oldDrop": 0.04069200779727092,
+      "shift": 0.2858187134502923
+    },
+    {
+      "seed": 1001,
+      "weapon": "reed",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.155458089668616,
+      "oldDrop": 0.18786549707602337,
+      "shift": 0.34332358674463936
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.15789473684210525,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.21052631578947367,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.15789473684210525,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.1730019493177388,
+      "oldDrop": 0.02412280701754388,
+      "shift": 0.19712475633528267
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.42105263157894735,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2626705653021442,
+      "oldDrop": -0.035453216374269014,
+      "shift": 0.2272173489278752
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.10526315789473684,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.25,
+            0.3157894736842105,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2441520467836257,
+      "oldDrop": 0.04934210526315788,
+      "shift": 0.2934941520467836
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.3684210526315789,
+            0
+          ],
+          "dodge": [
+            0.25,
+            0.15789473684210525,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.1730019493177388,
+      "oldDrop": 0.11671539961013647,
+      "shift": 0.28971734892787526
+    },
+    {
+      "seed": 1001,
+      "weapon": "fan",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.10526315789473684,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.3125,
+            0.10526315789473684,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.21332846003898634,
+      "oldDrop": 0.1488791423001949,
+      "shift": 0.36220760233918126
+    },
+    {
+      "seed": 1006,
+      "weapon": "echo",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.21052631578947367,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22989766081871343,
+      "oldDrop": 0.055555555555555525,
+      "shift": 0.28545321637426896
+    },
+    {
+      "seed": 1006,
+      "weapon": "echo",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.375,
+            0.42105263157894735,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.15789473684210525,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0.3125,
+            0.2631578947368421,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.30299707602339176,
+      "oldDrop": 0.1641081871345029,
+      "shift": 0.4671052631578947
+    },
+    {
+      "seed": 1006,
+      "weapon": "echo",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.42105263157894735,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0.15789473684210525,
+            0.1111111111111111
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.4375,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.3125,
+            0.10526315789473684,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.12365984405458089,
+      "oldDrop": -0.08199317738791423,
+      "shift": 0.04166666666666666
+    },
+    {
+      "seed": 1006,
+      "weapon": "echo",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.2631578947368421,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2474415204678362,
+      "oldDrop": 0.09064327485380116,
+      "shift": 0.3380847953216374
+    },
+    {
+      "seed": 1006,
+      "weapon": "echo",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.1875,
+            0.3684210526315789,
+            0.1111111111111111
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2223440545808967,
+      "oldDrop": 0.07115009746588691,
+      "shift": 0.29349415204678364
+    },
+    {
+      "seed": 1006,
+      "weapon": "reed",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.1875,
+            0.21052631578947367,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2437865497076023,
+      "oldDrop": 0.05458089668615981,
+      "shift": 0.2983674463937621
+    },
+    {
+      "seed": 1006,
+      "weapon": "reed",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.3684210526315789,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.31725146198830406,
+      "oldDrop": 0.0621345029239766,
+      "shift": 0.37938596491228066
+    },
+    {
+      "seed": 1006,
+      "weapon": "reed",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.5789473684210527,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22953216374269006,
+      "oldDrop": -0.053971734892787504,
+      "shift": 0.17556042884990256
+    },
+    {
+      "seed": 1006,
+      "weapon": "reed",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0
+          ],
+          "dodge": [
+            0.1875,
+            0.21052631578947367,
+            0.2777777777777778
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2252680311890838,
+      "oldDrop": 0.09161793372319688,
+      "shift": 0.3168859649122807
+    },
+    {
+      "seed": 1006,
+      "weapon": "reed",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.1875,
+            0.3684210526315789,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.29641812865497075,
+      "oldDrop": -0.01949317738791423,
+      "shift": 0.2769249512670565
+    },
+    {
+      "seed": 1006,
+      "weapon": "fan",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.1875,
+            0.3157894736842105,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2418372319688109,
+      "oldDrop": 0.037037037037037035,
+      "shift": 0.27887426900584794
+    },
+    {
+      "seed": 1006,
+      "weapon": "fan",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.4375,
+            0.3684210526315789,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.1875,
+            0.15789473684210525,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.17068713450292397,
+      "oldDrop": -0.08004385964912286,
+      "shift": 0.09064327485380111
+    },
+    {
+      "seed": 1006,
+      "weapon": "fan",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.4375,
+            0,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.1875,
+            0.3684210526315789,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.29641812865497075,
+      "oldDrop": 0.005726120857699801,
+      "shift": 0.30214424951267055
+    },
+    {
+      "seed": 1006,
+      "weapon": "fan",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.10526315789473684,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.1875,
+            0.2631578947368421,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.26133040935672514,
+      "oldDrop": 0.10721247563352823,
+      "shift": 0.36854288499025334
+    },
+    {
+      "seed": 1006,
+      "weapon": "fan",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.1875,
+            0.3684210526315789,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2593810916179337,
+      "oldDrop": 0.01949317738791423,
+      "shift": 0.27887426900584794
+    },
+    {
+      "seed": 1012,
+      "weapon": "echo",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.42105263157894735,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.3157894736842105,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.3125,
+            0.10526315789473684,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.19480994152046782,
+      "oldDrop": 0.1137914230019493,
+      "shift": 0.30860136452241715
+    },
+    {
+      "seed": 1012,
+      "weapon": "echo",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.375,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.631578947368421,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.3125,
+            0.21052631578947367,
+            0.2777777777777778
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.26693469785575047,
+      "oldDrop": 0.007188109161793355,
+      "shift": 0.2741228070175438
+    },
+    {
+      "seed": 1012,
+      "weapon": "echo",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.375,
+            0.3684210526315789,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.3157894736842105,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0.25,
+            0.3684210526315789,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.31725146198830406,
+      "oldDrop": 0.11939571150097475,
+      "shift": 0.43664717348927884
+    },
+    {
+      "seed": 1012,
+      "weapon": "echo",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.42105263157894735,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.3125,
+            0.21052631578947367,
+            0.2777777777777778
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.26693469785575047,
+      "oldDrop": 0.1313352826510721,
+      "shift": 0.3982699805068226
+    },
+    {
+      "seed": 1012,
+      "weapon": "echo",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.42105263157894735,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.15789473684210525,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.3125,
+            0.2631578947368421,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.30299707602339176,
+      "oldDrop": 0.10392300194931775,
+      "shift": 0.4069200779727095
+    },
+    {
+      "seed": 1012,
+      "weapon": "reed",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.17397660818713448,
+      "oldDrop": 0.061159844054580914,
+      "shift": 0.2351364522417154
+    },
+    {
+      "seed": 1012,
+      "weapon": "reed",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.1875,
+            0.2631578947368421,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.26133040935672514,
+      "oldDrop": 0.005604288499025334,
+      "shift": 0.26693469785575047
+    },
+    {
+      "seed": 1012,
+      "weapon": "reed",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.4375,
+            0.3157894736842105,
+            0.4444444444444444
+          ],
+          "dodge": [
+            0.1875,
+            0.3157894736842105,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2233187134502924,
+      "oldDrop": -0.17166179337231965,
+      "shift": 0.051656920077972734
+    },
+    {
+      "seed": 1012,
+      "weapon": "reed",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.17397660818713448,
+      "oldDrop": 0.061159844054580914,
+      "shift": 0.2351364522417154
+    },
+    {
+      "seed": 1012,
+      "weapon": "reed",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0.25,
+            0.3157894736842105,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2626705653021442,
+      "oldDrop": -0.031432748538011646,
+      "shift": 0.23123781676413258
+    },
+    {
+      "seed": 1012,
+      "weapon": "fan",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.10526315789473684,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.21052631578947367,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2090643274853801,
+      "oldDrop": 0.006578947368421073,
+      "shift": 0.21564327485380116
+    },
+    {
+      "seed": 1012,
+      "weapon": "fan",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0,
+            0,
+            0.16666666666666666
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.10526315789473684,
+            0.4444444444444444
+          ],
+          "dodge": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22465886939571153,
+      "oldDrop": -0.09685672514619884,
+      "shift": 0.1278021442495127
+    },
+    {
+      "seed": 1012,
+      "weapon": "fan",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.47368421052631576,
+            0.5
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22758284600389864,
+      "oldDrop": -0.18360136452241715,
+      "shift": 0.04398148148148148
+    },
+    {
+      "seed": 1012,
+      "weapon": "fan",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.10526315789473684,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2090643274853801,
+      "oldDrop": 0.13133528265107208,
+      "shift": 0.34039961013645215
+    },
+    {
+      "seed": 1012,
+      "weapon": "fan",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.10526315789473684,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22953216374269006,
+      "oldDrop": 0.12938596491228072,
+      "shift": 0.35891812865497075
+    },
+    {
+      "seed": 1024,
+      "weapon": "echo",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.42105263157894735,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3157894736842105,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.10526315789473684,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.19480994152046782,
+      "oldDrop": 0.11147660818713448,
+      "shift": 0.3062865497076023
+    },
+    {
+      "seed": 1024,
+      "weapon": "echo",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.375,
+            0.42105263157894735,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.5625,
+            0.42105263157894735,
+            0.4444444444444444
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22758284600389864,
+      "oldDrop": -0.09953703703703703,
+      "shift": 0.1280458089668616
+    },
+    {
+      "seed": 1024,
+      "weapon": "echo",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.42105263157894735,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.1875,
+            0.15789473684210525,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.42105263157894735,
+            0.3888888888888889
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.11245126705653022,
+      "oldDrop": -0.018518518518518545,
+      "shift": 0.09393274853801167
+    },
+    {
+      "seed": 1024,
+      "weapon": "echo",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.42105263157894735,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0.15789473684210525,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.10526315789473684,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.19773391812865498,
+      "oldDrop": 0.09393274853801165,
+      "shift": 0.29166666666666663
+    },
+    {
+      "seed": 1024,
+      "weapon": "echo",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.42105263157894735,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "bank",
+            "close"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.47368421052631576,
+            0.16666666666666666
+          ],
+          "dodge": [
+            0.3125,
+            0.10526315789473684,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.2503654970760234,
+      "oldDrop": 0.05884502923976609,
+      "shift": 0.3092105263157895
+    },
+    {
+      "seed": 1024,
+      "weapon": "reed",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.42105263157894735,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.10526315789473684,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22953216374269006,
+      "oldDrop": 0.061159844054580914,
+      "shift": 0.290692007797271
+    },
+    {
+      "seed": 1024,
+      "weapon": "reed",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0.10526315789473684,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.3684210526315789,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22953216374269003,
+      "oldDrop": -0.048001949317738796,
+      "shift": 0.18153021442495124
+    },
+    {
+      "seed": 1024,
+      "weapon": "reed",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0,
+            0.10526315789473684,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.5263157894736842,
+            0.2777777777777778
+          ],
+          "dodge": [
+            0.375,
+            0.10526315789473684,
+            0.16666666666666666
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.18055555555555555,
+      "oldDrop": -0.08771929824561403,
+      "shift": 0.09283625730994152
+    },
+    {
+      "seed": 1024,
+      "weapon": "reed",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.2631578947368421,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.28216374269005845,
+      "oldDrop": 0.11379142300194936,
+      "shift": 0.39595516569200784
+    },
+    {
+      "seed": 1024,
+      "weapon": "reed",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0.15789473684210525,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "far",
+            "close",
+            "burst"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.3125,
+            0.2631578947368421,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.25036549707602335,
+      "oldDrop": 0.11379142300194936,
+      "shift": 0.36415692007797273
+    },
+    {
+      "seed": 1024,
+      "weapon": "fan",
+      "method": "rules",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.10526315789473684,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 0,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.21052631578947367,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.22758284600389864,
+      "oldDrop": 0.04361598440545811,
+      "shift": 0.2711988304093568
+    },
+    {
+      "seed": 1024,
+      "weapon": "fan",
+      "method": "hill",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0.15789473684210525,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.3157894736842105,
+            0.3333333333333333
+          ],
+          "dodge": [
+            0.25,
+            0.21052631578947367,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.21198830409356723,
+      "oldDrop": -0.07541423001949321,
+      "shift": 0.13657407407407401
+    },
+    {
+      "seed": 1024,
+      "weapon": "fan",
+      "method": "sa",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.21052631578947367,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0.10526315789473684,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.3125,
+            0.3157894736842105,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.3125,
+            0.42105263157894735,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.32054093567251457,
+      "oldDrop": -0.018884015594541892,
+      "shift": 0.3016569200779727
+    },
+    {
+      "seed": 1024,
+      "weapon": "fan",
+      "method": "genetic",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.3684210526315789,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.2631578947368421,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.3125,
+            0.2631578947368421,
+            0.2222222222222222
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.26596003898635473,
+      "oldDrop": 0.11379142300194936,
+      "shift": 0.3797514619883041
+    },
+    {
+      "seed": 1024,
+      "weapon": "fan",
+      "method": "elites",
+      "pressure": [
+        {
+          "tactic": "sustain",
+          "counters": [
+            "sustain",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.25,
+            0.2631578947368421,
+            0.2222222222222222
+          ],
+          "dodge": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tactic": "dodge",
+          "counters": [
+            "dodge",
+            "close",
+            "burst",
+            "far"
+          ],
+          "proposals": 900,
+          "budgets": [
+            16,
+            19,
+            18
+          ],
+          "openings": [
+            true,
+            true,
+            true
+          ],
+          "sustain": [
+            0.125,
+            0.10526315789473684,
+            0.1111111111111111
+          ],
+          "dodge": [
+            0.1875,
+            0.3684210526315789,
+            0.3333333333333333
+          ]
+        }
+      ],
+      "budgetMatched": true,
+      "newGain": 0.29641812865497075,
+      "oldDrop": 0.13133528265107208,
+      "shift": 0.42775341130604283
+    }
+  ]
+}

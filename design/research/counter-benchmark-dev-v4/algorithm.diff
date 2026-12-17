@@ -1,0 +1,131 @@
+diff --git "a/design\\research\\counter-benchmark-dev-v3\\source\\src\\crawler\\enemies.ts" b/src/crawler/enemies.ts
+index 0e9fad1..97e02f3 100644
+--- "a/design\\research\\counter-benchmark-dev-v3\\source\\src\\crawler\\enemies.ts"
++++ b/src/crawler/enemies.ts
+@@ -507,8 +507,20 @@ function runSquadMove(game:Game,enemy:Enemy):boolean {
+   // pressure queue until the existing squad timeout, never bypass attackTurn.
+   if(r.nativeRole&&!feint&&canTell())return true;
+   const end=(r.reachedTick??r.fallbackTick??r.startedTick!)+(feint?27:36);
++  if(feint&&r.reacquire&&r.reachedTick!==undefined&&game.tick>=r.reachedTick+12&&game.tick<end){
++    // After the open beat, return to ordinary reach if the original window allows it.
++    const gap=distance(enemy,player),radial=unit(enemy.x-player.x,enemy.y-player.y);
++    const target={x:player.x+radial.x*(reach-1),y:player.y+radial.y*(reach-1)};
++    const travel=(end-game.tick)*DT*ENEMIES[enemy.kind].speed*scaleFor(game.depth).speed*(1-enemy.slow);
++    if(gap>reach&&distance(enemy,target)<=travel&&responseLane(game,enemy,target)&&
++      lineOfSight(target,player,game.walls,game.zones)){
++      r.pursuitTick??=game.tick;
++      walk(game,enemy,target.x,target.y);
++      return true;
++    }
++  }
+   // A target leaving the lane should not root the Harrier for the remaining window.
+-  if(game.tick<end&&r.reacquire&&!canTell()){
++  if(!feint&&game.tick<end&&r.reacquire&&!canTell()){
+     r.pursuitTick??=game.tick;
+     return false;
+   }
+diff --git "a/design\\research\\counter-benchmark-dev-v3\\source\\src\\crawler\\strip.ts" b/src/crawler/strip.ts
+index 5612f8a..9c38cc6 100644
+--- "a/design\\research\\counter-benchmark-dev-v3\\source\\src\\crawler\\strip.ts"
++++ b/src/crawler/strip.ts
+@@ -457,8 +457,9 @@ export function bindSquad(run:StripRun,decision:ResearchReinforcementRecord):voi
+       return;
+     }
+     const mode=native&&screened?'native':e.kind==='harrier'&&s.family!=='open-gate'?'reangle':e.kind==='barbel'&&s.family==='bait'?'feint':'native';
++    const reacquire=native&&(mode==='reangle'&&run.pacing||mode==='feint'&&shieldPilotHooks.get(game)?.baitReentry);
+     const execution:ReinforcementMove={kind:mode==='feint'?'baitClose':waitForId?'flankFar':'shiftAngle',
+-      ...(native?{nativeRole:true as const}:{}),...(run.pacing&&native&&mode==='reangle'?{reacquire:true as const}:{}),squad:mode,stage:'pending',since:game.tick,fallbackEnabled:true,...(waitForId===undefined?{}:{waitForId})};
++      ...(native?{nativeRole:true as const}:{}),...(reacquire?{reacquire:true as const}:{}),squad:mode,stage:'pending',since:game.tick,fallbackEnabled:true,...(waitForId===undefined?{}:{waitForId})};
+     e.reinforcementMove=execution;
+     s.actions!.push({slot,actorId:e.id,execution});
+   };
+diff --git "a/design\\research\\counter-benchmark-dev-v3\\source\\src\\crawler\\shieldPilotHooks.ts" b/src/crawler/shieldPilotHooks.ts
+index 0e10a93..f2979f8 100644
+--- "a/design\\research\\counter-benchmark-dev-v3\\source\\src\\crawler\\shieldPilotHooks.ts"
++++ b/src/crawler/shieldPilotHooks.ts
+@@ -14,6 +14,7 @@ export interface PilotRequest {
+ export interface ShieldPilotHooks {
+   select(request:PilotRequest):SquadDraft|undefined;
+   admit?(draft:SquadDraft,home:number):boolean;
++  baitReentry?:true;
+   reseat?(attempt:{room:number;wave:number;tick:number;family:SquadRoles['family'];original:readonly Point[];
+     outcome:'reseated'|'pressure'|'no-legal-pads';replacement?:readonly Point[]}):void;
+   frame?(game:Game):void;
+diff --git "a/design\\research\\counter-benchmark-dev-v3\\source\\scripts\\counter-benchmark.mjs" b/scripts/counter-benchmark.mjs
+index bc414f0..5885dfb 100644
+--- "a/design\\research\\counter-benchmark-dev-v3\\source\\scripts\\counter-benchmark.mjs"
++++ b/scripts/counter-benchmark.mjs
+@@ -22,10 +22,11 @@ const codeFiles=[
+   'tests/counter-benchmark.test.mjs','design/research/counter-benchmark.md',
+   'scripts/counter-benchmark-placement.mjs','design/research/counter-benchmark-dev-v2-change.md',
+   'design/research/counter-benchmark-dev-v3-change.md',
++  'design/research/counter-benchmark-dev-v4-change.md',
+ ];
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const jsonify=value=>JSON.stringify(value);
+-const manifest={benchmark:'counter-dev',version:3,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
++const manifest={benchmark:'counter-dev',version:4,engine:process.version,seeds,matrix,limits,vectors,rules,weapon:'reed',
+   source:Object.fromEntries(codeFiles.map(path=>[path,hash(readFileSync(path))]))};
+ const [action,out,shardArg='0/1']=process.argv.slice(2);
+ if(!['--lock','--run','--verify','--report'].includes(action)||!out)throw Error('Use --lock, --run [INDEX/TOTAL], --verify or --report DIRECTORY');
+@@ -70,7 +71,7 @@ function runArm(pair,director,persona){
+     'reinforcementMoves','reinforcementFormations','executionPlan'])delete options[flag];
+   const controller=createStripController(pair.seed,undefined,undefined,options);
+   const {run}=controller,{game}=run,decisions=[],reseats=[],drive=policy(persona),obs=watch(),inputs=createHash('sha256');
+-  shieldPilotHooks.set(game,{frame:obs.frame,reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
++  shieldPilotHooks.set(game,{frame:obs.frame,baitReentry:true,reseat(attempt){reseats.push(structuredClone(attempt));},select(request){
+     const {place,...context}=request;
+     const select=makeSearch(request,placementPreference(run,request)),samples=drive.evidence(game.tick,request.room);
+     const clones=Object.fromEntries(Object.entries(vectors).map(([name,v])=>[name,select(v)]));
+diff --git "a/design\\research\\counter-benchmark-dev-v3\\source\\tests\\counter-benchmark.test.mjs" b/tests/counter-benchmark.test.mjs
+index aca75c1..a2751d0 100644
+--- "a/design\\research\\counter-benchmark-dev-v3\\source\\tests\\counter-benchmark.test.mjs"
++++ b/tests/counter-benchmark.test.mjs
+@@ -24,10 +24,10 @@ function court(family){
+   return run;
+ }
+ 
+-function controlled(family,aware,chase=true){
++function controlled(family,aware,answer='chase',baitReentry=false){
+   const run=court(family), {game}=run, obs=watch();
+   let clones,record;
+-  shieldPilotHooks.set(game,{...obs,select(request){
++  shieldPilotHooks.set(game,{...obs,...(baitReentry?{baitReentry:true}:{}),select(request){
+     const score=makeSearch(request);
+     clones=[score({close:1}),score({sustain:1}),score({}),score({})];
+     return aware?clones[family==='bait'?0:1].selected:undefined;
+@@ -36,9 +36,11 @@ function controlled(family,aware,chase=true){
+   for(let i=0;i<395;i++){
+     const a=record?.squad?.actions?.[0]??record?.incidental?.actions?.[0];
+     const enemy=game.enemies.find(e=>e.id===a?.actorId);
+-    const pursuing=family==='bait'&&chase&&enemy&&a.execution.reachedTick!==undefined&&a.execution.windupTick===undefined;
++    const reacting=family==='bait'&&answer!=='hold'&&enemy&&a.execution.reachedTick!==undefined&&a.execution.windupTick===undefined;
++    const direction=answer==='leave'?-1:1;
+     const adjust=family==='crossfire'&&i>=50&&i<76;
+-    stepStrip(run,{moveX:adjust?1:pursuing?Math.sign(enemy.x-game.player.x):0,moveY:pursuing?Math.sign(enemy.y-game.player.y):0});
++    stepStrip(run,{moveX:adjust?1:reacting?direction*Math.sign(enemy.x-game.player.x):0,
++      moveY:reacting?direction*Math.sign(enemy.y-game.player.y):0});
+     record=run.researchReinforcement.records[0];
+   }
+   const wave=readDecisionTrace(game).rooms[0].waves[1];
+@@ -72,7 +74,19 @@ test('passive verifier credits ordinary native action and rejects missing releas
+       assert.notEqual(verifyWave(record,{...wave,attacks:[]},frames).status,'verified');
+     }
+   }
+-  assert.notEqual(controlled('bait',true,false).event.status,'verified');
++  assert.notEqual(controlled('bait',true,'hold').event.status,'verified');
++});
++
++test('Bait can re-enter ordinary reach within its own window and an ordinary retreat still denies it',()=>{
++  for(const aware of [true,false]){
++    const {event,record}=controlled('bait',aware,'hold',true);
++    const [{execution:feint}]=(record.squad??record.incidental).actions;
++    assert.equal(event.status,'verified',JSON.stringify({event,feint}));
++    assert(feint.pursuitTick>=feint.reachedTick+12);
++    assert(feint.windupTick<feint.reachedTick+27);
++    const denied=controlled('bait',aware,'leave',true);
++    assert.notEqual(denied.event.status,'verified');
++  }
+ });
+ 
+ test('ordinary policies separate distance and sustained fire before proceeding',()=>{

@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+perf fan close seed 1001: 2.247 s
+perf fan close seed 1006: 1.170 s
+perf fan close seed 1012: 1.759 s
+perf fan close seed 1024: 1.611 s

@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+rules reed cover seed 1001: 2.768 s
+rules reed cover seed 1006: 2.190 s
+rules reed cover seed 1012: 2.104 s
+rules reed cover seed 1024: 1.575 s

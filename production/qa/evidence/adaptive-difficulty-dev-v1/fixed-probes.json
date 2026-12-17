@@ -1,0 +1,2143 @@
+{
+  "files": {
+    "scripts\\adaptive-difficulty-hooks.mjs": "202165957a2ecc685475643bcd8ce326235e77a9a4b0cbb0923dc14a5ce86a68",
+    "scripts\\adaptive-difficulty-study.mjs": "eb0288e0d5b5cf4580e7356239c6cf6628453414fce703a529289ed37800ecea",
+    "scripts\\counter-benchmark-core.mjs": "08300069dbe2eed708f084fec3c5c2c20dd22ed7c9ca2cda55978b4e2b452958",
+    "scripts\\paired-bot-benchmark.mjs": "a3d1df9edb9887f7e6a4b6d4f31a4578181f6a7fc0e5b57edae78b318de3f7d5",
+    "scripts\\paired-bot-controller.mjs": "185a6f3ec27a2df760557cace56dc21819002517a913709c370ac10bc36c7ddb",
+    "scripts\\paired-bot-report.mjs": "cbcaff208fef0ae40df14d72d8c0fa46404c6b86c82c14268c0f52f3a1ec74a9",
+    "scripts\\paired-bot-v2-report.mjs": "aebff50f6ac0286208f92d7529a7a03af0d15b6a8898983a5bec346a70c0964e",
+    "scripts\\paired-bot-v2-run.mjs": "19e2c19dcf989d6deca86dfd479e39d43b602364d92ea626609d873acc6c06b8",
+    "scripts\\paired-bot-v2.mjs": "d9a4ff026c9b8cd8f06c50466a0b61ad052efd3acbd0e2972deb28d4466ad015",
+    "scripts\\personal-reed-proxy.mjs": "c141b2943799b2e41300e2162e7e5519057fa0738ce1e23cba143b01a1891d1a",
+    "scripts\\personal-reed-proxy.test.mjs": "554577e5cc35a1c27f9194bc3dba908590de657a022a5404383f15246226b7e0",
+    "scripts\\three-weapon-director-report.mjs": "ffd2e9f4ef17b805796d75c6c0ce8b54066f1557991d1f084f16fb47e9d90863",
+    "scripts\\three-weapon-director.mjs": "975f2e81abf66a21d4c2ad621e47a72c5c36a5c42e0235d4d3a7064bf8330fad",
+    "scripts\\three-weapon-proxy.mjs": "244a17593410f5c42526c04c9d7ae47fda81921e8c7de81c77879b8b81d24b17",
+    "scripts\\three-weapon-proxy.test.mjs": "82a95630f34aca166772ecdb99c2ec6c04ae2a3fe6977bed3bf000b39f509cff",
+    "scripts\\three-weapon-qualification.mjs": "bd8abb489056034d6fac01be37b28a4fbb67796135d397a7ecd96003bf3c387b",
+    "scripts\\three-weapon-qualification.test.mjs": "fb9d12a05b3324e526d29b6d184b027311980637175cc2702b93de1066818edd",
+    "scripts\\three-weapon-upgraded-policy.mjs": "2ad25b2f52b28696f2d462458f669f0a561d36217a5b8255b1289d06c0923e85",
+    "scripts\\three-weapon-upgraded-replay.mjs": "7d934c77789c9c79dca3ffe8d0d0bcea6dda336fbfbce2fbc93681ceb129823f",
+    "scripts\\three-weapon-upgraded-report.mjs": "d2b1c8581993a726359b14b6f8a7e5dd52f3e858dda7a209baa78b3b51d6a455",
+    "scripts\\three-weapon-upgraded-seeds.mjs": "35d1cbef421a3b1b128864a91d6d9f9ad91020eecc32065f16f5c64403ed56d4",
+    "scripts\\three-weapon-upgraded.mjs": "c526bdabd3609a439fc978f3c8e09b1434185b195450cfa23b32adaaf66fe7ce",
+    "src\\crawler\\Crawler.tsx": "3dd56dbcdac33099b25473bafbab1ae384ecc9523298cdb1c97caebe0857e68d",
+    "src\\crawler\\FieldInterface.tsx": "b47ee4b57cbc1e04519edd1181e1b2812d549c086c149294cc27f1f55767a76a",
+    "src\\crawler\\GameAudioControls.tsx": "0a844b37a509bf9eedf23c97daf5703d046d38f22d58b49cd7a05ba2fc7ad683",
+    "src\\crawler\\PlayPreferences.tsx": "6de26346f8103bef0d590616df28101b6688b7760b932a54cf5ecde7a807fdce",
+    "src\\crawler\\RelicStops.tsx": "55b908fb286ee2980894c941261a10b6c01297d4f9b1ceb579650d61f9085032",
+    "src\\crawler\\RunHud.tsx": "415eeb2b61effcc9d1abdf1415c829c4da2d710e627e1d42d850097299e718c0",
+    "src\\crawler\\StripPlay.tsx": "ab33df220d4af71b174aa70d15470012eda0434c5a355eefdc3927710151052e",
+    "src\\crawler\\TitleScreen.tsx": "c64379cef640f6543a6705ea7cae42ef3aac6eb206a39394ce6cf551f6b4d533",
+    "src\\crawler\\adaptationCue.ts": "0ba7828973de6d4a4b006cf59b384945df948d2bc90fa0dc2a2b78e627014de2",
+    "src\\crawler\\arsenal.ts": "85fb1eba52b17235471a2d063709aa7e7182360ab3103e791d50b2e6fa31fb02",
+    "src\\crawler\\art.ts": "cfaa941c203d122344d7abcb93ce632c880a95df2e5a8aa4bb021fe4672a89a6",
+    "src\\crawler\\art10.ts": "7520b8830ac57873883e3d528faa1bf25f9fc11e7f602bb4c6ffce28fad59bdb",
+    "src\\crawler\\attackEvidence.ts": "e4e9930fcde42e86bdaf17170f93550d723acf931ff3a8e7daed8a466f1235b5",
+    "src\\crawler\\bossFootwork.ts": "2c20300c256a19301a4fc49a098b42053f75d32748384b2d7e090b4c1268618c",
+    "src\\crawler\\bosses.ts": "1dd3c76da7af192fd986b8397ab93ee7d3c37b1f9664929a2e0a54239edf67b3",
+    "src\\crawler\\bots.ts": "3752110d00e0afaf5a592ddcd4bd5ce2a1f912c3fe503d705c3e437fef97296c",
+    "src\\crawler\\chainFerry.ts": "d83de57d5e940d0191cfc93ec04957ef11003e4165b93706a35c297d5e050f80",
+    "src\\crawler\\champion.ts": "dc34605550f5e003c56949b92c8de16af221f193cd616c815339d755c44bbb04",
+    "src\\crawler\\closeControl.ts": "d30760f6347a87c1a467a92b096bcce55adf855f342ec94970ed5018575f33bf",
+    "src\\crawler\\combat.ts": "add08ee5b4d94d5f963ed7656bdee3efe24fd1f6b1c55500590c44c14a9de5ac",
+    "src\\crawler\\content.ts": "b348cadc1f02849f67d9df56841e953bfaf281562ae36d1d07447e9044ef2f1c",
+    "src\\crawler\\coordinatedReserve.ts": "365911460c267f5906360f43f87bca82ac9bc5f1aea817b94e9c63f0bb73dfa4",
+    "src\\crawler\\decisionTrace.ts": "87b1225a3c27b58257c23cf6cc03d6999d7920c4cdfa23ce58d5d554703817b5",
+    "src\\crawler\\descent.ts": "2bdf3a5dc1bb67b3827cbc8bb0b5cfd6ec057e89ece4f0242f81c70a0ec204af",
+    "src\\crawler\\descentTrial.ts": "1b5d8ebaf3d87528898b6cc3f92eabc2d73cc64ca09c46080391b0ca5a7d41ef",
+    "src\\crawler\\dev\\DescentArt.tsx": "a7160b17bd1afc78d9ccd35949e7014ca4bc7406748186343ae99549c8c54d9e",
+    "src\\crawler\\dev\\ReedDemo.tsx": "2ecaf8e61542a151ec16821e5a79e6ee3d3efe71f05d969e2fd176ce1781fb70",
+    "src\\crawler\\dev\\cisternTravelArt.ts": "a35df20fc981af5a09133c13ff929b880510fdfb2e62e2f8dab6c4ebe7f7ced0",
+    "src\\crawler\\dev\\reedModel.ts": "a7f0af10a22c7975f7ae50e58d9f85cf869d3eb6f259dc10012876d75fc01d6f",
+    "src\\crawler\\dev\\reedMovementArt.ts": "bf64efc8f8edb7cca35d8df1f6a3b26b8390b1260f6b374d078d4259f30b1433",
+    "src\\crawler\\difficulty.ts": "38c8ee3a9137462521fec3c36c1bfb0843752fc8a98a9150abe1a5dc9c8ada12",
+    "src\\crawler\\dominance.ts": "828b4c22cbad28098023a2f80c9a784a3827799599b313d7287de6a420ac02fc",
+    "src\\crawler\\enemies.ts": "b13a545abb4ef80dba2136a924668e69ea39a8a92af759d4c49964e9fc7550f6",
+    "src\\crawler\\enemyEntryArt.ts": "918462399b93817ecdf6ec60a5c0d9dce02577fdbf8881b06d9194f127eda30a",
+    "src\\crawler\\experiment.ts": "cd1d91ee3cf7dc87aafbbaa52365d2739e7367dfff0a77e9788b4aa9059f1af2",
+    "src\\crawler\\firstKillObservation.ts": "0130bbb1a21b7148f3d774e4ddc589a74dcbc1c10b48ec73020b81d9496b41a0",
+    "src\\crawler\\forgeEffects.ts": "5971c1a8740b7d57eb9192d8cc721c5f1d5ab4243455966aa2a14ab4363c0a70",
+    "src\\crawler\\forgeLine.ts": "3607dc1a4128bc000914ef45a37964ac71bb922c04c23ad628eaa942e8fea047",
+    "src\\crawler\\forgePath.ts": "6140c275609f4c889291d8ae9cc4226b06f88c35dd2d7ddc9a4ba3e94a6afc79",
+    "src\\crawler\\formalPairedStudy.ts": "1d64e8fc078d6c84e12db1e522f09bc42640293ffada0cb69f7a2b5f3a77d31a",
+    "src\\crawler\\gamePreferences.ts": "6ade830ecb985f954027a73e28a565ed8a3d298a0916dbf49e20b42502309b1c",
+    "src\\crawler\\geometry.ts": "20d7dd41a0dd8b33180ab0aa9df7d3d164a4d10057caae43b750b8290c6d1146",
+    "src\\crawler\\juice.ts": "07442ba226362a559dc62e5e3ae8e8fa4554cae53f5005ae01e379c02763f1ca",
+    "src\\crawler\\juiceFx.ts": "4baab36836d6525badbb8531f72762d49feaac9d9b3f795c2bcf4c6b1adb9024",
+    "src\\crawler\\meta.ts": "0398cc38394ea557c88185bdf2ae5b7677534ed8096fe6afd36763ee11f9ca2c",
+    "src\\crawler\\mods.ts": "fc70ffb10ffa5062b84681089561d52f813bb51767ebd7aacb77535ab8d3f867",
+    "src\\crawler\\movementKeys.ts": "c6de25c56f2a25ea624900d5e730da63191558065beeb1d93160ec5c490714b3",
+    "src\\crawler\\onlineFit.ts": "0490fa0b9f62c5ad1a1077c7958a8339c665967e1caa00ffa8c37d1560a9d727",
+    "src\\crawler\\pairedRehearsal.ts": "b57cc49a73226a19e559dae4c224b15c8deeea76791b6594e1c33d9cad9ca586",
+    "src\\crawler\\pairedRewards.ts": "f8fb86cd50aa7055619098de8cd138660c8e5ce2468112fa3268323547f60812",
+    "src\\crawler\\pairedStudy.ts": "c76608bc8ba3886bb8873ebedf4d50ff225f2813fa1759d025a5c8ca74a3f64e",
+    "src\\crawler\\pairedStudyScreenshots.ts": "731722aab02914043f25299abce65b311ab2dc7ecbcc2c98e0c3e1c91f3c1559",
+    "src\\crawler\\pixelfx\\index.ts": "0d6e6bb095d6955e63c77d7a08dd4b8aa32355a8947f5ab069dd3791f38447c4",
+    "src\\crawler\\planner.ts": "5abdfaa77b03b2939bcd9327ce7566a80222ea868328186ae205fb5eefd8d1b7",
+    "src\\crawler\\planning.worker.ts": "da9eb98f8e24cf01887edf54b2e556cf2f9a77cdd4ca88a4d088680162487e6f",
+    "src\\crawler\\playerRelics.ts": "12cd6f6ebd7315e170291fc49984a769ebeb030521cdff28ed547611bd0a7a5f",
+    "src\\crawler\\pressurePacing.ts": "b2594524fcb99cef0d582dbbe09e95360aabc24d3458f836371dd4f11d0e9a9e",
+    "src\\crawler\\profile.ts": "d7e506852851c9618599b747c972102fba01818f1aecfa9f868472f4e7e2bd73",
+    "src\\crawler\\readout.ts": "efabff62fc76058aec22de5dc4d0366a9c9f57d1b3f0cbe48e443fa73f5b26b4",
+    "src\\crawler\\reinforcementAwareness.ts": "25a3900f8d22206c944d533bbf4402f7b5dc6715aa2aabdd27e7634e5bec7c0e",
+    "src\\crawler\\reinforcementFormations.ts": "beae1eb3262afa95366a70c95858784dac5f6be0333648f93409b1f287c14ffc",
+    "src\\crawler\\relicCatalog.ts": "a242e4e2dafd54df9f8ab76bcf1799bb9cda7cb496f280939cf7afeae818cb43",
+    "src\\crawler\\render.ts": "ffa6f142c28d2f1aabf73db797adfaa47b5dcd0080fca0f0828442829166d372",
+    "src\\crawler\\researchDepth.ts": "e4e3c475421f2bd8c98cc421849f6b5b66aae5d0ed61557c3e68ee6ff68a0905",
+    "src\\crawler\\researchReinforcement.ts": "44d2c7ff23ab56bfca715478ff97d2d7c53f20d70b8267d980b346088d2417bc",
+    "src\\crawler\\roomArt13.ts": "c825594521c67fdfcedcdbb6452a01c3630149cab5b0f2ae5a153d2d907d54d4",
+    "src\\crawler\\roomLighting.ts": "5388f8b1d1768d49b3d5a04081adff8e40acb24ff30cae914a8367713eaf5283",
+    "src\\crawler\\roomRelics.ts": "0ddabde00e9c9d9ab790d58e6c2de2b671778cc42bcb71d3b875104993604b73",
+    "src\\crawler\\roomScenography.ts": "c302d5bbcf9591fa404205f674881e5b741e153950bd7c2497c4294ba22eb55c",
+    "src\\crawler\\roomSetpieces.ts": "1f3a2dc93add9e7f349e94bd572c1a03abfbec8e264d7389df307fdd72196ec2",
+    "src\\crawler\\roomShapeDrafts.ts": "c19e645c13e513d5f8fabbfb313b09f60b15e1acbf2f7d93c4462f8145ace634",
+    "src\\crawler\\rooms.ts": "320a74953f942e5899fa8a42109880596c541e2f8f545bcd6a237e505e1877dd",
+    "src\\crawler\\rush.ts": "c21eccb29c94462a7b884bbe418bf1ca54ddf30fe69885477d27c974fa052633",
+    "src\\crawler\\search.ts": "a989905c0fdbe5b79007aabd3bd05ce9f857f8d6fae045ac2298c6682320f305",
+    "src\\crawler\\sessionLog.ts": "de67a589025a5a20d77dc47023fac934dedc967a70a49ce83555d0ed6d10d0de",
+    "src\\crawler\\shieldPilotHooks.ts": "9b0019b0df0b296a301891a0ac4ea6d707de8546db5ff4c937dc5ef587a32a41",
+    "src\\crawler\\siltMason.ts": "d636aef03841ae062dae11ae8b4b6ec91a8b511ce3bca1923fffad332109645c",
+    "src\\crawler\\siltMasonArt.ts": "fbf18ecb6435d3820ead9c99c4c09b52340f598167fe63644cbd55d99b65ccc8",
+    "src\\crawler\\simpleRelics.ts": "2c001a8be8c3de218ede2985c2c0e0930300c55622794faf94a996adea8f1d62",
+    "src\\crawler\\simulation.ts": "cdc883efb6a5a79d1dc4ff05c9e69c5b2ca71f5cea86891329e59ae67db209df",
+    "src\\crawler\\singleReinforcement.ts": "b11103ba7fcf6e5effa4ceed2b920065a00e6ba50e6b3773dbcd5ccc112a7b15",
+    "src\\crawler\\sluiceTender.ts": "9cc4c3880d4c18bd9fb29a07a4a6a734d7337bb19373b05626bec5f20d017f53",
+    "src\\crawler\\sluiceTenderArt.ts": "cd8253d51050765df77e1340258dfddf92c1003811ab32e151131a9b54a6934b",
+    "src\\crawler\\spriteLighting.ts": "a7493c25f889704f4ed39e67e22b9cb5f12538a7067d85d98c5471960ec111b1",
+    "src\\crawler\\squadPlanner.ts": "43d8c628eb38fcb792edaa3dfc7105a80299aff1d2f74da5fd9f3015ef40ed03",
+    "src\\crawler\\stack.ts": "c1948befbdac2a8f96d3de4cc92db7a6625f9f02f74470ebdc50a5fef4905544",
+    "src\\crawler\\strip.ts": "d1c3f699a6c72e6380f9105f5232365aac7b68db9726667767ef9db266c30510",
+    "src\\crawler\\stripLayouts.ts": "cd3d92b49fa47639f31554f7ba1e481de13bdcd1d384dffa320e4869b837f411",
+    "src\\crawler\\stripMemory.ts": "b786263be6ab42ae5386cb23f54997d0df55de824d3988d39322e61bd749026d",
+    "src\\crawler\\stripPlanning.ts": "c2278f81069d2e4cd3ee0aab08bf77db71c57550bdedc8bde087f282e042d8c3",
+    "src\\crawler\\stripReplay.ts": "63c78bc3489baa0eba92172b018c1ac1d4214a04d3034923496aba1e1b189778",
+    "src\\crawler\\studyOrder.ts": "cb25b7f05d019b298535f283ad6c98503450dd3dc0a42ffec731c560fa8605da",
+    "src\\crawler\\toll.ts": "b146cc843070cb670d6845d562222126c0b6f1888d7e8ef4958aaa4e3573b09c",
+    "src\\crawler\\traps.ts": "613b2081e61f29687e4e33db81005f4ac45f8f5ce77d66c2369b5349f0338130",
+    "src\\crawler\\trialVersion.ts": "da8430d4c40f23e0ca6ed91af9fb75fcc8e3c4254726219d2bfa3072a55908d2",
+    "src\\crawler\\vfx\\adaptationStone.ts": "5416a486a45df0b5f425d9056d6c9e642f75fe754963534f59aae876332a02d6",
+    "src\\crawler\\vfx\\bossRepulseArt.ts": "582ab5e04befc9b1970e8b55d61bde5fe3a2cfd695bf016c59c667a9cb34d9c5",
+    "src\\crawler\\vfx\\bubbles.ts": "99a290e526b4f2a04ece3a66c0d2d7a48848f5773878868ec5b48fc6523d17d9",
+    "src\\crawler\\vfx\\enemyWarning.ts": "506e8657c98b1b757688417b2c29478ade00ccb28ba6b57b573a35fdb0d029b4",
+    "src\\crawler\\vfx\\fog.ts": "ed6810c29af805c246e3fc37be39911827041bc5d9c9e29a476f2e5a13dc7209",
+    "src\\crawler\\vfx\\gateShopArt.ts": "26c15b6f73fb6354a546ebf78d1e7ce5079f560fc42c8062ff3a9747960cc0e2",
+    "src\\crawler\\vfx\\heal.ts": "1af705e18b77dc2e3e2cb7b953461d7f268a2289bd7a16bd2c6e348013c46a05",
+    "src\\crawler\\vfx\\holy-light.ts": "4e996b530c06653ad5969b720410747d4737cd136d1aa01be7e313a0564d59d0",
+    "src\\crawler\\vfx\\hookDiskArt.ts": "2db6ca322b943c680439ab8401eb946eda30c7df04453a512b35a5c2cf302e32",
+    "src\\crawler\\vfx\\impact.ts": "c8f451a3cecb704ec43d05ecbf2b7b7dca419c45c76e93dcbd3cb6b3b52a980c",
+    "src\\crawler\\vfx\\index.ts": "eb4a84cfa1bab589341300f7b342e46d45977e0ef7f1c7d57c160c74d2340356",
+    "src\\crawler\\vfx\\mapAssembly.ts": "f723b11d1bf57d4caa28d5126bfb6f48204696da5f8e75cd70dbe3a347b78907",
+    "src\\crawler\\vfx\\menderArt.ts": "6877f86cc0b46ae6cbd3af3b4e98c409f56e23391e66356f675217bc52fc93db",
+    "src\\crawler\\vfx\\movement.ts": "8552525bcab30e4f412e0b04c3f41a32b7a462b315ab4f95f76a9911a0e070da",
+    "src\\crawler\\vfx\\muzzle-flash.ts": "e85279c18f1eb1ed7ba39f74aba2638d80c3c41796ea6fdff597d75e4042f1e5",
+    "src\\crawler\\vfx\\pickup.ts": "4633905177fe66d40b1180a20e9331c9f9233d1df65245dc06c7a1e2912ce3ce",
+    "src\\crawler\\vfx\\pixelArt.ts": "7cef065e28a0b3ed05804776ace7ae0178350a0dbd80cc834fc9f765c6f8a2b9",
+    "src\\crawler\\vfx\\power-up.ts": "43765eb272be23de6dd74768b28237b585a80669b7f1dcd7cfbec925c5892fa1",
+    "src\\crawler\\vfx\\relicArt.ts": "44a52a1e9b4420359908f420688c0530af0c145329655ae06dcf2db7246534a0",
+    "src\\crawler\\vfx\\relicProps.ts": "7eb7357d3023bfe371350ec4bd60504e3c64fc235fb0a6041e2dbe007612bf99",
+    "src\\crawler\\vfx\\roomArrival.ts": "10bd17ef226716a76c0b911f24de4c2179cab3c8ed52d4c4fc3ecf4a24bc7158",
+    "src\\crawler\\vfx\\shield.ts": "2312d86d59e97432d6e4755127935216b8e07eef3d7f543b2363c626acf18084",
+    "src\\crawler\\vfx\\shrineOffer.ts": "07e29ad64120de4f3a2146fb7ea8920df988a5ccd812b11ffb05011c33f86924",
+    "src\\crawler\\vfx\\sparkle.ts": "d2f67008b9373b5e1b62c388dcd61167741f6a522c668706e8924379c89d96d7",
+    "src\\crawler\\vfx\\trapModel.ts": "30dab3a42dccff7244243f8be0a2976f3bc428c9fe6deef66f503a87bcd57aed",
+    "src\\crawler\\vfx\\weaponCharge.ts": "d4a633f98d1b82e34d05c1665d9f478e3d75c1d0cd1b54a496a1bbca48e9e684",
+    "src\\crawler\\viewport.ts": "63ef88668b4752762600dae209ebe974a93365ab417b7feaf11d71bd9ad6ad9a",
+    "src\\crawler\\weaponMotion.ts": "541f977c660d9f559fd34a8aa44eb313da5eb85bd3ced508011119b95ef5630d",
+    "src\\crawler\\weaponRelics.ts": "555ba174dfdb328220556ccda05afc585d0a3af970ecfaae23753ddfc2f0bd31",
+    "src\\crawler\\wickkeeper.ts": "b59175f5f13e5e449922141c3983f9a43bc48eae0b9a7cc06125b067c287eee2"
+  },
+  "priorQa": "2f688f46b74a624fe39aff7883c91ab538860c448794e4e021b21fbbff6636dc",
+  "probes": [
+    {
+      "job": {
+        "seed": 74781,
+        "weapon": "echo",
+        "style": "close-stay",
+        "order": [
+          "hill",
+          "walk",
+          "depth"
+        ],
+        "shard": 0
+      },
+      "index": 4,
+      "source": 1,
+      "ordinaryLag": 2,
+      "sameStart": true,
+      "sameShell": true,
+      "sameRng": true,
+      "rows": [
+        {
+          "case": "sham",
+          "entry": {
+            "tick": 2956,
+            "x": 423.56397972174864,
+            "y": -2129.1977829154494,
+            "hp": 100,
+            "build": "435325b4545be40e5172ccb6d8fe430aef2dab3749fa9b45539c93d6bbfd9ccf",
+            "inputHash": "7bee95bb4ee3e655687815b54a445850c9fdd58bb5c0998891c290e779f2f894"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 90,
+            "tick": 2013,
+            "boost": false
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 200,
+              "w": 48,
+              "h": 48
+            },
+            {
+              "x": 560,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 216,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 198,
+              "y": 96,
+              "w": 162,
+              "h": 18
+            }
+          ],
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 2095,
+            "hash": "12ea0dbe46beb2c9a24bf42384c81e0cb9473908876fcab6749072a191029462",
+            "walls": "47bd1ffe8edb1e4c203e50728b217fae3a55780abcb076911e621168b19c5ecd",
+            "hazards": "1c517bf25d23e8b1d7d9e72a4ae8b5ca70e32c0371099d60eac432db469eee32",
+            "budget": 9,
+            "emittedScore": 0.31220470085986674,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "mudskipper",
+                  500,
+                  382
+                ],
+                [
+                  "netWeaver",
+                  680,
+                  142
+                ]
+              ],
+              [
+                [
+                  "mudskipper",
+                  500,
+                  206
+                ],
+                [
+                  "mudskipper",
+                  680,
+                  78
+                ],
+                [
+                  "lamprey",
+                  500,
+                  142
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 2013,
+              "budgetBias": 0,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 2768167803,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 188,
+              "duplicates": 323,
+              "startScore": 0.5251746474233647,
+              "bestScore": 0.3894192944153604,
+              "fallback": false,
+              "request": "0551b9cf6d3707270f477984358c756355f055bacead310d24132390a96d96c9",
+              "initial": "2e4cf7d7e3ba6861481d72590e734c834d659f064a6683e8ad9cd4efc8e29198",
+              "winner": "728783c12c1be0968319b2c9d79b402fc0561897a86148ea5a789e3e632faaae"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2956,
+            "complete": 3652,
+            "planned": 9,
+            "staged": 12,
+            "bodyCap": 6,
+            "spent": 12,
+            "births": [
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 62,
+                "tick": 2956,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2306,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 63,
+                "tick": 2956,
+                "kind": "netWeaver",
+                "x": 680,
+                "y": -2546,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 64,
+                "tick": 2956,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2610,
+                "cost": 1,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 304.3076391352961,
+                  "y": -2307.2189092233343
+                },
+                "enemyId": 75,
+                "tick": 3354,
+                "kind": "caster",
+                "x": 120,
+                "y": -2394,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 304.3076391352961,
+                  "y": -2307.2189092233343
+                },
+                "enemyId": 76,
+                "tick": 3354,
+                "kind": "harrier",
+                "x": 500,
+                "y": -2394,
+                "cost": 3,
+                "slot": 1
+              }
+            ]
+          }
+        },
+        {
+          "case": "dominate",
+          "entry": {
+            "tick": 2956,
+            "x": 423.56397972174864,
+            "y": -2129.1977829154494,
+            "hp": 100,
+            "build": "435325b4545be40e5172ccb6d8fe430aef2dab3749fa9b45539c93d6bbfd9ccf",
+            "inputHash": "7bee95bb4ee3e655687815b54a445850c9fdd58bb5c0998891c290e779f2f894"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 90,
+            "tick": 2013,
+            "boost": false
+          },
+          "manipulated": {
+            "observed": 0.08750000000000001,
+            "target": 0.17500000000000002,
+            "fit": {
+              "scale": 0.8660291417688963,
+              "bias": -0.0023887572354559664
+            },
+            "skill": 0.8660291417688963,
+            "bias": 0
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 200,
+              "w": 48,
+              "h": 48
+            },
+            {
+              "x": 560,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 216,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 198,
+              "y": 96,
+              "w": 162,
+              "h": 18
+            }
+          ],
+          "wallStatus": "pinned-before-staging",
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 2095,
+            "hash": "07296a3b59cdee31daf3784cd009f7cc39d14f240b0e151f355f024dd8e77d18",
+            "walls": "47bd1ffe8edb1e4c203e50728b217fae3a55780abcb076911e621168b19c5ecd",
+            "hazards": "1c517bf25d23e8b1d7d9e72a4ae8b5ca70e32c0371099d60eac432db469eee32",
+            "budget": 9,
+            "emittedScore": 0.15028933852268683,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "mudskipper",
+                  500,
+                  382
+                ],
+                [
+                  "netWeaver",
+                  300,
+                  78
+                ]
+              ],
+              [
+                [
+                  "mudskipper",
+                  500,
+                  206
+                ],
+                [
+                  "mudskipper",
+                  680,
+                  78
+                ],
+                [
+                  "lamprey",
+                  500,
+                  142
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 2013,
+              "budgetBias": 0,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 2768167803,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 188,
+              "duplicates": 322,
+              "startScore": 0.3161613970681536,
+              "bestScore": 0.11968837223985068,
+              "fallback": false,
+              "request": "e7be8f39decef2d1d2367432c04381b1a8eafecc09d7464f1751305a9eaa69d0",
+              "initial": "67e416097523abe09a4e10a506862f01ef9a88741b0eb8cb23674373522e63b6",
+              "winner": "2efa417b66d98223d5ae78d9065865692959d2522153d5ed528ca22610132ff0"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2956,
+            "complete": 3552,
+            "planned": 9,
+            "staged": 12,
+            "bodyCap": 6,
+            "spent": 12,
+            "births": [
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 62,
+                "tick": 2956,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2306,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 63,
+                "tick": 2956,
+                "kind": "netWeaver",
+                "x": 300,
+                "y": -2610,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 64,
+                "tick": 2956,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2610,
+                "cost": 1,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 313.24284287338094,
+                  "y": -2404.5315297398156
+                },
+                "enemyId": 73,
+                "tick": 3254,
+                "kind": "caster",
+                "x": 400,
+                "y": -2610,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 313.24284287338094,
+                  "y": -2404.5315297398156
+                },
+                "enemyId": 74,
+                "tick": 3254,
+                "kind": "harrier",
+                "x": 500,
+                "y": -2306,
+                "cost": 3,
+                "slot": 1
+              }
+            ]
+          }
+        },
+        {
+          "case": "struggle",
+          "entry": {
+            "tick": 2956,
+            "x": 423.56397972174864,
+            "y": -2129.1977829154494,
+            "hp": 100,
+            "build": "435325b4545be40e5172ccb6d8fe430aef2dab3749fa9b45539c93d6bbfd9ccf",
+            "inputHash": "7bee95bb4ee3e655687815b54a445850c9fdd58bb5c0998891c290e779f2f894"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 90,
+            "tick": 2013,
+            "boost": false
+          },
+          "manipulated": {
+            "observed": 0.2625,
+            "target": 0.17500000000000002,
+            "fit": {
+              "scale": 1.5000064743789987,
+              "bias": 0.01600229040373232
+            },
+            "skill": 1.5000064743789987,
+            "bias": -4
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 200,
+              "w": 48,
+              "h": 48
+            },
+            {
+              "x": 560,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 216,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 198,
+              "y": 96,
+              "w": 162,
+              "h": 18
+            }
+          ],
+          "wallStatus": "pinned-before-staging",
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0.28,
+            "gross": 0.28,
+            "error": 0.035
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 2095,
+            "hash": "402d9f4298887bee19550bde7c7613da65a5916cfd485f0e687649d025f802ee",
+            "walls": "47bd1ffe8edb1e4c203e50728b217fae3a55780abcb076911e621168b19c5ecd",
+            "hazards": "1c517bf25d23e8b1d7d9e72a4ae8b5ca70e32c0371099d60eac432db469eee32",
+            "budget": 4,
+            "emittedScore": 0.11240359736802587,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "mudskipper",
+                  120,
+                  142
+                ],
+                [
+                  "mudskipper",
+                  500,
+                  142
+                ]
+              ],
+              [
+                [
+                  "netWeaver",
+                  120,
+                  142
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 2013,
+              "budgetBias": 0,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 2768167803,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 163,
+              "duplicates": 373,
+              "startScore": 0.7422659494965594,
+              "bestScore": 0.21978677980177724,
+              "fallback": false,
+              "request": "bd5d2bd73efcd96b92dda2ac58b7617a3e41d068fad7427ccb79e1b99fbcaa10",
+              "initial": "81d222fedeebedf9283dbec207da4bf9808234261f61dce4bdee1637cc0cc734",
+              "winner": "174ced287d8dbc4609883d909c890817673bda1ef8850722e23b00c711e20987"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2956,
+            "complete": 3661,
+            "planned": 4,
+            "staged": 7,
+            "bodyCap": 6,
+            "spent": 7,
+            "births": [
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 62,
+                "tick": 2956,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2546,
+                "cost": 1,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 423.56397972174864,
+                  "y": -2129.1977829154494
+                },
+                "enemyId": 63,
+                "tick": 2956,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2546,
+                "cost": 1,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 346.9957413965342,
+                  "y": -2489.8982459746094
+                },
+                "enemyId": 67,
+                "tick": 3187,
+                "kind": "netWeaver",
+                "x": 680,
+                "y": -2546,
+                "cost": 2,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 346.9957413965342,
+                  "y": -2489.8982459746094
+                },
+                "enemyId": 68,
+                "tick": 3187,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2610,
+                "cost": 1,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 346.9957413965342,
+                  "y": -2489.8982459746094
+                },
+                "enemyId": 69,
+                "tick": 3187,
+                "kind": "barbel",
+                "x": 680,
+                "y": -2610,
+                "cost": 2,
+                "slot": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": {
+        "seed": 74782,
+        "weapon": "fan",
+        "style": "close-stay",
+        "order": [
+          "hill",
+          "depth",
+          "walk"
+        ],
+        "shard": 1
+      },
+      "index": 4,
+      "source": 1,
+      "ordinaryLag": 2,
+      "sameStart": true,
+      "sameShell": true,
+      "sameRng": true,
+      "rows": [
+        {
+          "case": "sham",
+          "entry": {
+            "tick": 2352,
+            "x": 376.37278601580505,
+            "y": -2240.637187260309,
+            "hp": 117,
+            "build": "adbbcfb6761f55c9c3c8c98932f0ff2795e5c0bdbbe7bfb292e968f217da726c",
+            "inputHash": "e4c0c88f50ebe1d1afb0e8e4bd13a0a11b5d7677d13b3e4252069d3d6cbb81a4"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 90,
+            "tick": 1448,
+            "boost": false
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 200,
+              "w": 48,
+              "h": 48
+            },
+            {
+              "x": 216,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 560,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            }
+          ],
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 1479,
+            "hash": "755fc7e9e242f4f68114013e8d6594eec1f4795e4e80c490b40f861e62dc71e6",
+            "walls": "e96045fd87b4a98eaf9253aa9eaff73eb14b5b083a44b141b6eb169ee9b11a18",
+            "hazards": "ddd1a879b100063d54b6a4f8e7e46a75d79d056cb2567e9821f4cc8cc19639e8",
+            "budget": 13,
+            "emittedScore": 0.3065369428212469,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "mudskipper",
+                  120,
+                  606
+                ],
+                [
+                  "lamprey",
+                  120,
+                  78
+                ],
+                [
+                  "bellows",
+                  680,
+                  606
+                ]
+              ],
+              [
+                [
+                  "lamprey",
+                  680,
+                  78
+                ],
+                [
+                  "mudskipper",
+                  300,
+                  206
+                ],
+                [
+                  "warden",
+                  300,
+                  606
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 1448,
+              "budgetBias": 0,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 4195888526,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 234,
+              "duplicates": 300,
+              "startScore": 0.7859666219122508,
+              "bestScore": 0.3941437827922422,
+              "fallback": false,
+              "request": "6555b0f1c8975cfe44b8d0c0ff0d7a8ad6da8d396d8fcc1438f445712eeb6194",
+              "initial": "2bd4c955ba743d078874767a0f0e5229c9193379e627632c53d09873d48754f5",
+              "winner": "f38c590bf6891d1da069c12eddc4631952b6ca31b1c0c411e4ae67d89c165c36"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2352,
+            "complete": 3316,
+            "planned": 13,
+            "staged": 14,
+            "bodyCap": 6,
+            "spent": 14,
+            "births": [
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 127,
+                "tick": 2352,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2418,
+                "cost": 1,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 128,
+                "tick": 2352,
+                "kind": "lamprey",
+                "x": 120,
+                "y": -2946,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 129,
+                "tick": 2352,
+                "kind": "bellows",
+                "x": 680,
+                "y": -2418,
+                "cost": 5,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 474.1583677219204,
+                  "y": -2413.338769065775
+                },
+                "enemyId": 163,
+                "tick": 2776,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2946,
+                "cost": 1,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 474.1583677219204,
+                  "y": -2413.338769065775
+                },
+                "enemyId": 164,
+                "tick": 2776,
+                "kind": "caster",
+                "x": 300,
+                "y": -2946,
+                "cost": 3,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 474.1583677219204,
+                  "y": -2413.338769065775
+                },
+                "enemyId": 165,
+                "tick": 2776,
+                "kind": "warden",
+                "x": 500,
+                "y": -2946,
+                "cost": 2,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        {
+          "case": "dominate",
+          "entry": {
+            "tick": 2352,
+            "x": 376.37278601580505,
+            "y": -2240.637187260309,
+            "hp": 117,
+            "build": "adbbcfb6761f55c9c3c8c98932f0ff2795e5c0bdbbe7bfb292e968f217da726c",
+            "inputHash": "e4c0c88f50ebe1d1afb0e8e4bd13a0a11b5d7677d13b3e4252069d3d6cbb81a4"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 90,
+            "tick": 1448,
+            "boost": false
+          },
+          "manipulated": {
+            "observed": 0.08750000000000001,
+            "target": 0.17500000000000002,
+            "fit": {
+              "scale": 1.0245304341623376,
+              "bias": 0.0012257133029691556
+            },
+            "skill": 1.0245304341623376,
+            "bias": 0
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 200,
+              "w": 48,
+              "h": 48
+            },
+            {
+              "x": 216,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 560,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 370,
+              "y": 112,
+              "w": 60,
+              "h": 24
+            }
+          ],
+          "wallStatus": "pinned-before-staging",
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 1479,
+            "hash": "49d9aba8f512cdeab921c4214c908790a41ca317382b38f210aa38d3649b8fe0",
+            "walls": "e96045fd87b4a98eaf9253aa9eaff73eb14b5b083a44b141b6eb169ee9b11a18",
+            "hazards": "ddd1a879b100063d54b6a4f8e7e46a75d79d056cb2567e9821f4cc8cc19639e8",
+            "budget": 13,
+            "emittedScore": 0.12103859765323775,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "mudskipper",
+                  120,
+                  606
+                ],
+                [
+                  "lamprey",
+                  680,
+                  606
+                ],
+                [
+                  "bellows",
+                  500,
+                  142
+                ]
+              ],
+              [
+                [
+                  "mudskipper",
+                  300,
+                  206
+                ],
+                [
+                  "warden",
+                  120,
+                  142
+                ],
+                [
+                  "lamprey",
+                  300,
+                  606
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 1448,
+              "budgetBias": 0,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 4195888526,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 227,
+              "duplicates": 299,
+              "startScore": 0.5872567606489403,
+              "bestScore": 0.07093119656483111,
+              "fallback": false,
+              "request": "92c6601d5b981701eb47522473ca412cf33cbda2d1c0b1d0c604f2e5d8151448",
+              "initial": "99523c745e1ffced240d8f898c24e92825a539768da2e1651859df41c4016a99",
+              "winner": "517224e73b11a8dc6d6f8273119b134af6b923647ee2e8dba148d8a529efc415"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2352,
+            "complete": 3137,
+            "planned": 13,
+            "staged": 14,
+            "bodyCap": 6,
+            "spent": 14,
+            "births": [
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 127,
+                "tick": 2352,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2418,
+                "cost": 1,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 128,
+                "tick": 2352,
+                "kind": "lamprey",
+                "x": 680,
+                "y": -2418,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 129,
+                "tick": 2352,
+                "kind": "bellows",
+                "x": 500,
+                "y": -2882,
+                "cost": 5,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 440.5980777864701,
+                  "y": -2521.8975477587624
+                },
+                "enemyId": 148,
+                "tick": 2706,
+                "kind": "barbel",
+                "x": 590,
+                "y": -2418,
+                "cost": 2,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 440.5980777864701,
+                  "y": -2521.8975477587624
+                },
+                "enemyId": 149,
+                "tick": 2706,
+                "kind": "snapjaw",
+                "x": 210,
+                "y": -2418,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 440.5980777864701,
+                  "y": -2521.8975477587624
+                },
+                "enemyId": 150,
+                "tick": 2706,
+                "kind": "warden",
+                "x": 680,
+                "y": -2818,
+                "cost": 2,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        {
+          "case": "struggle",
+          "entry": {
+            "tick": 2352,
+            "x": 376.37278601580505,
+            "y": -2240.637187260309,
+            "hp": 117,
+            "build": "adbbcfb6761f55c9c3c8c98932f0ff2795e5c0bdbbe7bfb292e968f217da726c",
+            "inputHash": "e4c0c88f50ebe1d1afb0e8e4bd13a0a11b5d7677d13b3e4252069d3d6cbb81a4"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 90,
+            "tick": 1448,
+            "boost": false
+          },
+          "manipulated": {
+            "observed": 0.2625,
+            "target": 0.17500000000000002,
+            "fit": {
+              "scale": 1.7745387658697693,
+              "bias": 0.020134208795344707
+            },
+            "skill": 1.7745387658697693,
+            "bias": -4
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 200,
+              "w": 48,
+              "h": 48
+            },
+            {
+              "x": 216,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            },
+            {
+              "x": 560,
+              "y": 144,
+              "w": 24,
+              "h": 160
+            }
+          ],
+          "wallStatus": "pinned-before-staging",
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 1479,
+            "hash": "dde76f6e72dbede76dbe8cbe0c7733d1bfcd881d9ba3b5b922f5e9edd7ff1523",
+            "walls": "e96045fd87b4a98eaf9253aa9eaff73eb14b5b083a44b141b6eb169ee9b11a18",
+            "hazards": "ddd1a879b100063d54b6a4f8e7e46a75d79d056cb2567e9821f4cc8cc19639e8",
+            "budget": 4,
+            "emittedScore": 0.12332950020532941,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "lamprey",
+                  500,
+                  78
+                ],
+                [
+                  "mudskipper",
+                  500,
+                  142
+                ]
+              ],
+              [
+                [
+                  "mudskipper",
+                  680,
+                  606
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 1448,
+              "budgetBias": 0,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 4195888526,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 202,
+              "duplicates": 343,
+              "startScore": 1.1163687271507203,
+              "bestScore": 0.2806194825868362,
+              "fallback": false,
+              "request": "3e3cfcf66379135ca8a37a899a9c2870fb369524be6d94cb0b93b9f3c653ebca",
+              "initial": "af857dc41929426cf4551f863b42a055bf0092fa0f8eee85c5dcdee1661f2917",
+              "winner": "d862a3a203d6bed462098adef9eba26aa6ad9f1a99d1af4e23614f0dade8af89"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2352,
+            "complete": 2860,
+            "planned": 4,
+            "staged": 6,
+            "bodyCap": 6,
+            "spent": 6,
+            "births": [
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 127,
+                "tick": 2352,
+                "kind": "lamprey",
+                "x": 500,
+                "y": -2946,
+                "cost": 2,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 376.37278601580505,
+                  "y": -2240.637187260309
+                },
+                "enemyId": 128,
+                "tick": 2352,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2882,
+                "cost": 1,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 408.6125104504022,
+                  "y": -2746.9118802129105
+                },
+                "enemyId": 138,
+                "tick": 2603,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2946,
+                "cost": 1,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 408.6125104504022,
+                  "y": -2746.9118802129105
+                },
+                "enemyId": 139,
+                "tick": 2603,
+                "kind": "lamprey",
+                "x": 300,
+                "y": -2946,
+                "cost": 2,
+                "slot": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job": {
+        "seed": 74783,
+        "weapon": "reed",
+        "style": "close-stay",
+        "order": [
+          "walk",
+          "hill",
+          "depth"
+        ],
+        "shard": 2
+      },
+      "index": 4,
+      "source": 1,
+      "ordinaryLag": 2,
+      "sameStart": true,
+      "sameShell": true,
+      "sameRng": true,
+      "rows": [
+        {
+          "case": "sham",
+          "entry": {
+            "tick": 2254,
+            "x": 413.73412829218796,
+            "y": -2129.9115900971005,
+            "hp": 100,
+            "build": "2ad3f472dc4e8f442ffe6dc81e7eaeb93813b3647f4eff838ab0a606f3bae0f9",
+            "inputHash": "aff89f5c127bd31552d8a4e2e953221127228e0a0fb8d0355ab177a7ae2a955a"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 100,
+            "tick": 1365,
+            "boost": true
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 152,
+              "w": 48,
+              "h": 144
+            },
+            {
+              "x": 416,
+              "y": 224,
+              "w": 48,
+              "h": 64
+            },
+            {
+              "x": 144,
+              "y": 160,
+              "w": 32,
+              "h": 48
+            }
+          ],
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 1443,
+            "hash": "7b50c23185648f486771a23a3c0bd1edb155f0f4ce26dd95cd350235cd7c36df",
+            "walls": "878428bcc9530f9521b4d71294d910dc3e07179e3ea5e37eba28c059b2472817",
+            "hazards": "f8e4614089f2bec848b4da3ca3d9b1d7e293c8f6d3abc0d2e45dea5be04d987c",
+            "budget": 11,
+            "emittedScore": 0.3125266023465637,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "siltMortar",
+                  680,
+                  78
+                ],
+                [
+                  "mudskipper",
+                  680,
+                  606
+                ],
+                [
+                  "mudskipper",
+                  500,
+                  206
+                ]
+              ],
+              [
+                [
+                  "lamprey",
+                  120,
+                  206
+                ],
+                [
+                  "swarmling",
+                  120,
+                  78
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 1365,
+              "budgetBias": 2,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 944035674,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 249,
+              "duplicates": 273,
+              "startScore": 0.5155474909313474,
+              "bestScore": 0.33215306317237875,
+              "fallback": false,
+              "request": "3698f949dd7ce1cff4e5823ae4a6f1fda95dfe60b538494c9bc81f6095ec4da9",
+              "initial": "a536945cdaff6307ff052e924ed5ea4878d39a7d3e487fdcf568035daf589849",
+              "winner": "fe27a6e0f1a7c0a4f719e9e443bd688f3b4f2b4fed5a0068d2bd31d4beccfa8b"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2254,
+            "complete": 3150,
+            "planned": 11,
+            "staged": 22,
+            "bodyCap": 6,
+            "spent": 22,
+            "births": [
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 71,
+                "tick": 2254,
+                "kind": "siltMortar",
+                "x": 680,
+                "y": -2834,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 72,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 680,
+                "y": -2306,
+                "cost": 3,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 73,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2706,
+                "cost": 1,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 74,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2834,
+                "cost": 1,
+                "slot": 3
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 86,
+                "tick": 2716,
+                "kind": "barbel",
+                "x": 680,
+                "y": -2706,
+                "cost": 2,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 87,
+                "tick": 2716,
+                "kind": "barbel",
+                "x": 500,
+                "y": -2306,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 88,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 590,
+                "y": -2834,
+                "cost": 3,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 89,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 300,
+                "y": -2306,
+                "cost": 3,
+                "slot": 3
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 90,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 680,
+                "y": -2306,
+                "cost": 3,
+                "slot": 4
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 91,
+                "tick": 2716,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2306,
+                "cost": 1,
+                "slot": 5
+              }
+            ]
+          }
+        },
+        {
+          "case": "dominate",
+          "entry": {
+            "tick": 2254,
+            "x": 413.73412829218796,
+            "y": -2129.9115900971005,
+            "hp": 100,
+            "build": "2ad3f472dc4e8f442ffe6dc81e7eaeb93813b3647f4eff838ab0a606f3bae0f9",
+            "inputHash": "aff89f5c127bd31552d8a4e2e953221127228e0a0fb8d0355ab177a7ae2a955a"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 100,
+            "tick": 1365,
+            "boost": true
+          },
+          "manipulated": {
+            "observed": 0.08750000000000001,
+            "target": 0.17500000000000002,
+            "fit": {
+              "scale": 0.223606797749979,
+              "bias": -0.005291933303937812
+            },
+            "skill": 0.223606797749979,
+            "bias": 2
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 152,
+              "w": 48,
+              "h": 144
+            },
+            {
+              "x": 416,
+              "y": 224,
+              "w": 48,
+              "h": 64
+            },
+            {
+              "x": 144,
+              "y": 160,
+              "w": 32,
+              "h": 48
+            }
+          ],
+          "wallStatus": "pinned-before-staging",
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 1443,
+            "hash": "7b50c23185648f486771a23a3c0bd1edb155f0f4ce26dd95cd350235cd7c36df",
+            "walls": "878428bcc9530f9521b4d71294d910dc3e07179e3ea5e37eba28c059b2472817",
+            "hazards": "f8e4614089f2bec848b4da3ca3d9b1d7e293c8f6d3abc0d2e45dea5be04d987c",
+            "budget": 11,
+            "emittedScore": 0.3125266023465637,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "siltMortar",
+                  680,
+                  78
+                ],
+                [
+                  "mudskipper",
+                  680,
+                  606
+                ],
+                [
+                  "mudskipper",
+                  500,
+                  206
+                ]
+              ],
+              [
+                [
+                  "lamprey",
+                  120,
+                  206
+                ],
+                [
+                  "swarmling",
+                  120,
+                  78
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 1365,
+              "budgetBias": 2,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 944035674,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 249,
+              "duplicates": 273,
+              "startScore": 0.5155474909313474,
+              "bestScore": 0.33215306317237875,
+              "fallback": false,
+              "request": "3698f949dd7ce1cff4e5823ae4a6f1fda95dfe60b538494c9bc81f6095ec4da9",
+              "initial": "a536945cdaff6307ff052e924ed5ea4878d39a7d3e487fdcf568035daf589849",
+              "winner": "fe27a6e0f1a7c0a4f719e9e443bd688f3b4f2b4fed5a0068d2bd31d4beccfa8b"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2254,
+            "complete": 3150,
+            "planned": 11,
+            "staged": 22,
+            "bodyCap": 6,
+            "spent": 22,
+            "births": [
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 71,
+                "tick": 2254,
+                "kind": "siltMortar",
+                "x": 680,
+                "y": -2834,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 72,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 680,
+                "y": -2306,
+                "cost": 3,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 73,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2706,
+                "cost": 1,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 74,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2834,
+                "cost": 1,
+                "slot": 3
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 86,
+                "tick": 2716,
+                "kind": "barbel",
+                "x": 680,
+                "y": -2706,
+                "cost": 2,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 87,
+                "tick": 2716,
+                "kind": "barbel",
+                "x": 500,
+                "y": -2306,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 88,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 590,
+                "y": -2834,
+                "cost": 3,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 89,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 300,
+                "y": -2306,
+                "cost": 3,
+                "slot": 3
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 90,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 680,
+                "y": -2306,
+                "cost": 3,
+                "slot": 4
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 91,
+                "tick": 2716,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2306,
+                "cost": 1,
+                "slot": 5
+              }
+            ]
+          }
+        },
+        {
+          "case": "struggle",
+          "entry": {
+            "tick": 2254,
+            "x": 413.73412829218796,
+            "y": -2129.9115900971005,
+            "hp": 100,
+            "build": "2ad3f472dc4e8f442ffe6dc81e7eaeb93813b3647f4eff838ab0a606f3bae0f9",
+            "inputHash": "aff89f5c127bd31552d8a4e2e953221127228e0a0fb8d0355ab177a7ae2a955a"
+          },
+          "measured": {
+            "loss": 0,
+            "entryHp": 100,
+            "tick": 1365,
+            "boost": true
+          },
+          "manipulated": {
+            "observed": 0.2625,
+            "target": 0.17500000000000002,
+            "fit": {
+              "scale": 0.223606797749979,
+              "bias": -0.005291933303937812
+            },
+            "skill": 0.223606797749979,
+            "bias": 2
+          },
+          "baseWalls": [
+            {
+              "x": 376,
+              "y": 152,
+              "w": 48,
+              "h": 144
+            },
+            {
+              "x": 416,
+              "y": 224,
+              "w": 48,
+              "h": 64
+            },
+            {
+              "x": 144,
+              "y": 160,
+              "w": 32,
+              "h": 48
+            }
+          ],
+          "wallStatus": "pinned-before-staging",
+          "observed": {
+            "index": 4,
+            "target": 0.24500000000000002,
+            "status": "observed",
+            "loss": 0,
+            "gross": 0,
+            "error": 0.24500000000000002
+          },
+          "commit": {
+            "index": 4,
+            "inputCount": 1443,
+            "hash": "7b50c23185648f486771a23a3c0bd1edb155f0f4ce26dd95cd350235cd7c36df",
+            "walls": "878428bcc9530f9521b4d71294d910dc3e07179e3ea5e37eba28c059b2472817",
+            "hazards": "f8e4614089f2bec848b4da3ca3d9b1d7e293c8f6d3abc0d2e45dea5be04d987c",
+            "budget": 11,
+            "emittedScore": 0.3125266023465637,
+            "fallback": false,
+            "waves": [
+              [
+                [
+                  "siltMortar",
+                  680,
+                  78
+                ],
+                [
+                  "mudskipper",
+                  680,
+                  606
+                ],
+                [
+                  "mudskipper",
+                  500,
+                  206
+                ]
+              ],
+              [
+                [
+                  "lamprey",
+                  120,
+                  206
+                ],
+                [
+                  "swarmling",
+                  120,
+                  78
+                ]
+              ]
+            ],
+            "request": {
+              "source": 1,
+              "closed": 2,
+              "tick": 1365,
+              "budgetBias": 2,
+              "priorLoss": 0
+            },
+            "search": {
+              "seed": 944035674,
+              "calls": 901,
+              "attempts": 900,
+              "invalid": 249,
+              "duplicates": 273,
+              "startScore": 0.5155474909313474,
+              "bestScore": 0.33215306317237875,
+              "fallback": false,
+              "request": "3698f949dd7ce1cff4e5823ae4a6f1fda95dfe60b538494c9bc81f6095ec4da9",
+              "initial": "a536945cdaff6307ff052e924ed5ea4878d39a7d3e487fdcf568035daf589849",
+              "winner": "fe27a6e0f1a7c0a4f719e9e443bd688f3b4f2b4fed5a0068d2bd31d4beccfa8b"
+            }
+          },
+          "room": {
+            "index": 4,
+            "entered": 2254,
+            "complete": 3150,
+            "planned": 11,
+            "staged": 22,
+            "bodyCap": 6,
+            "spent": 22,
+            "births": [
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 71,
+                "tick": 2254,
+                "kind": "siltMortar",
+                "x": 680,
+                "y": -2834,
+                "cost": 3,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 72,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 680,
+                "y": -2306,
+                "cost": 3,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 73,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 500,
+                "y": -2706,
+                "cost": 1,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 413.73412829218796,
+                  "y": -2129.9115900971005
+                },
+                "enemyId": 74,
+                "tick": 2254,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2834,
+                "cost": 1,
+                "slot": 3
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 86,
+                "tick": 2716,
+                "kind": "barbel",
+                "x": 680,
+                "y": -2706,
+                "cost": 2,
+                "slot": 0
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 87,
+                "tick": 2716,
+                "kind": "barbel",
+                "x": 500,
+                "y": -2306,
+                "cost": 2,
+                "slot": 1
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 88,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 590,
+                "y": -2834,
+                "cost": 3,
+                "slot": 2
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 89,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 300,
+                "y": -2306,
+                "cost": 3,
+                "slot": 3
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 90,
+                "tick": 2716,
+                "kind": "caster",
+                "x": 680,
+                "y": -2306,
+                "cost": 3,
+                "slot": 4
+              },
+              {
+                "player": {
+                  "x": 488.86628291908573,
+                  "y": -2678.778132781457
+                },
+                "enemyId": 91,
+                "tick": 2716,
+                "kind": "mudskipper",
+                "x": 120,
+                "y": -2306,
+                "cost": 1,
+                "slot": 5
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

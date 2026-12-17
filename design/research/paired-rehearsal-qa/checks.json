@@ -1,0 +1,39 @@
+{
+  "scope": "Disposable DEV manual-end QA. Synthetic survey values. No human evidence.",
+  "origin": "http://localhost:3000",
+  "checks": [
+    {
+      "pair": "DEV-01-0",
+      "starter": "echo",
+      "first": "depth",
+      "seed": 1001,
+      "content": "strip-64+btb-trial-10",
+      "ticks": [
+        101,
+        98
+      ],
+      "screens": [
+        0,
+        0
+      ],
+      "archive": 1
+    },
+    {
+      "pair": "DEV-01-3",
+      "starter": "reed",
+      "first": "adaptive",
+      "seed": 1002,
+      "content": "strip-64+btb-trial-10",
+      "ticks": [
+        94,
+        96
+      ],
+      "screens": [
+        2,
+        2
+      ],
+      "archive": 2
+    }
+  ],
+  "errors": []
+}

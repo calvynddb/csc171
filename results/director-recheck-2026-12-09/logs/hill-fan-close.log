@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+hill fan close seed 1001: 4.656 s
+hill fan close seed 1006: 2.937 s
+hill fan close seed 1012: 3.175 s
+hill fan close seed 1024: 2.892 s

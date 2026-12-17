@@ -1,0 +1,5 @@
+Search budget: 900 attempted evaluations, no wall-clock cutoff; latency overruns counted at 400 ms.
+sa echo close seed 1001: 3.784 s
+sa echo close seed 1006: 2.720 s
+sa echo close seed 1012: 3.542 s
+sa echo close seed 1024: 2.992 s

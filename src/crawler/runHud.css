@@ -1,0 +1,144 @@
+/* A riveted instrument set into the stage, not a second menu. */
+.runhud {
+  --runhud-lip:#bd8a4b;
+  --runhud-width:min(460px,56%,calc(100% - 126px));
+  position:absolute;
+  z-index:2;
+  width:var(--runhud-width);
+  left:50%;
+  bottom:var(--field-hud-bottom,clamp(8px,2.1cqw,22px));
+  transform:translateX(-50%);
+  pointer-events:none;
+  color:#fff1d0;
+  font:600 17px/1.1 var(--btb-ui,system-ui),sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 2px #101216;
+}
+.runhud-main {
+  display:grid;
+  grid-template-columns:26px 1fr;
+  align-items:center;
+  gap:5px;
+  height:36px;
+  isolation:isolate;
+  position:relative;
+  padding-inline:12px 43px;
+}
+.runhud-mount {
+  position:absolute;
+  inset:0 14px;
+  z-index:-1;
+  background:linear-gradient(to bottom,#3a2924 0 3px,#c79855 3px 5px,#776044 5px 7px,#304146 7px 9px,#1a272e 9px calc(100% - 8px),#4f5150 calc(100% - 8px) calc(100% - 5px),#51391f calc(100% - 5px) calc(100% - 3px),#18191a calc(100% - 3px));
+  border-bottom:2px solid #0b1319;
+}
+.runhud-end {
+  position:absolute;
+  inset-block-start:0;
+  width:36px;
+  height:36px;
+  overflow:visible;
+}
+.runhud-end-l { left:-17px; }
+.runhud-end-r { right:-17px; transform:scaleX(-1); }
+.runhud-heart { position:relative; height:27px; color:#fa8781; isolation:isolate; }
+.runhud-heart::before {
+  content:""; position:absolute; z-index:-1; inset:-1px -2px;
+  background:linear-gradient(to bottom,var(--runhud-lip) 0 2px,#63503c 2px 4px,#223036 4px calc(100% - 3px),#423a33 calc(100% - 3px));
+  clip-path:polygon(0 23%,20% 0,80% 0,100% 23%,100% 77%,80% 100%,20% 100%,0 77%);
+}
+.runhud-heart svg { height:100%; max-width:100%; overflow:visible; }
+.runhud-gauge {
+  position:relative;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  min-width:0;
+  height:24px;
+  background:#241d24;
+  border:2px solid #10191c;
+  box-shadow:inset 0 2px #3b2b31,0 1px #7f684b;
+  overflow:hidden;
+}
+.runhud-fill,.runhud-drain {
+  position:absolute;
+  z-index:-1;
+  inset:0 auto 0 0;
+  width:var(--run-life);
+}
+.runhud-fill {
+  background:linear-gradient(to bottom,#ffd692 0 2px,#ee9360 2px 5px,#c45644 5px 70%,#8b3331 70%);
+  box-shadow:inset -2px 0 #fff0bb;
+}
+.runhud-drain {
+  background:#f4c079;
+  transition:width 330ms steps(7,end) 240ms;
+}
+.runhud-number {
+  min-width:85px;
+  font-size:17px;
+  line-height:20px;
+  letter-spacing:.02em;
+  padding:0 5px;
+  text-align:center;
+  background:#160f19ed;
+  box-shadow:2px 0 #160f1988,-2px 0 #160f1988;
+}
+.runhud-number span { color:#eddbbd; font-weight:500; }
+.runhud[data-low="true"] .runhud-fill {
+  background:repeating-linear-gradient(135deg,#f9907e 0 3px,#a93948 3px 7px);
+  box-shadow:inset -2px 0 #ffd7ad;
+}
+.runhud[data-low="true"] .runhud-number { color:#ffd0ba; outline:1px solid #ffd0ba; outline-offset:-1px; }
+.runhud[data-motion="false"] .runhud-drain { transition:none; }
+.runhud-foot {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:max-content;
+  max-width:calc(100% - 20px);
+  margin:-2px auto 0;
+  min-height:23px;
+  padding:2px 12px 2px;
+  gap:9px;
+  background:#18262c;
+  border-block:1px solid #a67b4c;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 4px));
+}
+.runhud-weapon,.runhud-passage>span {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  white-space:nowrap;
+}
+.runhud-weapon { min-width:0; font-weight:550; }
+.runhud-weapon span { overflow:hidden; text-overflow:ellipsis; }
+.runhud-foot svg { flex:none; width:17px; height:17px; color:#e0b268; }
+.runhud-passage {
+  border-left:1px solid #705c44;
+  padding-inline-start:6px;
+  color:#e5cfac;
+  font-weight:650;
+}
+@media(max-width:620px), (pointer:coarse) {
+  .runhud { --runhud-width:min(360px,calc(100% - 82px)); }
+  .runhud-main { height:33px; }
+  .runhud-end { width:34px;height:33px; }
+  .runhud-number,.runhud-foot { font-size:18px; }
+  .runhud-foot { gap:5px; max-width:calc(100% + 32px); padding-inline:10px; letter-spacing:-.02em; }
+}
+@media(max-width:350px) {
+  .runhud { --runhud-width:calc(100% - 76px); }
+  .runhud-foot { max-width:calc(100% + 32px); }
+}
+@media(prefers-reduced-motion:reduce) { .runhud-drain { transition:none; } }
+
+
+.runhud-art10-weapon {
+  display:inline-block;
+  flex:none;
+  width:18px;
+  height:18px;
+  background-size:108px auto;
+  background-repeat:no-repeat;
+  image-rendering:pixelated;
+}

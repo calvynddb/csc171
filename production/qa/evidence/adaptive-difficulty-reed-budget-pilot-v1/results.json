@@ -1,0 +1,469 @@
+{
+  "lock": "b887d56bcc1b3eb0abe4b55c4cfb76004ad33bf6b8a3ef931aa81a69bf203a6f",
+  "pairs": 50,
+  "runs": 100,
+  "layoutBlocks": 24,
+  "groups": {
+    "hill": {
+      "runs": 50,
+      "capClears": 42,
+      "defeats": 8,
+      "timeLimits": 0,
+      "clearedAtLeast": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        49,
+        42
+      ],
+      "enteredOrdinal": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        49
+      ],
+      "assignedRooms": 400,
+      "assignedRoomError": 0.21505893205809168,
+      "assignedStatuses": {
+        "observed": 392,
+        "defeat": 7,
+        "truncated": 0,
+        "unreached": 1
+      },
+      "enteredRooms": 399,
+      "planned": 11.167919799498748,
+      "staged": 16.458646616541355,
+      "spawned": 16.338345864661655,
+      "spawnedTotal": 6519,
+      "allowance": {
+        "callsDeduplicatedWithinRun": 1797,
+        "native": 14.500278241513634,
+        "adjusted": 11.600445186421814,
+        "reduced": 1795
+      },
+      "reserves": 399,
+      "qualified": 393,
+      "evaluated": 395,
+      "withLegalFamily": 223,
+      "selectedFamily": 390,
+      "admittedFamily": 389,
+      "reserveSpent": 3509
+    },
+    "walk": {
+      "runs": 50,
+      "capClears": 43,
+      "defeats": 7,
+      "timeLimits": 0,
+      "clearedAtLeast": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        48,
+        43
+      ],
+      "enteredOrdinal": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        48
+      ],
+      "assignedRooms": 400,
+      "assignedRoomError": 0.20590115887248878,
+      "assignedStatuses": {
+        "observed": 392,
+        "defeat": 6,
+        "truncated": 0,
+        "unreached": 2
+      },
+      "enteredRooms": 398,
+      "planned": 10.962311557788945,
+      "staged": 15.527638190954773,
+      "spawned": 15.349246231155778,
+      "spawnedTotal": 6109,
+      "allowance": {
+        "callsDeduplicatedWithinRun": 1794,
+        "native": 14.037346711259755,
+        "adjusted": 11.219063545150501,
+        "reduced": 1792
+      },
+      "reserves": 398,
+      "qualified": 394,
+      "evaluated": 392,
+      "withLegalFamily": 225,
+      "selectedFamily": 379,
+      "admittedFamily": 379,
+      "reserveSpent": 3151
+    }
+  },
+  "hillMinusWalk": 0.009157773185603077,
+  "hillMinusWalkWithoutRepeats": 0.007190352650262998,
+  "pairedRewardCompatible": 50,
+  "differences": [
+    {
+      "id": "reed-1001-close-stay-1",
+      "seed": 1001,
+      "repeat": false,
+      "hillMinusWalk": 0.0006944862007053354
+    },
+    {
+      "id": "reed-1001-sustain-stay-1",
+      "seed": 1001,
+      "repeat": false,
+      "hillMinusWalk": 0.008289581401602852
+    },
+    {
+      "id": "reed-1002-close-stay-1",
+      "seed": 1002,
+      "repeat": false,
+      "hillMinusWalk": 0.11205724586682461
+    },
+    {
+      "id": "reed-1002-sustain-stay-1",
+      "seed": 1002,
+      "repeat": false,
+      "hillMinusWalk": 0.08045725637975051
+    },
+    {
+      "id": "reed-1003-close-stay-1",
+      "seed": 1003,
+      "repeat": false,
+      "hillMinusWalk": -0.06691731270467158
+    },
+    {
+      "id": "reed-1003-sustain-stay-1",
+      "seed": 1003,
+      "repeat": false,
+      "hillMinusWalk": 0.07246298162735401
+    },
+    {
+      "id": "reed-1004-close-stay-1",
+      "seed": 1004,
+      "repeat": false,
+      "hillMinusWalk": 0.06334212938078637
+    },
+    {
+      "id": "reed-1004-sustain-stay-1",
+      "seed": 1004,
+      "repeat": false,
+      "hillMinusWalk": 0.006859336813435091
+    },
+    {
+      "id": "reed-1005-close-stay-1",
+      "seed": 1005,
+      "repeat": false,
+      "hillMinusWalk": -0.014978685268614095
+    },
+    {
+      "id": "reed-1005-sustain-stay-1",
+      "seed": 1005,
+      "repeat": false,
+      "hillMinusWalk": 0.07528422487474207
+    },
+    {
+      "id": "reed-1006-close-stay-1",
+      "seed": 1006,
+      "repeat": false,
+      "hillMinusWalk": -0.0361918604651163
+    },
+    {
+      "id": "reed-1006-sustain-stay-1",
+      "seed": 1006,
+      "repeat": false,
+      "hillMinusWalk": 0.0035500000000000254
+    },
+    {
+      "id": "reed-1007-close-stay-1",
+      "seed": 1007,
+      "repeat": false,
+      "hillMinusWalk": -0.005228492952084468
+    },
+    {
+      "id": "reed-1007-sustain-stay-1",
+      "seed": 1007,
+      "repeat": false,
+      "hillMinusWalk": -0.046041824366702844
+    },
+    {
+      "id": "reed-1008-close-stay-1",
+      "seed": 1008,
+      "repeat": false,
+      "hillMinusWalk": -0.050783135348524217
+    },
+    {
+      "id": "reed-1008-sustain-stay-1",
+      "seed": 1008,
+      "repeat": false,
+      "hillMinusWalk": 0.044718899363411835
+    },
+    {
+      "id": "reed-1009-close-stay-1",
+      "seed": 1009,
+      "repeat": false,
+      "hillMinusWalk": 0.00844868421052633
+    },
+    {
+      "id": "reed-1009-sustain-stay-1",
+      "seed": 1009,
+      "repeat": false,
+      "hillMinusWalk": -0.021626313448101703
+    },
+    {
+      "id": "reed-1010-close-stay-1",
+      "seed": 1010,
+      "repeat": false,
+      "hillMinusWalk": 0.04680331974894575
+    },
+    {
+      "id": "reed-1010-sustain-stay-1",
+      "seed": 1010,
+      "repeat": false,
+      "hillMinusWalk": -0.04363747125177969
+    },
+    {
+      "id": "reed-1011-close-stay-1",
+      "seed": 1011,
+      "repeat": false,
+      "hillMinusWalk": -0.01406810918218776
+    },
+    {
+      "id": "reed-1011-sustain-stay-1",
+      "seed": 1011,
+      "repeat": false,
+      "hillMinusWalk": 0.03369151616502611
+    },
+    {
+      "id": "reed-1012-close-stay-1",
+      "seed": 1012,
+      "repeat": false,
+      "hillMinusWalk": 0.015562714067068967
+    },
+    {
+      "id": "reed-1012-sustain-stay-1",
+      "seed": 1012,
+      "repeat": false,
+      "hillMinusWalk": -0.009005818163022594
+    },
+    {
+      "id": "reed-1013-close-stay-1",
+      "seed": 1013,
+      "repeat": false,
+      "hillMinusWalk": -0.0019949042407660933
+    },
+    {
+      "id": "reed-1013-sustain-stay-1",
+      "seed": 1013,
+      "repeat": false,
+      "hillMinusWalk": -0.07207432683035384
+    },
+    {
+      "id": "reed-1014-close-stay-1",
+      "seed": 1014,
+      "repeat": false,
+      "hillMinusWalk": 0.11159398034398038
+    },
+    {
+      "id": "reed-1014-sustain-stay-1",
+      "seed": 1014,
+      "repeat": false,
+      "hillMinusWalk": 0.07035278444395635
+    },
+    {
+      "id": "reed-1015-close-stay-1",
+      "seed": 1015,
+      "repeat": false,
+      "hillMinusWalk": -0.05700944170771752
+    },
+    {
+      "id": "reed-1015-sustain-stay-1",
+      "seed": 1015,
+      "repeat": false,
+      "hillMinusWalk": 0.02243589743589744
+    },
+    {
+      "id": "reed-1016-close-stay-1",
+      "seed": 1016,
+      "repeat": false,
+      "hillMinusWalk": -0.09483953692692784
+    },
+    {
+      "id": "reed-1016-sustain-stay-1",
+      "seed": 1016,
+      "repeat": false,
+      "hillMinusWalk": -0.00877734775776906
+    },
+    {
+      "id": "reed-1017-close-stay-1",
+      "seed": 1017,
+      "repeat": false,
+      "hillMinusWalk": -0.002136949744180855
+    },
+    {
+      "id": "reed-1017-sustain-stay-1",
+      "seed": 1017,
+      "repeat": false,
+      "hillMinusWalk": 0.09821161616161614
+    },
+    {
+      "id": "reed-1018-close-stay-1",
+      "seed": 1018,
+      "repeat": false,
+      "hillMinusWalk": 0.00927905985438729
+    },
+    {
+      "id": "reed-1018-sustain-stay-1",
+      "seed": 1018,
+      "repeat": false,
+      "hillMinusWalk": 0.0040855918746994235
+    },
+    {
+      "id": "reed-1019-close-stay-1",
+      "seed": 1019,
+      "repeat": false,
+      "hillMinusWalk": -0.10379092981486587
+    },
+    {
+      "id": "reed-1019-sustain-stay-1",
+      "seed": 1019,
+      "repeat": false,
+      "hillMinusWalk": -0.0023179611650485654
+    },
+    {
+      "id": "reed-1020-close-stay-1",
+      "seed": 1020,
+      "repeat": false,
+      "hillMinusWalk": 0.005928231607166462
+    },
+    {
+      "id": "reed-1020-sustain-stay-1",
+      "seed": 1020,
+      "repeat": false,
+      "hillMinusWalk": 0
+    },
+    {
+      "id": "reed-1021-close-stay-1",
+      "seed": 1021,
+      "repeat": false,
+      "hillMinusWalk": 0.009905570997597646
+    },
+    {
+      "id": "reed-1021-sustain-stay-1",
+      "seed": 1021,
+      "repeat": false,
+      "hillMinusWalk": -0.004877615790388923
+    },
+    {
+      "id": "reed-1022-close-stay-1",
+      "seed": 1022,
+      "repeat": false,
+      "hillMinusWalk": 0.0524174347432326
+    },
+    {
+      "id": "reed-1022-sustain-stay-1",
+      "seed": 1022,
+      "repeat": false,
+      "hillMinusWalk": -0.025723695420660303
+    },
+    {
+      "id": "reed-1023-close-stay-1",
+      "seed": 1023,
+      "repeat": false,
+      "hillMinusWalk": 0.027868283524114107
+    },
+    {
+      "id": "reed-1023-sustain-stay-1",
+      "seed": 1023,
+      "repeat": false,
+      "hillMinusWalk": 0.08543772471306729
+    },
+    {
+      "id": "reed-1024-close-stay-1",
+      "seed": 1024,
+      "repeat": false,
+      "hillMinusWalk": -0.07369999999999999
+    },
+    {
+      "id": "reed-1024-sustain-stay-1",
+      "seed": 1024,
+      "repeat": false,
+      "hillMinusWalk": 0.031120107962213206
+    },
+    {
+      "id": "reed-1001-close-stay-2",
+      "seed": 1001,
+      "repeat": true,
+      "hillMinusWalk": 0.0006944862007053354
+    },
+    {
+      "id": "reed-1002-close-stay-2",
+      "seed": 1002,
+      "repeat": true,
+      "hillMinusWalk": 0.11205724586682461
+    }
+  ],
+  "rawSha256": {
+    "reed-1001-close-stay-1": "59d4f24eba323706b27eb4a63678abe4949d53c37e2349189d0969101a311680",
+    "reed-1001-sustain-stay-1": "d746d0642f40541836f5b9da58e09c0501dc57d981c822286237c961f4599732",
+    "reed-1002-close-stay-1": "3eb3add45787231115e219c18a9459c5bc0d2d5205e95b824a9dae3c0b71033a",
+    "reed-1002-sustain-stay-1": "bb6029872e9211f2503f859f4b30da97479fa6aad61e7a5ff459ffca01215078",
+    "reed-1003-close-stay-1": "bdf64b65197ad286fb98c99978c2451eadbbd9593b57039cbdda64396cce06fe",
+    "reed-1003-sustain-stay-1": "372ed58d4fb8c9b935d458823fa6e8ebd219851f3b10049ace126c9671814db5",
+    "reed-1004-close-stay-1": "38d71e9eefd6f6b757474e53d80bd7b103efc82d4258df4d7b27bc9a35ade4fe",
+    "reed-1004-sustain-stay-1": "2188c55cc5e8fcbc36ec62e52ecb8af101a658b20e2bfd2b51c2cfb11851a1a5",
+    "reed-1005-close-stay-1": "85ed4594d4174409355a663ffca7e0e88d80b1464a1cc91c689a0d30047a6f5c",
+    "reed-1005-sustain-stay-1": "3f95f9c0f91c3ac96758a3865fa6ee26fbbc59e5cd0c5ce6e267c699ea8d483c",
+    "reed-1006-close-stay-1": "52c02d0509a36a4c8f1a5e1dafbd1866770f06ad8b83a71bacbf529dea865d6e",
+    "reed-1006-sustain-stay-1": "8adb58f8623cb0977eb465c1548e0df689759b209acc7fcd4344a705c1d0708a",
+    "reed-1007-close-stay-1": "8b7471999a346d52025ae5cf7e5cc711d13b2aeebf878498997907a320a89241",
+    "reed-1007-sustain-stay-1": "82f6f77b50f9a5131199343602c940d0dc38321e2f0e73d07f78a9173b7475a1",
+    "reed-1008-close-stay-1": "191f7844549f756f4280ad3a0560ddf5bad040813216e9f55a98e16f1bfb5165",
+    "reed-1008-sustain-stay-1": "f52c4440ab95549be997654b37e14e707eff38e4fa26c458d5aa1725b1c6f0ea",
+    "reed-1009-close-stay-1": "bc3e1de2e17a1b4195d0632c3bb296138958c871ec281c3b6afded4f994a6853",
+    "reed-1009-sustain-stay-1": "99411f8985d917df6468571d1689d0c65f1702f306e9e5786c62d53cc3c0fe11",
+    "reed-1010-close-stay-1": "3e8dcf4bd47010ccf381906327d3bd6acd351e9465d45abb0dee237e448997ed",
+    "reed-1010-sustain-stay-1": "eff904e58e224cbbdebb69da14dcb50da40cdda30018d5b2762b31e2d19708dc",
+    "reed-1011-close-stay-1": "12956032bd90a783d64116adbdfe44922e088d3715894e7670d1d02ac7809d2e",
+    "reed-1011-sustain-stay-1": "68fd4ab3b05fb12e7d20f82a7b2f89693712538e8a437e70756ad0534db51953",
+    "reed-1012-close-stay-1": "68092860331ecebbb5cb5f55bdacbcdfa17d2bf4b10880e34809cad0e3ba6cd8",
+    "reed-1012-sustain-stay-1": "7cf8f4d2e67e022bf6fd338b733f16eedd30d8412ce4a831fc97482fed7c033b",
+    "reed-1013-close-stay-1": "1c482ab42c956bdeb4585d16c98d8ea9af1d662e9dcaad921ba8fb6f5e17a119",
+    "reed-1013-sustain-stay-1": "d48d528ed0a6c87d73ad6e49c7d260cf9934d02d717fd0e12e60486de20b66dd",
+    "reed-1014-close-stay-1": "4068e9b16674dd5abd6ecd9a9a2b0658cb13c8e5cb84e0afea04796a48a33be4",
+    "reed-1014-sustain-stay-1": "752f29a3b77f092b8b681e0c7481478ec9d1d16a1a7f3b188fdf334d21f5efcc",
+    "reed-1015-close-stay-1": "7c1b30a74b277cb26da72583bf2de59a210e7f69dfa6cc6c9b82d8fe64f97d5c",
+    "reed-1015-sustain-stay-1": "b8721f3d5994a28251d76fb41f8cb0e0b340bb10f7d8c151389d6c50e0263ead",
+    "reed-1016-close-stay-1": "e41f9a934e6b3d865df49fb5b78ff01604a2765cb94d2eca3208fd49e46a0c38",
+    "reed-1016-sustain-stay-1": "7cb3f7795dfb572accefe73c3821d31c4d4709505222c0762081ce76441962ea",
+    "reed-1017-close-stay-1": "e2e2c47b22184682e35cab73af2db08d2df622c0a77a5d8fd2dd5e33fc49bb04",
+    "reed-1017-sustain-stay-1": "5795344044fc5bea6311247a294d6fba30cd6216f1308f498ad8bb83f11f12f8",
+    "reed-1018-close-stay-1": "cc8ed5a5a9eed04afd8d82b2c85d2b42742ff3fc46060b9cba23b68eca671ab1",
+    "reed-1018-sustain-stay-1": "312b2d654e8a53e71939105598ec4f780598c5edc641a13b582ad03f18fd6326",
+    "reed-1019-close-stay-1": "908ac43b114ef0509c6081301491f217152a29a16f32f884a7639b1ea6efaa3b",
+    "reed-1019-sustain-stay-1": "08dc6cd6f74bd95209742f79685a5ee0a387e7b2305f282088a98a05858807aa",
+    "reed-1020-close-stay-1": "499f06344eed3be64aed3d5cf171fd5a8cf294602e0cea08dbb56e79b148aeaa",
+    "reed-1020-sustain-stay-1": "3ae8fd779bf671ee28acf048b55560789eac9453321e53f01509ae099309c837",
+    "reed-1021-close-stay-1": "55b658717362740c380a2dff1eb9420a080755144d19046ee1ab43c2830fa6a7",
+    "reed-1021-sustain-stay-1": "9041df8a1771d3bfaac434cfe3f80cf6d0b7555bcc0f0a5178f0dc1770cc2d61",
+    "reed-1022-close-stay-1": "3dbe7c369e25539ff9e9be90ed9cc509ecaa774676352d32a5bf31c5d25801ba",
+    "reed-1022-sustain-stay-1": "04aac5dd0107ce788ce28b21f8eba3ef8c4e7edc3669f0041d1d8d2c2f387ca9",
+    "reed-1023-close-stay-1": "6b89e8f342756f764da9ea34d92b479f046376a89cce73dc11173ac5eac76cfd",
+    "reed-1023-sustain-stay-1": "f8f69cd8e5e7a3c30a33a739c49388373228dbf43e96f1d473b1119f86793213",
+    "reed-1024-close-stay-1": "9c048a610e4d4a6de1f274664cffcf0a0b64c2b4dd8bb4069b4a1be9ec61d9b2",
+    "reed-1024-sustain-stay-1": "5df798eb4a680032c61e433431a4aba6efb1ee7e694abbfb5fbb7a879f6adc77",
+    "reed-1001-close-stay-2": "74a2c55280a2664af6f7ce08d72e73a36e9da6679b494f121ae95ec1b763ded4",
+    "reed-1002-close-stay-2": "6e7230912942e862541099976619c118a40202072003dbed83a35b2d99ad6640"
+  }
+}

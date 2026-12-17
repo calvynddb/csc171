@@ -1,0 +1,118 @@
+[
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "cover",
+    "seed": 1001,
+    "trueHabit": "cover",
+    "detectedHabits": [
+      "sustain",
+      "close"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.035199999999999995,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.375,
+      0,
+      0.2727272727272727
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 14.120199999999983
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "cover",
+    "seed": 1002,
+    "trueHabit": "cover",
+    "detectedHabits": [
+      "close",
+      "sustain"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.028000000000000004,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.7667999999994208
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "cover",
+    "seed": 1003,
+    "trueHabit": "cover",
+    "detectedHabits": [
+      "close",
+      "burst"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.12844444444444444,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.8165000000008149
+  },
+  {
+    "arm": "learn",
+    "weapon": "fan",
+    "bot": "cover",
+    "seed": 1004,
+    "trueHabit": "cover",
+    "detectedHabits": [
+      "close",
+      "sustain"
+    ],
+    "reachedRoom3": true,
+    "loss4to8": 0.15822265039363387,
+    "roomsClosed": 8,
+    "died": false,
+    "allOpenings": true,
+    "counterShareByRoom": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "switchRoom": null,
+    "adaptRooms": null,
+    "plannerP95Ms": 0.5362999999997555
+  }
+]
